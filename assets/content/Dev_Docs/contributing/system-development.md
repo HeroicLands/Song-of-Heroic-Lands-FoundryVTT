@@ -77,6 +77,10 @@ content will be removed immediately.
   `.env.local.example` to `.env.local` (gitignored; one per developer). See
   [[doc-gettingstarted|Getting Started]] for the full setup and codebase
   tour.
+- **Know the commands:** the
+  [[doc-buildanddeployment#2-command-reference|command reference]] lists every
+  script, what it runs and when to use it. `npm run lint` and `npm run format`
+  are the pair to run before a commit.
 - **Learn the mental model before changing anything:**
   [[doc-architecture|Architecture Overview]] — the three-layer design and
   a map of the `src/` tree.

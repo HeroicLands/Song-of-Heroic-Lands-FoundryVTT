@@ -35,14 +35,10 @@ If the build succeeds, you're ready. If tests fail, check `tests/setup.ts` — i
 
 ## Key commands
 
-| Command               | What it does                             |
-| --------------------- | ---------------------------------------- |
-| `npm run build`       | Full pipeline: types > test > bundle     |
-| `npm run build:types` | TypeScript compilation only (fast check) |
-| `npm run test`        | Run vitest                               |
-| `npm run test:watch`  | Watch mode                               |
-| `npm run push:qa`     | Sync build to QA Foundry instance        |
-| `npm run docs`        | Generate TypeDoc                         |
+`npm run build` is the full pipeline, `npm run test` runs vitest and
+`npm run build:types` is the fast type check. The
+[[doc-buildanddeployment#2-command-reference|command reference]] lists every
+script a person runs, what it runs and when to use it.
 
 ## How to read the codebase
 

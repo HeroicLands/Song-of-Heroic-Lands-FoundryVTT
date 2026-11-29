@@ -12,6 +12,16 @@ in-repo:
 - Website: <https://www.heroiclands.org/sohl/doc-systemdevelopment/>
 - In-repo: [assets/content/Dev_Docs/contributing/system-development.md](assets/content/Dev_Docs/contributing/system-development.md)
 
+# Commands
+
+Every npm script a contributor runs is in one table, grouped as build, lint and
+format, tests and end-to-end, containers, deploy and push, docs, and
+changesets, with what each runs and when to use it. It is published on the
+website and mirrored in-repo:
+
+- Website: <https://www.heroiclands.org/sohl/doc-buildanddeployment/>
+- In-repo: [assets/content/Dev_Docs/how-to/build-and-deployment.md](assets/content/Dev_Docs/how-to/build-and-deployment.md), section "Command reference"
+
 # Writing Modules
 
 If you are interested in developing a module integrating with or extending the

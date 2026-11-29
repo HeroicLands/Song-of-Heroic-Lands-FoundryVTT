@@ -373,6 +373,9 @@ npm run e2e:full:open   # interactive: seed → serve → cypress open (leaves i
 npm run e2e:fast -- --spec cypress/e2e/<name>.cy.js   # iterate: rebuild → redeploy → run
 ```
 
+The [[doc-buildanddeployment#2-command-reference|command reference]] lists every
+`e2e:*` script and the container stages they use.
+
 The first two are the **from-scratch** path: they reseed the world and recreate
 the container every run, and assume you have already built (`npm run build`).
 Once a container is up, reach for `npm run e2e:fast` instead — it rebuilds, redeploys,
