@@ -331,7 +331,7 @@ linkable has to be one. A repeated anchor within a note is an error. Prose befor
 the first heading becomes a lead page.
 
 Because the item and its write-up are two documents, they need two addresses:
-`[[skill-wpnc]]` opens the sheet, `[[docskill-wpnc]]` opens the write-up. See
+`[[sohl-sohl-skill-wpnc|Weaponcraft]]` opens the sheet, `[[sohl-note-skill-wpnc|Weaponcraft]]` opens the write-up. See
 [[doc-contentlinks#an-item-and-its-documentation-are-two-documents|An item and its documentation are two documents]]
 and
 [[doc-buildanddeployment#an-items-prose-compiles-to-a-journal-not-into-the-item|An item's prose compiles to a journal, not into the item]].

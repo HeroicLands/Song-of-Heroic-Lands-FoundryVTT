@@ -49,10 +49,14 @@ contain one (`trauma-self-pro` is `trauma` + `self-pro`). The older
 `type/shortcode` form is still resolved, so an older link does not silently die; a
 slash is _unconditionally_ a qualifier, and the split is at the last one.
 
-A leading **package** segment is optional and outermost — `sohl-skill-lang` is
-`skill-lang` in the `sohl` package — and is read only where the resolver is given
-the packages it may name, so a note called `Grukar-ahk` is never mistaken for one
-.
+An address is read by position: `<package>-<system>-<type>-<shortcode>`. Any
+suffix may be written, and each omitted segment takes its default from where the
+link is written. A three-segment form is `<system>-<type>-<shortcode>` in this
+package, so `sohl-skill-lang` names system `sohl`, type `skill`; it is not a
+package-qualified form, and there is no `<package>-<type>-<shortcode>`. Naming
+another package takes all four segments, and is read only where the resolver is
+given the packages it may name, so a note called `Grukar-ahk` is never mistaken
+for one.
 
 **The `|Text` label is required, in every form** — an anchor-only link included.
 The target is an address, not prose, so without a label there is nothing to
@@ -70,24 +74,32 @@ it (see
 Two documents need two addresses. Every item type therefore has a **virtual
 `doc<type>` qualifier** naming its documentation:
 
-| Wikilink                     | Opens                                           |
-| ---------------------------- | ----------------------------------------------- |
-| `[[skill-wpnc]]`             | the Weaponcraft **item sheet**                  |
-| `[[docskill-wpnc]]`          | the Weaponcraft **write-up**, at its first page |
-| `[[docskill-wpnc#crafting]]` | the **`{#crafting}` page** of that write-up     |
+| Wikilink                                      | Opens                                           |
+| --------------------------------------------- | ----------------------------------------------- |
+| `[[sohl-sohl-skill-wpnc\|Weaponcraft]]`       | the Weaponcraft **item sheet**                  |
+| `[[sohl-note-skill-wpnc\|Weaponcraft]]`       | the Weaponcraft **write-up**, at its first page |
+| `[[sohl-note-skill-wpnc#crafting\|Crafting]]` | the **`{#crafting}` page** of that write-up     |
+
+The system segment chooses the document: a game system's id (`sohl`) names the
+Item, and `note` names the readable write-up. A body link that omits the system
+defaults to `note`, so `[[skill-wpnc|Weaponcraft]]` also opens the write-up; to
+reach the sheet, write the system. The `doc<type>` prefix is a shorthand for the
+write-up: `[[docskill-wpnc|Weaponcraft]]` expands to the `note` form above.
 
 The prefix works for every item type — `docweapongear-…`, `docmystery-…`,
 `doctrauma-…` — and is formed by prefix rather than spelled out at each address,
 so a type added tomorrow is addressable the day it is authored.
 
-**A macro note is the same shape.** `[[macro-autoattack]]` opens the Macro;
-`[[docmacro-autoattack]]` opens its write-up, and `[[docmacro-autoattack#script]]`
-the page holding its source. See
+**A macro note is the same shape.** `[[sohl-none-macro-autoattack|Automated Attack]]`
+opens the Macro, a systemless target; `[[sohl-note-macro-autoattack|Automated Attack]]`
+(or `[[docmacro-autoattack|Automated Attack]]`) opens its write-up, and
+`[[sohl-note-macro-autoattack#script|Source]]` the page holding its source. See
 [[doc-macronotes|Authoring a Macro Content Note]].
 
 **Choose by what you want the reader to see.** Sending someone to
-`[[skill-wpnc]]` when you meant "read about weaponsmithing" opens a sheet of
-numbers. Sending them to `[[docskill-wpnc]]` opens the prose.
+`[[sohl-sohl-skill-wpnc|Weaponcraft]]` when you meant "read about weaponsmithing"
+opens a sheet of numbers. Sending them to `[[sohl-note-skill-wpnc|Weaponcraft]]`
+opens the prose.
 
 ## Anchors, and where they do nothing
 
@@ -106,8 +118,8 @@ sections to address. Only a JournalEntry link opens a journal, at its first page
 or at the page an anchor names.
 
 ```markdown
-[[skill-wpnc#crafting]] <!-- anchor ignored: opens the item sheet -->
-[[docskill-wpnc#crafting]] <!-- opens the Crafting page of the write-up -->
+[[sohl-sohl-skill-wpnc#crafting|Crafting]] <!-- anchor ignored: opens the item sheet -->
+[[sohl-note-skill-wpnc#crafting|Crafting]] <!-- opens the Crafting page of the write-up -->
 ```
 
 This is the mistake worth knowing about: the first form looks right, resolves
@@ -128,7 +140,7 @@ copy as well as its executable one.
 const first = grid[[0]]; <!-- left alone: source, not a link -->
 ```
 
-Write `[[skill-wpnc]]` to link the skill. <!-- shown, not resolved -->
+Write `[[sohl-sohl-skill-wpnc|Weaponcraft]]` to link the skill. <!-- shown, not resolved -->
 ````
 
 Only code is exempt. A wikilink inside a table cell, a blockquote or a list is an

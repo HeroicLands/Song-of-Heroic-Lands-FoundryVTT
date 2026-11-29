@@ -714,11 +714,11 @@ empty description, rather than a pointer to nothing.
 Because the item and its prose are now **two documents in two packs**, they need
 two addresses:
 
-| Wikilink                     | Addresses                                           |
-| ---------------------------- | --------------------------------------------------- |
-| `[[skill/wpnc]]`             | the Skill **Item**, in the items pack               |
-| `[[docskill/wpnc]]`          | that skill's **JournalEntry**, in the journals pack |
-| `[[docskill/wpnc#crafting]]` | the `{#crafting}` **page** of that entry            |
+| Wikilink                                      | Addresses                                           |
+| --------------------------------------------- | --------------------------------------------------- |
+| `[[sohl-sohl-skill-wpnc\|Weaponcraft]]`       | the Skill **Item**, in the items pack               |
+| `[[sohl-note-skill-wpnc\|Weaponcraft]]`       | that skill's **JournalEntry**, in the journals pack |
+| `[[sohl-note-skill-wpnc#crafting\|Crafting]]` | the `{#crafting}` **page** of that entry            |
 
 Every item type has a virtual `doc<type>` counterpart. It is formed by prefix
 and never enumerated, so a type added tomorrow is addressable the day it is

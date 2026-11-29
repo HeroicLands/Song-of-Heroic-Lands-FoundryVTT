@@ -21,10 +21,10 @@ part of the note ends up in.
 
 ## One note, two documents
 
-| Compiled by                                  | Becomes                                | Addressed as               |
-| -------------------------------------------- | -------------------------------------- | -------------------------- |
-| `@heroiclands/package-build/engine/macros`   | a **Macro** in `packs/macros`          | `[[macro-<shortcode>]]`    |
-| `@heroiclands/package-build/engine/journals` | a **JournalEntry** in `packs/journals` | `[[docmacro-<shortcode>]]` |
+| Compiled by                                  | Becomes                                | Addressed as                            |
+| -------------------------------------------- | -------------------------------------- | --------------------------------------- |
+| `@heroiclands/package-build/engine/macros`   | a **Macro** in `packs/macros`          | `[[sohl-none-macro-<shortcode>\|Name]]` |
+| `@heroiclands/package-build/engine/journals` | a **JournalEntry** in `packs/journals` | `[[sohl-note-macro-<shortcode>\|Name]]` |
 
 This is the same arrangement an item note already uses — frontmatter becomes the
 document, body becomes its write-up — so the same virtual `doc<type>` qualifier
@@ -53,7 +53,7 @@ Three rules follow from that, and each of them is deliberate:
 
 - **The anchor names the page, not the heading text.** Word the heading however
   reads best ("Script", "The Macro", "Source"); the compiler and any inbound link
-  both look for the slug. `[[docmacro-autoattack#script]]` opens exactly this
+  both look for the slug. `[[sohl-note-macro-autoattack#script|Source]]` opens exactly this
   page.
 - **The fence must be language-tagged** — ` ```js ` or ` ```javascript `. An
   untagged fence is a code sample whose language nobody stated, and treating it as

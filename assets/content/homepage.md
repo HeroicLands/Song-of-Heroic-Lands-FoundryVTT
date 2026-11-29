@@ -71,7 +71,7 @@ it implements.
 - [Quickstart](doc-quickstartug/) — a first session
 - [Character Creation](doc-charcreationug/)
 
-### What it ships with
+### Guides to item types
 
 Sample characters, attributes, and skills are ready to use. Setting modules or
 your world provide gear, afflictions, mystical abilities, and trauma.

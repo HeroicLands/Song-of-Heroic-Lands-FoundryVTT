@@ -95,17 +95,17 @@ Coverage counts a location protected on only one side as half. Materials are mea
 
 ### Worked examples
 
-| Article       | Sale price (d) | Materials (d) | Hours |
-| ------------- | -------------: | ------------: | ----: |
-| Mail hauberk  |            960 |           144 |  1632 |
-| Plate cuirass |            480 |            72 |   816 |
-| Gambeson coat |            530 |        239.60 |   968 |
-| Quilted tunic |            180 |            81 |   330 |
-| Leather vest  |            195 |        137.40 |   144 |
-| Cloth tunic   |             45 |         20.25 |    83 |
-| Silk tunic    |            405 |        380.25 |    83 |
+| Article       | Material | Sale price (d) | Coverage | Materials (d) | Hours |
+| ------------- | -------- | -------------: | -------: | ------------: | ----: |
+| Mail hauberk  | Mail     |            960 |     0.64 |           144 |  1632 |
+| Plate cuirass | Plate    |            480 |     0.24 |            72 |   816 |
+| Gambeson coat | Gambeson |            530 |     0.66 |        239.60 |   968 |
+| Quilted tunic | Quilted  |            180 |     0.45 |            81 |   330 |
+| Leather vest  | Leather  |            195 |     0.24 |        137.40 |   144 |
+| Cloth tunic   | Cloth    |             45 |     0.45 |         20.25 |    83 |
+| Silk tunic    | Cloth    |            405 |     0.45 |        380.25 |    83 |
 
-These examples use setting articles with the stated prices and coverage; a different article can have different expense.
+These examples use the test fixtures' articles with the stated prices and coverage; the system ships no armor of its own, and a different article has a different expense. Mail hauberk: the plain-grade price is 0.64 × 1500 = 960, so labour is 0.85 × 960 = 816 and the hours are 816 ÷ 5 × 10 = 1632; the remaining 144 is materials. Silk tunic: the plain-grade price is 0.45 × 100 = 45, so labour is 0.55 × 45 = 24.75 and the hours are 24.75 ÷ 3 × 10 = 82.5, shown as 83 because ties round up; the remaining 380.25 is materials.
 
 # The Test {#craft-test}
 
@@ -121,8 +121,8 @@ The Success Value is read on the ladder below. It is the crafting reading of the
 
 | SV  | Outcome                                                                                                                                                       |
 | --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ≤ 2 | **Flawed.** The article is finished, but short of the catalogue: it loses quality, and whatever second measure the trade keeps alongside it.                  |
-| 3–4 | **Sound.** The base article, exactly as catalogued.                                                                                                           |
+| ≤ 2 | **Flawed.** The article is finished, but short of the base article: it loses quality, and whatever second measure the trade keeps alongside it.               |
+| 3–4 | **Sound.** The base article, exactly as specified.                                                                                                            |
 | 5+  | **Masterwork.** Each [[doc-sccssvlt#value-diamonds\|Value Diamond]] buys either one [[#masterwork\|masterwork roll]] or [[#fast-crafting\|10% off the time]]. |
 
 **A flaw costs what the trade says it costs.** How much quality is lost, what else goes with it, and how fast the loss grows as the Success Value falls further below 3 are all particular to the trade, and are stated in its entry.

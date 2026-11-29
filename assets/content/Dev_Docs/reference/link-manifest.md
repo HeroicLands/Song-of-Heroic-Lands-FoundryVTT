@@ -78,22 +78,44 @@ key splits unambiguously into its segments.
 ## A document and its documentation are two entries
 
 An item note compiles into an item **and**, separately, its prose compiles into
-a JournalEntry. Two documents with two UUIDs, so two addresses:
+a JournalEntry. Two documents with two UUIDs, so two complete addresses. The
+system segment says which one: a game system's id (`sohl`) names the Item, and
+`note` names the readable content, the JournalEntry.
 
 ```text
-sohl-affliction-aconite      → the Item
-sohl-docaffliction-aconite   → the JournalEntry holding its prose
+sohl-sohl-skill-wpnc   → the Item (Weaponcraft)
+sohl-note-skill-wpnc   → the JournalEntry holding its prose
 ```
 
-A **macro** note is the same arrangement — `sohl-macro-autoattack` is the Macro,
-`sohl-docmacro-autoattack` its write-up (see
-[[doc-macronotes|Authoring a Macro Content Note]]). Which types work this way is
-one set, `docEntryTypes()`, read by the compilers and by the content index
-alike: held apart, they would drift into an index asserting documentation
-nothing compiled.
+A **macro** note is the same arrangement. A Macro is a systemless target, so
+`sohl-none-macro-autoattack` is the Macro and `sohl-note-macro-autoattack` its
+write-up (see [[doc-macronotes|Authoring a Macro Content Note]]). Which types
+work this way is one set, `docEntryTypes()`, read by the compilers and by the
+content index alike: held apart, they would drift into an index asserting
+documentation nothing compiled.
+
+An author may write any suffix of a complete address, and each omitted segment
+takes a default from where the link is written. An omitted segment is a default,
+never a wildcard, so every short form expands to exactly one complete address
+before lookup:
+
+| Written                | Expands to                                      |
+| ---------------------- | ----------------------------------------------- |
+| `sohl-sohl-skill-wpnc` | itself                                          |
+| `sohl-skill-wpnc`      | system `sohl`, type `skill`, in this package    |
+| `skill-wpnc`           | this package, the system of the citing position |
+| `docskill-wpnc`        | this package, system `note`, type `skill`       |
+
+The three-segment form reads its first segment as the **system**, with the
+package defaulting to the package being built. A form that names another package
+must state its system too, because there is no package-then-type form. The
+default system is `note` in a body wikilink, `none` in an embed, and the
+enclosing system block's game system in frontmatter. SoHL's package and its game
+system are both named `sohl`, so `sohl-skill-wpnc` reads as system `sohl` in this
+package; a package whose name differs from its system spells all four segments.
 
 The `doc<type>` form is the [[doc-contentlinks|virtual qualifier]] an author
-already writes. The documentation entry names its subject by **address rather
+already writes; it always expands to system `note`. The documentation entry names its subject by **address rather
 than UUID** — the documentation entry owns that UUID, and stating it twice
 would let the two disagree.
 
