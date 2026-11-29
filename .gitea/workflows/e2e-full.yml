@@ -18,7 +18,8 @@ concurrency:
 
 jobs:
     requested:
-        runs-on: ubuntu-latest
+        # Only a shell date check, so it takes no slot of the shared runner.
+        runs-on: light
         if: >-
             github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'ci/e2e')
         outputs:

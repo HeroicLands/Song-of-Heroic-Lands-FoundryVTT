@@ -20,7 +20,8 @@ permissions:
 jobs:
     no-attribution:
         name: No AI attribution
-        runs-on: ubuntu-latest
+        # Runs one shared action and no checkout, so it takes no slot of the shared runner.
+        runs-on: light
         steps:
             # Needs no checkout: the subjects are the pull request, not the tree.
             - uses: HeroicLands/.github/actions/no-attribution@37b1fa7cb6eb63fe6e54531e66a4d0ca61094442 # main
