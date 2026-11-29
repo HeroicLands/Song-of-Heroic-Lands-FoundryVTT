@@ -12,7 +12,8 @@
  */
 
 import { GearLogic, GearData } from "@src/document/item/logic/GearLogic";
-import { ImpactModifier } from "@src/entity/modifier/ImpactModifier";
+import { entity } from "@src/entity/registry";
+import type { ImpactModifier } from "@src/entity/modifier/ImpactModifier";
 import { ImpactAspect, ProjectileGearSubType } from "@src/utils/constants";
 
 /**
@@ -46,6 +47,22 @@ export class ProjectileGearLogic<
     /** @inheritdoc */
     override initialize(): void {
         super.initialize();
+        // The flat modifier lives in the ValueModifier base, the single home
+        // read by `effective` and `diceFormula`; the roll seed defines only the
+        // dice. A `null` field ("does not apply") seeds nothing: the weapon
+        // supplies it.
+        const impactBase = this.data.impactBase;
+        this.impact = new entity.ImpactModifier(
+            {
+                roll: {
+                    numDice: impactBase.numDice,
+                    dieFaces: impactBase.die,
+                    rolls: [],
+                } as any,
+                aspect: impactBase.aspect,
+            },
+            { parent: this },
+        ).setBase(impactBase.modifier ?? 0);
     }
 
     /** @inheritdoc */

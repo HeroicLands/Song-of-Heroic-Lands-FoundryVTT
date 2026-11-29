@@ -5,8 +5,8 @@ import { makeItemLogic } from "@tests/mocks/logicHarness";
 
 /**
  * Shared gear behavior is covered in Gear.test.ts; ProjectileGearLogic adds
- * only the impact declaration on top of GearLogic, so these tests cover
- * construction and the lifecycle running cleanly over projectile data.
+ * only the impact modifier on top of GearLogic, so these tests cover
+ * construction, the lifecycle, and the impact built from impactBase.
  */
 function projectileFields(overrides: Record<string, unknown> = {}) {
     return {
@@ -76,12 +76,40 @@ describe("ProjectileGearLogic", () => {
             expect(logic.data.impactBase.numDice).toBe(1);
         });
 
-        // ProjectileGearLogic declares `impact!: ImpactModifier` ("synthesized
-        // from impactBase") but initialize() never assigns it — suspected
-        // source bug; covered here as a todo until the synthesis exists.
-        it.todo(
-            "initialize - synthesizes the impact ImpactModifier from impactBase (currently never assigned)",
-        );
+        it("initialize - builds the impact ImpactModifier from impactBase", () => {
+            const logic = makeProjectile();
+            logic.initialize();
+            logic.evaluate();
+            logic.finalize();
+            expect(logic.impact).toBeDefined();
+            expect(logic.impact.numDice).toBe(1);
+            expect(logic.impact.die).toBe(6);
+            expect(logic.impact.effective).toBe(1);
+            expect(logic.impact.aspectType).toBe(IMPACT_ASPECT.PIERCING);
+            expect(logic.impact.diceFormula).toBe("d6+1");
+        });
+
+        it("initialize - seeds a zero modifier when the projectile supplies none", () => {
+            const logic = makeProjectile({
+                impactBase: {
+                    numDice: null,
+                    die: null,
+                    modifier: null,
+                    aspect: IMPACT_ASPECT.BLUNT,
+                },
+            });
+            logic.initialize();
+            expect(logic.impact.effective).toBe(0);
+            expect(logic.impact.aspectType).toBe(IMPACT_ASPECT.BLUNT);
+        });
+
+        it("quality does not modify the impact", () => {
+            const logic = makeProjectile({ qualityBase: 20 });
+            logic.initialize();
+            logic.evaluate();
+            logic.finalize();
+            expect(logic.impact.effective).toBe(1);
+        });
     });
 });
 
