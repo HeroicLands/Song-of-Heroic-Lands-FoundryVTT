@@ -420,26 +420,57 @@ Node, which sets neither header a browser would, so a POST carries
 `Sec-Fetch-Site: same-origin` and an `Origin` equal to the configured
 `baseUrl`, as `cy.login()` does. A `cy.request` GET needs neither.
 
-**Foundry license (required).** The `test` container needs its own Foundry
-license. A license signed for one installation does **not** transfer to another
-(a copied `license.json` won't verify), and each license is **single-seat** (one
-running instance at a time). So **dedicate a spare license to the test stage** —
-then `dev` and `test` can run at once with no churn:
+**Foundry licensing for the test container.** The `test` container runs under the
+same Foundry key the owner already holds for the `dev` and `qa` installations; no
+separate or spare licence is needed. Foundry's terms allow one key to run any
+number of instances so long as at most one of them is reachable past the login
+screen by anyone other than the key's owner. Every container this harness starts
+is an owner-only installation, so they share the key, and a design that opened a
+second instance to players would break that condition.
+
+What each installation does need is **its own signature**. A signature is issued
+for one installation and does not transfer: a `license.json` copied from another
+data root does not verify. The image applies the key but never signs it, so the
+signature is fetched once per data root, with the owner's Foundry account, and
+then persists in that root's `Config/license.json`:
 
 ```bash
 # .env.local
-FOUNDRYVTT_TEST_DATA=/Users/you/Games/fvtt/data-e2e   # separate, EMPTY dir
-FOUNDRYVTT_TEST_LICENSE_KEY=XXXXX-XXXXX-XXXXX-XXXXX-XXXXX-XXXXX  # different key than dev
+FOUNDRYVTT_TEST_DATA=/Users/you/Games/fvtt/data-e2e   # its own directory, never dev's or qa's
+FOUNDRY_LICENSE_KEY=XXXXX-XXXXX-XXXXX-XXXXX-XXXXX-XXXXX  # the key the other stages use
 FOUNDRY_USERNAME=your-foundry-account     # account-wide; downloads Foundry
 FOUNDRY_PASSWORD=your-foundry-password    # download credentials, not licence signing
 ```
 
-`FOUNDRYVTT_<STAGE>_LICENSE_KEY` overrides the license for that stage's
-container. A new data root requires accepting the licence once in Foundry's own browser page at `http://localhost:30003/setup`. `FOUNDRY_USERNAME`/`FOUNDRY_PASSWORD` let the image download Foundry; they do not sign the licence. Foundry
-binds the signed license to the **container hostname**, so the container script
-pins a stable one (`heroiclands-foundry-<stage>`); the signed `license.json` then
-persists across recreates (the seed wipes only the world, not `Config`). Without
-that pin Foundry would revert to "requires signature" on every run.
+`FOUNDRYVTT_<STAGE>_LICENSE_KEY` sets the key for one stage's container and takes
+precedence over `FOUNDRY_LICENSE_KEY`; set it only when a stage deliberately uses
+a different key.
+
+To sign a new data root, point `FOUNDRYVTT_TEST_DATA` at the new, existing
+directory and recreate the test container with no world:
+
+```bash
+FOUNDRYVTT_TEST_WORLD= npm run container:test -- recreate
+```
+
+The empty value is a declared "never auto-launch a world". An unset
+`FOUNDRYVTT_TEST_WORLD` instead leaves the image's own `FOUNDRY_WORLD` in
+effect, so a world could launch before the licence is signed. `recreate` is
+required because an existing container keeps the environment and the data-root
+mount it was created with: `start` on it reuses them, so it would run against
+the old data root and sign the wrong installation. `recreate` removes only the
+disposable `test` container; the `dev` and `qa` containers are untouched. Then
+open `http://localhost:30003/setup` in a browser and accept the licence agreement
+once. When the container reports "software license requires signature", the
+signature is missing for that data root; the run stops with those instructions
+instead of waiting for the world to activate. The e2e run itself recreates the
+container with the suite's world.
+
+Foundry binds the signature to the **container hostname**, so the container
+script pins a stable one (`heroiclands-foundry-<stage>`); the signed
+`license.json` then persists across recreates (the seed wipes only the world, not
+`Config`). Without that pin Foundry would revert to "requires signature" on every
+run.
 
 **The test container's Foundry build is `compatibility.minimum` itself.**
 There is no second pin to keep in sync: the harness reads the floor from the top
@@ -452,22 +483,25 @@ week — so "the suite passes" would name no particular Foundry, and
 Because the pin _is_ the claim, raising it is a decision to raise the supported
 floor rather than a test-configuration tweak.
 
-`FOUNDRYVTT_TEST_DATA` must be a **separate, empty** dir — not your dev/qa root.
-If it points at a dir with an existing `Config/license.json`, felddy reuses that
-file and ignores the key (the seed also errors out on this to prevent
-world/license clobbering).
+`FOUNDRYVTT_TEST_DATA` must be a directory **of its own**: the harness refuses a
+path equal to the `dev`, `qa` or `prod` data root, because the seed would wipe
+worlds there and the image would reuse that stage's `Config/license.json` instead
+of the key the suite names. Start with an empty directory; once it holds a signed
+`Config/license.json`, later runs keep reusing that signature.
 
-If instead you **share** one license, stop your `dev`/`qa` container before the
-run (single-seat); the harness warns when another `heroiclands-foundry-*` container is
-up. See
+Other Foundry containers running beside the test one are expected. The harness
+lists them before a run starts and carries on, because each installation holds
+its own signature. If a run does fail with "license verification failed", the
+cause is a signature that does not belong to that data root, such as a copied
+`license.json`: delete the copy and sign the data root as above. See
 [[doc-buildanddeployment#6-deploying-to-a-foundry-instance|Build & Deployment §6 — running a build in a container]]
 for the container details and download cache.
 
 **The `test` container is shared with `hm3`'s e2e suite**, both named
-`heroiclands-foundry-test` and signed against that one hostname. The licence is
-single-seat regardless of which package's container started it, so the two
-suites never run at once: finish one `e2e:full` or `e2e:fast` run before
-starting the other's.
+`heroiclands-foundry-test` and signed against that one hostname.
+The two suites recreate and reseed the same container and its data root, so they
+never run at once: finish one `e2e:full` or `e2e:fast` run before starting the
+other's. The limit is the shared container and data root, not the licence.
 
 ### Which build the suite runs on — the two tracks {#which-build-the-suite-runs-on-the-two-tracks}
 

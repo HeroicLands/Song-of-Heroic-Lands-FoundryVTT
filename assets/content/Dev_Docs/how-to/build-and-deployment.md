@@ -874,6 +874,15 @@ a timed `FOUNDRY_RELEASE_URL`, or a pre-seeded cache (below) — whichever you
 prefer, in `.env.local`. The download is cached, so subsequent `start`s are fast
 and need no credentials. Docker must be installed and on `PATH`.
 
+The same Foundry key serves every owner-only container (`dev`, `qa`, `test`);
+there is no spare-key requirement. What each data root needs is its own
+signature: the image applies `FOUNDRY_LICENSE_KEY` but never signs it, so on a
+new data root accept the licence agreement once in Foundry's own `/setup`
+page on the stage's port, after which the signed
+`Config/license.json` stays in that root. Keep every container reachable only by
+its owner. See
+[[doc-testing|Testing]] for the end-to-end stage.
+
 **Env is baked in at create time.** `FOUNDRY_*`/`CONTAINER_*` values are fixed
 when the container is first created (`docker run`); `start`/`restart` do **not**
 pick up changes to them. After editing one — e.g. `FOUNDRY_WORLD=<world-dir>` to
