@@ -105,7 +105,7 @@ Coverage counts a location protected on only one side as half. Materials are mea
 | Cloth tunic   | Cloth    |             45 |     0.45 |         20.25 |    83 |
 | Silk tunic    | Cloth    |            405 |     0.45 |        380.25 |    83 |
 
-These examples use the test fixtures' articles with the stated prices and coverage; the system ships no armor of its own, and a different article has a different expense. Mail hauberk: the plain-grade price is 0.64 × 1500 = 960, so labour is 0.85 × 960 = 816 and the hours are 816 ÷ 5 × 10 = 1632; the remaining 144 is materials. Silk tunic: the plain-grade price is 0.45 × 100 = 45, so labour is 0.55 × 45 = 24.75 and the hours are 24.75 ÷ 3 × 10 = 82.5, shown as 83 because ties round up; the remaining 380.25 is materials.
+Mail hauberk: the plain-grade price is 0.64 × 1500 = 960, so labor is 0.85 × 960 = 816 and the hours are 816 ÷ 5 × 10 = 1632; the remaining 144 is materials. Silk tunic: the plain-grade price is 0.45 × 100 = 45, so labor is 0.55 × 45 = 24.75 and the hours are 24.75 ÷ 3 × 10 = 82.5, shown as 83 because ties round up; the remaining 380.25 is materials.
 
 # The Test {#craft-test}
 
