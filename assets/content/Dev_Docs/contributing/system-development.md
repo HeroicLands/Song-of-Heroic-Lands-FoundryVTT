@@ -90,11 +90,14 @@ content will be removed immediately.
 3. **Small, focused changes.** One feature, one fix, or one doc per commit; a
    pull request carries a batch of them. No mixed refactors or "drive-by cleanups."
 4. **No placeholders or stubs.** Submit complete, working implementations.
-5. **Backwards compatibility.** Never rename, remove, or restructure existing data
-   fields without a migration strategy (see below) — treat every data-model change
-   as high-risk.
-6. **Stable localization keys.** Never rename existing keys in `lang/en.json`; add
-   new keys instead. Name every new key by the standard in
+5. **Backwards compatibility begins at 1.0.** No SoHL world exists before
+   version 1.0, so a release below it renames or removes data fields, flags,
+   choice values and localization keys freely: no migration step, and no code
+   that reads the older shape. From 1.0 on, never rename, remove, or restructure
+   an existing data field without a world migration (see below) — treat every
+   data-model change as high-risk.
+6. **Stable localization keys.** From 1.0 on, never rename existing keys in
+   `lang/en.json`; add new keys instead. Name every new key by the standard in
    [[doc-localizationkeys|Localization Keys]] — it is the rule the
    "never rename" rule freezes in place.
 7. **The logic layer stays Foundry-free.** All Foundry API access goes through
@@ -126,7 +129,8 @@ repository](#work-delivered-in-another-repository) below.
   for this behavior is un-skipped.
 - `npm run test` is green — the new tests **and** the full suite.
 - The implementation obeys the non-negotiable rules: Foundry-free logic +
-  shims, backwards-compatible data (migration if needed), stable lang keys, no
+  shims, backwards-compatible data from 1.0 on (a migration if needed), stable
+  lang keys, no
   compiling/HTML-from data, complete (no stubs), and scoped to the one issue.
 - Conventions met: file headers, complete JSDoc, null/undefined discipline,
   and no `TODO`/`FIXME` markers (deferred work lives in issues).
@@ -332,9 +336,11 @@ unsolicited PRs for them:
 - Core data-model changes, the combat-resolution pipeline, the class registry, and
   large or cross-cutting refactors.
 
-If a data-model change is unavoidable it must be approved first, documented, ship
-with automatic migration code that upgrades old worlds seamlessly, and be tested
-against real world data — migrations must never require manual user intervention.
+If a data-model change is unavoidable it must be approved first and documented.
+From 1.0 on it also ships with automatic migration code that upgrades old worlds
+seamlessly, tested against real world data — a migration never requires manual
+user intervention. Below 1.0 no world exists to upgrade, so the change ships
+without one; see [[doc-migration|World Migration Runner]].
 
 ## Conventions {#conventions}
 

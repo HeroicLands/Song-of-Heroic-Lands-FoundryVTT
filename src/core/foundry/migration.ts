@@ -12,8 +12,7 @@
  */
 
 /**
- * World-load data checks and the version-keyed migration runner, run on `ready`
- * for the GM.
+ * The version-keyed world migration runner, run on `ready` for the active GM.
  *
  * @remarks Foundry-boundary code (touches `game`, documents) — kept out of the
  * logic layer. The migration *decision* logic (version comparison, step
@@ -45,81 +44,6 @@ import {
 const SETTINGS_NAMESPACE = "sohl";
 /** The world setting that stores a world's last-run migration version. */
 const MIGRATION_VERSION_KEY = "systemMigrationVersion";
-
-/**
- * Build the "unrecognized retired type" error message for a single document, or
- * `null` when the document is not a legacy `trait`. Pure and Foundry-free
- * so it can be unit-tested.
- *
- * The `trait` item type was retired and is deliberately **not** auto-converted:
- * a surviving `trait` document is flagged as unrecognized so the GM resolves it
- * by hand (delete it, or recreate the data as a `trauma`/`attribute`), never
- * silently transformed or deleted by the system.
- *
- * A legacy trait is detected by its stored type on **either** `type` (Foundry
- * keeps the type) or `_source.type` (Foundry fell the document back to `base`
- * but preserved the original type in its source) — so the check fires whichever
- * way the client loads an unregistered-type document.
- *
- * @param item - The document to check (its stored `type` / `_source.type`, plus
- *   `name` / `id` for the message).
- * @returns The error message, or `null` when `item` is not a retired trait.
- */
-export function legacyTraitError(
-    item:
-        | {
-              type?: string;
-              name?: string;
-              id?: string;
-              _source?: { type?: string };
-          }
-        | null
-        | undefined,
-): string | null {
-    if (item == null) return null;
-    if (item.type !== "trait" && item._source?.type !== "trait") return null;
-    const label =
-        item.name ? `"${item.name}"`
-        : item.id ? `[${item.id}]`
-        : "(unknown)";
-    return (
-        `Unrecognized item type "trait": ${label}. The trait item type is retired ` +
-        `and is not migrated automatically — delete this item or recreate its ` +
-        `data as a trauma/attribute by hand.`
-    );
-}
-
-/**
- * Report every surviving legacy `trait` document as an unrecognized retired type
- * — the type is **not** auto-converted — without ever
- * modifying or deleting it. Runs on every GM load so the error persists until the
- * documents are resolved by hand.
- *
- * @param game - The Foundry `game` object.
- */
-function reportRetiredTypes(game: any): void {
-    const errors: string[] = [];
-    const check = (item: any): void => {
-        const err = legacyTraitError(item);
-        if (err) {
-            console.error(`SoHL | ${err}`);
-            errors.push(err);
-        }
-    };
-    for (const item of game.items ?? []) check(item);
-    for (const actor of game.actors ?? []) {
-        for (const item of actor.items ?? []) check(item);
-    }
-
-    if (errors.length) {
-        (globalThis as any).ui?.notifications?.error(
-            `SoHL: found ${errors.length} unrecognized legacy "trait" item(s) — ` +
-                `the trait type is retired. See the console; remove or ` +
-                `recreate each one by hand.`,
-            { permanent: true },
-        );
-    }
-}
 
 /** Outcome of a migration run, returned for logging and tests. */
 export interface MigrationSummary {
@@ -338,19 +262,13 @@ export async function runWorldMigrations(
 }
 
 /**
- * Run world-load checks and migrations (GM-only). First reports any surviving
- * legacy `trait` documents (retired, never auto-converted), then — on the
- * active GM only, to avoid multiple GMs racing to write — runs the version-keyed
- * migration and advances the stored `systemMigrationVersion`.
+ * Run the world migration on `ready`. Only the active GM runs it, so several GM
+ * clients never race to write the same documents; it plans the version-keyed
+ * steps and advances the stored `systemMigrationVersion`.
  */
 export async function migrateWorld(): Promise<void> {
     const game = (globalThis as any).game;
     if (!fvttIsCurrentUserGM()) return;
-
-    reportRetiredTypes(game);
-
-    // Only the single authoritative GM writes migrations, so concurrent GM
-    // clients don't double-run them.
     if (fvttIsActiveGM()) {
         await runWorldMigrations(game);
     }

@@ -26,9 +26,6 @@
  * @module
  */
 
-import { AFFILIATION_SUBTYPE, ITEM_KIND, isAffiliationSubType } from "@src/utils/constants";
-import { slugifyShortcode } from "@src/utils/helpers";
-import { isValidShortcode, sanitizeShortcode } from "@src/utils/shortcode-format.mjs";
 import { compareVersions, isNewerVersion } from "./version";
 
 /**
@@ -37,8 +34,8 @@ import { compareVersions, isNewerVersion } from "./version";
  * migrators. The SoHL in-scope types map onto them as: Actors
  * (`being`/`cohort`/`structure`/`vehicle`) → `Actor`; the 13 item subtypes →
  * `Item`; the `sohleffectdata` effect → `ActiveEffect`; the `trigger` region
- * behavior → `RegionBehavior`. `Scene` is included so a future migration can
- * touch scene-level flags even though Scenes carry no SoHL system data.
+ * behavior → `RegionBehavior`. `Scene` is included so a migration can touch
+ * scene-level flags even though Scenes carry no SoHL system data.
  */
 export type MigrationDocKind = "Actor" | "Item" | "ActiveEffect" | "RegionBehavior" | "Scene";
 
@@ -100,264 +97,15 @@ export interface MigrationStep {
 }
 
 /**
- * Rewrite a document's `system` object with the retired `docUrl` key removed.
- *
- * `docUrl` persisted an absolute documentation URL into every compiled item and,
- * on import, into every world; nothing ever read it. Removing it from the schema
- * is enough for the running client — Foundry prunes any key its schema does not
- * declare out of a document's source the moment the document is constructed —
- * but that same pruning is why the stale value cannot be deleted by key: a
- * `{"system.-=docUrl": null}` change set is pruned before it can delete anything.
- * The value survives only in the stored record, which is rewritten from the
- * (already pruned) source the next time the document is written at all.
- *
- * So the migrator hands back the document's own `system` object, minus `docUrl`.
- * The runner updates with `recursive: false`, which makes a root-level key a
- * forced replacement of the whole object, and the write persists the pruned
- * source. Nothing else changes — the payload is the document's current data.
- *
- * The payload is unconditional because a migrator cannot tell whether a given
- * document still carries the key: by the time it sees the source, Foundry has
- * already pruned it. Each actor and item is therefore rewritten once.
- *
- * @param source - The document's serialized source.
- * @returns The replacement payload, or `undefined` for a document with no
- *   system data.
- */
-const stripDocUrl: DocMigrator = (source) => {
-    if (!source.system) return undefined;
-    const system = { ...source.system };
-    delete system.docUrl;
-    return { system };
-};
-
-/**
- * Rewrite a being's body structure with the retired per-limb `favoredFlag`
- * removed from every part.
- *
- * Side dominance belongs to the being, read from its Left/Right Dominance
- * characteristics, so a per-limb marker answered a question that already has an
- * owner — and nothing ever read it. Removing it from the schema is enough for
- * the running client, because Foundry prunes a key its schema does not declare
- * out of a document's source the moment the document is constructed. That same
- * pruning is why the stale value cannot be deleted by key: a
- * `{"system.…parts.0.-=favoredFlag": null}` change set is pruned before it can
- * delete anything, and writing one element of an array field by index would
- * rebuild the array from a sparse map besides.
- *
- * So the migrator hands back the being's own `system` object with the parts
- * array rebuilt minus the key. The runner updates with `recursive: false`, which
- * makes a root-level key a forced replacement of the whole object, and the write
- * persists the pruned source. Nothing else changes — the payload is the
- * document's current data.
- *
- * An actor with no body structure — a vehicle, a cohort, a structure — is left
- * alone.
- *
- * @param source - The document's serialized source.
- * @returns The replacement payload, or `undefined` for an actor with no body
- *   structure.
- */
-const stripFavoredFlag: DocMigrator = (source) => {
-    const system = source.system as Record<string, any> | undefined;
-    const structure = system?.body?.structure as Record<string, any> | undefined;
-    if (!Array.isArray(structure?.parts)) return undefined;
-    const parts = structure.parts.map((part: Record<string, unknown>) => {
-        const copy = { ...part };
-        delete copy.favoredFlag;
-        return copy;
-    });
-    return {
-        system: {
-            ...system,
-            body: {
-                ...system!.body,
-                structure: { ...structure, parts },
-            },
-        },
-    };
-};
-
-/**
- * The four values the affiliation subtype vocabulary replaced, and what each
- * becomes.
- *
- * Three are renames: they named a tradition and the new vocabulary names the
- * same tradition more precisely. `social` is not — it was a bucket covering
- * eight secular kinds, and nothing in the stored value says which. See
- * {@link remapAffiliationSubType}.
- */
-const LEGACY_AFFILIATION_SUBTYPE: Readonly<Record<string, string>> = Object.freeze({
-    arcane: AFFILIATION_SUBTYPE.ARCANETRADITION,
-    divine: AFFILIATION_SUBTYPE.FAITHTRADITION,
-    spirit: AFFILIATION_SUBTYPE.SPIRITTRADITION,
-    social: AFFILIATION_SUBTYPE.FELLOWSHIP,
-});
-
-/**
- * Move an affiliation off the four-value vocabulary onto the eleven.
- *
- * `arcane`, `divine` and `spirit` map onto the tradition each already named.
- * **`social` cannot be resolved from the stored value alone**: it covered guild,
- * order, polity, lineage, venture, criminal, governmental and fellowship
- * together, and a bank, a legion and a noble house all carried it. The migration
- * lands them on `fellowship` — the one value defined by the *absence* of the
- * others' markers, so it claims least — and the step's description says so, since
- * a GM re-picking eight-way is work only a human can do.
- *
- * Anything already in the new vocabulary is left alone, and so is anything
- * unrecognized: filling that in is {@link stampAffiliationSubType}'s job.
- *
- * The payload spreads the document's own `system` because the runner updates
- * non-recursively. See {@link DocMigrator}.
- *
- * @param source - The document's serialized source.
- * @returns The replacement payload, or `undefined` when nothing legacy is stored.
- */
-const remapAffiliationSubType: DocMigrator = (source) => {
-    if (source.type !== ITEM_KIND.AFFILIATION) return undefined;
-    const current = source.system?.subType;
-    if (typeof current !== "string") return undefined;
-    const replacement = LEGACY_AFFILIATION_SUBTYPE[current];
-    if (!replacement) return undefined;
-    return { system: { ...source.system, subType: replacement } };
-};
-
-/**
- * Stamp the default subtype on an affiliation that predates the field.
- *
- * `subType` is `required` with no `initial`, so an affiliation authored before it
- * existed carries no value at all — and an unrecognized value (hand-edited, or
- * left by a third-party module) fails the field's `choices` validation and is
- * dropped, which lands in the same place. Both are stamped `fellowship`, the
- * secular default, which is what an unclassified body most often is.
- *
- * **A legacy value is skipped, not stamped.** The four replaced values are
- * unrecognized under the new vocabulary, so without this guard a `divine`
- * affiliation would be defaulted here instead of remapped by
- * {@link remapAffiliationSubType} — and which of the two ran first would decide
- * the outcome. Skipping them makes the pair order-independent.
- *
- * The payload spreads the document's own `system` because the runner updates
- * non-recursively: a bare `{"system.subType": …}` would replace the whole system
- * object with just that one key. See {@link DocMigrator}.
- *
- * @param source - The document's serialized source.
- * @returns The replacement payload, or `undefined` for anything already valid.
- */
-const stampAffiliationSubType: DocMigrator = (source) => {
-    if (source.type !== ITEM_KIND.AFFILIATION) return undefined;
-    const current = source.system?.subType;
-    if (isAffiliationSubType(current)) return undefined;
-    if (typeof current === "string" && current in LEGACY_AFFILIATION_SUBTYPE) return undefined;
-    return {
-        system: { ...source.system, subType: AFFILIATION_SUBTYPE.FELLOWSHIP },
-    };
-};
-
-/**
- * Repair a `shortcode` that is not strictly alphanumeric.
- *
- * `shortcode` is the system's identity key, and the create/update guard now
- * refuses any character outside `[A-Za-z0-9]` — so a world holding a legacy key
- * would carry a document it could no longer save. Three shipped content notes
- * had one (`trauma:self-pro`, `trauma:self-suf`, `weapongear:B&CFl`), and any
- * world that imported them holds copies keyed by identity, as may any
- * hand-authored or third-party document.
- *
- * The repair strips the offending characters and folds the result to lowercase,
- * which maps each of the three to exactly the replacement its content note now
- * carries (`selfpro`, `selfsuf`, `bcfl`), so a world copy and its compendium
- * origin stay the same entity. When nothing alphanumeric survives, the key is
- * derived from the document name instead; when even that is empty the shortcode
- * is left alone — there is nothing to derive from, and a random id would sever
- * the identity rather than preserve it.
- *
- * **It also folds case.** The rule now requires lowercase, so this step
- * additionally rewrites every mixed-case key a pre-0.9 world holds — `Clb` →
- * `clb`. That is a canonical respelling rather than a change of identity: the
- * address and the document `_id` derived from a shortcode were already
- * lowercased, so the two spellings always denoted one entity. Folding here is
- * what makes the repair *converge*; a case-preserving repair would hand the
- * guard back the same value it had just refused.
- *
- * A blank or absent shortcode is likewise left alone: filling one in is the
- * create/update guard's job, and it holds a scope-aware taken-set this migrator
- * cannot see. For the same reason the repair does not check uniqueness — the
- * three renames collide with nothing, and the guard resolves any collision the
- * next time the document is written.
- *
- * @param source - The document's serialized source.
- * @returns The replacement payload, or `undefined` when nothing needs repair.
- */
-const alphanumericShortcode: DocMigrator = (source) => {
-    const current = source.system?.shortcode;
-    if (typeof current !== "string" || !current) return undefined;
-    if (isValidShortcode(current)) return undefined;
-    const repaired = sanitizeShortcode(current) || slugifyShortcode(source.name ?? "");
-    if (!repaired) return undefined;
-    return { system: { ...source.system, shortcode: repaired } };
-};
-
-/**
  * The ordered list of world migrations.
  *
- * Append in version order — the planner sorts defensively regardless — and stamp
- * each step with the system version that introduces it, so a world upgrading past
+ * Empty below 1.0: no SoHL world exists before that version, so a release below
+ * it renames or removes fields freely and runs no migration. From 1.0 on, append
+ * each step in version order — the planner sorts defensively regardless — and
+ * stamp it with the system version that introduces it, so a world upgrading past
  * that version runs it exactly once.
  */
-export const SOHL_MIGRATIONS: readonly MigrationStep[] = Object.freeze([
-    {
-        version: "0.9.0",
-        description:
-            "Strip the retired system.docUrl field, which baked an external " +
-            "documentation URL into world data.",
-        migrators: { Actor: stripDocUrl, Item: stripDocUrl },
-    },
-    {
-        version: "0.9.0",
-        description:
-            "Remap the four legacy affiliation subtypes onto the eleven the " +
-            "content format declares: arcane, divine and spirit become their " +
-            "tradition values, while social was a bucket of eight secular kinds " +
-            "and cannot be resolved from the stored value — those land on " +
-            "fellowship and want a human's eye.",
-        migrators: { Item: remapAffiliationSubType },
-    },
-    {
-        version: "0.9.0",
-        description: "Stamp the new required subType on existing affiliation items",
-        migrators: { Item: stampAffiliationSubType },
-    },
-    {
-        version: "0.9.0",
-        description:
-            "Rewrite any shortcode the create/update guard now refuses: one " +
-            "that is not strictly alphanumeric, or that carries a capital.",
-        migrators: {
-            Actor: alphanumericShortcode,
-            Item: alphanumericShortcode,
-        },
-    },
-    {
-        version: "0.9.0",
-        description:
-            "Strip the retired per-limb favoredFlag from every body part. Side " +
-            "dominance is read from the being's Left/Right Dominance " +
-            "characteristics, so the flag duplicated a question that already " +
-            "has an owner and no code read it.",
-        migrators: { Actor: stripFavoredFlag },
-    },
-    {
-        version: "0.9.0",
-        description:
-            "Record the system.isDraft flag on every Actor and Item. The field " +
-            "is declared with initial: false, so Foundry supplies the value at " +
-            "construction and no document needs changing; the whole-system " +
-            "rewrite the other steps at this version perform is what persists " +
-            "it into the stored record.",
-    },
-]);
+export const SOHL_MIGRATIONS: readonly MigrationStep[] = Object.freeze([]);
 
 /**
  * Select the migration steps to run for a world, in ascending version order.

@@ -30,12 +30,8 @@ export const SCHEMA_VERSION_KEY: string = "__schemaVer" as const;
  * Found or created via `sohl.worldHost()`.
  *
  * Like every other `shortcode` it must be **strictly alphanumeric**: the host
- * is created through the same `(type, shortcode)` guard as any
- * document, which refuses a malformed key outright — so the original
- * `_sohlworld` vetoed the host's own creation. The underscore is
- * dropped rather than exempted, which is also what the 0.9.0 repair migration
- * does to a host a v0.8 world already created, so an upgraded world keeps the
- * one host it has instead of growing a second.
+ * is created through the same `(type, shortcode)` guard as any document, which
+ * refuses a malformed key outright and would veto the host's own creation.
  */
 export const WORLD_HOST_SHORTCODE = "sohlworld" as const;
 
@@ -176,7 +172,7 @@ export const FENCE_EXPERIMENTAL_LABEL_KEY = "SOHL.Fence.experimental";
 
 /**
  * Experimental ("fenced") document types for the scoped beta — schemas that are
- * still moving and therefore **not** under the beta migration promise. This is
+ * still moving, so a world built on one is warned that its data may change. This is
  * the single source of truth every fence surface reads (Blocker IV of
  * the scoped-beta plan): the create-dialog "(Experimental)" label
  * ({@link labelWithFenceSuffix}), the dismissible sheet banner, and the
@@ -470,8 +466,8 @@ export type Amputability = (typeof AMPUTABILITY)[keyof typeof AMPUTABILITY];
  *   LOCOMOTOR injury (Serious) → stumble check; (Grievous) → auto stumble.
  *
  * The lowercase string values are persisted on every being's body and on every
- * skill/attribute's `impairedByRoles`, so they are the source of truth and
- * must not be renamed without a data migration.
+ * skill/attribute's `impairedByRoles`, so they are the source of truth. From
+ * 1.0 on, renaming one needs a world migration.
  */
 export const {
     /** Map of body-role key → value. */

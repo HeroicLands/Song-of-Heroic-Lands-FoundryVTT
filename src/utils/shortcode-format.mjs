@@ -15,8 +15,7 @@
  * The shape rule for `shortcode` — the system's identity key must be strictly
  * ASCII-alphanumeric. This is the single source of truth for that
  * rule, shared by the runtime create/update guard (`resolveShortcodeKey` in
- * `src/utils/helpers.ts`), the world migration that repairs legacy keys, and
- * the build-time `lint:packs` guard.
+ * `src/utils/helpers.ts`) and the build-time `lint:packs` guard.
  *
  * Like `@heroiclands/package-build/sohl/default-item-art`, this module is
  * deliberately **plain ESM** — no
@@ -72,19 +71,18 @@ export function isValidShortcode(value) {
  * Reduce a shortcode to the characters the rule allows — `B&CFl` → `bcfl`,
  * `self-pro` → `selfpro`, `Tabûri` → `taburi`.
  *
- * This is the repair used where rejecting is not an option (the world migration,
- * and a create that opted into `shortcodeDedupe`). It differs from
+ * This is the repair used where rejecting is not an option: a create or update
+ * that opted into `shortcodeDedupe`, or a duplicate. It differs from
  * `slugifyShortcode` (`src/utils/helpers.ts`), which **abbreviates and shortens**
  * as well because it derives a *new* key from a display name; here an existing
  * key is being kept as recognizable as possible, so every letter survives.
  *
  * **It lowercases, and must.** A repair has to land on a value the rule
- * accepts, or the world migration writes back something the create/update guard
- * still refuses — repairing nothing, every load, forever. Folding case is safe
- * in the way dropping characters is not, because the address and the document
- * `_id` derived from a shortcode were *already* lowercased: `Clb` and `clb`
- * denote the same entity, so `Clb` → `clb` is a canonical spelling of one key
- * rather than a change of key. Contrast `Tabûri` → `Tabri` below, which would
+ * accepts, or the guard hands back a key it refuses. Folding case is safe in the
+ * way dropping characters is not, because the address and the document `_id`
+ * derived from a shortcode are lowercased too: `Clb` and `clb` denote the same
+ * entity, so `Clb` → `clb` is a canonical spelling of one key rather than a
+ * change of key. Contrast `Tabûri` → `Tabri` below, which would
  * denote a different entity.
  *
  * **A letter is spelled, not deleted.** The value is carried into ASCII by

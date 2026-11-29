@@ -6,7 +6,6 @@ import {
 } from "@src/utils/shortcode-format.mjs";
 import { WORLD_HOST_SHORTCODE } from "@src/utils/constants";
 import { resolveShortcodeKey } from "@src/utils/helpers";
-import { SOHL_MIGRATIONS } from "@src/entity/migration/MigrationRegistry";
 
 describe("shortcode-format (the shape rule)", () => {
     describe("isValidShortcode", () => {
@@ -132,58 +131,13 @@ describe("shortcode-format (the shape rule)", () => {
         });
     });
 
-    describe("the repair reaches the same answer wherever it runs", () => {
+    describe("the create guard applies the repair", () => {
         it("the create guard folds an accented key it was asked to repair", () => {
             expect(
                 resolveShortcodeKey("Tabûri", "Tabûri", new Set(), {
                     dedupe: true,
                 }),
             ).toEqual({ shortcode: "taburi" });
-        });
-
-        it("the 0.9.0 world migration folds a legacy accented key", () => {
-            const step = SOHL_MIGRATIONS.find((s) =>
-                s.description.toLowerCase().includes("shortcode"),
-            );
-            expect(
-                step!.migrators!.Item!({
-                    type: "weapongear",
-                    name: "Tabûri",
-                    system: { shortcode: "Tabûri" },
-                }),
-            ).toEqual({ system: { shortcode: "taburi" } });
-        });
-
-        // The repair has to reach a value the rule accepts, or the migration
-        // writes back something the guard still refuses and never converges —
-        // which is exactly what a case-preserving repair did once the rule
-        // required lowercase.
-        it("the migration's repair converges: its output is always valid", () => {
-            const step = SOHL_MIGRATIONS.find((s) =>
-                s.description.toLowerCase().includes("shortcode"),
-            );
-            for (const shortcode of ["Clb", "RndSh", "BodJav", "B&CFl", "Tabûri"]) {
-                const out = step!.migrators!.Item!({
-                    type: "weapongear",
-                    name: "Anything",
-                    system: { shortcode },
-                }) as { system: { shortcode: string } } | undefined;
-                expect(out).toBeDefined();
-                expect(isValidShortcode(out!.system.shortcode)).toBe(true);
-            }
-        });
-
-        it("the migration leaves an already-lowercase key alone", () => {
-            const step = SOHL_MIGRATIONS.find((s) =>
-                s.description.toLowerCase().includes("shortcode"),
-            );
-            expect(
-                step!.migrators!.Item!({
-                    type: "weapongear",
-                    name: "Club",
-                    system: { shortcode: "clb" },
-                }),
-            ).toBeUndefined();
         });
     });
 
@@ -205,22 +159,6 @@ describe("shortcode-format (the shape rule)", () => {
                     dedupe: false,
                 }),
             ).toEqual({ shortcode: WORLD_HOST_SHORTCODE });
-        });
-
-        it("a v0.8 host's legacy `_sohlworld` key migrates onto it", () => {
-            // The 0.9.0 repair rewrites the key a v0.8 world's host
-            // carries; it must land on the code `worldHost()` now looks the
-            // singleton up by, or the upgraded world grows a second host.
-            const step = SOHL_MIGRATIONS.find((s) =>
-                s.description.toLowerCase().includes("shortcode"),
-            );
-            expect(
-                step!.migrators!.Actor!({
-                    type: "being",
-                    name: "World",
-                    system: { shortcode: "_sohlworld" },
-                }),
-            ).toEqual({ system: { shortcode: WORLD_HOST_SHORTCODE } });
         });
     });
 });

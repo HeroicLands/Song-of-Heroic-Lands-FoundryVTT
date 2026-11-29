@@ -19,7 +19,6 @@ import type { SohlLogic, SohlLogicData } from "@src/core/logic/SohlLogic";
 import type { SohlAction } from "@src/entity/action/SohlAction";
 import type { ScheduledAction } from "@src/entity/event/scheduled-actions";
 import { dialog, fvttResolveUuid } from "@src/core/FoundryHelpers";
-import { migrateTemplatePriority } from "@src/entity/archetype/archetype";
 import {
     ActionSubType,
     ActionSubTypes,
@@ -96,10 +95,7 @@ export function defineSohlDataSchema(): foundry.data.fields.DataSchema {
         // `typeof v === "number"` and never truthiness (see
         // `readTemplatePriority`). `nullable`/`initial: null` is the "delete
         // the flag" state the contract needs: discovery filters for a number,
-        // and `null` fails that exactly as an absent flag did.
-        //
-        // A world's existing `system.archetype` is carried across by
-        // `SohlDataModel.migrateData`.
+        // and `null` fails that exactly as an absent field does.
         templatePriority: new NumberField({ nullable: true, integer: true, initial: null }),
         actionDefs: new ArrayField(
             new SchemaField({
@@ -254,32 +250,6 @@ export abstract class SohlDataModel<
      */
     constructor(data: PlainObject = {}, options: PlainObject = {}) {
         super(data as any, options as any);
-    }
-
-    /**
-     * Carry a world's legacy `system.archetype` across to
-     * {@link SohlDataModel.templatePriority}, the name the field has.
-     *
-     * Foundry hands a `TypeDataModel` its **`system` block** here, on every
-     * clean, so declaring this once on the shared base reaches every SoHL Item,
-     * Actor and Combatant subtype — the same reach the field declaration itself
-     * has. The rule is {@link sohl.entity.archetype.migrateTemplatePriority},
-     * which lives in the Foundry-free layer so it is unit-testable; see it for
-     * why this needs a migration, and for how the tri-state survives.
-     *
-     * A **compendium index** entry never passes through here — it is raw stored
-     * data — so discovery reads the legacy spelling directly instead
-     * ({@link sohl.entity.archetype.readTemplatePriority}).
-     *
-     * @param source - Candidate `system` source data, mutated in place.
-     * @param options - Foundry's data-cleaning options, forwarded to `super`.
-     * @returns The migrated source data.
-     */
-    static override migrateData(source: PlainObject, options?: PlainObject): PlainObject {
-        return super.migrateData(
-            migrateTemplatePriority(source) as any,
-            options as any,
-        ) as PlainObject;
     }
 
     /**

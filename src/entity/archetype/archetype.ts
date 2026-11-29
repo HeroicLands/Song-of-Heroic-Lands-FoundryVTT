@@ -248,66 +248,14 @@ export function canMarkArchetype(isGM: boolean, isEmbedded: boolean): boolean {
  * (a stray string or boolean) is ignored rather than coerced, so junk never
  * enters discovery.
  *
- * **The legacy spelling is still read.** `system.archetype` is the older name
- * for this field, and a pack built by an older toolchain — a third-party
- * module's, most plausibly — still carries it. A document read through the
- * schema is migrated on construction (`SohlDataModel.migrateData`), but a
- * **compendium index** entry is raw stored data and never passes through the
- * model, so discovery would silently lose those archetypes. The new spelling
- * wins whenever it is present, so a migrated document is never read twice.
- *
  * @param system - A document's or index entry's `system` block.
  * @returns The numeric priority, or `undefined` when this is not an archetype.
  */
 export function readTemplatePriority(system: PlainObject | undefined): number | undefined {
     const block = system as PlainObject | undefined;
     if (!block || typeof block !== "object") return undefined;
-    if ("templatePriority" in block) {
-        // The new key is present, so it is the answer — including when it says
-        // `null`. Falling through to the legacy key here would resurrect a
-        // marker the migration (or a GM) deliberately cleared.
-        const v = block.templatePriority;
-        return typeof v === "number" ? v : undefined;
-    }
-    const legacy = block.archetype;
-    return typeof legacy === "number" ? legacy : undefined;
-}
-
-/**
- * Rewrite a document's legacy `system.archetype` onto
- * `system.templatePriority`, in place — the rule behind
- * `SohlDataModel.migrateData`, kept here so it is
- * Foundry-free and can be unit-tested without standing a data model up.
- *
- * This needs a migration rather than a pack rebuild, because the archetype
- * contract's *world tier* exists precisely so a GM can duplicate a shipped
- * archetype into their world to shadow it, and that copy carries the marker in
- * world data. Dropped, the override would not error; the archetype would simply
- * stop being offered in the Create dialog, which is the kind of silence a
- * migration exists to prevent.
- *
- * The **tri-state is preserved exactly**: a number stays that number (`0`
- * included — it is the priority SoHL's own archetypes ship at), and anything
- * else becomes `null`, "not an archetype". A non-numeric legacy value is
- * deliberately *not* coerced: {@link readTemplatePriority} has always ignored
- * junk, so migrating it would resurrect a marker that never counted. The legacy
- * key is dropped either way, and a block that already carries the new key is
- * left alone — a re-run cannot undo a GM's later edit.
- *
- * @param system - A document's `system` block (mutated in place); a nullish or
- *   non-object argument is returned untouched.
- * @returns The same `system` object, for chaining.
- */
-export function migrateTemplatePriority<T>(system: T): T {
-    if (!system || typeof system !== "object") return system;
-    const block = system as PlainObject;
-    if (!("archetype" in block)) return system;
-    const legacy = block.archetype;
-    delete block.archetype;
-    if (block.templatePriority === undefined) {
-        block.templatePriority = typeof legacy === "number" ? legacy : null;
-    }
-    return system;
+    const v = block.templatePriority;
+    return typeof v === "number" ? v : undefined;
 }
 
 /**
@@ -323,9 +271,6 @@ export function migrateTemplatePriority<T>(system: T): T {
  *
  * Writing `null` rather than deleting the key matters: a `0` priority is a real
  * marker, not a blank, so "clear it" cannot be spelled as "drop a falsy value".
- * The legacy `archetype` key is deleted alongside, since create-data seeded from a
- * document built by an older toolchain can still carry it and
- * {@link readTemplatePriority} falls back to it.
  *
  * @param data - Document create-data (mutated in place); its `system` block is
  *   created when absent.
@@ -335,7 +280,6 @@ export function clearArchetypeMarker<T extends PlainObject>(data: T): T {
     const system = (data as PlainObject).system;
     if (system && typeof system === "object") {
         system.templatePriority = null;
-        delete system.archetype;
     } else {
         (data as PlainObject).system = { templatePriority: null };
     }

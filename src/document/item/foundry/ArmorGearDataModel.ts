@@ -46,8 +46,7 @@ function defineArmorGearSchema(): foundry.data.fields.DataSchema {
             // appear here — a cloak's rear-facing torso, a breastplate's
             // front-facing one. An absent entry means the location is
             // protected from any direction, so every all-round article (very
-            // nearly all of them) carries an empty list and needs no
-            // migration.
+            // nearly all of them) carries an empty list.
             facing: new ArrayField(
                 new SchemaField({
                     location: new StringField({ required: true, blank: false }),

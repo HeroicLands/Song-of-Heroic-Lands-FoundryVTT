@@ -290,14 +290,11 @@ with `system.templatePriority = <priority:number>` and it becomes an archetype f
 `null` — the field's initial value — means "not an archetype", and a non-numeric
 value is ignored.
 
-**`system.archetype` is read as a compatibility fallback.** A module written
-against that name keeps working: a world document is migrated on construction,
-and discovery reads a compendium **index** under either spelling — an index
-entry is raw stored data that never passes through a data model, so a pack
-emitting only the old name would otherwise contribute nothing, silently. Emit
-`system.templatePriority` in new packs. `archetype` belongs to the
-character-**sort** taxonomy that authored content spells `archetypes`; a
-priority and a taxonomy separated only by a plural `s` is a trap.
+**Only `system.templatePriority` is read.** Discovery reads a compendium
+**index** for that field alone, so a pack has to emit it under exactly that name.
+`archetype` belongs to the character-**sort** taxonomy that authored content
+spells `archetypes`; a priority and a taxonomy separated only by a plural `s` is
+a trap.
 
 **`0` is a priority, not a blank.** SoHL's own archetypes ship at priority `0`,
 so the tri-state has two states that both look empty and are **not**

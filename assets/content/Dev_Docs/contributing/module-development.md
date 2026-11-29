@@ -268,8 +268,8 @@ pack with two things:
 `0` is a real priority, not a blank — SoHL's own archetypes ship at it — so
 never test the value for truthiness.
 
-Emit `system.templatePriority`. A pack emitting `system.archetype` is still
-discovered, but that spelling is read only as a compatibility fallback.
+Discovery reads `system.templatePriority` and no other field, so a pack has to
+emit it under exactly that name.
 
 It then appears automatically in the Create picker for its `type` (and `subType`),
 alongside the shipped archetypes. A brand-new archetype with a **fresh shortcode**

@@ -73,8 +73,8 @@ URLs, YAML frontmatter, and expression source unescaped.
 
 The pattern is stated **twice, on purpose**, and a test keeps the two equal.
 `src/utils/shortcode-format.mjs` (`isValidShortcode` / `sanitizeShortcode`) is the
-runtime's copy — plain ESM, so the create/update guards and the world migration
-share it. `@heroiclands/package-build` carries the build-time copy, because it
+runtime's copy — plain ESM, so the create/update guards share it with the scripts
+that run under bare `node`. `@heroiclands/package-build` carries the build-time copy, because it
 lints every package's content tree and not just this one's. Shipped code cannot
 import a build dependency, so neither copy can be removed;
 `tests/build/shortcode-format-agreement.test.ts` compares them and is the only
@@ -99,21 +99,19 @@ the fold cannot carry into a letter or digit is still dropped, so `Kûrbúl ¾-H
 repairs to `kurbulhelm`.
 
 **Lowercasing is a different operation from dropping, and is safe where dropping is
-not.** The address and the document `_id` derived from a shortcode were already built
-from the lowercased form, so `Clb` and `clb` always denoted one entity: folding case is
-a canonical respelling, not a change of key. It is also what makes the repair
-**converge** — with the rule requiring lowercase, a case-preserving repair would return
-the very value the guard had just refused.
+not.** The address and the document `_id` derived from a shortcode are built from the
+lowercased form, so `Clb` and `clb` denote one entity: folding case is a canonical
+respelling, not a change of key. It is also what makes the repair **converge** — with
+the rule requiring lowercase, a case-preserving repair would return the very value the
+guard refuses.
 
 ### The rule binds the system's own keys too
 
 Nothing exempts a key the _system_ writes. The singleton world host
 (`sohl.worldHost()`) is created through the same create guard as any
-document, so its reserved code is subject to the same pattern — and its original
-`_sohlworld` was refused as malformed, which vetoed the host's own creation and
-left `sohl.worldHost()` returning `undefined`. The code is now
-`sohlworld`, which is also what the 0.9.0 repair migration produces from a host a
-v0.8 world already created, so an upgraded world keeps the host it has.
+document, so its reserved code is subject to the same pattern: a malformed one
+would be refused, vetoing the host's own creation and leaving `sohl.worldHost()`
+returning `undefined`. The code is `sohlworld`.
 
 Reserved codes are reserved by _convention_, not by a separate namespace: they
 are ordinary `(type, shortcode)` keys and share the uniqueness scopes below. Do
@@ -189,22 +187,10 @@ content therefore has to satisfy the stricter rule, even though the runtime
 uniqueness table above scopes a compendium to itself.
 
 Content is authored directly under `assets/content/`, so a malformed key is fixed in
-the note that carries it. A key that has already shipped also needs a world migration,
-since `shortcode` is identity referenced from saved world data.
-
-### Existing worlds — migration
-
-The 0.9.0 migration `alphanumericShortcode` (`MigrationRegistry.ts`) rewrites any
-stored shortcode that fails the shape rule, applying the same strip-and-fold repair,
-so a world that imported a legacy key keeps pointing at the same entity as its renamed
-compendium origin. It also folds a mixed-case key that broke no earlier
-rule (`Clb` > `clb`) — a canonical respelling rather than a change of identity, since
-the address and `_id` derived from a shortcode were already lowercased. Folding is
-also what makes the repair **converge**: a case-preserving repair would hand the guard
-back the same value it had just refused, repairing nothing on every load. It leaves a blank shortcode alone (filling one in is the
-create/update guard's job, and only the guard knows the scope's taken-set) and leaves
-a key untouched when neither it nor the document name yields anything alphanumeric —
-a random id would sever the identity rather than preserve it.
+the note that carries it. Below version 1.0 no world exists to carry the old key, so
+the fix needs nothing more. From 1.0 on, a key that has already shipped also needs a
+world migration (see [[doc-migration|World Migration Runner]]), since `shortcode` is
+identity referenced from saved world data.
 
 ## The resolver matrix
 
@@ -273,8 +259,9 @@ authored, published, or bookmarked — goes on resolving. Nothing needs redirect
 so nothing records former URLs.
 
 The cost is paid on the other side. A shortcode is referenced from **saved world
-data** — actions, cohorts, expressions, archetypes, pack lookups — so changing one is
-a data migration rather than a cosmetic edit, and it moves a public URL as well.
+data** — actions, cohorts, expressions, archetypes, pack lookups — so from 1.0 on
+changing one is a data migration rather than a cosmetic edit, and it moves a public
+URL at any version.
 Pick it once, and pick it to last.
 
 **A rename also moves the document's Foundry `_id`**, because that too derives
@@ -288,7 +275,7 @@ broke every wikilink into the note, so it is a breaking change either way.
 No document stores a URL of its own, either. In-app documentation is the compiled
 JournalEntry an item points at through `docHtml`'s `@UUID`, which is a Foundry
 reference rather than a web address; a per-document absolute URL would make a change
-to either one a pack rebuild plus a world migration.
+to either one a pack rebuild, plus a world migration from 1.0 on.
 
 **`slugify` is a different job.** `@heroiclands/package-build/engine/content-slug`
 reduces a piece of prose to a URL-safe token for **heading anchors** — where an
@@ -319,8 +306,6 @@ is a `doc` note with a shortcode of its own, addressed `doc-<shortcode>`, and
   and `sanitizeShortcode` (no Foundry).
 - **Resolver** — `tests/utils/helpers.test.ts` exercises every matrix cell with an
   injected `makeRandomId` stub (no Foundry).
-- **Migration** — `tests/domain/migration/MigrationRegistry.test.ts` covers the
-  0.9.0 repair, including the three renamed content keys.
 - **Address and slug derivation** — covered by
   [`@heroiclands/package-build`](https://github.com/HeroicLands/package-build)'s own
   suite, against fixtures it owns (no Foundry).

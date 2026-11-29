@@ -117,13 +117,11 @@ flag because Foundry ships no flag editor, and a schema field is what lets a GM
 set it from the sheet instead of by export / hand-edit / re-import. SoHL
 declares no reserved `flags.sohl.*` keys.
 
-**`system.archetype` is read as a compatibility fallback.** The field is the
-_priority_, not the kind; authored content carries a sibling `archetypes` list —
-what sort of character a being is (healer, warrior, mage) — and a priority and a
-taxonomy told apart only by a plural `s` is a trap. A world document carrying
-the old name is migrated on construction by the shared base's `migrateData`, and
-compendium **index** entries — which never pass through a data model — are read
-under either spelling.
+**The field is the _priority_, not the kind.** Authored content carries a
+sibling `archetypes` list — what sort of character a being is (healer, warrior,
+mage) — and a priority and a taxonomy told apart only by a plural `s` is a trap.
+Only `system.templatePriority` is read, on documents and on compendium **index**
+entries alike.
 
 **`0` is a priority, not a blank.** The system's own archetypes ship at `0`, so a
 truthiness test on this field would hide every one of them. Read it through
@@ -255,7 +253,9 @@ Primary file: `src/utils/constants.ts`
 - Metadata maps (`*_METADATA`) for registration and UI lookups.
 - Test/modifier enums used throughout result/modifier pipelines.
 
-Changing constants is a high-impact operation: treat as migration-sensitive.
+Changing constants is a high-impact operation. Below 1.0 a persisted value
+changes freely; from 1.0 on, changing one needs a world migration (see
+[[doc-migration|World Migration Runner]]).
 
 ## The grounding rule: reference on the wire, live object in memory {#the-grounding-rule-reference-on-the-wire-live-object-in-memory}
 

@@ -194,10 +194,10 @@ publishes at `/<package>/<type>-<shortcode>/`.
 
 Renaming a shipped shortcode is expensive, and worth understanding before you
 choose one. The address is not a lookup convenience — it is a logical identity
-that existing worlds have already stored, so a rename needs a world migration on
-top of the edits to every note that links to it. See
+that worlds store, so a rename means editing every note that links to it, and
+from version 1.0 on a world migration as well. See
 [[doc-shortcodeintegrity|Shortcode Integrity]] for the identity
-semantics and the migration path.
+semantics.
 
 ## Folders
 

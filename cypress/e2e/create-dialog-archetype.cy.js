@@ -12,19 +12,17 @@
  */
 
 /**
- * Create-dialog archetype picker, on `system.templatePriority`
- * (`system.archetype` is the legacy spelling). The dialog seeds a new Being
+ * Create-dialog archetype picker, on `system.templatePriority`. The dialog seeds a new Being
  * from a populated archetype, or a blank one for **(none)**. The marker is
  * cleared to `null` when an archetype is _instantiated_ (dialog seed,
  * drop-to-embed) and preserved when copied verbatim (Import, Duplicate).
  *
  * **These specs seed their own world-tier archetype** rather than relying on the
  * shipped compendium being marked. That is deliberate, and it is not merely
- * hygiene: which documents the built packs carry a marker on — and under which
- * key — depends on `@heroiclands/package-build`'s builders, which follow this
- * rename on their own schedule. A spec that
- * presents its own archetype is evidence about SoHL's discovery rules either
- * side of that, instead of evidence about which build produced the packs.
+ * hygiene: which documents the built packs carry a marker on depends on
+ * `@heroiclands/package-build`'s builders. A spec that presents its own
+ * archetype is evidence about SoHL's discovery rules, instead of evidence about
+ * which build produced the packs.
  *
  * The composite ordering is _priority descending, then tier ascending_, so the
  * world tier decides only between candidates of equal priority. A spec that
@@ -32,7 +30,6 @@
  * above every priority the packs carry — {@link seedTopWorldArchetype}.
  */
 
-import { itemFactory } from "../support/factories/itemFactory.js";
 import { tagName } from "../support/factories/ids.js";
 import { BASIC_FOLK } from "../support/factories/basicFolk.js";
 import { resolveDocId } from "../support/commands/import.js";
@@ -374,43 +371,6 @@ describe("Create dialog: archetype seeding", () => {
             cy.foundry((win) => win.game.items.get(skill.id).system.templatePriority).should(
                 "be.null",
             );
-        });
-    });
-
-    // The migration rule itself is unit-tested (`migrateTemplatePriority`).
-    // What only a live client can prove is that it is *wired* — that Foundry
-    // actually routes a `system` block through `SohlDataModel.migrateData` on
-    // the way in, for every SoHL subtype. A world carrying the legacy name is
-    // exactly this: stored data carrying the old key.
-    it("migrates a legacy system.archetype to system.templatePriority", () => {
-        cy.foundry(async (win) => {
-            // Priority 0 on purpose: it is what SoHL's own archetypes ship at,
-            // and the value any truthiness bug in the migration would swallow.
-            //
-            // The payload comes from the shared factory: a subType-bearing kind
-            // declares `subType` required with no `initial`, so a hand-built
-            // create without one fails validation and `Item.create` resolves to
-            // `undefined`.
-            const item = await win.Item.create(
-                toRealm(
-                    win,
-                    itemFactory("skill", {
-                        name: tagName("Legacy Marked Skill"),
-                        system: { archetype: 0 },
-                    }),
-                ),
-            );
-            return {
-                priority: item.system.templatePriority,
-                legacy: item.system.archetype,
-                discovered: (await win.sohl.core.fvttDiscoverArchetypes("Item")).some(
-                    (c) => c.uuid === item.uuid,
-                ),
-            };
-        }).should((r) => {
-            expect(r.priority, "legacy priority carried across").to.eq(0);
-            expect(r.legacy, "legacy key gone from the migrated document").to.be.undefined;
-            expect(r.discovered, "the migrated document is still discoverable").to.be.true;
         });
     });
 });

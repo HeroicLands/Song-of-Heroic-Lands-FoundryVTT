@@ -249,9 +249,9 @@ This already underlies automated combat: defense buttons dispatch to the _defend
 
 1. **Logic layer stays Foundry-free.** All Foundry API calls go through `FoundryHelpers.ts`.
 2. **Extension over rewrites.** Use hooks and actions, not source modifications.
-3. **Backwards compatibility.** Never rename data fields without a migration strategy.
+3. **Backwards compatibility begins at 1.0.** Below 1.0 data fields and keys are renamed freely, with no migration; from 1.0 on, never rename a data field without a world migration.
 4. **No global search-and-replace.** Cross-cutting changes must be scoped and validated.
-5. **Stable localization keys.** Never rename keys in `lang/en.json` — add new ones.
+5. **Stable localization keys.** From 1.0 on, never rename keys in `lang/en.json` — add new ones.
 6. **Small, focused changes.** One feature, one fix, or one doc per commit; a pull request carries a batch of them.
 7. **Complete implementations.** No placeholder stubs.
 8. **Actor state sovereignty.** An actor mutates only itself; cross-actor effects go through a target-addressed chat acknowledge button (see above).

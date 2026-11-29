@@ -638,13 +638,6 @@ export async function fvttFindItemByShortcode(
  * **index** (with the priority / shortcode / subType fields requested) to avoid
  * loading full documents; the winner's `toObject()` is only fetched on confirm.
  *
- * The index is asked for the **legacy `system.archetype` as well**, and it
- * has to be: an index entry is raw stored data that never passes through the
- * data model, so a pack built by an older toolchain would otherwise contribute
- * nothing and its archetypes would vanish from the dialog with no error. A
- * requested field that a pack does not carry is simply absent, so asking for
- * both costs nothing.
- *
  * Source tier is derived from the pack's `packageType` (world &lt; system &lt;
  * module); world-directory documents are {@link ARCHETYPE_TIER.WORLD}.
  *
@@ -677,14 +670,7 @@ export async function fvttDiscoverArchetypes(documentName: string): Promise<Arch
             : pack.metadata?.packageType === "world" ? ARCHETYPE_TIER.WORLD
             : ARCHETYPE_TIER.MODULE;
         const index = await pack.getIndex({
-            fields: [
-                "system.templatePriority",
-                // Legacy spelling, still carried by packs built by an older
-                // toolchain; `readTemplatePriority` prefers the new one.
-                "system.archetype",
-                "system.shortcode",
-                "system.subType",
-            ],
+            fields: ["system.templatePriority", "system.shortcode", "system.subType"],
         });
         for (const entry of index as Iterable<any>) {
             const priority = readTemplatePriority(entry.system);
