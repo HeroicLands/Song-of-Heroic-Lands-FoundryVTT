@@ -25,7 +25,7 @@ The tables are rendered from the declaration that _builds_ each document, not fr
 
 Place government is stated on each place as `data.government`, addressing its governing affiliation. An affiliation's persisted system data records its parents and seat; place government metadata supplies the geographic relation.
 
-13 of the 13 item types this repository compiles declare their frontmatter below. Every field is written under a note's `sohl:` block; a dotted name such as `impact.die` is a nested key. A field a note does not carry takes the default shown; a **required** field has none — omitting it fails the build rather than guessing — and one shown as _omitted_ has none either, because leaving it out leaves the key out of the compiled document, so the data model's own initial value stands.
+13 of the 13 item types this repository compiles declare their frontmatter below. Every field is written under a note's `sohl:` block; a dotted name such as `impact.die` is a nested key. A field a note does not carry takes the default shown; a **required** field has none — omitting it fails the build rather than guessing — and one shown as _omitted_ has none either, because leaving it out leaves the key out of the compiled document, so the data model's own initial value stands. Fields marked _metadata_ are authoring data and are not emitted as system fields.
 
 ## affiliation
 
@@ -103,23 +103,35 @@ The prose here compiles into the item's documentation.
 
 ## armorgear
 
-| Field                   | Shape                             | Required | Default | Description                                                                                                                          |
-| ----------------------- | --------------------------------- | -------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `data.weight`           | as authored                       | no       | `0`     | Weight of one, in pounds.                                                                                                            |
-| `data.value`            | as authored                       | no       | `0`     | Worth of one, in pence.                                                                                                              |
-| `data.quality`          | as authored                       | no       | `0`     | Craftsmanship, as a modifier to what the article does.                                                                               |
-| `data.durability`       | as authored                       | no       | `0`     | How much punishment the article takes before it fails.                                                                               |
-| `material`              | as authored                       | no       | `""`    | What the article is made of.                                                                                                         |
-| `flexloc`               | as authored, blank is the default | no       | `[]`    | Body locations the article covers flexibly, by location shortcode.                                                                   |
-| `rigidloc`              | as authored, blank is the default | no       | `[]`    | Body locations the article covers rigidly, by location shortcode.                                                                    |
-| `facing`                | list of `{location, side}`        | no       | `[]`    | For a one-sided article, which side of each location it protects. Everything else protects from any direction and leaves this empty. |
-| `protection.blunt`      | number                            | no       | `0`     | Protection against blunt impact.                                                                                                     |
-| `protection.edged`      | number                            | no       | `0`     | Protection against edged impact.                                                                                                     |
-| `protection.piercing`   | number                            | no       | `0`     | Protection against piercing impact.                                                                                                  |
-| `protection.fire`       | number                            | no       | `0`     | Protection against fire and heat.                                                                                                    |
-| `encumbrance`           | number                            | no       | `0`     | What wearing it costs in encumbrance.                                                                                                |
-| `encumbranceGroup`      | as authored, blank is unset       | no       | `null`  | The set an article's encumbrance is charged to instead of carrying its own — the arm harness.                                        |
-| `perceptionPenaltyBase` | number                            | no       | `0`     | What wearing it costs in perception.                                                                                                 |
+| Field                   | Shape                                         | Required | Default | Description                                                                                                                                      |
+| ----------------------- | --------------------------------------------- | -------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `craftCost`             | a nonnegative finite number or null           | no       | `null`  | Crafting expense in pence; an authored value takes precedence, otherwise derived from the producer's rates and base value, or null when unknown. |
+| `craftTime`             | a nonnegative finite number or null           | no       | `null`  | Crafting time in hours; an authored value takes precedence, otherwise derived from the producer's rates and base value, or null when unknown.    |
+| `craft.skill`           | a nonblank skill shortcode                    | no       | `""`    | The producer skill; lint requires an existing skill shortcode. Empty when unauthored.                                                            |
+| `craft.secondary`       | an ordered array of nonblank skill shortcodes | no       | `[]`    | Ordered secondary skills for producing the article; reference existence is unchecked.                                                            |
+| `data.weight`           | as authored                                   | no       | `0`     | Weight of one, in pounds.                                                                                                                        |
+| `data.value`            | as authored                                   | no       | `0`     | Worth of one, in pence.                                                                                                                          |
+| `data.quality`          | as authored                                   | no       | `0`     | Craftsmanship, as a modifier to what the article does.                                                                                           |
+| `data.durability`       | as authored                                   | no       | `0`     | How much punishment the article takes before it fails.                                                                                           |
+| `material`              | as authored                                   | no       | `""`    | What the article is made of.                                                                                                                     |
+| `flexloc`               | as authored, blank is the default             | no       | `[]`    | Body locations the article covers flexibly, by location shortcode.                                                                               |
+| `rigidloc`              | as authored, blank is the default             | no       | `[]`    | Body locations the article covers rigidly, by location shortcode.                                                                                |
+| `facing`                | list of `{location, side}`                    | no       | `[]`    | For a one-sided article, which side of each location it protects. Everything else protects from any direction and leaves this empty.             |
+| `protection.blunt`      | number                                        | no       | `0`     | Protection against blunt impact.                                                                                                                 |
+| `protection.edged`      | number                                        | no       | `0`     | Protection against edged impact.                                                                                                                 |
+| `protection.piercing`   | number                                        | no       | `0`     | Protection against piercing impact.                                                                                                              |
+| `protection.fire`       | number                                        | no       | `0`     | Protection against fire and heat.                                                                                                                |
+| `encumbrance`           | number                                        | no       | `0`     | What wearing it costs in encumbrance.                                                                                                            |
+| `encumbranceGroup`      | as authored, blank is unset                   | no       | `null`  | The set an article's encumbrance is charged to instead of carrying its own — the arm harness.                                                    |
+| `perceptionPenaltyBase` | number                                        | no       | `0`     | What wearing it costs in perception.                                                                                                             |
+
+**`craftCost` is not read from the note's top level.** Crafting inputs belong to the SoHL system block.
+
+**`craftTime` is not read from the note's top level.** Crafting inputs belong to the SoHL system block.
+
+**`craft.skill` is not read from the note's top level.** The producer skill belongs to sohl.craft.
+
+**`craft.secondary` is not read from the note's top level.** Secondary skills belong to sohl.craft.
 
 **Never authored.** These fields are part of the document and are written during play, so a note that declares one fails the build. Left out of the compiled document entirely, they carry the data model's own initial value until play writes them.
 
@@ -162,15 +174,27 @@ The prose here compiles into the item's documentation.
 
 ## concoctiongear
 
-| Field             | Shape       | Required | Default         | Description                                            |
-| ----------------- | ----------- | -------- | --------------- | ------------------------------------------------------ |
-| `data.weight`     | as authored | no       | `0`             | Weight of one, in pounds.                              |
-| `data.value`      | as authored | no       | `0`             | Worth of one, in pence.                                |
-| `data.quality`    | as authored | no       | `0`             | Craftsmanship, as a modifier to what the article does. |
-| `data.durability` | as authored | no       | `0`             | How much punishment the article takes before it fails. |
-| `subType`         | string      | **yes**  | —               | What kind of concoction it is.                         |
-| `potency`         | as authored | no       | `notApplicable` | How concentrated the preparation is.                   |
-| `strength`        | number      | no       | `0`             | How strongly it acts when it does.                     |
+| Field             | Shape                                         | Required | Default         | Description                                                                                                                                      |
+| ----------------- | --------------------------------------------- | -------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `craftCost`       | a nonnegative finite number or null           | no       | `null`          | Crafting expense in pence; an authored value takes precedence, otherwise derived from the producer's rates and base value, or null when unknown. |
+| `craftTime`       | a nonnegative finite number or null           | no       | `null`          | Crafting time in hours; an authored value takes precedence, otherwise derived from the producer's rates and base value, or null when unknown.    |
+| `craft.skill`     | a nonblank skill shortcode                    | no       | `""`            | The producer skill; lint requires an existing skill shortcode. Empty when unauthored.                                                            |
+| `craft.secondary` | an ordered array of nonblank skill shortcodes | no       | `[]`            | Ordered secondary skills for producing the article; reference existence is unchecked.                                                            |
+| `data.weight`     | as authored                                   | no       | `0`             | Weight of one, in pounds.                                                                                                                        |
+| `data.value`      | as authored                                   | no       | `0`             | Worth of one, in pence.                                                                                                                          |
+| `data.quality`    | as authored                                   | no       | `0`             | Craftsmanship, as a modifier to what the article does.                                                                                           |
+| `data.durability` | as authored                                   | no       | `0`             | How much punishment the article takes before it fails.                                                                                           |
+| `subType`         | string                                        | **yes**  | —               | What kind of concoction it is.                                                                                                                   |
+| `potency`         | as authored                                   | no       | `notApplicable` | How concentrated the preparation is.                                                                                                             |
+| `strength`        | number                                        | no       | `0`             | How strongly it acts when it does.                                                                                                               |
+
+**`craftCost` is not read from the note's top level.** Crafting inputs belong to the SoHL system block.
+
+**`craftTime` is not read from the note's top level.** Crafting inputs belong to the SoHL system block.
+
+**`craft.skill` is not read from the note's top level.** The producer skill belongs to sohl.craft.
+
+**`craft.secondary` is not read from the note's top level.** Secondary skills belong to sohl.craft.
 
 ```markdown
 ---
@@ -188,13 +212,25 @@ The prose here compiles into the item's documentation.
 
 ## containergear
 
-| Field             | Shape       | Required | Default | Description                                            |
-| ----------------- | ----------- | -------- | ------- | ------------------------------------------------------ |
-| `data.weight`     | as authored | no       | `0`     | Weight of one, in pounds.                              |
-| `data.value`      | as authored | no       | `0`     | Worth of one, in pence.                                |
-| `data.quality`    | as authored | no       | `0`     | Craftsmanship, as a modifier to what the article does. |
-| `data.durability` | as authored | no       | `0`     | How much punishment the article takes before it fails. |
-| `maxCapacity`     | number      | no       | `0`     | How much the container holds, in pounds.               |
+| Field             | Shape                                         | Required | Default | Description                                                                                                                                      |
+| ----------------- | --------------------------------------------- | -------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `craftCost`       | a nonnegative finite number or null           | no       | `null`  | Crafting expense in pence; an authored value takes precedence, otherwise derived from the producer's rates and base value, or null when unknown. |
+| `craftTime`       | a nonnegative finite number or null           | no       | `null`  | Crafting time in hours; an authored value takes precedence, otherwise derived from the producer's rates and base value, or null when unknown.    |
+| `craft.skill`     | a nonblank skill shortcode                    | no       | `""`    | The producer skill; lint requires an existing skill shortcode. Empty when unauthored.                                                            |
+| `craft.secondary` | an ordered array of nonblank skill shortcodes | no       | `[]`    | Ordered secondary skills for producing the article; reference existence is unchecked.                                                            |
+| `data.weight`     | as authored                                   | no       | `0`     | Weight of one, in pounds.                                                                                                                        |
+| `data.value`      | as authored                                   | no       | `0`     | Worth of one, in pence.                                                                                                                          |
+| `data.quality`    | as authored                                   | no       | `0`     | Craftsmanship, as a modifier to what the article does.                                                                                           |
+| `data.durability` | as authored                                   | no       | `0`     | How much punishment the article takes before it fails.                                                                                           |
+| `maxCapacity`     | number                                        | no       | `0`     | How much the container holds, in pounds.                                                                                                         |
+
+**`craftCost` is not read from the note's top level.** Crafting inputs belong to the SoHL system block.
+
+**`craftTime` is not read from the note's top level.** Crafting inputs belong to the SoHL system block.
+
+**`craft.skill` is not read from the note's top level.** The producer skill belongs to sohl.craft.
+
+**`craft.secondary` is not read from the note's top level.** Secondary skills belong to sohl.craft.
 
 ```markdown
 ---
@@ -211,12 +247,24 @@ The prose here compiles into the item's documentation.
 
 ## miscgear
 
-| Field             | Shape       | Required | Default | Description                                            |
-| ----------------- | ----------- | -------- | ------- | ------------------------------------------------------ |
-| `data.weight`     | as authored | no       | `0`     | Weight of one, in pounds.                              |
-| `data.value`      | as authored | no       | `0`     | Worth of one, in pence.                                |
-| `data.quality`    | as authored | no       | `0`     | Craftsmanship, as a modifier to what the article does. |
-| `data.durability` | as authored | no       | `0`     | How much punishment the article takes before it fails. |
+| Field             | Shape                                         | Required | Default | Description                                                                                                                                      |
+| ----------------- | --------------------------------------------- | -------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `craftCost`       | a nonnegative finite number or null           | no       | `null`  | Crafting expense in pence; an authored value takes precedence, otherwise derived from the producer's rates and base value, or null when unknown. |
+| `craftTime`       | a nonnegative finite number or null           | no       | `null`  | Crafting time in hours; an authored value takes precedence, otherwise derived from the producer's rates and base value, or null when unknown.    |
+| `craft.skill`     | a nonblank skill shortcode                    | no       | `""`    | The producer skill; lint requires an existing skill shortcode. Empty when unauthored.                                                            |
+| `craft.secondary` | an ordered array of nonblank skill shortcodes | no       | `[]`    | Ordered secondary skills for producing the article; reference existence is unchecked.                                                            |
+| `data.weight`     | as authored                                   | no       | `0`     | Weight of one, in pounds.                                                                                                                        |
+| `data.value`      | as authored                                   | no       | `0`     | Worth of one, in pence.                                                                                                                          |
+| `data.quality`    | as authored                                   | no       | `0`     | Craftsmanship, as a modifier to what the article does.                                                                                           |
+| `data.durability` | as authored                                   | no       | `0`     | How much punishment the article takes before it fails.                                                                                           |
+
+**`craftCost` is not read from the note's top level.** Crafting inputs belong to the SoHL system block.
+
+**`craftTime` is not read from the note's top level.** Crafting inputs belong to the SoHL system block.
+
+**`craft.skill` is not read from the note's top level.** The producer skill belongs to sohl.craft.
+
+**`craft.secondary` is not read from the note's top level.** Secondary skills belong to sohl.craft.
 
 ```markdown
 ---
@@ -284,16 +332,28 @@ The prose here compiles into the item's documentation.
 
 ## projectilegear
 
-| Field             | Shape                             | Required | Default    | Description                                            |
-| ----------------- | --------------------------------- | -------- | ---------- | ------------------------------------------------------ |
-| `data.weight`     | as authored                       | no       | `0`        | Weight of one, in pounds.                              |
-| `data.value`      | as authored                       | no       | `0`        | Worth of one, in pence.                                |
-| `data.quality`    | as authored                       | no       | `0`        | Craftsmanship, as a modifier to what the article does. |
-| `data.durability` | as authored                       | no       | `0`        | How much punishment the article takes before it fails. |
-| `subType`         | string                            | **yes**  | —          | What kind of projectile it is.                         |
-| `impact.die`      | number                            | no       | `0`        | The impact die's size.                                 |
-| `impact.modifier` | number                            | no       | `0`        | Flat addition to the impact roll.                      |
-| `impact.aspect`   | as authored, blank is the default | no       | `piercing` | How the projectile wounds.                             |
+| Field             | Shape                                         | Required | Default    | Description                                                                                                                                      |
+| ----------------- | --------------------------------------------- | -------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `craftCost`       | a nonnegative finite number or null           | no       | `null`     | Crafting expense in pence; an authored value takes precedence, otherwise derived from the producer's rates and base value, or null when unknown. |
+| `craftTime`       | a nonnegative finite number or null           | no       | `null`     | Crafting time in hours; an authored value takes precedence, otherwise derived from the producer's rates and base value, or null when unknown.    |
+| `craft.skill`     | a nonblank skill shortcode                    | no       | `""`       | The producer skill; lint requires an existing skill shortcode. Empty when unauthored.                                                            |
+| `craft.secondary` | an ordered array of nonblank skill shortcodes | no       | `[]`       | Ordered secondary skills for producing the article; reference existence is unchecked.                                                            |
+| `data.weight`     | as authored                                   | no       | `0`        | Weight of one, in pounds.                                                                                                                        |
+| `data.value`      | as authored                                   | no       | `0`        | Worth of one, in pence.                                                                                                                          |
+| `data.quality`    | as authored                                   | no       | `0`        | Craftsmanship, as a modifier to what the article does.                                                                                           |
+| `data.durability` | as authored                                   | no       | `0`        | How much punishment the article takes before it fails.                                                                                           |
+| `subType`         | string                                        | **yes**  | —          | What kind of projectile it is.                                                                                                                   |
+| `impact.die`      | number                                        | no       | `0`        | The impact die's size.                                                                                                                           |
+| `impact.modifier` | number                                        | no       | `0`        | Flat addition to the impact roll.                                                                                                                |
+| `impact.aspect`   | as authored, blank is the default             | no       | `piercing` | How the projectile wounds.                                                                                                                       |
+
+**`craftCost` is not read from the note's top level.** Crafting inputs belong to the SoHL system block.
+
+**`craftTime` is not read from the note's top level.** Crafting inputs belong to the SoHL system block.
+
+**`craft.skill` is not read from the note's top level.** The producer skill belongs to sohl.craft.
+
+**`craft.secondary` is not read from the note's top level.** Secondary skills belong to sohl.craft.
 
 ```markdown
 ---
@@ -311,18 +371,21 @@ The prose here compiles into the item's documentation.
 
 ## skill
 
-| Field                     | Shape                             | Required | Default | Description                                                                                                               |
-| ------------------------- | --------------------------------- | -------- | ------- | ------------------------------------------------------------------------------------------------------------------------- |
-| `subType`                 | string                            | **yes**  | —       | Which family of skill it is.                                                                                              |
-| `skillBaseFormula`        | as authored                       | no       | `""`    | Expression deriving the skill's base from the actor's attributes, e.g. `sb(attr.str, attr.agl)`.                          |
-| `masteryLevelBase`        | number or unset                   | no       | `null`  | Opened mastery level. Unset means _not yet opened_ — an embedded copy opens on its actor at Skill Base × `initSkillMult`. |
-| `improveFlag`             | boolean                           | no       | `false` | Whether it is flagged for improvement.                                                                                    |
-| `combatCategory`          | as authored                       | no       | `none`  | Which combat role the skill fills, if any.                                                                                |
-| `parentSkillCode`         | as authored                       | no       | `""`    | Shortcode of the skill this one specialises, for a specialisation.                                                        |
-| `adoptParentMasteryLevel` | boolean                           | no       | `false` | Whether a specialization uses its parent's mastery level.                                                                 |
-| `initSkillMult`           | number                            | no       | `0`     | Multiplier applied to Skill Base when the skill opens on an actor.                                                        |
-| `impairedByRoles`         | as authored                       | no       | `[]`    | Body-part roles whose impairment penalises tests against this skill.                                                      |
-| `strikeMode`              | `{type: "melee" \| "missile", …}` | **yes**  | —       | The strike mode the combat technique trains. Required for combat techniques only.                                         |
+| Field                     | Shape                                     | Required | Default    | Description                                                                                                               |
+| ------------------------- | ----------------------------------------- | -------- | ---------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `craft`                   | a map with optional daily expense figures | no       | _metadata_ | Craft skill metadata: `craft.expense` holds `valuePerDay`, `costPerDay` and `hoursPerDay` for gear expenses.              |
+| `subType`                 | string                                    | **yes**  | —          | Which family of skill it is.                                                                                              |
+| `skillBaseFormula`        | as authored                               | no       | `""`       | Expression deriving the skill's base from the actor's attributes, e.g. `sb(attr.str, attr.agl)`.                          |
+| `masteryLevelBase`        | number or unset                           | no       | `null`     | Opened mastery level. Unset means _not yet opened_ — an embedded copy opens on its actor at Skill Base × `initSkillMult`. |
+| `improveFlag`             | boolean                                   | no       | `false`    | Whether it is flagged for improvement.                                                                                    |
+| `combatCategory`          | as authored                               | no       | `none`     | Which combat role the skill fills, if any.                                                                                |
+| `parentSkillCode`         | as authored                               | no       | `""`       | Shortcode of the skill this one specialises, for a specialisation.                                                        |
+| `adoptParentMasteryLevel` | boolean                                   | no       | `false`    | Whether a specialization uses its parent's mastery level.                                                                 |
+| `initSkillMult`           | number                                    | no       | `0`        | Multiplier applied to Skill Base when the skill opens on an actor.                                                        |
+| `impairedByRoles`         | as authored                               | no       | `[]`       | Body-part roles whose impairment penalises tests against this skill.                                                      |
+| `strikeMode`              | `{type: "melee" \| "missile", …}`         | **yes**  | —          | The strike mode the combat technique trains. Required for combat techniques only.                                         |
+
+**`craft` is not read from the note's top level.** Craft rates belong to the SoHL block of a craft skill.
 
 ```markdown
 ---
@@ -380,15 +443,27 @@ The prose here compiles into the item's documentation.
 
 ## weapongear
 
-| Field             | Shape                                                | Required | Default | Description                                            |
-| ----------------- | ---------------------------------------------------- | -------- | ------- | ------------------------------------------------------ |
-| `data.weight`     | as authored                                          | no       | `0`     | Weight of one, in pounds.                              |
-| `data.value`      | as authored                                          | no       | `0`     | Worth of one, in pence.                                |
-| `data.quality`    | as authored                                          | no       | `0`     | Craftsmanship, as a modifier to what the article does. |
-| `data.durability` | as authored                                          | no       | `0`     | How much punishment the article takes before it fails. |
-| `encumbrance`     | number                                               | no       | `0`     | What carrying it costs in encumbrance.                 |
-| `heft`            | number                                               | no       | `0`     | How unwieldy it is in the hand.                        |
-| `strikeModes`     | list of strike modes, each with a unique `shortcode` | no       | `[]`    | The ways the weapon can strike.                        |
+| Field             | Shape                                                | Required | Default | Description                                                                                                                                      |
+| ----------------- | ---------------------------------------------------- | -------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `craftCost`       | a nonnegative finite number or null                  | no       | `null`  | Crafting expense in pence; an authored value takes precedence, otherwise derived from the producer's rates and base value, or null when unknown. |
+| `craftTime`       | a nonnegative finite number or null                  | no       | `null`  | Crafting time in hours; an authored value takes precedence, otherwise derived from the producer's rates and base value, or null when unknown.    |
+| `craft.skill`     | a nonblank skill shortcode                           | no       | `""`    | The producer skill; lint requires an existing skill shortcode. Empty when unauthored.                                                            |
+| `craft.secondary` | an ordered array of nonblank skill shortcodes        | no       | `[]`    | Ordered secondary skills for producing the article; reference existence is unchecked.                                                            |
+| `data.weight`     | as authored                                          | no       | `0`     | Weight of one, in pounds.                                                                                                                        |
+| `data.value`      | as authored                                          | no       | `0`     | Worth of one, in pence.                                                                                                                          |
+| `data.quality`    | as authored                                          | no       | `0`     | Craftsmanship, as a modifier to what the article does.                                                                                           |
+| `data.durability` | as authored                                          | no       | `0`     | How much punishment the article takes before it fails.                                                                                           |
+| `encumbrance`     | number                                               | no       | `0`     | What carrying it costs in encumbrance.                                                                                                           |
+| `heft`            | number                                               | no       | `0`     | How unwieldy it is in the hand.                                                                                                                  |
+| `strikeModes`     | list of strike modes, each with a unique `shortcode` | no       | `[]`    | The ways the weapon can strike.                                                                                                                  |
+
+**`craftCost` is not read from the note's top level.** Crafting inputs belong to the SoHL system block.
+
+**`craftTime` is not read from the note's top level.** Crafting inputs belong to the SoHL system block.
+
+**`craft.skill` is not read from the note's top level.** The producer skill belongs to sohl.craft.
+
+**`craft.secondary` is not read from the note's top level.** Secondary skills belong to sohl.craft.
 
 ```markdown
 ---

@@ -946,7 +946,7 @@
     "SOHL.Gear.FIELDS.isCarried.label": "Carried",
     "SOHL.Gear.FIELDS.isEquipped.hint": "Whether this item is actively worn or wielded",
     "SOHL.Gear.FIELDS.isEquipped.label": "Equipped",
-    "SOHL.Gear.FIELDS.qualityBase.hint": "Craftsmanship quality, generally ranging from 8-12",
+    "SOHL.Gear.FIELDS.qualityBase.hint": "Craftsmanship modifier; zero is standard, positive is superior, and negative is flawed",
     "SOHL.Gear.FIELDS.qualityBase.label": "Quality",
     "SOHL.Gear.FIELDS.quantity.hint": "Number of this item in the stack",
     "SOHL.Gear.FIELDS.quantity.label": "Quantity",

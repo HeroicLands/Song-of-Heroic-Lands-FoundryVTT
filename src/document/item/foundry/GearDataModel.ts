@@ -17,7 +17,8 @@ const { StringField, NumberField, BooleanField, ArrayField, DocumentIdField } = 
 
 /**
  * Builds the Foundry data schema shared by all gear items (quantity, weight,
- * value, carried state, quality, durability, container and sharing). The
+ * value, carried state, quality, current and maximum durability, crafting inputs,
+ * container and sharing). The
  * worn/equipped concept is armor-only and lives on {@link ArmorGearDataModel}
  * as `isWorn`.
  * @returns The gear data schema.
@@ -42,13 +43,30 @@ function defineGearDataSchema(): foundry.data.fields.DataSchema {
         qualityBase: new NumberField({
             integer: true,
             initial: 0,
-            min: 0,
         }),
         durabilityBase: new NumberField({
             integer: true,
             initial: 0,
             min: 0,
         }),
+        durabilityValue: new NumberField({ integer: true, nullable: true, initial: null, min: 0 }),
+        craftCost: new NumberField({ nullable: true, initial: null, min: 0 }),
+        craftTime: new NumberField({ nullable: true, initial: null, min: 0 }),
+        craftSkillCode: new StringField({
+            nullable: false,
+            trim: false,
+            initial: "",
+            validate: (value: string) => value === "" || value.trim().length > 0,
+        }),
+        craftSecondarySkillCodes: new ArrayField(
+            new StringField({
+                nullable: false,
+                blank: false,
+                trim: false,
+                validate: (value: string) => value.trim().length > 0,
+            }),
+            { initial: [] },
+        ),
         containerId: new DocumentIdField(),
         sharedWithCohortIds: new ArrayField(new StringField(), {
             initial: [],
@@ -68,6 +86,16 @@ export abstract class GearDataModel<
     valueBase!: number;
     qualityBase!: number;
     durabilityBase!: number;
+    /** Current durability; null represents a full pool. */
+    durabilityValue!: number | null;
+    /** Crafting expense in pence, or null when unknown. */
+    craftCost!: number | null;
+    /** Crafting time in hours, or null when unknown. */
+    craftTime!: number | null;
+    /** Producer skill shortcode, or an empty string when unspecified. */
+    craftSkillCode!: string;
+    /** Ordered secondary skill shortcodes used to produce the item. */
+    craftSecondarySkillCodes!: string[];
     sharedWithCohortIds!: string[];
     containerId!: string | null;
     isCarried!: boolean;

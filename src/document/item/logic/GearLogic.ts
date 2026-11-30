@@ -379,10 +379,20 @@ export interface GearData<
     valueBase: number;
     /** Whether this item is on the character's person */
     isCarried: boolean;
-    /** Craftsmanship quality, generally ranging from 8-12 */
+    /** Signed craftsmanship modifier; zero is standard. */
     qualityBase: number;
     /** Structural integrity rating */
     durabilityBase: number;
+    /** Current durability; null represents a full pool. */
+    durabilityValue: number | null;
+    /** Crafting expense in pence, or null when unknown. */
+    craftCost: number | null;
+    /** Crafting time in hours, or null when unknown. */
+    craftTime: number | null;
+    /** Producer skill shortcode, or an empty string when unspecified. */
+    craftSkillCode: string;
+    /** Ordered secondary skill shortcodes used to produce the item. */
+    craftSecondarySkillCodes: string[];
     /** References (shortcode, id, or UUID) of the Cohort actors this gear is shared with */
     sharedWithCohortIds: string[];
     /** The container this item is contained in, if any */

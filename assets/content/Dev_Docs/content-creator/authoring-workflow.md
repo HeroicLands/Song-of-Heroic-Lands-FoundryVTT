@@ -410,3 +410,9 @@ grade detection. A new catalogue grade requires a rules decision and an
 explicit expectation before its articles pass this check. The Gear journal
 renders its tables from these notes, keeping published protection aligned with
 compendium data.
+
+## Gear condition and crafting inputs
+
+A gear note may set `data.quality` to a signed whole-number craftsmanship modifier; zero is standard. The `data.durability` value supplies the base maximum. The optional `sohl.system.durabilityValue` stores a nonnegative whole-number current value: `null` means full, while zero is an explicit value. Omitting the current value leaves the data model's full sentinel in place.
+
+Crafting expense and time are `sohl.system.craftCost` in pence and `sohl.system.craftTime` in hours. Each accepts a nonnegative number, including fractions and zero; `null` means unknown. `sohl.craft.skill` names the producer skill, and `sohl.craft.secondary` lists secondary skill shortcodes in order. Explicit `sohl.system.craftSkillCode` and `sohl.system.craftSecondarySkillCodes` values take precedence over those inputs.
