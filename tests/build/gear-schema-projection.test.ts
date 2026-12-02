@@ -33,7 +33,12 @@ const gearTypes = [
 describe("gear authoring fields", () => {
     it.each(gearTypes)("projects condition and crafting inputs for %s", (type) => {
         const build = builders[type].system;
+        const subtype =
+            type === "projectilegear" ? { subType: "arrow" }
+            : type === "concoctiongear" ? { subType: "mundane" }
+            : {};
         const fm = {
+            ...subtype,
             sohl: {
                 craft: { skill: "wpnc", secondary: ["mtlc", "mnrl"] },
                 system: { durabilityValue: 0, craftCost: 0, craftTime: 0.125 },
@@ -45,14 +50,17 @@ describe("gear authoring fields", () => {
             craftSkillCode: "wpnc",
             craftSecondarySkillCodes: ["mtlc", "mnrl"],
         });
-        expect(build({})).toMatchObject({
+        expect(build(subtype)).toMatchObject({
             craftCost: null,
             craftTime: null,
             craftSkillCode: "",
             craftSecondarySkillCodes: [],
         });
         expect(
-            build({ sohl: { system: { durabilityValue: null, craftCost: null, craftTime: 0 } } }),
+            build({
+                ...subtype,
+                sohl: { system: { durabilityValue: null, craftCost: null, craftTime: 0 } },
+            }),
         ).toMatchObject({ craftCost: null, craftTime: 0 });
         expect(builders[type].img).toBe(shared[type].img);
     });
@@ -61,6 +69,7 @@ describe("gear authoring fields", () => {
         const fm = parse(note.slice(4, note.indexOf("\n---", 4)));
         const producer = {
             type: "skill",
+            subType: "craft",
             shortcode: "wpnc",
             sohl: { craft: { expense: { valuePerDay: 6, costPerDay: 2.5, hoursPerDay: 10 } } },
         };
@@ -80,7 +89,9 @@ describe("gear authoring fields", () => {
                 craftTime: 0.125,
                 qualityBase: -2,
             });
-            const entry = compiler.buildEntry({ ...input, id: "gearschemafixture" }, "");
+            const entry = compiler.buildEntry({ ...input, id: "gearschemafixture" }, "") as {
+                system: Record<string, unknown>;
+            };
             expect(entry.system).toMatchObject({
                 durabilityValue,
                 craftCost: 0,
@@ -92,7 +103,9 @@ describe("gear authoring fields", () => {
         }
         const derived = structuredClone(fm);
         derived.sohl.system.valueBase = 10;
-        const compiled = compiler.buildEntry({ ...derived, id: "gearschemafixture" }, "");
+        const compiled = compiler.buildEntry({ ...derived, id: "gearschemafixture" }, "") as {
+            system: Record<string, unknown>;
+        };
         expect(compiled.system.craftCost).toBeCloseTo(25 / 6);
         expect(compiled.system.craftTime).toBeCloseTo(50 / 3);
     });
@@ -103,7 +116,7 @@ describe("gear authoring fields", () => {
         ["craftSecondarySkillCodes", ["mtlc", " "]],
     ])("rejects invalid %s input", (key, value) => {
         expect(() =>
-            ITEM_BUILDERS.weapongear.system({ sohl: { system: { [key as string]: value } } }),
+            builders.weapongear.system({ sohl: { system: { [key as string]: value } } }),
         ).toThrow();
     });
     it("preserves an explicit system override and distinct secondary arrays", () => {
@@ -113,12 +126,12 @@ describe("gear authoring fields", () => {
                 system: { craftSecondarySkillCodes: ["mnrl", "wpnc"] },
             },
         };
-        const first = ITEM_BUILDERS.weapongear.system(fm).craftSecondarySkillCodes;
-        const second = ITEM_BUILDERS.weapongear.system(fm).craftSecondarySkillCodes;
+        const first = builders.weapongear.system(fm).craftSecondarySkillCodes;
+        const second = builders.weapongear.system(fm).craftSecondarySkillCodes;
         expect(first).toEqual(["mnrl", "wpnc"]);
         expect(first).not.toBe(second);
         expect(fm.sohl.system.craftSecondarySkillCodes).toEqual(["mnrl", "wpnc"]);
         expect(ITEM_BUILDERS.affliction).not.toBe(stock.affliction);
-        expect(ITEM_BUILDERS.skill).toBe(stock.skill);
+        expect(builders.skill).toBe(shared.skill);
     });
 });

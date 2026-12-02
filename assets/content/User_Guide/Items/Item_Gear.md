@@ -35,6 +35,14 @@ Along with the [[doc-baseitemug|Standard Item Properties]], the following proper
 - **Is Carried:** Whether the item is being carried or not. When carried, the item participates in encumbrance calculations, but it then may also be used. Items that are not carried remain noted on your character sheet, but it is assumed they have been left on the ground or maybe on a cart or other location. An item that is not carried can do nothing for you — see **Carried Gear Only**, below.
 - **Shared With:** The [[doc-cohortug|Cohorts]] this item is shared with — see **Sharing Gear With a Cohort**, below. The control appears only when the world actually has a Cohort to share with.
 
+Gear also stores condition and crafting information supplied by content packages:
+
+- **Durability Value:** The current durability. A blank value represents full durability; zero is an explicit value.
+- **Craft Cost:** The crafting expense in pence. A blank value means the cost is unknown; zero is a known cost.
+- **Craft Time:** The crafting time in hours. A blank value means the time is unknown; zero is a known time.
+- **Craft Skill Code:** The shortcode of the skill that produces the item; an empty value means no producer is specified.
+- **Craft Secondary Skill Codes:** The ordered shortcodes of any secondary skills used to produce the item.
+
 **There is no general-purpose "Equipped" property on Gear.** Only [[doc-armorgearug|Armor]] carries anything of the kind, as its own **Worn** property — see [[doc-armorgearug#toggle-worn|Toggle Worn]]. A weapon in hand is a matter of what it is held in on the Combat tab, not a flag on the item.
 
 An item nests inside a Container by drag and drop on the **Gear** tab rather than through a field on this tab — drop it onto the container's row to place it inside, and onto the **On Body** section to take it back out. See [[doc-containergearug|Container]].
