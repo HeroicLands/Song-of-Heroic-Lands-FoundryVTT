@@ -6,7 +6,7 @@
 
 - Cohort sheets show resolved member counts and Health bands.
 - Structures track structural Health, occupants, and advisory cargo and person capacities.
-- Vehicles show capacities and occupant and cargo loads; weight changes no mechanics.
+- Vehicles show capacities and occupant and cargo loads; weight affects no mechanics.
 
 **Website and documentation**
 
