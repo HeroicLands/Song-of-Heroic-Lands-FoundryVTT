@@ -28,6 +28,8 @@
  * `getProperty`) remain registered in {@link sohl} and are stubbed in the harness.
  */
 
+import { gearConditionView } from "@src/document/item/logic/gear-condition-view";
+
 /**
  * The minimal Handlebars surface the pure helpers use — satisfied by both
  * Foundry's global `Handlebars` and the `handlebars` npm package.
@@ -42,6 +44,23 @@ export interface HandlebarsLike {
     /** Register a named partial from its template source. */
     registerPartial(name: string, template: string): void;
 }
+
+/** Shared gear condition controls, using the existing nullable number input. */
+export const GEAR_CONDITION_PARTIAL = `
+<div class="form-group stacked">
+    <label>{{localize "SOHL.Gear.FIELDS.durabilityValue.label"}}</label>
+    {{clearableNumberInput fields.durabilityValue name="system.durabilityValue" value=system.durabilityValue}}
+    <p class="hint">{{localize "SOHL.Gear.FIELDS.durabilityValue.hint"}}</p>
+</div>
+{{#with (gearConditionView logic)}}
+<div class="gear-condition" data-tooltip="{{durabilityDeltaLabel}}">
+    <span class="gear-condition__quality">{{localize "SOHL.Gear.FIELDS.qualityBase.label"}} {{quality}}</span>
+    <span class="gear-condition__durability">{{localize "SOHL.Gear.Condition.label"}} {{durability}}</span>
+    <span class="gear-condition__state">{{localize conditionKey}}</span>
+    {{#if destroyedContainer}}<span class="gear-container-warning">{{localize "SOHL.Gear.Condition.containerDestroyed"}}</span>{{/if}}
+</div>
+{{/with}}
+`;
 
 /** Name of the shared shortcode-reference field partial ({@link SHORTCODE_REF_PARTIAL}). */
 export const SHORTCODE_REF_PARTIAL_NAME = "shortcodeRefField";
@@ -223,6 +242,8 @@ export const EXPRESSION_FIELD_PARTIAL = `<div class="expression-field">
  *   `handlebars` package in tests).
  */
 export function registerPureHandlebarsHelpers(H: HandlebarsLike): void {
+    H.registerHelper("gearConditionView", gearConditionView);
+    H.registerPartial("gearConditionField", GEAR_CONDITION_PARTIAL);
     /**
      * Build a set of `<option>` elements from an array, for single- or
      * multi-select fields.

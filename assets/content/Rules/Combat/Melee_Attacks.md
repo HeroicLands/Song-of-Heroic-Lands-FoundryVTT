@@ -37,11 +37,11 @@ Two conditions of the attacker's body bear on whether the attack can be made at 
 
 All four defences are available in melee to a combatant who can act:
 
-**Block** — meeting the blow with a weapon, a shield, or a limb. It is tested against **Melee** using the blocking strike mode's block capability, so what you block _with_ matters as much as how well you block: a shield blocks better than a dagger, and some strike modes cannot block at all. A block wards the blow on a tie as well as on a win, but a tied block means the weapon or shield took the blow squarely and must check for breakage.
+**Block** — meeting the blow with a weapon, a shield, or a limb. It is tested against **Melee** using the blocking strike mode's block capability, so what you block _with_ matters as much as how well you block: a shield blocks better than a dagger, and some strike modes cannot block at all. A block wards the blow on a tie as well as on a win, and a successful tied weapon block offers the opposing impact against the blocking item. Its owner may accept the damage: impact above twice current durability destroys it; otherwise, impact above current durability removes one point. Equal thresholds do not trigger the greater outcome. A limb block makes no gear-damage offer. See [[doc-atkreslv#mishaps|Blocked impact]] for the acceptance and condition rules.
 
 **Counterstrike** — answering an attack with an attack. It is a melee attack in every respect, made with one of the defender's own strike modes and tested against **Melee**, and it is resolved as part of the same exchange. Because neither combatant is warding, **both blows can land**. A counterstrike is the defence of someone who intends to end the fight rather than survive it.
 
-**Dodge** — evading entirely, tested against **Dodge**. It leaves the defender untouched when it works and nothing at all when it does not: a dodger must out-level the attack, and a tie goes to the [[doc-oppsdtst#tiebreaks|tiebreak]]. Its virtue is that it costs no weapon, risks no breakage, and works against attacks that a block would be foolish against.
+**Dodge** — evading entirely, tested against **Dodge**. It leaves the defender untouched when it works and nothing at all when it does not: a dodger must out-level the attack, and a tie goes to the [[doc-oppsdtst#tiebreaks|tiebreak]]. Its virtue is that it costs no weapon, offers no gear damage, and works against attacks that a block would be foolish against.
 
 **Ignore** — taking the blow. A combatant who is stunned, restrained, or otherwise unable to respond has no other option, and an attack against them is resolved unopposed.
 

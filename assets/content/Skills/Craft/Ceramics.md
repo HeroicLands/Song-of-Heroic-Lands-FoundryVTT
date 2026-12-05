@@ -7,6 +7,7 @@ description: "Shaping clay into durable pots, bowls, tiles, bricks, and sculptur
 tags: []
 data: {icon: amphora, templatePriority: 0, packFolder: craft}
 sohl:
+  craft: {expense: {valuePerDay: 6, costPerDay: 3, hoursPerDay: 10}}
   kbcat: craft
   system:
     skillBaseFormula: sb(attr.dex, attr.per)

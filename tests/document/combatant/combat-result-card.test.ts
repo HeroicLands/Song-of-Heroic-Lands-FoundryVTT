@@ -11,19 +11,21 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi, afterEach } from "vitest";
+import * as CombatCards from "@src/document/combatant/logic/SohlCombatantLogic";
+import { buildActionCard, postActionCard } from "@src/document/chat/action-card";
+import * as Helpers from "@src/core/FoundryHelpers";
+import { gateActionCardButtons } from "@src/document/chat/chat-card-gating";
 import { buildCombatCardData } from "@src/document/combatant/logic/SohlCombatantLogic";
 import { renderTemplateReal } from "@tests/mocks/hbs-helpers";
+import Handlebars from "handlebars";
+import { toFilePath, toHTMLString } from "@src/utils/helpers";
+import { SohlSpeaker } from "@src/core/logic/SohlSpeaker";
+vi.mock("@src/document/combat/foundry/SohlCombat", () => ({ SohlCombat: class {} }));
+import * as RealHelpers from "../../../src/core/FoundryHelpers";
 import { TEST_TYPE } from "@src/utils/constants";
 
 const CARD = "systems/sohl/templates/chat/attack-result-card.hbs";
-
-/**
- * The attack-result card's builder omitted several template variables, so the
- * card rendered an empty adjustment table and "None" victory stars on every
- * exchange. These tests pin the builder's newly-supplied data and the
- * card's rendered HTML.
- */
 
 /** A stub side of the exchange (attacker or defender). */
 function side(opts: {
@@ -75,7 +77,8 @@ function combatResult(overrides: Record<string, any> = {}): any {
         tacticalAdvantages: { side: "attacker", count: 2 },
         attackerLandsBlow: true,
         defenderLandsBlow: false,
-        weaponBreakCheck: "defender",
+        weaponDamageSide: "defender",
+        weaponDamageItemUuid: "Actor.bandit.Item.shield",
         attackerImpact: null,
         cxImpact: null,
         ...overrides,
@@ -153,37 +156,187 @@ describe("attack-result-card renders the supplied variables", () => {
         expect(html).not.toContain("fa-regular fa-star");
     });
 
-    it("names the defender's broken weapon when the break roll says so", async () => {
-        const html = await render({
-            weaponBreakRoll: { side: "defender", quality: 10, roll: 14, broke: true },
-        });
-        // The sentence is `SOHL.Chat.Attack.weaponBroke`, whose
-        // typographic apostrophe survives Handlebars escaping — a straight `'`
-        // would render as `&#x27;` and read as a literal in the raw HTML.
-        expect(html).toContain("Bandit’s Shield broke!");
-        // The roll it turned on is shown beside the verdict.
-        expect(html.replace(/\s+/g, " ")).toContain("10 / 14");
-    });
-
-    it("says the defender's weapon held when the break roll is within its quality", async () => {
-        const html = await render({
-            weaponBreakRoll: { side: "defender", quality: 10, roll: 9, broke: false },
-        });
-        expect(html).toContain("Bandit’s Shield OK");
+    it("shows the blocked impact as an offer without an automatic break verdict", async () => {
+        const html = await render({ blockedImpact: { total: 6 } });
+        expect(html).toContain("Shield");
+        expect(html).toContain("6");
         expect(html).not.toContain("broke!");
-        expect(html.replace(/\s+/g, " ")).toContain("10 / 9");
+        expect(html).not.toContain("Weapon Quality");
+        expect(html).not.toContain("3d6");
     });
-
-    it("declares nothing broken when the check is owed but the weapon's quality is unrated", async () => {
-        // weaponBreakCheck "defender" with no roll: the tie itself is not a verdict.
-        const html = await render({ weaponBreakRoll: undefined });
-        expect(html).not.toContain("broke!");
-        expect(html).toContain("Bandit’s Shield must be checked for breakage");
+    it("offers nothing when no opposing impact was observed", async () => {
+        const html = await render({ blockedImpact: undefined });
+        expect(html).not.toContain("must be checked for breakage");
+        expect(html).not.toContain("apply gear damage");
     });
-
-    it("no longer references the removed unbacked variables", async () => {
+    it("omits unrelated adjustment and award labels", async () => {
         const html = await render();
         expect(html).not.toContain("Outnumbered");
         expect(html).not.toContain("may increase by");
+    });
+});
+
+afterEach(() => vi.restoreAllMocks());
+describe("result-card item-directed damage acceptance", () => {
+    it.each([false, true])(
+        "addresses the blocking item in remapped layout %s",
+        async (counterstrike) => {
+            const result = combatResult({ blockedImpact: { total: 6 }, attackerLandsBlow: false });
+            if (counterstrike) result.defendResult.testType = TEST_TYPE.COUNTERSTRIKE.id;
+            const context = buildCombatCardData(result);
+            const data = counterstrike ? context.cxCardData! : context.atkCardData;
+            const spec = (CombatCards as any).buildCombatResultCardSpec(data);
+            expect(spec.buttons).toEqual([
+                expect.objectContaining({
+                    action: "applyDamage",
+                    handlerUuid: "Actor.bandit.Item.shield",
+                    scope: { impact: 6, itemUuid: "Actor.bandit.Item.shield" },
+                }),
+            ]);
+            const renderer = vi
+                .spyOn(Helpers, "toHTMLWithTemplate")
+                .mockImplementation(
+                    async (template, data) => (await renderTemplateReal(template, data)) as any,
+                );
+            const html = await buildActionCard(spec);
+            expect(html).toContain('data-handler-uuid="Actor.bandit.Item.shield"');
+            expect(html).toContain('data-action="applyDamage"');
+            expect(html).toContain('data-skip-dialog="true"');
+            expect(data.hasAttackInjury).toBe(false);
+            expect(data.hasDefendInjury).toBe(false);
+            expect(renderer).toHaveBeenCalled();
+        },
+    );
+    it("uses existing ownership gating without consuming or locking the button", () => {
+        const button = { dataset: { handlerUuid: "Actor.bandit.Item.shield" }, remove: vi.fn() };
+        const element = {
+            querySelectorAll: (selector: string) =>
+                selector === "button.action-card-button" ? [button] : [],
+        } as any;
+        gateActionCardButtons(element, () => ({ isOwner: true }));
+        gateActionCardButtons(element, () => ({ isOwner: true }));
+        expect(button.remove).not.toHaveBeenCalled();
+        gateActionCardButtons(element, () => ({ isOwner: false }));
+        expect(button.remove).toHaveBeenCalledOnce();
+    });
+});
+
+describe("result-card posting adapter", () => {
+    it.each(["block", "counterstrike", "informational"])(
+        "posts %s results with literal template punctuation and escaped names",
+        async (layout) => {
+            const actorName = "Fighter {{actor}} <b>";
+            const weaponName = "Blade {{unfinished <img>";
+            const result = combatResult({
+                attackResult: side({ name: actorName, weapon: weaponName }),
+                defendResult: side({ name: `Defender ${actorName}`, weapon: weaponName }),
+                blockedImpact: layout === "informational" ? undefined : { total: 6 },
+                weaponDamageSide: layout === "informational" ? "none" : "defender",
+                attackerLandsBlow: false,
+            });
+            if (layout === "counterstrike")
+                result.defendResult.testType = TEST_TYPE.COUNTERSTRIKE.id;
+            const cards = buildCombatCardData(result);
+            const data = layout === "counterstrike" ? cards.cxCardData! : cards.atkCardData;
+            const originalFoundry = (globalThis as any).foundry;
+            const posted: any[] = [];
+            vi.stubGlobal("Handlebars", Handlebars);
+            vi.stubGlobal("foundry", {
+                ...originalFoundry,
+                utils: { ...originalFoundry.utils, cleanHTML: (html: string) => html },
+                applications: {
+                    ...originalFoundry.applications,
+                    handlebars: { renderTemplate: renderTemplateReal },
+                },
+            });
+            const chatMessage = {
+                applyMode: (message: any, mode: string) => {
+                    message.mode = mode;
+                    message.whisper = ["gm-user"];
+                },
+                create: async (message: any) => {
+                    posted.push(message);
+                    return message;
+                },
+            };
+            vi.stubGlobal("ChatMessage", chatMessage);
+            (globalThis as any).foundry.documents = {
+                ...originalFoundry.documents,
+                ChatMessage: chatMessage,
+            };
+            vi.spyOn(Helpers, "toHTMLWithTemplate").mockImplementation((template, data) =>
+                RealHelpers.toHTMLWithTemplate(toFilePath(template), data),
+            );
+            vi.spyOn(Helpers, "toHTMLWithContent").mockImplementation((content, data) =>
+                RealHelpers.toHTMLWithContent(toHTMLString(content), data),
+            );
+            vi.spyOn(Helpers, "fvttCreateChatMessage").mockImplementation(
+                RealHelpers.fvttCreateChatMessage,
+            );
+            vi.spyOn(Helpers, "fvttApplyRollMode").mockImplementation(
+                RealHelpers.fvttApplyRollMode,
+            );
+            try {
+                const speaker = new SohlSpeaker({
+                    alias: actorName,
+                    actor: "actor",
+                    rollMode: "gmroll",
+                });
+                const message = await postActionCard(
+                    speaker,
+                    CombatCards.buildCombatResultCardSpec(data),
+                );
+                expect(posted).toHaveLength(1);
+                expect(message).toBe(posted[0]);
+                expect(posted[0].content).toContain("{{actor}}");
+                expect(posted[0].content).toContain("{{unfinished");
+                expect(posted[0].content).toContain("&lt;b&gt;");
+                expect(posted[0].content).toContain("&lt;img&gt;");
+                expect(posted[0].content).not.toContain("<img>");
+                expect(posted[0].speaker).toMatchObject({ alias: actorName, actor: "actor" });
+                expect(posted[0].mode).toBe("gm");
+                expect(posted[0].whisper).toEqual(["gm-user"]);
+                expect(posted[0]).not.toHaveProperty("rollMode");
+                if (layout === "informational") {
+                    expect(posted[0].content).not.toContain('data-action="applyDamage"');
+                } else {
+                    expect(posted[0].content).toContain(
+                        'data-handler-uuid="Actor.bandit.Item.shield"',
+                    );
+                    expect(posted[0].content).toContain('data-action="applyDamage"');
+                    expect(posted[0].content).toContain("&quot;impact&quot;:6");
+                }
+                await speaker.toChat(
+                    toFilePath("systems/sohl/templates/chat/action-card.hbs"),
+                    { content: posted[0].content, flags: { sohl: { result: "blocked" } } },
+                    {
+                        user: "posting-owner",
+                        rollMode: "blindroll",
+                        flavor: "Exchange",
+                        sound: "dice.ogg",
+                    },
+                );
+                expect(posted[1]).toMatchObject({
+                    flags: { sohl: { result: "blocked" } },
+                    user: "posting-owner",
+                    mode: "blind",
+                    flavor: "Exchange",
+                    sound: "dice.ogg",
+                    speaker: posted[0].speaker,
+                });
+                expect(posted[1].content).toContain("{{unfinished");
+            } finally {
+                vi.unstubAllGlobals();
+            }
+        },
+    );
+    it("keeps a normal informational card identical when no damage offer exists", async () => {
+        vi.spyOn(Helpers, "toHTMLWithTemplate").mockImplementation(
+            async (template, data) => (await renderTemplateReal(template, data)) as any,
+        );
+        const { atkCardData } = buildCombatCardData(combatResult({ weaponDamageSide: "none" }));
+        const spec = (CombatCards as any).buildCombatResultCardSpec(atkCardData);
+        expect(spec.buttons).toEqual([]);
+        expect(await buildActionCard(spec)).toBe(await renderTemplateReal(CARD, atkCardData));
     });
 });

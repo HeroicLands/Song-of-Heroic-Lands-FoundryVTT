@@ -10,6 +10,8 @@ sohl:
   kbcat: sword
   weaponType: Sword
   system:
+    craftCost: 12
+    craftTime: 240
     weightBase: 3
     valueBase: 160
     durabilityBase: 12

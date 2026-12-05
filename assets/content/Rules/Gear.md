@@ -23,6 +23,16 @@ Every gear item, whatever its type, shares a common set of properties.
 | **Carried**    | Whether the item is currently on the character's person (see _Carrying & Encumbrance_ below). |
 | **Container**  | The container, if any, the item is stored inside (see the **Container Gear** page).           |
 
+Quality is a signed intrinsic craftsmanship modifier: zero is standard. For a
+positive base durability, Quality contributes to the maximum, which is at least
+one. Current durability is separate; blank current means full, and tracked
+current zero means destroyed. A base durability of zero leaves condition
+untracked. Wear is the gap between current and maximum. Weapon impact and each
+armor protection aspect include Quality minus wear; armor protection cannot be
+negative. Destroyed weapons cannot attack or defend, and destroyed armor offers
+no protection. Container capacity remains unchanged; destruction warns the owner
+and leaves the handling of contents to the table.
+
 ## Carrying & Encumbrance
 
 Only gear a character is actually **carrying** weighs them down. Gear that has been set aside, stored in a shelter, or left behind still belongs to the character and appears in their inventory, but it does not burden them.

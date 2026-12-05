@@ -105,7 +105,7 @@ The **Gear** tab is the actor's inventory: a character's possessions, a vehicle'
 
 Gear is grouped into **sections**. The first, **On Body**, holds everything that is not inside a container; each container the actor holds then gets its own section listing its contents, so a sword in a scabbard appears under the scabbard rather than loose. A section's banner carries a capacity readout: a container shows how much it holds against how much it can hold, and a [[doc-beingug|Being]]'s On Body section shows total carried weight and the resulting encumbrance instead (a vehicle or structure is not encumbered by its load, so it shows the weight alone).
 
-Each row shows the item's icon and name, its **Type**, **Qty** (quantity), **Weight**, **Qual** (quality), **Dur** (durability), and **Notes**. Hovering Weight, Qual, or Dur shows how that value was derived — the base value and every modifier applied to it.
+Each row shows the item's icon and name, its **Type**, **Qty** (quantity), **Weight**, **Qual** (quality), **Dur** (current and maximum durability), and **Notes**. Hovering Weight or Qual shows the base value and its modifiers. Hovering Dur shows the base maximum and its modifiers; current durability records the item's remaining condition. A zero base leaves condition untracked.
 
 From this tab you can:
 

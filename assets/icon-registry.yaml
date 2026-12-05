@@ -57,6 +57,10 @@ icons:
         style: solid
         icon: hand
         label: apply enveloped
+    apply-gear-damage:
+        style: solid
+        icon: hammer
+        label: apply gear damage
     arm-blood-loss-advance:
         style: solid
         icon: droplet
@@ -218,6 +222,10 @@ icons:
         family: game-icons
         icon: screaming
         label: fear test
+    field-repair:
+        style: solid
+        icon: hammer
+        label: field repair
     flask:
         style: solid
         icon: flask
@@ -528,3 +536,7 @@ icons:
         family: game-icons
         icon: broadsword
         label: weapon
+    workshop-repair:
+        style: solid
+        icon: hammer
+        label: workshop repair

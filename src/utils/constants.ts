@@ -689,7 +689,6 @@ export const {
     STUMBLE: "stumble",
     FUMBLE_TEST: "fumbletest",
     FUMBLE: "fumble",
-    WEAPON_BREAK: "weaponBreak",
     MISSILE_MISFIRE: "missileMisfire",
 });
 /** Union of all attack-mishap values. */
@@ -709,16 +708,14 @@ export const {
         STUMBLE: "stumble",
         FUMBLE_TEST: "fumbletest",
         FUMBLE: "fumble",
-        WEAPON_BREAK: "weaponBreak",
     },
     {
-        // The five mishaps a defender shares with an attacker are the same words;
+        // The mishaps a defender shares with an attacker are the same words;
         // `SOHL.AttackResult.Mishap` owns them.
         STUMBLE_TEST: "SOHL.AttackResult.Mishap.stumbletest",
         STUMBLE: "SOHL.AttackResult.Mishap.stumble",
         FUMBLE_TEST: "SOHL.AttackResult.Mishap.fumbletest",
         FUMBLE: "SOHL.AttackResult.Mishap.fumble",
-        WEAPON_BREAK: "SOHL.AttackResult.Mishap.weaponBreak",
     },
 );
 /** Union of all defend-mishap values. */

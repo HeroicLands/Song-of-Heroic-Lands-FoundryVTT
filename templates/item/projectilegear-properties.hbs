@@ -21,6 +21,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
             {{formGroup fields.isCarried rootId="projgear-carried" classes="text-field" stacked=true value=system.isCarried}}
             {{formGroup fields.qualityBase rootId="projgear-qual" classes="text-field" stacked=true value=system.qualityBase}}
             {{formGroup fields.durabilityBase rootId="projgear-dur" classes="text-field" stacked=true value=system.durabilityBase}}
+            {{> gearConditionField}}
         </div>
         {{!-- Cohort sharing marks this item as shared with a cohort,
               which then lists it on its read-only Shared Gear tab. --}}

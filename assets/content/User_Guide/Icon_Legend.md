@@ -63,6 +63,7 @@ Icons come from two families: [Font Awesome](https://fontawesome.com) (its free 
 |         :icon add-occupant:{size=2x}         | **Add Occupant**                 | Vehicle                    |
 |       :icon answer-the-rally:{size=2x}       | **Answer the Rally**             | Being                      |
 |       :icon apply-enveloped:{size=2x}        | **Apply Enveloped**              | Being                      |
+|      :icon apply-gear-damage:{size=2x}       | **Apply Gear Damage**            | Gear                       |
 |    :icon arm-blood-loss-advance:{size=2x}    | **Arm Blood-Loss Advance**       | Trauma                     |
 |       :icon arm-course-check:{size=2x}       | **Arm Course Check**             | Affliction                 |
 |      :icon arm-healing-check:{size=2x}       | **Arm Healing Check**            | Trauma                     |
@@ -81,6 +82,7 @@ Icons come from two families: [Font Awesome](https://fontawesome.com) (its free 
 |            :icon delete:{size=2x}            | **Delete**                       |                            |
 |             :icon edit:{size=2x}             | **Edit**                         |                            |
 |          :icon fear-test:{size=2x}           | **Fear Test**                    | Being                      |
+|         :icon field-repair:{size=2x}         | **Field Repair**                 | Gear                       |
 |         :icon fumble-test:{size=2x}          | **Fumble Test**                  | Being                      |
 |         :icon healing-test:{size=2x}         | **Healing Test**                 | Trauma                     |
 |     :icon make-default-medium:{size=2x}      | **Make Default Medium**          | Any actor                  |
@@ -122,6 +124,7 @@ Icons come from two families: [Font Awesome](https://fontawesome.com) (its free 
 |       :icon treat-affliction:{size=2x}       | **Treat Affliction**             | Affliction                 |
 |         :icon treat-injury:{size=2x}         | **Treat Injury**                 | Trauma                     |
 |        :icon treatment-test:{size=2x}        | **Treatment Test**               | Trauma                     |
+|       :icon workshop-repair:{size=2x}        | **Workshop Repair**              | Gear                       |
 
 ## Stars & Diamonds
 

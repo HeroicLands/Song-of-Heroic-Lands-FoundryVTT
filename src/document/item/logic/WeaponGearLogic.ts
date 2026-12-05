@@ -297,6 +297,24 @@ export class WeaponGearLogic<
         // shield is a different document — so it belongs to this phase.
         applyHeldShieldDefense(this);
         applyEnvelopedCombat(this);
+        for (const sm of this.strikeModes) {
+            sm.impact.add("SOHL.Gear.FIELDS.qualityBase.label", "GearQual", this.quality.effective);
+            sm.impact.add("SOHL.Gear.Condition.wear", "GearWear", -this.durabilityWear);
+            const modifiers =
+                sm instanceof MeleeStrikeMode ?
+                    [sm.attack, sm.defense.block, sm.defense.counterstrike]
+                :   [sm.attack];
+            for (const modifier of modifiers) {
+                if (this.isDestroyed && !modifier.disabled) {
+                    modifier.setDisabled("SOHL.WeaponGear.destroyed");
+                } else if (
+                    !this.isDestroyed &&
+                    modifier.disabledReason === "SOHL.WeaponGear.destroyed"
+                ) {
+                    modifier.setDisabled(false);
+                }
+            }
+        }
     }
 }
 

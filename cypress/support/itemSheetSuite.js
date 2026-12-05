@@ -124,6 +124,40 @@ export function itemSheetSuite(kind, opts = {}) {
             });
         });
 
+        if (kind.endsWith("gear")) {
+            it("preserves zero current durability and explicitly clears it to full", () => {
+                cy.createWorldItem(kind, {
+                    ...overrides,
+                    system: {
+                        ...(overrides.system ?? {}),
+                        qualityBase: -2,
+                        durabilityBase: 8,
+                        durabilityValue: null,
+                    },
+                }).then((item) => {
+                    cy.openSheet(item);
+                    cy.get(".gear-condition")
+                        .should("contain", "6/6")
+                        .and("contain", "Full")
+                        .and("contain", "-2");
+                    cy.editSheetField(item, "system.durabilityValue", 0);
+                    cy.foundry((win) => win.game.items.get(item.id).system.durabilityValue).should(
+                        "eq",
+                        0,
+                    );
+                    cy.get(".gear-condition").should("contain", "0/6").and("contain", "Destroyed");
+                    cy.get(
+                        '[data-action="clearField"][data-field-path="system.durabilityValue"]',
+                    ).click();
+                    cy.foundry((win) => win.game.items.get(item.id).system.durabilityValue).should(
+                        "eq",
+                        null,
+                    );
+                    cy.get(".gear-condition").should("contain", "6/6").and("contain", "Full");
+                });
+            });
+        }
+
         persistIt("persists edits to its simple properties fields (change → save)", () => {
             cy.createWorldItem(kind, overrides).as("item");
             cy.then(function () {

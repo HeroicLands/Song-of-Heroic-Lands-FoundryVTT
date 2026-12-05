@@ -129,37 +129,14 @@ SPDX-License-Identifier: GPL-3.0-or-later
     {{#if hasImpactTAChoice}}
     <div class="card-buttons"><button data-action="spendImpactTAs" data-handler-uuid="{{impactTAHandlerUuid}}" data-scope="{{toJSON impactTAScope}}">{{localize "SOHL.ImpactTA.spend"}}</button></div>
     {{/if}}
-    {{#if atkWeaponBreakChecked}}
+    {{#if atkWeaponDamageOffer}}
     <div class="card-content center">
-        {{#if atkWeaponBreakRolled}}
-        <div class="flexrow">
-            <span class="label">{{localize "SOHL.Chat.WeaponBreak.quality"}}</span>
-            <span class="value">{{atkWeaponQuality}} / {{atkWeaponBreakRoll}}</span>
-        </div>
-        {{#if atkWeaponBroke}}
-        <span class="weapon-broke">{{localize "SOHL.Chat.Attack.weaponBroke" name=attacker weapon=attackWeapon}}</span>
-        {{else}}
-        <span class="value">{{localize "SOHL.Chat.WeaponBreak.ok" name=attacker weapon=attackWeapon}}</span>
-        {{/if}}
-        {{else}}
-        <span class="note">{{localize "SOHL.Chat.Attack.weaponBreakUnrated" name=attacker weapon=attackWeapon}}</span>
-        {{/if}}
+        <span class="note">{{localize "SOHL.Chat.Attack.blockedImpact" weapon=attackWeapon impact=atkWeaponDamageOffer.impact}}</span>
     </div>
-    {{/if}} {{#if defWeaponBreakChecked}}
+    {{/if}}
+    {{#if defWeaponDamageOffer}}
     <div class="card-content center">
-        {{#if defWeaponBreakRolled}}
-        <div class="flexrow">
-            <span class="label">{{localize "SOHL.Chat.WeaponBreak.quality"}}</span>
-            <span class="value">{{defWeaponQuality}} / {{defWeaponBreakRoll}}</span>
-        </div>
-        {{#if defWeaponBroke}}
-        <span class="weapon-broke">{{localize "SOHL.Chat.Attack.weaponBroke" name=defender weapon=defendWeapon}}</span>
-        {{else}}
-        <span class="value">{{localize "SOHL.Chat.WeaponBreak.ok" name=defender weapon=defendWeapon}}</span>
-        {{/if}}
-        {{else}}
-        <span class="note">{{localize "SOHL.Chat.Attack.weaponBreakUnrated" name=defender weapon=defendWeapon}}</span>
-        {{/if}}
+        <span class="note">{{localize "SOHL.Chat.Attack.blockedImpact" weapon=defendWeapon impact=defWeaponDamageOffer.impact}}</span>
     </div>
     {{/if}} {{#if hasAttackHit}}
     <div class="card-content center">

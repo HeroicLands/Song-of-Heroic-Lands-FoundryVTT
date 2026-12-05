@@ -29,7 +29,7 @@
  * and appends the standard button block, returning the finished HTML. The card
  * author never writes the buttons. {@link postActionCard} is the one-line
  * convenience that posts that HTML through a {@link sohl.core.logic.SohlSpeaker}
- * (whose `toChat` accepts raw HTML directly).
+ * using a static template that inserts the rendered card HTML as data.
  */
 
 import { toHTMLWithTemplate, toHTMLWithContent } from "@src/core/FoundryHelpers";
@@ -138,7 +138,7 @@ export function toRenderableButtons(buttons: ActionCardSpec["buttons"]): Rendera
  * shims), so it is unit-testable and carries no posting side effect.
  *
  * @param spec - The card body (template or content) and its buttons.
- * @returns The finished card HTML, ready to post (e.g. via `speaker.toChat`).
+ * @returns The finished card HTML, ready to post through {@link postActionCard}.
  */
 export async function buildActionCard(spec: ActionCardSpec): Promise<HTMLString> {
     const body =
@@ -158,14 +158,16 @@ interface CardSpeaker {
 
 /**
  * Build an action card and post it through `speaker` — the one-line convenience
- * over {@link buildActionCard}. `speaker.toChat` accepts the assembled HTML
- * directly (it distinguishes raw HTML from a template path), so no extra
- * rendering happens.
+ * over {@link buildActionCard}. A static wrapper inserts the rendered card HTML as
+ * template data, preserving literal template punctuation in names and labels.
+ * The assembled HTML is never interpreted as Handlebars source.
  *
  * @param speaker - The speaker that announces the card.
  * @param spec - The card body and its buttons.
  * @returns The posted message (whatever `toChat` resolves to).
  */
 export async function postActionCard(speaker: CardSpeaker, spec: ActionCardSpec): Promise<unknown> {
-    return speaker.toChat(await buildActionCard(spec));
+    return speaker.toChat(toFilePath("systems/sohl/templates/chat/action-card.hbs"), {
+        content: await buildActionCard(spec),
+    });
 }

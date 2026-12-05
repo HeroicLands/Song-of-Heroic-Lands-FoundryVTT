@@ -68,6 +68,28 @@ describe("being print / export", () => {
         });
     });
 
+    it("prints current/max condition and destroyed-container warnings", () => {
+        cy.importActor().then((actor) => {
+            cy.createItemOn(actor, "miscgear", {
+                name: "Worn Tool",
+                system: { qualityBase: -2, durabilityBase: 10, durabilityValue: 4 },
+            });
+            cy.createItemOn(actor, "containergear", {
+                name: "Broken Pack",
+                system: { durabilityBase: 8, durabilityValue: 0, maxCapacityBase: 30 },
+            });
+            cy.prepare(actor);
+            cy.foundry(async (win) =>
+                win.game.actors.get(actor.id).sheet._renderPrintDocument(),
+            ).then((html) => {
+                expect(html).to.include("4/8");
+                expect(html).to.include("Damaged");
+                expect(html).to.include("Container destroyed");
+                expect(html).to.include("-2");
+            });
+        });
+    });
+
     it("opens a print window and auto-fires its print dialog on click", () => {
         cy.importActor().then((actor) => {
             cy.openSheet(actor);

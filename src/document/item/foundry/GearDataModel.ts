@@ -17,10 +17,9 @@ const { StringField, NumberField, BooleanField, ArrayField, DocumentIdField } = 
 
 /**
  * Builds the Foundry data schema shared by all gear items (quantity, weight,
- * value, carried state, quality, current and maximum durability, crafting inputs,
- * container and sharing). The
- * worn/equipped concept is armor-only and lives on {@link ArmorGearDataModel}
- * as `isWorn`.
+ * value, carried state, quality, current and maximum durability, crafting
+ * inputs, container and sharing). Worn state is armor-only and lives on
+ * {@link ArmorGearDataModel} as `isWorn`.
  * @returns The gear data schema.
  */
 function defineGearDataSchema(): foundry.data.fields.DataSchema {
@@ -49,7 +48,12 @@ function defineGearDataSchema(): foundry.data.fields.DataSchema {
             initial: 0,
             min: 0,
         }),
-        durabilityValue: new NumberField({ integer: true, nullable: true, initial: null, min: 0 }),
+        durabilityValue: new NumberField({
+            integer: true,
+            nullable: true,
+            min: 0,
+            initial: null,
+        }),
         craftCost: new NumberField({ nullable: true, initial: null, min: 0 }),
         craftTime: new NumberField({ nullable: true, initial: null, min: 0 }),
         craftSkillCode: new StringField({

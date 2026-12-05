@@ -291,6 +291,23 @@ fire-and-forget:
   non-hidden intrinsic actions (Automated Attack, Move to Group) into its context
   menu, and renders the group-name and computed-move chips per row.
 
+## Accepted gear damage
+
+A successful tied weapon block records the opposing blow as `blockedImpact`
+and the exact blocking Item UUID as `weaponDamageItemUuid`. It remains a warded
+blow: it creates no landed impact or injury. Result cards use the existing
+item-owned action-card buttons to offer `applyDamage`, carrying the observed
+impact. No preparation, rendering, or exchange calculation changes saved gear.
+
+The intrinsic gear action validates a finite nonnegative impact, resolves the
+live item, checks ownership, and rereads its current condition before updating
+only `system.durabilityValue`. Impact strictly above current removes one;
+strictly above twice current destroys, with destruction tested first. Equality
+does not pass the greater threshold. Untracked and already destroyed gear are
+unchanged. Menu invocations prompt through the normal dialog; cancellation does
+nothing. Cards stay live and repeatable, without a consumed state or interaction
+store, so every acceptance uses the live pool again.
+
 ## Current gaps and caveats {#current-gaps-and-caveats}
 
 For anyone extending combat, the wired state diverges from the intended/documented
@@ -298,11 +315,7 @@ state in a few places (all verified against source):
 
 1. **`displayedMedium` is not honored by `computedMove`** — it seeds the tracker
    chip but movement always uses the actor's active medium (`currentMoveMedium`).
-2. **Weapon break is rolled but not applied** — a tied block rolls
-   `CombatResult.weaponBreakRoll` against the blocking weapon's quality and the
-   card states the verdict, but nothing changes the weapon item: no durability is
-   reduced and no item is marked broken.
-3. **The group relations have no internal consumer** — `allies`, `threatenedBy`,
+2. **The group relations have no internal consumer** — `allies`, `threatenedBy`,
    `isThreatening`, and `reaches` are implemented and unit-tested, but nothing in
    `src/` reads them: no modifier, dialog, action, or card. Group membership
    currently drives only the tracker chip and seeding. The engagement rules that

@@ -26,7 +26,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
     {{#*inline "gearSection"}}
     <div class="gear-list"{{#if id}} data-container-id="{{id}}"{{/if}}>
         <div class="section-legend">
-            <span class="section-legend__name">{{title}}</span>
+            <span class="section-legend__name">{{title}}{{#if destroyedContainer}} <span class="gear-container-warning">{{localize "SOHL.Gear.Condition.containerDestroyed"}}</span>{{/if}}</span>
             {{!-- A section only shows a readout when it has one to show: a
                   being's carried weight + encumbrance, or a container's
                   used/max. A vehicle's cargo and a structure's stores have no
@@ -45,7 +45,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
                 </a>
             </span>
         </div>
-        <div class="ledger" style="--ledger-cols:1.2rem 1.5rem minmax(130px,1.4fr) 5.4rem 2.6rem 3.4rem 2.8rem 2.6rem 1fr 4rem">
+        <div class="ledger" style="--ledger-cols:1.2rem 1.5rem minmax(130px,1.4fr) 5.4rem 2.6rem 3.4rem 2.8rem minmax(5.8rem,0.8fr) 1fr 4rem">
             <div class="ledger__head">
                 <div></div>
                 <div></div>
@@ -54,7 +54,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
                 <div class="ledger__head-num" data-tooltip="{{localize "SOHL.Gear.FIELDS.quantity.label"}}">{{localize "SOHL.Gear.Column.qty"}}</div>
                 <div class="ledger__head-num">{{localize "SOHL.Gear.Column.weight"}}</div>
                 <div class="ledger__head-num" data-tooltip="{{localize "SOHL.Gear.FIELDS.qualityBase.label"}}">{{localize "SOHL.Gear.Column.qual"}}</div>
-                <div class="ledger__head-num" data-tooltip="{{localize "SOHL.Gear.FIELDS.durabilityBase.label"}}">{{localize "SOHL.Gear.Column.dur"}}</div>
+                <div class="ledger__head-num" data-tooltip="{{localize "SOHL.Gear.Condition.label"}}">{{localize "SOHL.Gear.Column.dur"}}</div>
                 <div>{{localize "SOHL.Item.FIELDS.notes.label"}}</div>
                 <div></div>
             </div>
@@ -62,12 +62,12 @@ SPDX-License-Identifier: GPL-3.0-or-later
             <div class="ledger__row item" data-search-name="{{item.name}}" data-item-id="{{item.id}}" data-uuid="{{item.uuid}}">
                 <div class="ledger__grip"><i class="fa-solid fa-grip-vertical"></i></div>
                 <div class="ledger__icon"><img src="{{item.img}}" alt="{{item.name}}" /></div>
-                <div class="ledger__name" data-tooltip="{{item.name}}">{{item.name}}</div>
+                <div class="ledger__name" data-tooltip="{{item.name}}">{{item.name}}{{#if item.destroyedContainer}} <span class="gear-container-warning">{{localize "SOHL.Gear.Condition.containerDestroyed"}}</span>{{/if}}</div>
                 <div class="ledger__cell ledger__cell--text-center">{{item.typeLabel}}</div>
                 <div class="ledger__cell">{{item.quantity}}</div>
                 <div class="ledger__cell" data-tooltip="{{item.weightDeltaLabel}}" data-tooltip-direction="UP">{{item.weight}}</div>
                 <div class="ledger__cell" data-tooltip="{{item.qualityDeltaLabel}}" data-tooltip-direction="UP">{{item.quality}}</div>
-                <div class="ledger__cell" data-tooltip="{{item.durabilityDeltaLabel}}" data-tooltip-direction="UP">{{item.durability}}</div>
+                <div class="ledger__cell" data-tooltip="{{item.durabilityDeltaLabel}}" data-tooltip-direction="UP">{{item.durability}}{{#if item.conditionKey}} <span class="gear-condition__state">{{localize item.conditionKey}}</span>{{/if}}</div>
                 <div class="ledger__notes" data-tooltip="{{item.notes}}">{{item.notes}}</div>
                 <div class="ledger__controls">
                     {{#if item.isArmor}}
@@ -94,6 +94,6 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
     {{!-- Each container as its own section --}}
     {{#each containers as |section|}}
-    {{> gearSection title=section.name id=section.id items=section.items capacity=section.capacity}}
+    {{> gearSection title=section.name id=section.id items=section.items capacity=section.capacity destroyedContainer=section.destroyedContainer}}
     {{/each}}
 </section>

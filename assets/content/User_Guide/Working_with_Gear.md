@@ -32,7 +32,7 @@ Every row on the Gear tab carries two icons that toggle a piece of gear's invent
 
 There is no third icon and no "equipped" state for a weapon: a weapon's own carried toggle is all the Gear tab offers it. What makes a weapon usable in a fight is which **body part** holds it, which is set separately and covered under [[doc-beingug|Being]] and [[doc-cmbtbscsug|Combat Basics]].
 
-**Uncarried gear can't be used.** While an item is not carried, the only action available on it is **Toggle Carried** — picking it back up. Everything else the item offers (wearing armor, attacking with a weapon, and so on) is greyed out on the sheet and gone from its Actions context menu, because the item is not on your character. The universal item actions — Edit, Delete, and Output Description to Chat — stay available, so you can always manage the item's own record.
+**Uncarried gear can't be used.** While an item is not carried, **Toggle Carried** picks it back up. Actions that use the item, such as wearing armor or attacking with a weapon, are unavailable. **Apply Gear Damage**, **Field Repair**, and **Workshop Repair** remain available when their condition requirements are met. The universal item actions — Edit, Delete, and Output Description to Chat — stay available, so you can always manage the item's own record.
 
 Putting an item down also clears any "in use" state that depended on carrying it: un-carrying worn armor takes it off, so it stops contributing protection.
 
@@ -92,11 +92,86 @@ There is no equivalent for splitting a stack on the same character — only a mo
 
 See the individual item type guides for details on each gear type.
 
-## Quality and Durability
+## Quality and Durability {#quality-and-durability}
 
-Every gear item, whatever its type, carries a **Qual** and a **Dur** field on its Properties tab and in the Gear tab's ledger. **Quality** is a craftsmanship rating, generally set somewhere from 8 to 12; a value of 0 reads as untouched rather than as a judgment on the piece. **Durability** is a structural-integrity rating, authored at 0 by default as well. Both are open to trait and effect deltas the way weight is — hovering either column shows the base value and anything currently modifying it.
+Quality is a signed craftsmanship modifier: **0** is standard, positive is better,
+and negative is worse. For tracked gear, Quality contributes to maximum durability.
+A base durability of 0 leaves condition untracked; otherwise the effective maximum
+is at least 1. Current durability is separate: an unset current value means full,
+and an explicit current 0 means destroyed. Quality and wear adjust weapon impact
+and each armor protection aspect as described in [[doc-gearug|Gear]]. Quality and
+durability also accept applicable trait and effect modifiers.
 
-Quality has one consumer: when a weapon or shield blocks and the block ties, the attack-result card rolls 3d6 against its Quality and says whether it broke. A Quality of 0 is unrated, so the card says the check is owed and leaves the verdict to you. Nothing else reads either field: quality does not change an item's performance or value, nothing reduces durability, and a broken verdict changes nothing on the item itself.
+Every gear Properties tab shows signed Quality and **current / maximum durability**.
+The state reads **Full**, **Damaged**, **Destroyed**, or **Untracked**. The Gear tab,
+shared gear ledger and printed character record use the same condition display.
+The maximum includes Quality and applicable effects; the base-maximum field
+remains editable separately.
+
+**Current durability** is a nullable input: blank means full, while an entered 0
+means destroyed for tracked gear. Use its Clear control to mark the item fully
+intact. Editing current condition is a manual override; the damage and repair
+actions offer their own owner confirmations.
+
+A destroyed container carries a **Container destroyed** warning on its sheet and
+inventory section, including print. Its capacity and contents remain in place;
+the table decides how to handle them.
+
+Choose **Apply Gear Damage** on a tracked item's action menu and enter the incoming
+impact. Only the item's owner may accept the damage. Impact strictly above current
+durability removes one point; impact strictly above twice current durability
+destroys it. The destruction threshold is checked first. With current 5, impact
+5 changes nothing, 6 or 10 removes one, and 11 destroys. Quality and maximum are
+unchanged. Untracked and already destroyed items take no pool damage; clicking
+a damage offer for either state displays the reason and changes nothing.
+
+A successful tied weapon block offers the opposing blow's observed impact on the
+result card. The block still wards the blow: this is an offer against the blocking
+item, with no landed injury. Its owner may use **Apply Gear Damage** to accept that
+impact without rolling again. Viewing or ignoring a card changes nothing, and
+canceling the menu dialog changes nothing. Cards remain live and repeatable; each
+acceptance checks the item's then-current pool, so accepting the same offer again
+can have a different result. Limb blocks never offer weapon damage.
+
+## Field Repair
+
+Choose **Field Repair** on gear with exactly one point of durability lost. The item
+must belong to a character who has its producing skill, and its crafting time
+must be known. Set-down gear can be repaired. Full, destroyed, untracked or more
+heavily damaged items cannot receive field repair.
+
+The first confirmation shows 10% of the listed crafting time and no material
+cost. An item with a listed crafting time of 240 hours takes 24 hours to repair.
+Accepting starts the producing skill's Success
+Value test, without crafting secondary modifiers or a workshop bonus. A Success
+Value of at least 1 offers a second confirmation to restore the lost point.
+Canceling either confirmation leaves durability unchanged. Repair changes only
+current durability, up to its maximum; Quality stays the same. The displayed
+labor is adjudicated at the table and does not advance the calendar.
+
+## Workshop Repair
+
+Choose **Workshop Repair** on damaged tracked gear and select a rated workshop.
+The character needs the producing skill and every required crafting secondary
+skill. The workshop's stars are the target for restoration rolls; the workshop
+is chosen explicitly, regardless of the character's location.
+
+Confirm 10% of the article's crafting time and no materials. The producing skill
+test includes the secondary modifiers and adds 2 to its Success Value. Allocate
+earned diamonds to restoration rolls; the action offers no time-reduction
+allocation. Each die at or below the workshop's stars succeeds. One or two
+successes restore one durability point, three or four restore two, and five
+restore three. Zero successes restore nothing.
+
+The final confirmation shows the dice, successes and restoration capped at the
+item's current maximum. Accepting changes only current durability. Full,
+untracked and destroyed gear cannot receive repair. Canceling leaves condition
+unchanged. A changed item, skill or workshop requires a fresh invocation.
+Set-down gear remains eligible, and the displayed labor does not advance time.
+
+## Weapon Heft
+
+Weapon Heft appears as a named penalty in melee attack, block and counterstrike breakdowns when Strength is too low. Holding the weapon in two hands reduces its Heft by 5; the non-primary hand increases it by 5, except for shields. A swung two-handed mode gains +1 impact only when Strength meets the original Heft. Combat techniques have no Heft.
 
 # See also
 
@@ -106,7 +181,3 @@ Quality has one consumer: when a weapon or shield blocks and the block ties, the
 - [[doc-cohortug|Cohort]] — pooling gear across a group, and who is carrying what.
 - [[doc-beingug|Being]] — the Gear tab and the encumbrance it feeds.
 - [[doc-userguide|User Guide]] — back to the index.
-
-## Weapon Heft
-
-Weapon Heft appears as a named penalty in melee attack, block and counterstrike breakdowns when Strength is too low. Holding the weapon in two hands reduces its Heft by 5; the non-primary hand increases it by 5, except for shields. A swung two-handed mode gains +1 impact only when Strength meets the original Heft. Combat techniques have no Heft.

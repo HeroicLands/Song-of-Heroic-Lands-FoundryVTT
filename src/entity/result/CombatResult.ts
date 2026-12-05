@@ -20,7 +20,6 @@ import { AttackResult } from "@src/entity/result/AttackResult";
 import { DefendResult } from "@src/entity/result/DefendResult";
 import type { ImpactResult } from "@src/entity/result/ImpactResult";
 import { OpposedTestResult } from "@src/entity/result/OpposedTestResult";
-import { SimpleRoll } from "@src/entity/roll/SimpleRoll";
 import { weightedRandom } from "@src/entity/body/weighted-random";
 import type { BodyPart } from "@src/entity/body/BodyPart";
 import { TEST_TYPE } from "@src/utils/constants";
@@ -33,7 +32,7 @@ import { registerKind } from "@src/utils/kindRegistry";
  */
 const LIMB_BLOCK_WARD = 2;
 
-/** Which combatant a derived result (Tactical Advantages, weapon-break) falls to. */
+/** Which combatant a derived result (Tactical Advantages, blocked-weapon damage) falls to. */
 export type CombatSide = "attacker" | "defender" | "none";
 
 /** Tactical Advantages awarded by an exchange, and to whom. */
@@ -42,27 +41,6 @@ export interface TacticalAdvantages {
     side: CombatSide;
     /** How many Tactical Advantages were earned (`|VS| − 1` for the winner). */
     count: number;
-}
-
-/**
- * The dice a weapon-break check rolls against the weapon's quality: a result
- * above the quality breaks the weapon.
- */
-const WEAPON_BREAK_FORMULA = "3d6";
-
-/**
- * A weapon-break check that was rolled: a tied block rolls `3d6` against the
- * blocking weapon's quality, and the weapon breaks when the roll is above it.
- */
-export interface WeaponBreakRoll {
-    /** Whose weapon was checked. */
-    side: CombatSide;
-    /** The weapon's effective quality, the number the roll had to stay within. */
-    quality: number;
-    /** The rolled total. */
-    roll: number;
-    /** Whether the weapon broke — the roll was above its quality. */
-    broke: boolean;
 }
 
 /**
@@ -82,7 +60,7 @@ export interface WeaponBreakRoll {
  * - Whether the attacker or defender wins the exchange
  *   ({@link sourceWins} / {@link targetWins}, inherited).
  * - The **margin** of victory (difference in success levels).
- * - Mishaps on either side (weapon break, shield break, stumble, fumble).
+ * - Mishaps on either side (stumble and fumble).
  *
  * ## What CombatResult does NOT determine
  *
@@ -109,7 +87,7 @@ export interface WeaponBreakRoll {
  *
  * | Defense       | Attacker delivers            | Defender delivers           |
  * |---------------|------------------------------|-----------------------------|
- * | Block         | `VS > 0` (a tie wards the blow, and rolls the defender's weapon-break) | never |
+ * | Block         | `VS > 0` (a tie wards the blow, and offers impact to the blocking weapon's owner) | never |
  * | Limb Block    | `VS >= 0` (a tie lands on the blocking limb) | never |
  * | Counterstrike | `VS >= 0`                    | whenever the defender succeeds |
  * | Dodge         | `VS > 0`, or tie with the dodge roll lower than the attack roll | never |
@@ -124,7 +102,7 @@ export interface WeaponBreakRoll {
  * ({@link limbBlockStrikesLimb}): {@link blockingLimbLocationCode} names the
  * struck location within that limb, the impact carries a flat `LmbBlk` ward
  * delta, and the limb's own armour then applies as normal on top of it. A limb
- * is not a weapon, so no limb block ever sets the defender's weapon-break check.
+ * is not a weapon, so no limb block ever sets the defender's blocked-weapon damage offer.
  *
  * **Tactical Advantages** (display-only for now): the winner of a `|VS| >= 2`
  * exchange earns `|VS| − 1` TAs (attacker on `VS >= 2`, defender on
@@ -133,7 +111,7 @@ export interface WeaponBreakRoll {
  * ## Specialized resolution methods
  *
  * - {@link opposedTestEvaluate} — computes margin, Tactical Advantages, and the
- *   weapon-break check.
+ *   blocked-weapon damage offer.
  * - {@link attackerLandsBlow} / {@link defenderLandsBlow} — derive who connects
  *   (and thus whose impact may be calculated) from the resolved exchange.
  */
@@ -142,15 +120,12 @@ export class CombatResult extends OpposedTestResult {
     margin: number;
     /** Tactical Advantages awarded by the exchange (display-only). */
     tacticalAdvantages: TacticalAdvantages;
-    /** Whose weapon must roll for breakage as a result of the exchange. */
-    weaponBreakCheck: CombatSide;
-    /**
-     * The weapon-break check as rolled, when {@link weaponBreakCheck} names a
-     * side whose weapon has a quality to roll against. `undefined` when no
-     * check is owed, and when the weapon's quality is unrated (`0` or absent),
-     * in which case the check is owed but no verdict is given.
-     */
-    weaponBreakRoll?: WeaponBreakRoll;
+    /** Side whose blocking weapon may receive the opposing impact. */
+    weaponDamageSide: CombatSide;
+    /** Exact blocking Item UUID, separate from actor/combatant references. */
+    weaponDamageItemUuid: string;
+    /** Observed blocked blow; never a landed-blow injury or an automatic update. */
+    blockedImpact?: ImpactResult;
     /**
      * Shortcode of the hit location the blow lands on when a limb block takes
      * it ({@link limbBlockStrikesLimb}); `""` in every other exchange, and when
@@ -167,7 +142,7 @@ export class CombatResult extends OpposedTestResult {
 
     /**
      * Constructs a combat result from an attack/defense pair, seeding the
-     * margin, Tactical Advantages, and weapon-break check to their initial
+     * margin, Tactical Advantages, and blocked-weapon damage offer to their initial
      * (unresolved) values.
      * @param data - Must include both
      *   {@link CombatResult.Data.attackResult | attackResult} and
@@ -202,10 +177,32 @@ export class CombatResult extends OpposedTestResult {
             },
             options,
         );
-        this.margin = 0;
-        this.tacticalAdvantages = { side: "none", count: 0 };
-        this.weaponBreakCheck = "none";
-        this.blockingLimbLocationCode = "";
+        this.margin = data.margin ?? 0;
+        this.tacticalAdvantages = data.tacticalAdvantages ?? { side: "none", count: 0 };
+        this.weaponDamageSide = data.weaponDamageSide ?? "none";
+        this.weaponDamageItemUuid = data.weaponDamageItemUuid ?? "";
+        this.blockedImpact = data.blockedImpact;
+        this.blockingLimbLocationCode = data.blockingLimbLocationCode ?? "";
+        this.attackerImpact = data.attackerImpact;
+        this.cxImpact = data.cxImpact;
+    }
+
+    /**
+     * Preserve resolved impacts and the item-directed damage offer on revival.
+     * @returns The exchange snapshot with separate blocked and landed impacts.
+     */
+    override toJSON(): PlainObject {
+        return {
+            ...super.toJSON(),
+            margin: this.margin,
+            tacticalAdvantages: this.tacticalAdvantages,
+            weaponDamageSide: this.weaponDamageSide,
+            weaponDamageItemUuid: this.weaponDamageItemUuid,
+            blockedImpact: this.blockedImpact?.toJSON(),
+            blockingLimbLocationCode: this.blockingLimbLocationCode,
+            attackerImpact: this.attackerImpact?.toJSON(),
+            cxImpact: this.cxImpact?.toJSON(),
+        };
     }
 
     /** The result of the attack test — aliases {@link sourceTestResult}. */
@@ -242,36 +239,32 @@ export class CombatResult extends OpposedTestResult {
 
     /**
      * Resolve the exchange: compute the margin, Tactical Advantages, and the
-     * weapon-break check. Who lands a blow is derived on demand by
+     * blocked-weapon damage offer. Who lands a blow is derived on demand by
      * {@link attackerLandsBlow}/{@link defenderLandsBlow}. Idempotent — safe to
      * call again after a re-evaluation.
      */
     opposedTestEvaluate(): void {
-        this.weaponBreakCheck = "none";
-        this.weaponBreakRoll = undefined;
+        this.weaponDamageSide = "none";
+        this.weaponDamageItemUuid = "";
+        this.blockedImpact = undefined;
         this.blockingLimbLocationCode = "";
         this.margin = this.attackResult.normSuccessLevel - this.defendResult.normSuccessLevel;
         this.tacticalAdvantages = CombatResult.tacticalAdvantagesFor(this.margin);
 
-        // Block forces the defender to roll for weapon (shield) breakage on a
-        // tie — the blocking weapon absorbed a blow it did not out-fight, and
-        // may not survive doing so. It follows that there must have *been* a
-        // blow: a tie between two failures had nothing to absorb. No other
-        // defense has a weapon-break side effect, and a limb block has no
-        // weapon in it to break.
+        // A successful tied weapon block wards the blow but offers its observed
+        // impact to the blocking item's owner. It is distinct from a landed hit.
         if (
             this.defendResult.testType === TEST_TYPE.BLOCK.id &&
             !this.isLimbBlock &&
             this.margin === 0 &&
             this.attackResult.isSuccess
         ) {
-            this.weaponBreakCheck = "defender";
-            // The check is rolled here, when the exchange resolves, as the
-            // impact is: a tie names the check, the dice give the verdict.
-            this.weaponBreakRoll = this.rollWeaponBreak(
-                "defender",
-                (this.defendResult as DefendResult).mode,
-            );
+            this.weaponDamageSide = "defender";
+            const weapon = (this.defendResult as DefendResult).mode?.parent;
+            this.weaponDamageItemUuid = weapon?.uuid ?? "";
+            if (this.attackResult.impact && !this.attackResult.impact.disabled) {
+                this.blockedImpact = this.rollImpact(this.attackResult);
+            }
         }
 
         // A limb block that ties lands the blow on the limb that was raised, so
@@ -365,29 +358,6 @@ export class CombatResult extends OpposedTestResult {
     }
 
     /**
-     * Roll the weapon-break check for a side's blocking strike mode: `3d6`
-     * against the effective quality of the weapon the mode belongs to, broken on
-     * a roll above it. A mode with no weapon
-     * behind it, or a weapon whose quality is unrated (`0`), gets no roll: the
-     * check is owed, and there is no number to roll against.
-     *
-     * @param side - Whose weapon is checked.
-     * @param mode - The strike mode the block was made with.
-     * @returns The rolled check, or `undefined` when the quality is unrated.
-     */
-    private rollWeaponBreak(
-        side: CombatSide,
-        mode: DefendResult["mode"],
-    ): WeaponBreakRoll | undefined {
-        const quality =
-            (mode?.parent as { quality?: { effective?: number } } | undefined)?.quality
-                ?.effective ?? 0;
-        if (!(quality > 0)) return undefined;
-        const roll = SimpleRoll.fromFormula(WEAPON_BREAK_FORMULA, this.parent).roll();
-        return { side, quality, roll, broke: roll > quality };
-    }
-
-    /**
      * Build (and roll) an {@link ImpactResult} from a landing attack.
      * @param ar - The attack result that landed the blow.
      * @returns The rolled impact result for that attack.
@@ -433,7 +403,7 @@ export class CombatResult extends OpposedTestResult {
      * - **Dodge:** the attack out-levels the dodge, or ties with a lower dodge
      *   roll than the attack roll (the higher roll takes a broken tie).
      * - **Block:** the attack out-levels the block (`margin > 0`) — a block need
-     *   only tie to ward the blow, at the cost of a weapon-break check.
+     *   only tie to ward the blow, with a blocked-weapon damage offer.
      * - **Limb Block:** the attack ties or out-levels it (`margin >= 0`) — a
      *   limb wards safely only on a clear victory, and the tie is settled by the
      *   level difference alone rather than sent to the tiebreak.
@@ -477,6 +447,23 @@ export namespace CombatResult {
 
     /** Construction data for a {@link CombatResult}. */
     export interface Data extends OpposedTestResult.Data {
+        /** Resolved victory margin. */
+        margin?: number;
+        /** Earned Tactical Advantages. */
+        tacticalAdvantages?: TacticalAdvantages;
+        /** Blocking-weapon side receiving an optional damage offer. */
+        weaponDamageSide?: CombatSide;
+        /** Exact blocking Item UUID. */
+        weaponDamageItemUuid?: string;
+        /** Rolled blocked blow, distinct from any landed impact. */
+        blockedImpact?: ImpactResult;
+        /** Settled hit location for a limb block. */
+        blockingLimbLocationCode?: string;
+        /** Landed attacker's impact, when present. */
+        attackerImpact?: ImpactResult;
+        /** Landed counterstrike impact, when present. */
+        cxImpact?: ImpactResult;
+
         /**
          * The attacker's evaluated {@link AttackResult}. Optional alias for
          * `sourceTestResult` — supply one or the other (or both).

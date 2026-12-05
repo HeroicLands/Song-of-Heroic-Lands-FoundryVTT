@@ -12,8 +12,9 @@
  */
 
 import { entity } from "@src/entity/registry";
+import { registerKind } from "@src/utils/kindRegistry";
 import { GearLogic, GearData } from "@src/document/item/logic/GearLogic";
-import type { ValueModifier } from "@src/entity/modifier/ValueModifier";
+import { ValueModifier } from "@src/entity/modifier/ValueModifier";
 import type { SohlActionContext } from "@src/entity/action/SohlActionContext";
 import { SohlAction } from "@src/entity/action/SohlAction";
 import {
@@ -23,6 +24,18 @@ import {
     SOHL_CONTEXT_MENU_SORT_GROUP,
     type EncumbranceGroup,
 } from "@src/utils/constants";
+
+/** Keep armour protection nonnegative after effects, and zero when destroyed. */
+class ArmorProtectionModifier extends ValueModifier {
+    /** Final armour bound, preserving the existing modifier and effect bindings. */
+    override get effective(): number {
+        return (this.parent as ArmorGearLogic).isDestroyed ? 0 : Math.max(0, super.effective);
+    }
+}
+namespace ArmorProtectionModifier {
+    export const Kind: string = "ArmorProtectionModifier";
+}
+registerKind(ArmorProtectionModifier.Kind, ArmorProtectionModifier);
 
 /**
  * Wearable protective equipment.
@@ -174,10 +187,10 @@ export class ArmorGearLogic<TData extends ArmorGearData = ArmorGearData> extends
     override initialize(): void {
         super.initialize();
         this.protection = {
-            blunt: new entity.ValueModifier(this).setBase(this.data.protectionBase.blunt),
-            edged: new entity.ValueModifier(this).setBase(this.data.protectionBase.edged),
-            piercing: new entity.ValueModifier(this).setBase(this.data.protectionBase.piercing),
-            fire: new entity.ValueModifier(this).setBase(this.data.protectionBase.fire),
+            blunt: new ArmorProtectionModifier(this).setBase(this.data.protectionBase.blunt),
+            edged: new ArmorProtectionModifier(this).setBase(this.data.protectionBase.edged),
+            piercing: new ArmorProtectionModifier(this).setBase(this.data.protectionBase.piercing),
+            fire: new ArmorProtectionModifier(this).setBase(this.data.protectionBase.fire),
         };
         this.encumbrance = new entity.ValueModifier({}, { parent: this }).setBase(
             this.data.encumbrance,
@@ -193,6 +206,14 @@ export class ArmorGearLogic<TData extends ArmorGearData = ArmorGearData> extends
     /** @inheritdoc */
     override finalize(): void {
         super.finalize();
+        for (const protection of Object.values(this.protection)) {
+            protection.add(
+                "SOHL.Gear.FIELDS.qualityBase.label",
+                "GearQual",
+                this.quality.effective,
+            );
+            protection.add("SOHL.Gear.Condition.wear", "GearWear", -this.durabilityWear);
+        }
     }
 }
 

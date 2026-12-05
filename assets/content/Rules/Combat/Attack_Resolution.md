@@ -67,7 +67,7 @@ Two conditions govern whether a blow lands, and both must hold:
 
 The asymmetries are deliberate, and each says something about what the defence is doing:
 
-**A block need only tie.** Meeting the blow with steel is a contest of contact, and equal skill means the blow was met. A tied block does have a cost: the blocking weapon or shield takes the full force of the strike and must check for [[#mishaps|breakage]].
+**A block need only tie.** Meeting the blow with steel is a contest of contact, and equal skill means the blow was met. On a successful tie, the blocking weapon or shield receives an [[#mishaps|impact-damage offer]] for its owner to accept. A limb block makes no gear-damage offer.
 
 **A dodge must win outright.** Total evasion at arm's length is a much harder thing than deflection, and the tiebreak is where that difficulty is expressed — a tied dodge is settled by the ordinary [[doc-oppsdtst#tiebreaks|tiebreak rules]], and a dodger who loses the tiebreak is struck.
 
@@ -107,7 +107,9 @@ A [[doc-sccsstst#success-level|Critical Failure]] on an attack or a defence is n
 
 A fumble or a stumble is a **keep-control test**, made by the combatant it befell: a Fumble Test to keep hold of the weapon, a Stumble Test to keep your feet. Both are described under [[doc-character#mishaps-fumble-and-stumble|Mishaps]] — they are the same tests a wound to the hand or the leg provokes, and they fail the same way, with a dropped weapon or a fall to [[doc-prone|prone]].
 
-**Weapon breakage** is checked separately, and follows from a tied block rather than from a critical failure: the blocking weapon or shield absorbed a blow it did not out-fight, and may not survive doing so. The check rolls **3d6** against the weapon's [[doc-gearrules|Quality]]: a roll **above** the Quality breaks it, and a roll at or under it leaves the weapon whole. A weapon with no Quality rated owes the check but has nothing to roll against, so the referee settles it.
+**Blocked impact** is resolved separately from injury. When a weapon block ties a successful attack, the attack's available impact formula supplies an observed impact for the blocking item. The blow remains blocked; the result card offers **Apply Gear Damage** to that item's owner. Viewing or ignoring the offer changes nothing.
+
+On acceptance, compare the observed impact with the item's current durability. Impact **above twice current durability** destroys the item, setting current durability to zero. Otherwise, impact **above current durability** removes one point. At or below current durability, nothing changes. With current durability 5, impact 5 leaves it intact, 6 or 10 removes one point, and 11 destroys it. Quality and maximum durability stay unchanged. Untracked and already destroyed items take no pool damage; a limb block makes no offer. Each acceptance reads the item's current condition.
 
 ## Aiming and Hit Location {#aiming-and-hit-location}
 

@@ -58,7 +58,7 @@ interface ShieldBeneficiary {
  * The best Shield Mod among the shields a wielder is **holding**.
  *
  * A stowed or slung shield grants nothing, so a weapon contributes only while
- * at least one limb grips it.
+ * at least one limb grips it and its tracked condition is not destroyed.
  *
  * @param actorLogic - The wielder's logic, or `undefined` for an unowned item.
  * @returns The highest held Shield Mod, or `0` when none is in hand.
@@ -69,10 +69,11 @@ export function heldShieldMod(actorLogic: unknown): number {
     if (!weapons) return 0;
     const held: StrikeModeBase[] = [];
     for (const weapon of weapons as Array<{
+        isDestroyed?: boolean;
         heldBy?: unknown[];
         strikeModes?: StrikeModeBase[];
     }>) {
-        if (!weapon.heldBy?.length) continue;
+        if (weapon.isDestroyed || !weapon.heldBy?.length) continue;
         held.push(...(weapon.strikeModes ?? []));
     }
     return bestShieldMod(held);

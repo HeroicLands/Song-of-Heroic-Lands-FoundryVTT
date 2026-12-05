@@ -229,9 +229,81 @@ An impact has three parts:
 
 ImpactModifier is automatically disabled when both dice and effective modifier are zero (the strike deals no damage), in addition to the inherited explicit disabled state.
 
+## Gear condition contributions
+
+Weapons and armor add stable `GearQual` and `GearWear` deltas during item
+finalization, using effective Quality and the shared condition API's wear.
+The existing modifier operators still govern effects and overrides. Armor's
+protection modifiers remain `ValueModifier` instances with a final nonnegative
+bound; destroyed tracked armor exposes zero protection after every effect.
+The armor-specific serialization kind preserves that bound through cloning
+and JSON revival without changing generic modifiers.
+
+`BeingLogic` aggregates worn armor in actor finalization, after every embedded
+item has finalized. This follows the actor's existing preparation order:
+actor evaluate, all item evaluate, all item finalize, actor finalize. Moving
+only this aggregation prevents body locations from reading unfinished armor.
+
+Destroyed weapons disable their attack, block and counterstrike modifiers,
+which the assisted-combat choice collectors already filter. The shared direct
+strike-mode executor also rejects destroyed weapons before choosing a mode.
+Combat techniques retain their existing gates. Preparation changes no saved
+condition, item contents, weight or value.
+
 ## Extension guidance
 
 - Add new abbrev deltas rather than overloading existing abbrevs.
 - Keep operator semantics stable globally.
 - If a subsystem needs special math, subclass `ValueModifier` and keep conversions explicit.
 - Keep chat/display formatting (`chatHtml`, the `deltaLabel` delta summary) aligned with mechanical behavior.
+
+## Owner-directed field repair
+
+{@link GearLogic.fieldRepair} runs an explicit repair of exactly one lost current
+durability point. {@link GearLogic.canFieldRepair} derives availability from the
+tracked pool, ownership, a finite nonnegative crafting time and the actor’s
+producing skill resolved by `craftSkillCode`. It performs no persistence.
+
+The action confirms 10% crafting time and zero materials, then calls
+{@link SkillLogic.successValueTest} with a fresh scope. Craft secondary modifiers,
+workshop bonuses and caller-supplied outcomes are absent. An SV of at least 1
+opens the owner’s restoration confirmation. The executor checks the live item
+identity, owner, producing skill, crafting time and condition after each awaited
+interaction. Only accepted restoration updates `system.durabilityValue`, bounded
+by the live maximum. Published Quality and durability modifiers retain their
+identity and values. Labor is displayed without scheduling or advancing time.
+
+## Owner-directed workshop repair
+
+{@link GearLogic.workshopRepair} clones the producing skill's mastery modifier
+and adds one named EML contribution per distinct required secondary skill.
+The producer's unmodified Index and original modifier remain unchanged. The
+routine uses {@link MasteryLevelModifier.successTest} with an internally authored
+SV mapping: `primaryIndex + successLevel - 1 + 2`. The workshop bonus changes
+Success Value directly, independently of success-level clamping.
+
+An explicitly chosen rated Structure supplies the qualifier target. The owner
+confirms the repair expense and allocates the actual result's diamonds before
+qualifier dice are drawn. The restoration ladder is `[0, 1, 1, 2, 2, 3]`, indexed
+by qualifier successes. The final owner confirmation displays the recorded dice
+and bounded restoration. Only current durability is persisted.
+
+The original local test and allocation supply the outcome; incoming action scope
+cannot supply an SV, prior test, die or restoration. Item and skill identities,
+modifier values, condition, maximum, crafting time and workshop rating are checked
+across awaited interactions. A changed source aborts the invocation. Serialized
+result snapshots do not supply restoration authority, because live target-value
+functions are absent from that representation.
+
+## Condition presentation
+
+{@link gearConditionView} reads the existing GearLogic condition getters and
+intrinsic `qualityBase`. It produces a shared view for all six item Properties
+templates, ordinary/shared gear rows and print. It does not recalculate condition
+or write data. Existing modifier delta labels remain available in tooltips.
+
+The nullable current control uses `clearableNumberInput` and the existing item
+sheet Clear action, which writes `system.durabilityValue: null` explicitly. An
+entered zero remains zero. Container headings carry the same destroyed state
+without changing capacity or contents. Signed craftsmanship and condition display
+leave all published Quality/durability ValueModifier bindings intact.

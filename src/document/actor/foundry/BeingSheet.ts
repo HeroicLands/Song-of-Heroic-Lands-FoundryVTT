@@ -1184,6 +1184,7 @@ html, body { margin: 0; padding: 0; background: #fff; }
             },
             ...containers.map((c) => ({
                 title: c.name,
+                destroyedContainer: c.destroyedContainer,
                 capacityText: `${game.i18n.localize("SOHL.Print.capacityLabel")} ${
                     (c.capacity as PlainObject)?.used ?? 0
                 }/${(c.capacity as PlainObject)?.max ?? 0}`,

@@ -11,7 +11,11 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+import { performWorkshopRepair, workshopRepairSkills } from "./gear-workshop-repair";
+import { fieldRepairSkill, performFieldRepair, type FieldRepairScope } from "./gear-repair";
+import { applyGearDamage, type GearDamageScope } from "./gear-damage";
 import { entity } from "@src/entity/registry";
+import { GearDurabilityModifier, gearCondition, type GearCondition } from "./gear-condition";
 import type { ValueModifier } from "@src/entity/modifier/ValueModifier";
 import { SohlItemBaseLogic, type SohlItemData } from "@src/document/item/logic/SohlItemBaseLogic";
 import type { SohlActor } from "@src/document/actor/foundry/SohlActor";
@@ -40,7 +44,7 @@ import { getActorBody } from "@src/document/actor/logic/BodyLogic";
  * - **weight** — Physical weight, modified by enchantments or materials
  * - **value** — Monetary worth in the campaign's currency
  * - **quality** — Craftsmanship level, affecting durability and effectiveness
- * - **durability** — Current structural integrity; damaged gear may break
+ * - **durability** — Structural maximum; current condition is tracked separately
  *
  * Gear also tracks inventory state: whether it is **carried** (on the character's
  * person). The **worn** state is armor-specific and lives on
@@ -57,8 +61,57 @@ export abstract class GearLogic<
     value!: ValueModifier;
     /** Craftsmanship quality as a `ValueModifier`, seeded from {@link GearData.qualityBase}. */
     quality!: ValueModifier;
-    /** Structural integrity as a `ValueModifier`, seeded from {@link GearData.durabilityBase}. */
+    /** Structural maximum modifier; its published effect path stays unchanged. */
     durability!: ValueModifier;
+
+    /** The same modifier as durability, exposed explicitly as the maximum. */
+    get maxDurability(): ValueModifier {
+        return this.durability;
+    }
+
+    /** Condition derived from the live maximum and the saved current sentinel. */
+    get condition(): GearCondition {
+        return gearCondition(
+            this.data.durabilityBase,
+            this.maxDurability.effective,
+            this.data.durabilityValue ?? undefined,
+        );
+    }
+
+    /** Whether this item's authored base establishes a tracked pool. */
+    get isDurabilityTracked(): boolean {
+        return this.condition.tracked;
+    }
+
+    /** Current pool, or undefined when untracked; null at persistence means full. */
+    get currentDurability(): number | undefined {
+        return this.condition.current;
+    }
+
+    /** Durability points lost from the effective maximum. */
+    get durabilityWear(): number {
+        return this.condition.wear;
+    }
+
+    /** Whether a tracked pool has reached zero and cannot be repaired. */
+    get isDestroyed(): boolean {
+        return this.condition.destroyed;
+    }
+
+    /** Whether the owned item has the skill, time and one-point wear for field repair. */
+    get canFieldRepair(): boolean {
+        return fieldRepairSkill(this) !== undefined;
+    }
+
+    /** Whether owned damaged gear has the producer, secondaries and time for workshop repair. */
+    get canWorkshopRepair(): boolean {
+        return workshopRepairSkills(this) !== undefined;
+    }
+
+    /** Whether condition permits use; untracked gear remains usable. */
+    get isUsable(): boolean {
+        return !this.isDestroyed;
+    }
     /** The containing item's logic, resolved from {@link GearData.containerId}, or `null` when not in a container. */
     containedIn?: GearLogic;
 
@@ -180,6 +233,7 @@ export abstract class GearLogic<
      *
      * - `toggleCarried` — the way back. Gating it would strand an item you set
      *   down, with no action left to pick it up again.
+     * - `applyDamage` / `fieldRepair` / `workshopRepair` — an owner may manage condition while the item is set down.
      * - `editDocument` / `deleteDocument` / `outputDescription` — the universal
      *   document actions every item carries. They manage or describe the *item*
      *   rather than doing anything with the *gear*, and you must always be able
@@ -187,6 +241,9 @@ export abstract class GearLogic<
      */
     static readonly CARRIED_GATE_EXEMPT: readonly string[] = [
         "toggleCarried",
+        "applyDamage",
+        "fieldRepair",
+        "workshopRepair",
         "editDocument",
         "deleteDocument",
         "outputDescription",
@@ -281,6 +338,33 @@ export abstract class GearLogic<
     }
 
     /**
+     * Accept an incoming impact against this item's live condition pool.
+     * @param context - Menu input or the impact offered by a result card.
+     * @returns Whether current durability changed.
+     */
+    async applyDamage(context: SohlActionContext<Partial<GearDamageScope>>): Promise<boolean> {
+        return applyGearDamage(this, context);
+    }
+
+    /**
+     * Offer an owner-directed field repair through the producing skill.
+     * @param context - Invocation identity and speaker.
+     * @returns Whether current durability was restored.
+     */
+    async fieldRepair(context: SohlActionContext<FieldRepairScope>): Promise<boolean> {
+        return performFieldRepair(this, context);
+    }
+
+    /**
+     * Offer workshop repair through the producing skill and chosen workshop.
+     * @param context - Invocation identity and speaker.
+     * @returns Whether accepted restoration changed current durability.
+     */
+    async workshopRepair(context: SohlActionContext<FieldRepairScope>): Promise<boolean> {
+        return performWorkshopRepair(this, context);
+    }
+
+    /**
      * Define and return all intrinsic actions for this logic type.
      *
      * @remarks
@@ -288,11 +372,44 @@ export abstract class GearLogic<
      * result back through {@link gateOnCarried}, so every gear action beyond
      * {@link CARRIED_GATE_EXEMPT} is unavailable while the item is not carried.
      *
-     * @returns The base item actions plus the gear carry toggle.
+     * @returns The base item actions, condition damage and the gear carry toggle.
      */
     static override defineIntrinsicActions(): Partial<SohlAction.Data>[] {
         return GearLogic.gateOnCarried([
             ...SohlItemBaseLogic.defineIntrinsicActions(),
+            {
+                shortcode: "applyDamage",
+                subType: ACTION_SUBTYPE.INTRINSIC,
+                title: "SOHL.Gear.Action.applyDamage",
+                scope: SOHL_ACTION_SCOPE.SELF,
+                iconFAClass: "fa-solid fa-hammer",
+                executor: "applyDamage",
+                visible: "true",
+                trigger: "itemLogic.isDurabilityTracked && !itemLogic.isDestroyed",
+                group: SOHL_CONTEXT_MENU_SORT_GROUP.ESSENTIAL,
+            },
+            {
+                shortcode: "fieldRepair",
+                subType: ACTION_SUBTYPE.INTRINSIC,
+                title: "SOHL.Gear.Action.fieldRepair",
+                scope: SOHL_ACTION_SCOPE.SELF,
+                iconFAClass: "fa-solid fa-hammer",
+                executor: "fieldRepair",
+                visible: "true",
+                trigger: "itemLogic.canFieldRepair",
+                group: SOHL_CONTEXT_MENU_SORT_GROUP.ESSENTIAL,
+            },
+            {
+                shortcode: "workshopRepair",
+                subType: ACTION_SUBTYPE.INTRINSIC,
+                title: "SOHL.Gear.Action.workshopRepair",
+                scope: SOHL_ACTION_SCOPE.SELF,
+                iconFAClass: "fa-solid fa-hammer",
+                executor: "workshopRepair",
+                visible: "true",
+                trigger: "itemLogic.canWorkshopRepair",
+                group: SOHL_CONTEXT_MENU_SORT_GROUP.ESSENTIAL,
+            },
             {
                 shortcode: "toggleCarried",
                 subType: ACTION_SUBTYPE.INTRINSIC,
@@ -316,7 +433,7 @@ export abstract class GearLogic<
         this.weight = new entity.ValueModifier(this).setBase(this.data.weightBase);
         this.value = new entity.ValueModifier(this).setBase(this.data.valueBase);
         this.quality = new entity.ValueModifier(this).setBase(this.data.qualityBase);
-        this.durability = new entity.ValueModifier({}, { parent: this }).setBase(
+        this.durability = new GearDurabilityModifier({}, { parent: this }).setBase(
             this.data.durabilityBase,
         );
         this.sharedWithCohorts = (this.data.sharedWithCohortIds ?? [])
@@ -379,19 +496,19 @@ export interface GearData<
     valueBase: number;
     /** Whether this item is on the character's person */
     isCarried: boolean;
-    /** Signed craftsmanship modifier; zero is standard. */
+    /** Signed intrinsic craftsmanship modifier; zero is standard. */
     qualityBase: number;
-    /** Structural integrity rating */
+    /** Authored structural maximum; zero leaves condition untracked. */
     durabilityBase: number;
-    /** Current durability; null represents a full pool. */
+    /** Current condition; null means full, while tracked zero means destroyed. */
     durabilityValue: number | null;
-    /** Crafting expense in pence, or null when unknown. */
+    /** Crafting expense in pence; null means unauthored, while zero is explicit. */
     craftCost: number | null;
-    /** Crafting time in hours, or null when unknown. */
+    /** Crafting time in hours; null means unauthored, while zero is explicit. */
     craftTime: number | null;
-    /** Producer skill shortcode, or an empty string when unspecified. */
+    /** Producer skill shortcode, or the empty sentinel when unauthored. */
     craftSkillCode: string;
-    /** Ordered secondary skill shortcodes used to produce the item. */
+    /** Ordered secondary skill shortcodes used to produce this article. */
     craftSecondarySkillCodes: string[];
     /** References (shortcode, id, or UUID) of the Cohort actors this gear is shared with */
     sharedWithCohortIds: string[];

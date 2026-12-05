@@ -99,7 +99,18 @@ describe("Affliction authored duration build validation", () => {
     });
     it("leaves Trauma and every unrelated stock builder and field untouched", () => {
         for (const [type, row] of Object.entries(stockBuilders)) {
-            if (type !== "affliction") expect(builders[type]).toBe(row);
+            if (
+                type !== "affliction" &&
+                ![
+                    "armorgear",
+                    "containergear",
+                    "miscgear",
+                    "projectilegear",
+                    "weapongear",
+                    "concoctiongear",
+                ].includes(type)
+            )
+                expect(builders[type]).toBe(row);
         }
         for (const field of stockBuilders.affliction.fields as Array<{ to: string }>) {
             if (!keys.includes(field.to)) expect(fieldFor(field.to)).toBe(field);

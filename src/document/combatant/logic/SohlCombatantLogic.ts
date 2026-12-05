@@ -787,10 +787,7 @@ export class SohlCombatantLogic<
         if (context.noChat) return combatResult;
 
         const { atkCardData } = buildCombatCardData(combatResult);
-        await context.speaker.toChat(
-            toFilePath("systems/sohl/templates/chat/attack-result-card.hbs"),
-            atkCardData,
-        );
+        await postActionCard(context.speaker, buildCombatResultCardSpec(atkCardData));
         return atkCardData;
     }
 
@@ -839,10 +836,7 @@ export class SohlCombatantLogic<
         if (context.noChat) return combatResult;
 
         const { atkCardData } = buildCombatCardData(combatResult);
-        await context.speaker.toChat(
-            toFilePath("systems/sohl/templates/chat/attack-result-card.hbs"),
-            atkCardData,
-        );
+        await postActionCard(context.speaker, buildCombatResultCardSpec(atkCardData));
         return atkCardData;
     }
 
@@ -957,17 +951,11 @@ export class SohlCombatantLogic<
 
         // Post the attack result card to chat
         let { atkCardData, cxCardData } = buildCombatCardData(combatResult);
-        await context.speaker.toChat(
-            toFilePath("systems/sohl/templates/chat/attack-result-card.hbs"),
-            atkCardData,
-        );
+        await postActionCard(context.speaker, buildCombatResultCardSpec(atkCardData));
 
         // Post the counterstrike result card to chat
         if (cxCardData)
-            await context.speaker.toChat(
-                toFilePath("systems/sohl/templates/chat/attack-result-card.hbs"),
-                cxCardData,
-            );
+            await postActionCard(context.speaker, buildCombatResultCardSpec(cxCardData));
         return { atkCardData, cxCardData };
     }
 
@@ -1007,10 +995,7 @@ export class SohlCombatantLogic<
         if (context.noChat) return combatResult;
 
         const { atkCardData } = buildCombatCardData(combatResult);
-        await context.speaker.toChat(
-            toFilePath("systems/sohl/templates/chat/attack-result-card.hbs"),
-            atkCardData,
-        );
+        await postActionCard(context.speaker, buildCombatResultCardSpec(atkCardData));
         return atkCardData;
     }
 
@@ -1052,10 +1037,7 @@ export class SohlCombatantLogic<
     ): Promise<void> {
         if (context.noChat) return;
         const cardData = buildCombatCardData(combatResult);
-        await context.speaker.toChat(
-            toFilePath("systems/sohl/templates/chat/attack-result-card.hbs"),
-            cardData,
-        );
+        await postActionCard(context.speaker, buildCombatResultCardSpec(cardData.atkCardData));
     }
 
     /**
@@ -1707,8 +1689,8 @@ export function buildCombatCardData(combatResult: CombatResult): CombatCardData 
                 combatResult.tacticalAdvantages.count
             :   0,
         impactTAValue: earnedImpactTA(),
-        ...weaponBreakCardFields(combatResult, "atk", "attacker"),
-        ...weaponBreakCardFields(combatResult, "def", "defender"),
+        ...weaponDamageCardFields(combatResult, "atk", "attacker"),
+        ...weaponDamageCardFields(combatResult, "def", "defender"),
         isAtkFumbleTest: atkResult.mishaps?.has(ATTACK_MISHAP.FUMBLE_TEST) ?? false,
         isAtkStumbleTest: atkResult.mishaps?.has(ATTACK_MISHAP.STUMBLE_TEST) ?? false,
         isDefFumbleTest:
@@ -1788,9 +1770,9 @@ export function buildCombatCardData(combatResult: CombatResult): CombatCardData 
             numDefTA: 0,
             impactTAValue: earnedImpactTA(),
             // The counterstriker is this card's attacker, so the exchange's
-            // "defender" check is theirs.
-            ...weaponBreakCardFields(combatResult, "atk", "defender"),
-            ...weaponBreakCardFields(combatResult, "def", "none"),
+            // "defender" damage offer is theirs.
+            ...weaponDamageCardFields(combatResult, "atk", "defender"),
+            ...weaponDamageCardFields(combatResult, "def", "none"),
             isAtkFumbleTest: atkResult.mishaps?.has(ATTACK_MISHAP.FUMBLE_TEST) ?? false,
             isAtkStumbleTest: atkResult.mishaps?.has(ATTACK_MISHAP.STUMBLE_TEST) ?? false,
             isDefFumbleTest: false,
@@ -2181,35 +2163,49 @@ export function collectBlockableStrikeModes(actorLogic: SohlActorLogic<any>): Me
 }
 
 /**
- * The attack-result card's weapon-break fields for one of its columns, from the
- * exchange's {@link CombatResult.weaponBreakCheck | check} and
- * {@link CombatResult.weaponBreakRoll | roll}. `<side>WeaponBreakChecked` says
- * the check is owed; `<side>WeaponBreakRolled` that it was rolled, with the
- * quality, the roll and the verdict beside it. An owed check with no roll — a
- * weapon whose quality is unrated — leaves the verdict to the table.
- * @param combatResult - The resolved exchange.
- * @param prefix - The card column: `"atk"` or `"def"`.
- * @param owner - The exchange side whose weapon that column shows; `"none"`
- *   for a column that can carry no check.
- * @returns The column's weapon-break render fields.
+ * Map an observed blocked blow to the column owning its blocking weapon.
+ * @param combatResult - The resolved exchange snapshot.
+ * @param prefix - Card column, including the counterstrike remapping.
+ * @param owner - Original exchange side represented by that column.
+ * @returns The displayed impact and exact item target, or no offer.
  */
-function weaponBreakCardFields(
+function weaponDamageCardFields(
     combatResult: CombatResult,
     prefix: "atk" | "def",
     owner: CombatSide,
 ): Record<string, unknown> {
-    const checked = owner !== "none" && combatResult.weaponBreakCheck === owner;
-    const roll =
-        checked && combatResult.weaponBreakRoll?.side === owner ?
-            combatResult.weaponBreakRoll
-        :   undefined;
+    const impact = combatResult.blockedImpact?.total;
+    const eligible =
+        owner !== "none" &&
+        combatResult.weaponDamageSide === owner &&
+        !!combatResult.weaponDamageItemUuid &&
+        typeof impact === "number" &&
+        Number.isFinite(impact) &&
+        impact >= 0;
     return {
-        [`${prefix}WeaponBreakChecked`]: checked,
-        [`${prefix}WeaponBreakRolled`]: !!roll,
-        [`${prefix}WeaponQuality`]: roll?.quality ?? 0,
-        [`${prefix}WeaponBreakRoll`]: roll?.roll ?? 0,
-        [`${prefix}WeaponBroke`]: !!roll?.broke,
+        [`${prefix}WeaponDamageOffer`]:
+            eligible ? { impact, itemUuid: combatResult.weaponDamageItemUuid } : undefined,
     };
+}
+
+/**
+ * Assemble a result card through the existing item-owned action-card contract.
+ * @param data - The ordinary or counterstrike-remapped render context.
+ * @returns The body and its repeatable owner-acceptance buttons.
+ */
+export function buildCombatResultCardSpec(data: Record<string, unknown>): ActionCardSpec {
+    const buttons: ActionCardButton[] = [];
+    for (const key of ["atkWeaponDamageOffer", "defWeaponDamageOffer"]) {
+        const offer = data[key] as { impact: number; itemUuid: string } | undefined;
+        if (!offer) continue;
+        buttons.push({
+            action: "applyDamage",
+            handlerUuid: offer.itemUuid,
+            scope: { impact: offer.impact, itemUuid: offer.itemUuid },
+            label: sohl.i18n.localize("SOHL.Gear.Action.applyDamage"),
+        });
+    }
+    return { template: "systems/sohl/templates/chat/attack-result-card.hbs", data, buttons };
 }
 
 /**

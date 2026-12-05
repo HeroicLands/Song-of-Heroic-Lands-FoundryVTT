@@ -23,6 +23,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
             {{formGroup fields.isWorn rootId="armgear-worn" classes="text-field" stacked=true value=system.isWorn disabled=(not system.isCarried)}}
             {{formGroup fields.qualityBase rootId="armgear-qual" classes="text-field" stacked=true value=system.qualityBase}}
             {{formGroup fields.durabilityBase rootId="armgear-dur" classes="text-field" stacked=true value=system.durabilityBase}}
+            {{> gearConditionField}}
             {{!-- Encumbrance is added to the wearer's encumbrance while the
                   armor is worn (BeingLogic.finalize). Disabled for an
                   article in a group, whose cost is charged to the set instead. --}}

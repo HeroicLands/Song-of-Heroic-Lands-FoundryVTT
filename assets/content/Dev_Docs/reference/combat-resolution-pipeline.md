@@ -169,8 +169,9 @@ The full combat exchange — composes AttackResult + DefendResult via opposed te
 | `defendResult`             | `AttackResult \| DefendResult`       | The defender's response; `AttackResult` on a counterstrike, `DefendResult` on a block or dodge |
 | `margin`                   | `number`                             | Victory score `VS` (see below)                                                                 |
 | `tacticalAdvantages`       | `{ side, count }`                    | TAs awarded by the exchange                                                                    |
-| `weaponBreakCheck`         | `"attacker" \| "defender" \| "none"` | Whose weapon must roll for breakage                                                            |
-| `weaponBreakRoll`          | `WeaponBreakRoll \| undefined`       | The check as rolled: `3d6` against the weapon's quality, broken above it; absent when unrated  |
+| `weaponDamageSide`         | `"attacker" \| "defender" \| "none"` | Whose blocking weapon receives a damage offer                                                  |
+| `weaponDamageItemUuid`     | `string`                             | Exact blocking Item UUID, used as the owner-acceptance handler                                 |
+| `blockedImpact`            | `ImpactResult \| undefined`          | Observed blocked-blow impact, separate from landed impact; absent without a usable formula     |
 | `blockingLimbLocationCode` | `string`                             | Hit location a limb block lands on when the block ties; `""` otherwise                         |
 | `attackerImpact`           | `ImpactResult \| undefined`          | Impact rolled for the attacker, when it lands a blow                                           |
 | `cxImpact`                 | `ImpactResult \| undefined`          | Impact rolled for the counterstriker, when it lands a blow                                     |
@@ -188,7 +189,7 @@ The full combat exchange — composes AttackResult + DefendResult via opposed te
   failure still beats a worse one). Winning the exchange is not the same as
   landing a blow: a failed attack takes the margin, and any Tactical Advantages
   with it, without connecting.
-- Tactical Advantages and the weapon-break check (display-only for now).
+- Tactical Advantages and the owner-accepted blocking-weapon damage offer.
 
 Per-defense outcome. Every attacker cell is additionally conditional on
 `attackResult.isSuccess` — **a failed attack never lands**, however badly the
@@ -196,15 +197,17 @@ defence blundered:
 
 | Defense       | Attacker delivers                                         | Defender delivers          | Notes                                                          |
 | ------------- | --------------------------------------------------------- | -------------------------- | -------------------------------------------------------------- |
-| Block         | `VS > 0`                                                  | never                      | a tie wards the blow, and sets `weaponBreakCheck = "defender"` |
-| Limb Block    | `VS >= 0`                                                 | never                      | a tie lands on the blocking limb; no weapon-break check        |
+| Block         | `VS > 0`                                                  | never                      | a tie wards the blow, and sets `weaponDamageSide = "defender"` |
+| Limb Block    | `VS >= 0`                                                 | never                      | a tie lands on the blocking limb; no weapon-damage offer       |
 | Counterstrike | `VS >= 0`                                                 | when its own roll succeeds | both blows may land                                            |
 | Dodge         | `VS > 0`, or tie with a lower dodge roll than attack roll | never                      |                                                                |
 | Ignore        | always                                                    | never                      | no defender contest                                            |
 
-A block need only **tie** to ward the blow — and the tie is what the blocker's
-weapon-break check exists for, so it fires only when there was a blow to absorb
-(a tie between two failures sets no check). A dodge must **win outright**; its
+A block need only **tie** to ward the blow. A successful tied weapon block rolls
+one opposing `blockedImpact` through the existing impact helper and records the
+blocking item's `weaponDamageItemUuid`. The card offers `applyDamage` to that
+item's owner. This impact never becomes `attackerImpact` or an injury button;
+a failed tie, a limb block, or an unavailable impact formula creates no offer. A dodge must **win outright**; its
 tie goes to the ordinary tiebreak, which the higher roll takes.
 
 Tactical Advantages: the winner of a `|VS| >= 2` exchange earns `|VS| − 1` TAs
@@ -232,7 +235,7 @@ It differs from an ordinary block in three places, all in `CombatResult`:
   card shows where they went. The ward is subtracted before armour, which is the
   same arithmetic as subtracting it after.
 
-No limb block sets `weaponBreakCheck`: there is no weapon in it to break.
+No limb block offers gear damage: there is no blocking weapon.
 
 **Does NOT determine:** Final damage — that is computed by the impact resolution
 stage (`src/entity/body/injury-resolution.ts`) using the attack's pre-defense

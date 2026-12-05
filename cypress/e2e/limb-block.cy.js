@@ -75,7 +75,7 @@ function resolve(win, actorId, technique, atkLevel, defLevel) {
         landsBlow: result.attackerLandsBlow,
         strikesLimb: result.limbBlockStrikesLimb,
         isLimbBlock: result.isLimbBlock,
-        weaponBreakCheck: result.weaponBreakCheck,
+        weaponDamageSide: result.weaponDamageSide,
         locationCode: result.blockingLimbLocationCode,
         // The part the struck location belongs to, and the roles it fills — the
         // blow has to land on a limb the technique could have been made with.
@@ -152,7 +152,7 @@ describe("limb block", () => {
                 expect(r.ward).to.equal(-2);
                 // 1d6+2 becomes 1d6+0; the limb's own armour answers what is left.
                 expect(r.impactEffective).to.equal(0);
-                expect(r.weaponBreakCheck, "a limb is not a weapon").to.equal("none");
+                expect(r.weaponDamageSide, "a limb is not a weapon").to.equal("none");
             });
         });
     });
@@ -165,7 +165,7 @@ describe("limb block", () => {
                 expect(r.strikesLimb).to.be.false;
                 expect(r.locationCode).to.equal("");
                 expect(r.ward).to.equal(null);
-                expect(r.weaponBreakCheck).to.equal("none");
+                expect(r.weaponDamageSide).to.equal("none");
             });
         });
     });

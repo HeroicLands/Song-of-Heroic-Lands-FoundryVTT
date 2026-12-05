@@ -31,8 +31,9 @@ Along with the [[doc-baseitemug|Standard Item Properties]], the following proper
 - **Weight Base:** The weight of a single instance of the item. The total weight will be calculated as the Weight Base x Quantity.
 - **Value Base:** The value of a single instance of the item. The total value will be calculated as the Value Base x Quantity.
 - **Quality Base:** A rating of the item's workmanship against a standard item of its kind. 0 is standard; a positive number is better made, a negative number worse.
-- **Durability Base:** A rating of the item's structural toughness.
-- **Is Carried:** Whether the item is being carried or not. When carried, the item participates in encumbrance calculations, but it then may also be used. Items that are not carried remain noted on your character sheet, but it is assumed they have been left on the ground or maybe on a cart or other location. An item that is not carried can do nothing for you — see **Carried Gear Only**, below.
+- **Base maximum durability:** The underlying maximum before Quality and other effects. Zero leaves condition untracked.
+- **Current durability:** The item's remaining condition. A blank value means full; zero destroys tracked gear.
+- **Is Carried:** Whether the item is being carried or not. When carried, the item participates in encumbrance calculations, but it then may also be used. Items that are not carried remain noted on your character sheet, but it is assumed they have been left on the ground or maybe on a cart or other location. An uncarried item cannot be used, but its owner can manage its record and condition — see **Carried Gear Only**, below.
 - **Shared With:** The [[doc-cohortug|Cohorts]] this item is shared with — see **Sharing Gear With a Cohort**, below. The control appears only when the world actually has a Cohort to share with.
 
 Gear also stores condition and crafting information supplied by content packages:
@@ -46,6 +47,37 @@ Gear also stores condition and crafting information supplied by content packages
 **There is no general-purpose "Equipped" property on Gear.** Only [[doc-armorgearug|Armor]] carries anything of the kind, as its own **Worn** property — see [[doc-armorgearug#toggle-worn|Toggle Worn]]. A weapon in hand is a matter of what it is held in on the Combat tab, not a flag on the item.
 
 An item nests inside a Container by drag and drop on the **Gear** tab rather than through a field on this tab — drop it onto the container's row to place it inside, and onto the **On Body** section to take it back out. See [[doc-containergearug|Container]].
+
+# Quality and Condition
+
+Quality adds to a weapon's impact modifier and to each armor protection aspect.
+Each point of durability lost from the effective maximum subtracts one from those
+values. Armor protection cannot fall below zero. A tracked item at current
+zero is destroyed: armor provides no protection, and a weapon cannot attack,
+block, or counterstrike. Dice and damage aspects remain as listed.
+
+A zero base durability leaves condition untracked, so it causes no wear or
+destruction. Intrinsic Quality still applies to weapons and armor. Projectile
+Quality does not add impact. Quality and ordinary wear do not change a
+container's capacity or a concoction's potency.
+
+## Reading and editing condition
+
+The Properties tab shows signed Quality and current/maximum durability. Blank
+current durability means full; entering zero destroys tracked gear. The Clear
+control restores the full state. A base maximum of zero is Untracked, so an
+explicit current zero does not destroy it. Condition labels and current/maximum
+values also appear in inventory, shared gear and printed character records.
+Destroyed containers display a warning while retaining their contents and capacity.
+
+# Crafting Data
+
+Gear can store a crafting cost in pence and a crafting time in hours, including
+fractional amounts. An unknown or unauthored value is `null`; an explicit `0`
+means the cost or time is known to be zero. Producer and secondary skills are
+stored separately from those expenses, with secondary skills kept in order.
+Content authors can supply these values through the
+[[doc-authoringworkflow|Authoring Workflow]].
 
 # Sharing Gear With a Cohort
 
@@ -61,11 +93,14 @@ Because the setting lives on the item, the character carrying it always decides 
 
 # Intrinsic Actions
 
-Every piece of gear — of _any_ gear type — adds one action of its own to the standard actions that all items carry:
+Gear adds these actions to the standard item actions. Condition and repair actions require the item’s owner and the eligibility described in [[doc-gearandequipug#quality-and-durability|Working with Gear and Equipment]].
 
-| Action                              | Shortcode       | What it does                                                   |
-| ----------------------------------- | --------------- | -------------------------------------------------------------- |
-| [[#toggle-carried\|Toggle Carried]] | `toggleCarried` | Picks the item up onto the character's person, or sets it down |
+| Action                              | Shortcode        | What it does                                                   |
+| ----------------------------------- | ---------------- | -------------------------------------------------------------- |
+| [[#toggle-carried\|Toggle Carried]] | `toggleCarried`  | Picks the item up onto the character's person, or sets it down |
+| Apply Gear Damage                   | `applyDamage`    | Applies an accepted impact to current durability.              |
+| Field Repair                        | `fieldRepair`    | Offers restoration of one lost durability point.               |
+| Workshop Repair                     | `workshopRepair` | Offers restoration using an explicitly selected workshop.      |
 
 **Edit**, **Delete**, and **Output Description to Chat** belong to every item and are described once on [[doc-baseitemug|Base Item]] — they behave no differently on gear.
 
@@ -118,20 +153,22 @@ Two details of that tally are worth knowing:
 
 # Carried Gear Only
 
-**While a piece of gear is not carried, the only thing you can do with it is pick it back up.** Every other action the gear offers is unavailable: it disappears from the item's **Actions** context menu, its button on the Gear tab is greyed out, and it refuses to run even if something else tries to invoke it — a chat-card button, a macro, or a scheduled reminder.
+**Uncarried gear cannot be used in play.** Actions such as attacking, wearing armor or using ammunition are unavailable from menus and refuse direct invocations. Record management, damage and eligible repair remain available.
 
 This is the rule that keeps the sheet honest. Gear you are not carrying is on the ground, on a cart, or back at camp; your character cannot swing it, wear it, drink it, or shoot it from there.
 
-Four actions are deliberately **not** gated, so an uncarried item is never stranded:
+These actions remain available for uncarried gear:
 
-| Action                     | Why it stays available                                                      |
-| -------------------------- | --------------------------------------------------------------------------- |
-| Toggle Carried             | The way back. Without it, gear you put down could never be picked up again. |
-| Edit                       | You can always open and correct an item's own record.                       |
-| Delete                     | You can always remove an item from the sheet.                               |
-| Output Description to Chat | Reading out what an item _is_ takes nothing from your character.            |
+| Action                         | Why it stays available                                                          |
+| ------------------------------ | ------------------------------------------------------------------------------- |
+| Toggle Carried                 | The way back. Without it, gear you put down could never be picked up again.     |
+| Edit                           | You can always open and correct an item's own record.                           |
+| Delete                         | You can always remove an item from the sheet.                                   |
+| Output Description to Chat     | Reading out what an item _is_ takes nothing from your character.                |
+| Apply Gear Damage              | The owner may accept damage against tracked, intact gear wherever it is stored. |
+| Field Repair / Workshop Repair | The owner may repair eligible damaged gear without carrying it.                 |
 
-To make a piece of gear usable again, run **Toggle Carried** — every one of its actions comes back the moment it is carried.
+Use **Toggle Carried** to enable use of the item. Each action also requires its normal condition and skill requirements; a destroyed weapon remains unusable.
 
 Setting an item **down** also clears any "in use" state that depended on carrying it. For armor, that means it stops being worn: you cannot leave a hauberk marked as worn while it sits in a cart.
 

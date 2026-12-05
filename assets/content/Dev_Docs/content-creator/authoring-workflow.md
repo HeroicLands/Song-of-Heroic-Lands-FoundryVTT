@@ -390,29 +390,60 @@ Content validation reports invalid Affliction duration formulas during authoring
 
 These rules apply to the three **Affliction** duration fields. The separate `onsetFormula` used by Contagion expresses incubation in days, so its unit differs from these stored seconds.
 
-## Armour grade authority
+## Armor protection inputs
 
-For SoHL armour catalogue notes, `sohl.detailMaterial` selects the approved
-Legendary grade from the [[doc-gearrules|Gear]] armour tables. Author that grade’s
-four values explicitly in `sohl.system.protectionBase`, and its durability in
-`sohl.system.durabilityBase`. The broader `sohl.system.material` controls the
-material label; it does not distinguish Cloth from Linen or Rawhide from
-Leather. Runtime does not fill protection from either label.
+A setting owns its armor articles and material grades. Author each article’s
+Blunt, Edged, Piercing and Fire values in `sohl.system.protectionBase`, and its
+base maximum durability in `sohl.system.durabilityBase`. The
+`sohl.system.material` field supplies the material label; editing that label
+does not fill or replace protection and durability.
 
-Canvas uses Blunt/Edged/Piercing/Fire 0/1/0/1 and Durability 11. Waxed Canvas
-uses 0/1/0/0 and Durability 12: wax removes Canvas’s fire protection. These
-authored grades supplement the Legendary source table. Do not substitute
-Misty Isle values or use the Scale row as a default for other grades.
+At runtime, Quality and wear adjust the authored protection values. Each aspect
+is floored at zero, and destroyed tracked armor provides no protection. See
+[[doc-gearug|Gear]] for the condition fields and [[doc-armorgearug|Armor]] for
+coverage and wearing the article.
 
-`tests/content/armour-grade-protection.test.ts` checks every armour article
-against the approved grade specification, including Durability and unknown
-grade detection. A new catalogue grade requires a rules decision and an
-explicit expectation before its articles pass this check. The Gear journal
-renders its tables from these notes, keeping published protection aligned with
-compendium data.
+`tests/content/armour-grade-protection.test.ts` checks the armor notes in the
+test setting against the approved protection and durability values for each
+grade and rejects unknown grades.
 
-## Gear condition and crafting inputs
+## Gear condition
 
-A gear note may set `data.quality` to a signed whole-number craftsmanship modifier; zero is standard. The `data.durability` value supplies the base maximum. The optional `sohl.system.durabilityValue` stores a nonnegative whole-number current value: `null` means full, while zero is an explicit value. Omitting the current value leaves the data model's full sentinel in place.
+A gear note may set `data.quality` to a signed whole-number craftsmanship
+modifier; zero is standard. `data.durability` supplies the base maximum.
+The system-specific fields `sohl.system.qualityBase` and
+`sohl.system.durabilityBase` override those shared values when present.
 
-Crafting expense and time are `sohl.system.craftCost` in pence and `sohl.system.craftTime` in hours. Each accepts a nonnegative number, including fractions and zero; `null` means unknown. `sohl.craft.skill` names the producer skill, and `sohl.craft.secondary` lists secondary skill shortcodes in order. Explicit `sohl.system.craftSkillCode` and `sohl.system.craftSecondarySkillCodes` values take precedence over those inputs.
+The optional `sohl.system.durabilityValue` stores a nonnegative whole-number
+current value: `null` means full, while zero is an explicit value. Omitting the
+current value leaves the data model's full sentinel in place.
+
+## Gear crafting inputs
+
+All six gear types share four persisted crafting fields. Author `craftCost` in
+pence and `craftTime` in hours under `sohl.system`. Both accept fractional,
+nonnegative numbers. Omitted values default to `null` (unauthored); explicit `0`
+is a known zero expense or duration and remains distinct from `null`.
+
+The producer remains at `sohl.craft.skill`, and ordered secondary skill codes
+remain at `sohl.craft.secondary`. The local builder projects them to
+`system.craftSkillCode` and `system.craftSecondarySkillCodes`. Each supplied code
+must be a nonblank string. With no producer declaration, the runtime defaults
+are an empty producer string and an empty secondary array. Explicit values at
+`sohl.system.craftSkillCode` and `sohl.system.craftSecondarySkillCodes` override
+the producer declaration without reordering or normalizing its codes.
+
+For example, a setting may author a weapon with these crafting inputs:
+
+```yaml
+sohl:
+  craft: { skill: wpnc, secondary: [mtlc, mnrl] }
+  system:
+    craftCost: 12
+    craftTime: 240
+```
+
+These are crafting inputs, separate from the item's sale value. The compiler
+reads declared frontmatter; it does not derive expenses from descriptive prose.
+The schema lives in `GearDataModel`, its runtime types in `GearData`, and the
+producer projection in `utils/item-builders.mjs` using the shared field resolver.

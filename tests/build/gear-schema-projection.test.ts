@@ -101,7 +101,16 @@ describe("gear authoring fields", () => {
                 craftSecondarySkillCodes: ["mtlc", "mnrl"],
             });
         }
+        const explicit = compiler.buildEntry(
+            { ...structuredClone(fm), id: "gearschemafixture" },
+            "",
+        ) as {
+            system: Record<string, unknown>;
+        };
+        expect(explicit.system).toMatchObject({ craftCost: 12, craftTime: 240 });
         const derived = structuredClone(fm);
+        delete derived.sohl.system.craftCost;
+        delete derived.sohl.system.craftTime;
         derived.sohl.system.valueBase = 10;
         const compiled = compiler.buildEntry({ ...derived, id: "gearschemafixture" }, "") as {
             system: Record<string, unknown>;

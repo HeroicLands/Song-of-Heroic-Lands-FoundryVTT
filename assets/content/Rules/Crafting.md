@@ -156,8 +156,8 @@ Fast crafting is available to **every** craft, whether or not that trade's own e
 
 # Repair {#craft-repair}
 
-An article that has lost quality can have it put back. The test is a Success Value test of the same skill that would have made the article.
+Repair restores an article’s current durability toward its undamaged maximum; it does not change intrinsic Quality. An article at zero current durability is beyond repair. The test is a Success Value test of the same skill that would have made the article.
 
-**In the field**, an article reduced by **only one** point of quality can be repaired without a workshop: the test is made **without Secondary Modifiers** and takes **10% of the article's listed crafting time**, at no cost in materials. **A Success Value of 1 or better restores the lost point.** Field repair therefore almost always works, and is limited by the hours it takes rather than by the roll.
+**In the field**, an article reduced by **only one** point of durability can be repaired without a workshop: the test is made **without Secondary Modifiers** and takes **10% of the article's listed crafting time**, at no cost in materials. **A Success Value of 1 or better restores the lost point.** Field repair therefore almost always works, and is limited by the hours it takes rather than by the roll.
 
-**In a workshop**, the same test is made at **+2 SV**, and the quality restored is worked out through the [[#masterwork|masterwork]] steps above — never exceeding the article's undamaged rating.
+**In a workshop**, the producing skill test includes its required Secondary Modifiers and receives **+2 SV**. It takes **10% of listed crafting time**, at no material cost. Allocate earned Value Diamonds to restoration rolls against the chosen workshop’s stars. The durability restored follows the [[#masterwork|masterwork]] Quality steps: zero successes restore nothing; one or two restore one point; three or four restore two; five restore three. Restoration never exceeds the undamaged maximum and does not change intrinsic Quality.

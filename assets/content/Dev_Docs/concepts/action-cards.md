@@ -75,7 +75,10 @@ written — and never write the buttons yourself.
 {@link sohl.document.chat.buildActionCard} renders your body and **appends the
 standard button block**, returning the finished HTML;
 {@link sohl.document.chat.postActionCard} is the one-line convenience that posts it
-through a {@link sohl.core.logic.SohlSpeaker} (whose `toChat` accepts raw HTML).
+through a {@link sohl.core.logic.SohlSpeaker}. Its static wrapper inserts the
+sanitized card HTML as template data, preserving literal `{{` in names and
+labels. Use this posting helper for assembled cards; inline `toChat` content
+is template source.
 
 ```ts
 await postActionCard(this.speaker, {

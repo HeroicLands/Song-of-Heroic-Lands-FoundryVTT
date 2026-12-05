@@ -47,7 +47,11 @@ When not worn but carried (i.e., carried but not equipped), the armor does have 
 
 # Quality and Durability
 
-Armor carries the **Qual** and **Dur** fields every piece of gear has (see [[doc-gearandequipug#gear-types|Gear Types at a Glance]]). Today neither field changes what a piece of armor does: a hauberk's Quality does not add to the protection its Protection Base values list, and nothing lowers an armor's Durability or checks it for breakage — there is no wear, no repair, and no point at which a piece of armor stops protecting because of damage to the item itself. Treat both fields as a number you can read and set, not as something the system acts on.
+Armor's signed **Quality** adds to each protection aspect, and **wear** subtracts one point per durability point below the maximum. Each aspect is floored at zero after its modifiers. For example, base protection 4 with Quality +2 and three points of wear gives protection 3. A destroyed tracked item provides zero protection in every aspect and supplies no rigid-armor glancing protection.
+
+The Properties tab and inventory show **current / maximum durability** and the condition state. Blank current means full; explicit zero means destroyed when base durability is positive. Base zero is **Untracked**: it has no wear or destruction, while Quality still adjusts protection.
+
+The owner can accept **Apply Gear Damage** and, when the item's crafting inputs and condition permit it, **Field Repair** or **Workshop Repair**. Damage and repair change current durability only. See [[doc-gearandequipug#quality-and-durability|Working with Gear and Equipment]] for the thresholds, confirmations and repair requirements.
 
 # The Armor Actions
 
@@ -107,7 +111,7 @@ There is **no dialog, no roll, and no chat card** — the action changes one fla
 
 Two consequences are worth knowing at the table:
 
-- **Layers stack.** Wear a gambeson and a hauberk over the same locations and both sets of numbers add together at every location they share; the Material column lists each covering layer in turn. A location covered by a **rigid** piece counts as rigid even if flexible layers also cover it.
+- **Layers stack.** Wear a gambeson and a hauberk over the same locations and both sets of numbers add together at every location they share; the Material column lists each covering layer in turn. A location covered by an intact **rigid** piece counts as rigid even if flexible layers also cover it.
 - **Putting armor on can make you _lighter_.** Because worn armor stops counting as carried load, wearing a 25 lb hauberk you were already hauling drops your carried weight by 25 lb, and your encumbrance changes accordingly — replaced by the armor's own Encumbrance value, if it declares one.
 
 ## What it does not do

@@ -13,6 +13,8 @@ import {
 } from "@src/document/item/logic/heldShield";
 import { SHIELD_DEFENSE_ABBREV } from "@src/entity/strikemode/shieldDefense";
 import { MeleeStrikeMode } from "@src/entity/strikemode/MeleeStrikeMode";
+import { WeaponGearLogic } from "@src/document/item/logic/WeaponGearLogic";
+import { makeItemLogic } from "@tests/mocks/logicHarness";
 import { ITEM_KIND, SKILL_CODE } from "@src/utils/constants";
 
 /** A delta-recording modifier standing in for a `CombatModifier`. */
@@ -176,5 +178,81 @@ describe("applyHeldShieldDefense", () => {
         applyHeldShieldDefense({ strikeModes: [sword], actorLogic: owner });
         expect(sword.defense.block.deltas).toHaveLength(1);
         expect(shieldDelta(sword.defense.block)).toBe(10);
+    });
+});
+
+/** A real shield condition pool; the grip fixture keeps it held in every case. */
+function conditionedShield(durabilityBase = 10, durabilityValue: number | null = null) {
+    const shield = makeItemLogic(WeaponGearLogic, ITEM_KIND.WEAPONGEAR, {
+        qualityBase: 0,
+        durabilityBase,
+        durabilityValue,
+        isCarried: true,
+        strikeModes: [
+            {
+                type: "melee",
+                shortcode: "shield",
+                name: "Shield",
+                minParts: 1,
+                lengthBase: 2,
+                attack: { spread: 1, modifier: 0 },
+                impactBase: { numDice: 1, die: 4, modifier: 0, aspect: "blunt" },
+                defense: { block: { modifier: 0 }, counterstrike: { modifier: 0 } },
+                traits: { shieldMod: 20 },
+            },
+        ],
+    });
+    Object.defineProperty(shield, "heldBy", { get: () => [{}] });
+    return shield;
+}
+
+/** Reprepare the shield and adjust fresh Block, Dodge and Press modifiers. */
+function preparedBonuses(shield: WeaponGearLogic) {
+    shield.initialize();
+    shield.evaluate();
+    shield.finalize();
+    const owner = { logicTypes: { [ITEM_KIND.WEAPONGEAR]: [shield] } };
+    const sword = meleeMode(),
+        press = meleeMode(),
+        dodge = modifier();
+    applyHeldShieldDefense({ strikeModes: [sword], actorLogic: owner });
+    applyHeldShieldDefense({
+        strikeModes: [],
+        actorLogic: owner,
+        data: { shortcode: SKILL_CODE.DODGE },
+        masteryLevel: dodge as never,
+    });
+    applyHeldShieldDefense({
+        strikeModes: [press],
+        actorLogic: owner,
+        data: { shortcode: PRESS_TECHNIQUE_CODE },
+    });
+    return {
+        held: heldShieldMod(owner),
+        bonuses: [shieldDelta(sword.defense.block), shieldDelta(dodge), shieldDelta(press.attack)],
+    };
+}
+
+describe("held shields with real gear condition", () => {
+    it.each([
+        [10, null, 20],
+        [10, 0, 0],
+        [0, 0, 20],
+    ])("base %s/current %s grants held bonus %s", (base, current, expected) => {
+        const result = preparedBonuses(conditionedShield(base!, current));
+        expect(result.held).toBe(expected);
+        expect(result.bonuses).toEqual(Array(3).fill(expected || undefined));
+    });
+    it("removes every defence bonus when destroyed and restores it after repair and preparation", () => {
+        const shield = conditionedShield();
+        expect(preparedBonuses(shield).bonuses).toEqual([20, 20, 20]);
+        shield.data.durabilityValue = 0;
+        expect(preparedBonuses(shield)).toEqual({
+            held: 0,
+            bonuses: [undefined, undefined, undefined],
+        });
+        shield.data.durabilityValue = 1;
+        expect(preparedBonuses(shield).bonuses).toEqual([20, 20, 20]);
+        expect(shield.item.update).not.toHaveBeenCalled();
     });
 });

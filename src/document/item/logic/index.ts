@@ -22,6 +22,7 @@ export * from "./ConcoctionGearLogic";
 export * from "./common-skill-references";
 export * from "./ContainerGearLogic";
 export * from "./GearLogic";
+export * from "./gear-condition";
 export * from "./MiscGearLogic";
 export * from "./MysteryLogic";
 export * from "./MysticalAbilityLogic";
@@ -52,3 +53,11 @@ export * from "./wielderStrength";
 export * from "./worn-armour-effects";
 
 export * from "./enveloped";
+
+export * from "./gear-damage";
+
+export * from "./gear-repair";
+
+export * from "./gear-workshop-repair";
+
+export * from "./gear-condition-view";

@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2026 Tom Rodriguez ("Toasty")
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 import { describe, it, expect, vi } from "vitest";
 import { GearLogic } from "@src/document/item/logic/GearLogic";
 import { MiscGearLogic } from "@src/document/item/logic/MiscGearLogic";
@@ -56,7 +61,8 @@ describe("GearLogic (via MiscGearLogic)", () => {
             expect(logic.weight.effective).toBe(3);
             expect(logic.value.effective).toBe(25);
             expect(logic.quality.effective).toBe(10);
-            expect(logic.durability.effective).toBe(15);
+            expect(logic.durability.base).toBe(15);
+            expect(logic.durability.effective).toBe(25);
         });
 
         it("leaves containedIn undefined", () => {
@@ -309,7 +315,7 @@ describe("GearDataModel", () => {
         it.todo("defines weightBase as NumberField with min 0");
         it.todo("defines valueBase as NumberField with min 0");
         it.todo("defines isCarried as BooleanField defaulting to true");
-        it.todo("defines qualityBase as integer NumberField with min 0");
+        // Signed Quality/current pool field options are exercised in gear-condition-schema.test.ts.
         it.todo("defines durabilityBase as integer NumberField with min 0");
         it.todo("defines visibleToCohort as BooleanField defaulting to false");
     });

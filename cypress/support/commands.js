@@ -38,6 +38,7 @@ Cypress.Commands.add("login", (opts = {}) => {
             .request({
                 method: "POST",
                 url: "/join",
+                log: false,
                 // From 14.368 Foundry rejects a POST it cannot see as same-origin,
                 // answering 400 `{"error":"The request could not be processed."}`
                 // from middleware ahead of every route. `Sec-Fetch-Site:

@@ -50,7 +50,7 @@ describe("Being Gear tab: display", () => {
                     cy.contains(".ledger__cell", "Misc Gear"); // type label
                     cy.contains(".ledger__cell", "2"); // quantity
                     cy.contains(".ledger__cell", "+0"); // quality
-                    cy.contains(".ledger__cell", "8"); // durability
+                    cy.contains(".ledger__cell", "8/8").should("contain", "Full");
                 });
             });
         });

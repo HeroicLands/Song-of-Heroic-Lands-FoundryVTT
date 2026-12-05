@@ -195,6 +195,7 @@ function makeArmorItem(
                     rigid: locations.rigid ?? [],
                 },
             },
+            encumbrance: { effective: 0 },
             protection: {
                 blunt: { effective: protection.blunt },
                 edged: { effective: protection.edged },
@@ -2083,14 +2084,14 @@ describe("BeingLogic", () => {
             }).not.toThrow();
         });
 
-        it("evaluate aggregates worn armor onto the body locations", () => {
+        it("finalize aggregates worn armor onto the body locations", () => {
             const logic = makeBeing();
             logic.initialize();
             const thorax = makeLocation("thorax");
             const skull = makeLocation("skull");
             // Corporeal body (non-empty parts) exposing the mock locations.
             (logic.body as any).structure = {
-                parts: [{}],
+                parts: [{ locations: [] }],
                 getAllLocations: () => [thorax, skull],
             };
             (logic.actor as any).itemTypes = {
@@ -2108,6 +2109,7 @@ describe("BeingLogic", () => {
                 ],
             };
             logic.evaluate();
+            logic.finalize();
             expect(thorax.armorProtection).toEqual({
                 blunt: 6,
                 edged: 11,
@@ -2127,12 +2129,12 @@ describe("BeingLogic", () => {
             expect(skull.armorType).toBe("");
         });
 
-        it("evaluate resets prior aggregation state before reapplying layers", () => {
+        it("finalize resets prior aggregation state before reapplying layers", () => {
             const logic = makeBeing();
             logic.initialize();
             const thorax = makeLocation("thorax");
             (logic.body as any).structure = {
-                parts: [{}],
+                parts: [{ locations: [] }],
                 getAllLocations: () => [thorax],
             };
             (logic.actor as any).itemTypes = {
@@ -2145,7 +2147,8 @@ describe("BeingLogic", () => {
                 ],
             };
             logic.evaluate();
-            logic.evaluate();
+            logic.finalize();
+            logic.finalize();
             // Idempotent: a second pass does not double the protection.
             expect(thorax.armorProtection.edged).toBe(5);
             expect(thorax.armorType).toBe("Mail");
@@ -2990,6 +2993,7 @@ describe("BeingLogic", () => {
                     material: "leather",
                     locations,
                 },
+                encumbrance: { effective: 0 },
                 protection: {
                     blunt: { effective: blunt },
                     edged: { effective: 2 },
@@ -3010,7 +3014,7 @@ describe("BeingLogic", () => {
 
         // Build a being with the armor item embedded, initialize it, then point
         // its body structure at the mock head location so armor aggregation folds
-        // onto it. Returns the initialized logic ready to evaluate.
+        // onto it. Returns the initialized logic ready to evaluate and finalize.
         function setup(
             armorStub: ReturnType<typeof makeArmorStub>,
             headLoc: ReturnType<typeof makeHeadLoc>,
@@ -3024,7 +3028,7 @@ describe("BeingLogic", () => {
             });
             logic.initialize();
             (logic.body as any).structure = {
-                parts: [{}],
+                parts: [{ locations: [] }],
                 getAllLocations: () => [headLoc],
             };
             return logic;
@@ -3034,6 +3038,7 @@ describe("BeingLogic", () => {
             const headLoc = makeHeadLoc();
             const logic = setup(makeArmorStub(false), headLoc);
             logic.evaluate();
+            logic.finalize();
             expect(headLoc.armorProtection.blunt).toBe(0);
         });
 
@@ -3041,6 +3046,7 @@ describe("BeingLogic", () => {
             const headLoc = makeHeadLoc();
             const logic = setup(makeArmorStub(true, 5), headLoc);
             logic.evaluate();
+            logic.finalize();
             expect(headLoc.armorProtection.blunt).toBe(5);
         });
     });

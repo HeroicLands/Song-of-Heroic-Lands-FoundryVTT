@@ -427,7 +427,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
     <section class="being-print__section">
         <h2 class="being-print__section-title">{{localize "SOHL.Actor.SHEET.tab.gear.label"}}</h2>
         {{#each gearSections as |gsec|}}
-        <h3 class="being-print__subhead">{{gsec.title}}<span class="being-print__subhead-meta">{{gsec.capacityText}}</span></h3>
+        <h3 class="being-print__subhead">{{gsec.title}}{{#if gsec.destroyedContainer}} <span class="gear-container-warning">{{localize "SOHL.Gear.Condition.containerDestroyed"}}</span>{{/if}}<span class="being-print__subhead-meta">{{gsec.capacityText}}</span></h3>
         {{#if gsec.items.length}}
         <table class="being-print__table">
             <thead>
@@ -437,7 +437,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
                     <th class="num" data-title="{{localize "SOHL.Gear.FIELDS.quantity.label"}}">{{localize "SOHL.Gear.Column.qty"}}</th>
                     <th class="num" data-title="{{localize "SOHL.Gear.FIELDS.weightBase.label"}}">{{localize "SOHL.Gear.Column.wt"}}</th>
                     <th class="num" data-title="{{localize "SOHL.Gear.FIELDS.qualityBase.label"}}">{{localize "SOHL.Gear.Column.qual"}}</th>
-                    <th class="num" data-title="{{localize "SOHL.Gear.FIELDS.durabilityBase.label"}}">{{localize "SOHL.Gear.Column.dur"}}</th>
+                    <th class="num" data-title="{{localize "SOHL.Gear.Condition.label"}}">{{localize "SOHL.Gear.Column.dur"}}</th>
                     <th>{{localize "SOHL.Item.FIELDS.notes.label"}}</th>
                 </tr>
             </thead>
@@ -449,7 +449,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
                     <td class="num">{{item.quantity}}</td>
                     <td class="num">{{item.weight}}</td>
                     <td class="num">{{item.quality}}</td>
-                    <td class="num">{{item.durability}}</td>
+                    <td class="num">{{item.durability}}{{#if item.conditionKey}} <span class="gear-condition__state">{{localize item.conditionKey}}</span>{{/if}}</td>
                     <td class="notes">{{item.notes}}</td>
                 </tr>
                 {{/each}}

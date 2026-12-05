@@ -37,3 +37,13 @@ The call returns recorded die values, a success count and its matching ladder en
 Workshop selection is explicit. The helper does not infer a workshop from token location, enforce trade compatibility, or add Tool Quality. Other routines continue to supply their own numeric Target Numbers directly to `qualifierRoll`.
 
 For authored Structures, use `sohl.system.workshopRating`. See [[doc-structureug|Structure]] for sheet controls and [[doc-crafting|Crafting]] for the game rules.
+
+## Gear workshop repair
+
+{@link GearLogic.workshopRepair} asks the item's owner to choose a rated Structure
+and validates its stars through `workshopTargetNumber`. The producer's test adds
+2 SV; the owner allocates earned diamonds to restoration rolls. Allocation returns
+the chosen count before dice are drawn, so the routine can revalidate the live
+workshop and item before calling `workshopQualifierRoll`. The caller's restoration
+ladder is `[0, 1, 1, 2, 2, 3]`; final owner acceptance caps the restored current
+pool at the maximum. Neither helper updates the workshop or advances a clock.

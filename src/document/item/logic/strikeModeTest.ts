@@ -46,6 +46,8 @@ export interface StrikeModeTestScope {
 export interface StrikeModeCombatant {
     /** Display name of the owning item (weapon or combat technique). */
     name: string;
+    /** Destroyed tracked weapons cannot execute combat tests; techniques omit this. */
+    readonly isDestroyed?: boolean;
     /** The strike modes this item exposes. */
     strikeModes: StrikeModeBase[];
 }
@@ -167,6 +169,10 @@ export async function runStrikeModeTest(
     testKind: StrikeModeTestKind,
     context: SohlActionContext<Partial<StrikeModeTestScope>>,
 ): Promise<SuccessTestResult | undefined | false> {
+    if (logic.isDestroyed) {
+        sohl.log.uiWarn("SOHL.WeaponGear.destroyed");
+        return false;
+    }
     const strikeMode = await resolveStrikeMode(logic, context);
     if (!strikeMode) return false;
 

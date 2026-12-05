@@ -7,6 +7,8 @@
 
 import { describe, it, expect, afterEach } from "vitest";
 import { SimpleRoll } from "@src/entity/roll/SimpleRoll";
+import { defaultFromJSON } from "@src/utils/helpers";
+import { SohlSpeaker } from "@src/core/logic/SohlSpeaker";
 import { CombatResult } from "@src/entity/result/CombatResult";
 import { OpposedTestResult } from "@src/entity/result/OpposedTestResult";
 import { AttackResult } from "@src/entity/result/AttackResult";
@@ -122,7 +124,7 @@ describe("CombatResult constructor", () => {
         expect(cr.defendResult).toBe(def);
         expect(cr.margin).toBe(0);
         expect(cr.tacticalAdvantages).toEqual({ side: "none", count: 0 });
-        expect(cr.weaponBreakCheck).toBe("none");
+        expect(cr.weaponDamageSide).toBe("none");
     });
 });
 
@@ -154,22 +156,22 @@ describe("calcMeleeCombatResult — Block", () => {
         const cr = block(2, 0); // VS 2
         expect(cr.attackerLandsBlow).toBe(true);
         expect(cr.defenderLandsBlow).toBe(false);
-        expect(cr.weaponBreakCheck).toBe("none");
+        expect(cr.weaponDamageSide).toBe("none");
         expect(cr.tacticalAdvantages).toEqual({ side: "attacker", count: 1 });
     });
 
-    it("wards the blow on a tie and forces a defender weapon-break roll", () => {
+    it("wards a successful tied blow and offers damage to the blocking item", () => {
         // A block need only tie: equal skill means the blow was met. The
-        // shield took the full force of it and must check for breakage.
+        // shield receives an owner-directed damage offer.
         const cr = block(1, 1); // VS 0
         expect(cr.attackerLandsBlow).toBe(false);
-        expect(cr.weaponBreakCheck).toBe("defender");
+        expect(cr.weaponDamageSide).toBe("defender");
     });
 
     it("stops the attack when the block wins", () => {
         const cr = block(0, 1); // VS -1
         expect(cr.attackerLandsBlow).toBe(false);
-        expect(cr.weaponBreakCheck).toBe("none");
+        expect(cr.weaponDamageSide).toBe("none");
     });
 
     it("does not land a failed attack, however badly the block failed", () => {
@@ -179,12 +181,12 @@ describe("calcMeleeCombatResult — Block", () => {
         expect(cr.attackerLandsBlow).toBe(false);
     });
 
-    it("neither lands nor checks breakage when both sides failed and tied", () => {
+    it("neither lands nor offers gear damage when both sides failed and tied", () => {
         // MF vs MF: no blow was struck, so there was nothing for the shield to
         // absorb — and nothing to check it for.
         const cr = block(0, 0); // VS 0
         expect(cr.attackerLandsBlow).toBe(false);
-        expect(cr.weaponBreakCheck).toBe("none");
+        expect(cr.weaponDamageSide).toBe("none");
     });
 
     it("awards the defender Tactical Advantages on a decisive block", () => {
@@ -293,11 +295,11 @@ describe("calcMeleeCombatResult — Limb Block", () => {
         expect(cr.attackResult.impact.get("LmbBlk")).toBeUndefined();
     });
 
-    it("never sets the defender's weapon-break check", () => {
-        // A limb is not a weapon; the tie that breaks a shield breaks nothing here.
-        expect(limbBlock(1, 1).weaponBreakCheck).toBe("none");
-        expect(limbBlock(2, 1).weaponBreakCheck).toBe("none");
-        expect(limbBlock(1, 2).weaponBreakCheck).toBe("none");
+    it("never offers weapon damage for a limb block", () => {
+        // A limb block offers no gear damage.
+        expect(limbBlock(1, 1).weaponDamageSide).toBe("none");
+        expect(limbBlock(2, 1).weaponDamageSide).toBe("none");
+        expect(limbBlock(1, 2).weaponDamageSide).toBe("none");
     });
 
     it("does not land a failed attack on the limb, however badly the block failed", () => {
@@ -483,7 +485,7 @@ describe("opposedTestEvaluate dispatch", () => {
             makeSide({ level: 1, testType: TEST_TYPE.BLOCK.id }),
         );
         cr.opposedTestEvaluate();
-        expect(cr.weaponBreakCheck).toBe("defender"); // melee/block tie behavior
+        expect(cr.weaponDamageSide).toBe("defender"); // melee/block tie behavior
     });
 });
 
@@ -661,56 +663,84 @@ describe("CombatResult deduplication", () => {
     });
 });
 
-describe("weapon break check — a tied block rolls against the blocking weapon's quality", () => {
+describe("blocked weapon damage offer", () => {
     afterEach(() => SimpleRoll.clearForced());
-
-    /** A block whose strike mode belongs to a weapon rated at `quality`. */
-    const blockWith = (quality: number | undefined, atk = 1, def = 1) => {
-        const defender = makeSide({ level: def, testType: TEST_TYPE.BLOCK.id });
-        if (quality !== undefined) defender.mode = { parent: { quality: { effective: quality } } };
-        const cr = makeCombat(makeSide({ level: atk }), defender);
-        cr.opposedTestEvaluate();
-        return cr;
-    };
-
-    it("breaks the weapon when 3d6 rolls above its quality", () => {
-        SimpleRoll.forceValues(6, 5, 4); // 15 > 10
-        const cr = blockWith(10);
-        expect(cr.weaponBreakCheck).toBe("defender");
-        expect(cr.weaponBreakRoll).toEqual({
-            side: "defender",
-            quality: 10,
-            roll: 15,
-            broke: true,
-        });
+    function blockWith({
+        attack = 1,
+        defense = 1,
+        disabled = false,
+        missing = false,
+        limb = false,
+    } = {}) {
+        const attacker = makeSide({ level: attack, withImpact: true });
+        const parent = { item: {} } as any;
+        attacker.impact = new ImpactModifier(
+            {
+                roll: { numDice: 1, dieFaces: 6, modifier: 2 },
+                aspect: "edged",
+                disabledReason: disabled ? "Disabled" : "",
+            } as any,
+            { parent },
+        ).setBase(2);
+        attacker.speaker = new SohlSpeaker({ alias: "Attacker" });
+        if (missing) attacker.impact = undefined;
+        const defender = makeSide({ level: defense, testType: TEST_TYPE.BLOCK.id });
+        defender.mode = {
+            parent: { uuid: "Actor.defender.Item.shield" },
+            traits: { limbBlock: limb },
+        };
+        const result = makeCombat(attacker, defender);
+        result.opposedTestEvaluate();
+        return result as any;
+    }
+    it("rolls the opposing impact once, separate from landed injury", () => {
+        SimpleRoll.forceValues(4, 6, 6);
+        const result = blockWith();
+        expect(result.weaponDamageSide).toBe("defender");
+        expect(result.weaponDamageItemUuid).toBe("Actor.defender.Item.shield");
+        expect(result.blockedImpact).toBeInstanceOf(ImpactResult);
+        expect(result.blockedImpact.total).toBe(6);
+        expect(SimpleRoll.forcedRemaining).toBe(2);
+        expect(result.attackerLandsBlow).toBe(false);
+        expect(result.attackerImpact).toBeUndefined();
+        expect(result).not.toHaveProperty("weaponBreakRoll");
+        expect(result).not.toHaveProperty("weaponBreakCheck");
     });
-
-    it("leaves the weapon whole when the roll is at or under its quality", () => {
-        SimpleRoll.forceValues(4, 3, 3); // 10, not above 10
-        const cr = blockWith(10);
-        expect(cr.weaponBreakRoll).toEqual({
-            side: "defender",
-            quality: 10,
-            roll: 10,
-            broke: false,
-        });
+    it.each([
+        { attack: 0, defense: 0 },
+        { attack: 0, defense: 1 },
+        { attack: 2, defense: 1 },
+        { limb: true },
+    ])("preserves trigger exclusions %j", (options) => {
+        const result = blockWith(options);
+        expect(result.weaponDamageSide).toBe("none");
+        expect(result.blockedImpact).toBeUndefined();
     });
-
-    it("rolls nothing when no check is owed", () => {
-        SimpleRoll.forceValues(6, 6, 6);
-        expect(blockWith(10, 2, 0).weaponBreakRoll).toBeUndefined();
-        expect(blockWith(10, 0, 1).weaponBreakRoll).toBeUndefined();
-        // The forced dice were never drawn.
-        expect(SimpleRoll.forcedRemaining).toBe(3);
-    });
-
-    it("owes the check but gives no verdict when the weapon's quality is unrated", () => {
-        SimpleRoll.forceValues(6, 6, 6);
-        // No weapon behind the mode, and a weapon rated 0 (untouched), alike.
-        expect(blockWith(undefined).weaponBreakCheck).toBe("defender");
-        expect(blockWith(undefined).weaponBreakRoll).toBeUndefined();
-        expect(blockWith(0).weaponBreakCheck).toBe("defender");
-        expect(blockWith(0).weaponBreakRoll).toBeUndefined();
-        expect(SimpleRoll.forcedRemaining).toBe(3);
+    it.each([{ disabled: true }, { missing: true }])(
+        "invents no blocked impact with unavailable formula %j",
+        (options) => {
+            SimpleRoll.forceValues(6);
+            const result = blockWith(options);
+            expect(result.blockedImpact).toBeUndefined();
+            expect(SimpleRoll.forcedRemaining).toBe(1);
+        },
+    );
+    it("round-trips the observed impact and item UUID without rolling again", () => {
+        SimpleRoll.forceValues(4);
+        const result = blockWith();
+        const json = JSON.parse(JSON.stringify(result.toJSON()));
+        expect(json.weaponDamageItemUuid).toBe("Actor.defender.Item.shield");
+        expect(json.blockedImpact.roll.rolls).toEqual([4]);
+        expect(json.blockedImpact.roll.modifier).toBe(2);
+        expect(JSON.stringify(json)).not.toMatch(/weaponBreak|quality/);
+        SimpleRoll.forceValues(6);
+        const revived = defaultFromJSON(json, { parent: result.parent }) as any;
+        expect(revived).toBeInstanceOf(CombatResult);
+        expect(revived.weaponDamageItemUuid).toBe(result.weaponDamageItemUuid);
+        expect(revived.weaponDamageSide).toBe("defender");
+        expect(revived.attackerImpact).toBeUndefined();
+        expect(revived.blockedImpact).toBeInstanceOf(ImpactResult);
+        expect(revived.blockedImpact.total).toBe(6);
+        expect(SimpleRoll.forcedRemaining).toBe(1);
     });
 });

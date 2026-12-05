@@ -2505,7 +2505,6 @@ export class BeingLogic<TData extends BeingData = BeingData> extends SohlActorBa
         const str = this.getItemLogic("str", ITEM_KIND.ATTRIBUTE)?.score.effective ?? 0;
         this.strengthModifier.setBase(strModExpr.evaluate(strModScope.bind({ str })) as number);
         this.deriveHealingBase();
-        this.aggregateArmorProtection();
     }
 
     /**
@@ -2525,8 +2524,8 @@ export class BeingLogic<TData extends BeingData = BeingData> extends SohlActorBa
     /**
      * Fold every worn ArmorGear's protection onto the being's body locations
      * it covers, so each location knows its summed armor, whether it is rigid,
-     * and the list of covering materials. Runs after `super.evaluate()` so the
-     * armor items' protection modifiers are already prepared. No-op when the
+     * and the list of covering materials. Runs during actor finalization, after
+     * all armor items have finalized their condition contributions. No-op when the
      * being is incorporeal (empty body structure).
      */
     private aggregateArmorProtection(): void {
@@ -2536,6 +2535,7 @@ export class BeingLogic<TData extends BeingData = BeingData> extends SohlActorBa
 
         const layers: ArmorLayer[] = [];
         for (const logic of lt[ITEM_KIND.ARMORGEAR].filter((a) => (a.data as any).isWorn)) {
+            if (logic.isDestroyed) continue;
             layers.push({
                 material: (logic.data as any).material ?? "",
                 protection: {
@@ -2555,6 +2555,7 @@ export class BeingLogic<TData extends BeingData = BeingData> extends SohlActorBa
     /** @inheritdoc */
     override finalize(): void {
         super.finalize();
+        this.aggregateArmorProtection();
 
         // Re-arm any persisted schedules the being owns — notably the Shock
         // Re-Test reminder. Runs on every client every prep, so it is the

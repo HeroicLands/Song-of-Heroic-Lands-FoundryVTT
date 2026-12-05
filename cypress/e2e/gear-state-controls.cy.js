@@ -26,6 +26,32 @@ describe("gear state controls", () => {
     afterEach(() => cy.cleanupWorld());
     Cypress.on("uncaught:exception", () => false);
 
+    it("warns about a destroyed container without moving its contents", () => {
+        cy.importActor().then((actor) => {
+            cy.createItemOn(actor, "containergear", {
+                name: "Destroyed Pack",
+                system: { durabilityBase: 8, durabilityValue: 0, maxCapacityBase: 30 },
+            }).then((bag) => {
+                cy.createItemOn(actor, "miscgear", {
+                    name: "Stored Rope",
+                    system: { containerId: bag.id, weightBase: 2 },
+                }).then((rope) => {
+                    cy.prepare(actor);
+                    cy.openSheet(actor);
+                    cy.switchTab("gear");
+                    cy.get(`[data-container-id="${bag.id}"]`)
+                        .should("contain", "Container destroyed")
+                        .and("contain", "Stored Rope")
+                        .and("contain", "/30");
+                    cy.foundry(
+                        (win) =>
+                            win.game.actors.get(actor.id).items.get(rope.id).system.containerId,
+                    ).should("eq", bag.id);
+                });
+            });
+        });
+    });
+
     describe("Gear tab: carried / worn toggles", () => {
         /** Click a row control (by `data-action`) on the open sheet. */
         function click(win, actorId, itemId, action) {

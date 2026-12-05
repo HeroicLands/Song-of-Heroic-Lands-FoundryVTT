@@ -73,9 +73,43 @@ const fields = Object.freeze(
     ),
 );
 
-/** Preserve stock item types and metadata; only Affliction duration reads change. */
+// Describe condition without replacing the stock compiler used for expense derivation.
+const gearTypes = [
+    "armorgear",
+    "containergear",
+    "miscgear",
+    "projectilegear",
+    "weapongear",
+    "concoctiongear",
+];
+
+const gearBuilders = Object.fromEntries(
+    gearTypes.map((type) => {
+        const gearFields = Object.freeze(
+            stockBuilders[type].fields.map((field) =>
+                field.to === "durabilityBase" ?
+                    Object.freeze({
+                        ...field,
+                        describe:
+                            "Base maximum durability; zero leaves condition untracked. A null current value means full.",
+                    })
+                :   field,
+            ),
+        );
+        return [
+            type,
+            Object.freeze({
+                ...stockBuilders[type],
+                fields: gearFields,
+            }),
+        ];
+    }),
+);
+
+/** Keep stock gear compilation and condition descriptions while validating Affliction durations. */
 export const ITEM_BUILDERS = Object.freeze({
     ...stockBuilders,
+    ...gearBuilders,
     affliction: Object.freeze({
         ...stockBuilders.affliction,
         fields,

@@ -12,6 +12,7 @@
  */
 
 import type { SohlActor } from "./SohlActor";
+import { gearConditionView } from "@src/document/item/logic/gear-condition-view";
 import { SohlItem } from "@src/document/item/foundry/SohlItem";
 import { applySearchFilter } from "@src/document/actor/logic/display-filter";
 import { resolveActorSheetParts, buildMovementRows } from "@src/document/actor/logic/sheet-parts";
@@ -543,6 +544,7 @@ export abstract class SohlActorSheetBase extends SohlActorSheetBase_Base {
         const containers = tree.containers.map((node: any) => ({
             id: node.container.id,
             name: node.container.name,
+            ...gearConditionView(node.container.logic as any),
             items: node.items.map(toRow),
             capacity: {
                 used: SohlActorSheetBase._totalGearWeight(node.items),
@@ -564,7 +566,6 @@ export abstract class SohlActorSheetBase extends SohlActorSheetBase_Base {
     protected static _gearRow(item: SohlItem): PlainObject {
         const gl = item.logic as any;
         const sys = item.system as any;
-        const q = sys.qualityBase ?? 0;
         return {
             id: item.id,
             uuid: item.uuid,
@@ -574,8 +575,7 @@ export abstract class SohlActorSheetBase extends SohlActorSheetBase_Base {
             typeLabel: sohl.i18n.localize(`TYPES.Item.${item.type}`),
             quantity: sys.quantity ?? 1,
             weight: gl?.weight?.effective ?? sys.weightBase ?? 0,
-            quality: `${q >= 0 ? "+" : ""}${q}`,
-            durability: sys.durabilityBase ?? 0,
+            ...gearConditionView(gl),
             // Derivation summaries for the weight/quality/durability
             // hover tooltips.
             weightDeltaLabel: gl?.weight?.deltaLabel ?? "",
