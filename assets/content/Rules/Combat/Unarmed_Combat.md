@@ -11,7 +11,7 @@ data: {packFolder: rulescombat}
 
 Fighting with no weapon is not a separate system. An empty hand, a boot, a set of teeth and a wrestler's grip are all **[[doc-strkmds|strike modes]]** like any other, and they resolve through the ordinary [[doc-atkreslv#resolving-an-attack|attack sequence]] against the **Melee** skill. What distinguishes them is where they come from: not from a weapon carried, but from a **combat technique** the character has trained.
 
-Unarmed attacks are weak, short, and — except for the manoeuvres — poorly suited to hurting an armoured opponent. They matter because they are always available, because they work in places a weapon cannot be brought to bear, and because several of them do things no weapon does at all.
+Unarmed attacks are weak, short, and — except for press, trip, hold and take — poorly suited to hurting an armoured opponent. They matter because they are always available, because they work in places a weapon cannot be brought to bear, and because several of them do things no weapon does at all.
 
 ## Combat Techniques {#combat-techniques}
 
@@ -64,9 +64,9 @@ grip. The grabber's next turn repeats the Trial to maintain it; any other action
 or movement ends the Hold. The victim receives a Pass reminder and still controls
 their own turn and defences.
 
-**Only one Strength Trial is made per exchange**, and only the combatant who _initiated_ one and won the Melee test may inflict its effect. A counterstriking manoeuvre therefore cancels the attacker's: whoever won the exchange gets the Trial. If the initiator loses the Trial, nothing whatever happens — a manoeuvre against a markedly stronger opponent is a wasted turn.
+**Only one Strength Trial is made per exchange**, and only the combatant who _initiated_ one and won the Melee test may inflict its effect. A counterstriking attack therefore cancels the attacker's: whoever won the exchange gets the Trial. If the initiator loses the Trial, nothing whatever happens — an attempt against a markedly stronger opponent is a wasted turn.
 
-Each manoeuvre reads its winning margin off its own table, and the tables are given with the techniques themselves. In outline:
+Each of them reads its winning margin off its own table, and the tables are given with the techniques themselves. In outline:
 
 - **Press** knocks an opponent back, and at a wide enough margin puts them down and into [[doc-shock|shock]].
 - **Trip** puts them [[doc-prone|prone]], and at a wide margin throws them and leaves them open to an automatic Grab.

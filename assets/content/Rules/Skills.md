@@ -41,7 +41,7 @@ See [[doc-character#body-structure|Body Structure]] for the roles in full, how p
 
 These are the **Folk** unarmed techniques: the roster a folk character carries. Other creatures do not use them — an animal, mythic, spirit, or construct carries bespoke strike modes derived from its own anatomy, and most of what it carries (claw, gore, beak, tail, quill) has no folk equivalent at all.
 
-Where an entry is marked _Folk_ below, its impact dice describe a folk body part: a folk bite is `1d4` piercing where a cave bear's is `1d6+9`. The unmarked ones carry no impact dice — they are manoeuvres rather than body parts, and read Strength and reach from whoever performs them, so they hold for any creature able to perform them at all.
+Where an entry is marked _Folk_ below, its impact dice describe a folk body part: a folk bite is `1d4` piercing where a cave bear's is `1d6+9`. The unmarked ones carry no impact dice — they are press, trip, hold and take attempts rather than body parts, and read Strength and reach from whoever performs them, so they hold for any creature able to perform them at all.
 
 - [[skill-bflkbite|Folk Bite]] - Teeth, at the range where nothing else will reach; small, precise, and it draws blood.
 - [[skill-bflkgrab|Grab]] - Seize a limb — to take the weapon out of it, or to hold it still.

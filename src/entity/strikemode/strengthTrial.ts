@@ -12,7 +12,7 @@
  */
 
 /**
- * The **Strength Trial** — the direct contest of strength a manoeuvre is
+ * The **Strength Trial** — the direct contest of strength an attack is
  * settled by.
  *
  * A Grab, a Press and a Trip do not wound, so winning the exchange with one of
@@ -29,7 +29,7 @@
  * {@link STRENGTH_TRIAL_DIE} is a `d6` for a mouse and for a dragon. It models
  * chance in the moment — footing, leverage, timing — which does not grow with
  * mass; size is already the `+ Strength` term. A scaled die would also wreck the
- * margin, which is a mechanical output a manoeuvre reads its outcome off: two
+ * margin, which is a mechanical output the attack reads its outcome off: two
  * identical oxen rolling a scaled die could come out wildly apart, a nonsense
  * measure of decisiveness between equals.
  *
@@ -39,7 +39,7 @@
  *
  * ## The initiator must win it
  *
- * Only the combatant who **initiated** a manoeuvre and won the Melee test may
+ * Only the combatant who **initiated** an attack and won the Melee test may
  * inflict its effect, and only one Trial is made per exchange. Losing the Trial
  * produces **no effect at all** — not a reduced one — so a tie is a loss for the
  * initiator, who had to win it.
@@ -147,13 +147,13 @@ export interface StrengthTrialOutcome {
     /** The target's. */
     targetTotal: number;
     /**
-     * Whether the initiator won it, and so may inflict the manoeuvre. A tie is
+     * Whether the initiator won it, and so may inflict the attack's effect. A tie is
      * a loss: the initiator had to win.
      */
     initiatorWins: boolean;
     /**
      * The initiator's total less the target's — how decisively, which a
-     * manoeuvre reads its own outcome off. Zero or less is no effect at all.
+     * attack reads its own outcome off. Zero or less is no effect at all.
      */
     margin: number;
 }
@@ -236,7 +236,7 @@ export function grabTrialModifiers(
  * modifiers.
  *
  * @param contest - The initiator's side and the target's.
- * @param contest.initiator - The combatant who began the manoeuvre and must win.
+ * @param contest.initiator - The combatant who began the attack and must win.
  * @param contest.target - The combatant resisting it.
  * @returns Both totals, who won, and the margin.
  */

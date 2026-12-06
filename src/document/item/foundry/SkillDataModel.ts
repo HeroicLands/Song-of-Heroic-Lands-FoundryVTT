@@ -103,7 +103,7 @@ function defineSkillSchema(): foundry.data.fields.DataSchema {
         ),
         /**
          * Optional embedded strike mode, populated only for the
-         * `combattechnique` subtype (a trained fighting maneuver — grapple,
+         * `combattechnique` subtype (a trained fighting technique — grapple,
          * unarmed strike, etc. — whose Atk/Blk/CX derive from this skill's own
          * mastery level). Null for every other skill subtype. A discriminated
          * melee/missile union.

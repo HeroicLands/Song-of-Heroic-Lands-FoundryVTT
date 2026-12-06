@@ -49,19 +49,19 @@ Along with the [[doc-baseitemug|Standard Item Properties]], the following proper
   - **Mystical**
   - **Physical**
   - **Combat**
-  - **Combat Technique** — a natural or unarmed fighting maneuver; adds a **Strike Modes** tab (see [[#combat-techniques|Combat Techniques]])
+  - **Combat Technique** — a natural or unarmed fighting technique; adds a **Strike Modes** tab (see [[#combat-techniques|Combat Techniques]])
 - **Skill Base Formula:** Formula for calculating the skill base from referenced attributes. Written as a [[doc-sfexprssug|Safe Expression]] over attribute values, such as `sb(attr.str, attr.dex)`; the **:icon edit:** button beside it opens the formula editor. A blank formula is allowed and yields a Skill Base of 0; a malformed one is flagged on the sheet and shows a :icon not-applicable: in the Skills tab's SB column.
 - **Mastery Level:** Base mastery level representing training and experience. Leave it **blank** to have a skill on a character open automatically at _Skill Base × Init Multiplier_; enter a number to set the level explicitly.
 - **Init Multiplier:** Multiplier applied to the skill base to open the skill's mastery level for a new character. When _Mastery Level_ is blank and the skill is on a character, the opening mastery level is _Skill Base × Init Multiplier_.
 - **Parent Skill:** Shortcode of the base skill if this is a specialization. Leave it as _None_ when the skill stands on its own.
 - **Adopt Parent Mastery:** Shown only once a **Parent Skill** is set. When ticked, the specialization tracks its parent skill's mastery level instead of its own base, with this skill's own bonuses applied on top.
 - **Improvement Flag:** Whether this item is flagged for mastery improvement via _Skill Development Roll_ (SDR). This is the same flag the improve control on the Skills tab toggles, and the same one [[#toggle-improve-flag|Toggle Improve Flag]] flips.
-- **Combat Category:** Shown only when the **Category** is _Combat_. The class of attack this weapon skill governs — **None**, **All Weapon Types**, **Melee**, **Missile**, **Melee & Missile**, **Maneuver**, or **Melee & Combat Maneuver**.
+- **Combat Category:** Shown only when the **Category** is _Combat_. The class of attack this weapon skill governs — **None**, **All Weapon Types**, **Melee**, **Missile**, or **Melee & Missile**.
 - **Impaired By Roles:** A list of body roles whose injury impairs this skill — _vital_, _core_, _manipulator_, or _locomotor_. An unhealed injury at a body part carrying one of these roles penalizes this skill's tests, and an unusable part makes them fail automatically. Use **Add Role** to add one and the :icon delete: to remove it.
 
 # Combat Techniques {#combat-techniques}
 
-A **Combat Technique** is a weaponless combat maneuver or mode — a special fighting technique, an unarmed attack, a grappling move, or any other combat action a character can perform without a weapon.
+A **Combat Technique** is a weaponless combat technique — a special fighting technique, an unarmed attack, a grappling move, or any other combat action a character can perform without a weapon.
 
 For creatures these are the norm rather than the exception: biting, raking with claws, piercing with a stinger, grappling, and in some cases flinging spikes or quills (a missile technique). Creatures almost exclusively rely on Combat Techniques and almost never use weapons.
 

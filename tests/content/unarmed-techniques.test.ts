@@ -41,7 +41,7 @@ const HUMANOIDS = readdirSync(path.join(CONTENT, "Characters"))
 /**
  * One row of the unarmed table:
  * `[shortcode, name, LNG, ZD, impact die, impact modifier, aspect, role]`.
- * A `null` die is a manoeuvre that inflicts no impact of its own.
+ * A `null` die is an attack that inflicts no impact of its own.
  */
 type Row = [string, string, number, number, number | null, number, string, string];
 
@@ -101,7 +101,7 @@ describe.each(ROWS)("unarmed %s", (code, name, lng, zd, die, mod, aspect, role) 
         expect(sm.lengthBase, "LNG").toBe(lng);
         expect(sm.attack.spread, "ZD").toBe(zd);
         if (die === null) {
-            // A manoeuvre resolved by an opposed Strength roll, not a blow.
+            // An attack resolved by an opposed Strength roll, not a blow.
             expect(sm.impactBase.numDice, "IMP").toBe(0);
             expect(sm.impactBase.die, "IMP").toBeNull();
         } else {

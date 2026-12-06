@@ -53,9 +53,9 @@ Melee is the skill of **placing** a blow, not of driving it. How hard it lands i
 
 This is why a strong fighter with a poor weapon is dangerous and a weak one with a fine weapon often is not, and why the same technique means something quite different when a bear performs it.
 
-## Manoeuvres {#manoeuvres}
+## Strength Trial attacks {#strength-trial-attacks}
 
-Not every melee attack is meant to wound. A strike mode may instead **press** an opponent back, **trip** them, **hold** a limb fast, or **take** what that limb is holding. Such manoeuvres are attacks like any other — they are declared, rolled and resolved through the same exchange — but winning the exchange only earns the _attempt_. What settles the attempt is a [[doc-unrmdcmb#the-strength-trial|Strength Trial]] between the two combatants, and only the combatant who initiated it and won the Melee test may inflict its effect.
+Not every melee attack is meant to wound. A strike mode may instead **press** an opponent back, **trip** them, **hold** a limb fast, or **take** what that limb is holding. Such attacks are like any other — they are declared, rolled and resolved through the same exchange — but winning the exchange only earns the _attempt_. What settles the attempt is a [[doc-unrmdcmb#the-strength-trial|Strength Trial]] between the two combatants, and only the combatant who initiated it and won the Melee test may inflict its effect.
 
 They are described with the unarmed techniques, in [[doc-unrmdcmb|Unarmed Combat]], because that is where most of them are found — but nothing confines them to bare hands, and a strike mode on a weapon may carry any of them.
 
@@ -72,6 +72,6 @@ Melee is where a fighter's physical state tells hardest, because the roll happen
 
 - [[doc-atkreslv|Attack Resolution]] — the exchange in full
 - [[doc-strkmds|Strike Modes]] — reach, impact, aspect, and defence capability
-- [[doc-unrmdcmb|Unarmed Combat]] — techniques, manoeuvres, and the Strength Trial
+- [[doc-unrmdcmb|Unarmed Combat]] — techniques, Strength Trial attacks, and the Strength Trial
 - [[doc-msslattc|Missile Attacks]] — attacking at a distance
 - [[doc-prone|Prone]] — fighting from the ground

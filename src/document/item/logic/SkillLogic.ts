@@ -797,7 +797,7 @@ export class SkillLogic<TData extends SkillData = SkillData> extends SohlItemBas
         this.fateMasteryLevel = buildFateMasteryLevel(this as unknown as FateHost, false);
 
         // A combat-technique skill carries an embedded strike mode (a trained
-        // maneuver such as an unarmed strike or grapple). Build the runtime
+        // technique such as an unarmed strike or grapple). Build the runtime
         // instance from the persisted data; its Atk/Blk/CX are wired to the
         // governing mastery level in `finalize`.
         const smData = this.data.strikeMode;

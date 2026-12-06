@@ -15,7 +15,7 @@ A strike mode represents a **particular way of using a weapon or combat techniqu
 
 Each mode is a distinct attack with its **own properties** — a different **aspect**, a different **impact**, and a different number of **required body parts** (a pommel strike and a two-handed thrust do not demand the same grip). Choosing a strike mode is choosing which of a weapon's attacks to make.
 
-Strike modes are not exclusive to gear. **Combat techniques** — a character's trained unarmed and natural attacks (a punch, a kick, a bite, a claw) — are expressed through strike modes as well, using exactly the same structure. That is why strike modes are documented here as an independent concept rather than buried inside weapons. The techniques themselves, and the manoeuvres that inflict no damage at all, are covered in [[doc-unrmdcmb|Unarmed Combat]].
+Strike modes are not exclusive to gear. **Combat techniques** — a character's trained unarmed and natural attacks (a punch, a kick, a bite, a claw) — are expressed through strike modes as well, using exactly the same structure. That is why strike modes are documented here as an independent concept rather than buried inside weapons. The techniques themselves, and the attacks that inflict no damage at all, are covered in [[doc-unrmdcmb|Unarmed Combat]].
 
 How a strike mode is then used to resolve an attack — the contest, the defences, the margin, and what a landed blow does — is [[doc-atkreslv|Attack Resolution]].
 

@@ -30,7 +30,7 @@ function mode(aspect: string, traits: Record<string, unknown> = {}) {
     return sm;
 }
 
-/** A blunt manoeuvre, as every unarmed manoeuvre is. */
+/** A blunt attack, as every unarmed Strength Trial attack is. */
 function blunt(traits: Record<string, unknown> = {}) {
     return mode(IMPACT_ASPECT.BLUNT, traits);
 }

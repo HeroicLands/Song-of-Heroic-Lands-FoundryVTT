@@ -85,7 +85,7 @@ export function heldShieldMod(actorLogic: unknown): number {
  * Applies to every melee strike mode's **Block** — a shield on one arm assists a
  * block made with the sword in the other — and, where the item is the wielder's
  * **Dodge** skill or the **Press** technique, to the roll that defence or
- * manoeuvre makes.
+ * attack makes.
  *
  * A no-op when the item is unowned or the wielder holds no shield, and safe to
  * run again in a repeated lifecycle phase: each contribution is restated rather
@@ -108,7 +108,7 @@ export function applyHeldShieldDefense(logic: ShieldBeneficiary): void {
     if (shortcode === SKILL_CODE.DODGE && logic.masteryLevel) {
         applyShieldDefenseBonus(logic.masteryLevel, value);
     }
-    // A Press is a manoeuvre, not a strike, so the bonus lands on its attack.
+    // A Press is a Strength Trial attack, not a strike, so the bonus lands on its attack.
     if (shortcode === PRESS_TECHNIQUE_CODE) {
         for (const sm of logic.strikeModes) applyShieldDefenseBonus(sm.attack, value);
     }

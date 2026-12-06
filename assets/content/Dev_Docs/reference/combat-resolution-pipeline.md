@@ -338,13 +338,13 @@ melee/missile (a grab is melee, a thrown net is missile):
 
 An impact-free mode is therefore ordinary rather than anomalous — a longbow has
 no impact of its own either. The axis has no schema field: the trait that gates
-the manoeuvre is the discriminator, and a parallel field would state the same
+the technique is the discriminator, and a parallel field would state the same
 thing twice.
 
 ### The Strength Trial {#strength-trial}
 
-{@link sohl.entity.strikemode.resolveStrengthTrial} settles the contest a
-manoeuvre resolves through: both combatants roll
+{@link sohl.entity.strikemode.resolveStrengthTrial} settles the contest an
+attack resolves through: both combatants roll
 {@link sohl.entity.strikemode.STRENGTH_TRIAL_DIE} and add their Strength, the
 higher total wins, and {@link sohl.entity.strikemode.StrengthTrialOutcome.margin}
 carries how decisively. A tie is a **loss for the initiator**, who had to win it,

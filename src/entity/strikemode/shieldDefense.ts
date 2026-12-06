@@ -22,7 +22,7 @@
  *   other hand;
  * - the wielder's **Dodge**, which is a skill of their own and belongs to no
  *   weapon;
- * - a **Press**, which is a manoeuvre rather than a strike.
+ * - a **Press**, which is a Strength Trial attack rather than a strike.
  *
  * Two consequences of it being the wielder's bonus rather than the shield's:
  *

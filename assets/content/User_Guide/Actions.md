@@ -7,7 +7,7 @@ tags: [guide-making-tests, user-guide-items-shared-by-every-item]
 data: {packFolder: userguide}
 ---
 
-An Action is an executable procedure attached to an actor or nested within another item. Actions represent things a character can actively do — making a skill test, performing a special maneuver, activating a unique ability, or triggering any other defined procedure. Actions provide buttons on the actor sheet that players and GMs can click to initiate the procedure, streamlining gameplay by packaging complex rule sequences into a single click.
+An Action is an executable procedure attached to an actor or nested within another item. Actions represent things a character can actively do — making a skill test, performing a special attack, activating a unique ability, or triggering any other defined procedure. Actions provide buttons on the actor sheet that players and GMs can click to initiate the procedure, streamlining gameplay by packaging complex rule sequences into a single click.
 
 Actions are also SoHL's built-in mechanism for house rules and customization at the item level. An advanced GM can attach a Script Action to a specific actor or item to change how it behaves, without needing to write a Foundry module or modify system files.
 
@@ -29,7 +29,7 @@ Every Action has a **Type** (called `subType` internally) that determines what k
 
 ## Built-in Actions (Intrinsic)
 
-Built-in Actions are part of the system itself. They call a named method on the owning item or actor's logic. You cannot change what a built-in action does by editing it — they are defined in system code. You will encounter these on compendium items (skills, weapon strike modes, etc.) as the standard test and maneuver buttons.
+Built-in Actions are part of the system itself. They call a named method on the owning item or actor's logic. You cannot change what a built-in action does by editing it — they are defined in system code. You will encounter these on compendium items (skills, weapon strike modes, etc.) as the standard test and attack buttons.
 
 You will rarely create intrinsic actions yourself; they are placed by the system and compendium packs.
 

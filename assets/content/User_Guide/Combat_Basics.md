@@ -203,7 +203,7 @@ action releases it; the grabber can also release it explicitly.
 
 A technique that only permits Take or Hold fixes that choice. When both traits
 are present, Hold applies. Techniques with an impact formula retain their normal
-injury result in addition to the manoeuvre.
+injury result in addition to the Take or Hold.
 
 # Tips
 

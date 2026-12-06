@@ -337,16 +337,16 @@ state in a few places (all verified against source):
 
 ## Strength Trial Impact advantages
 
-The authored manoeuvre supplies the value of each Impact Tactical Advantage:
+The authored technique supplies the value of each Impact Tactical Advantage:
 Press overrides `impTA` to **2**, Grab keeps the blunt aspect default of **3**,
 and Trip overrides `impTA` to **4**. Use `impactTacticalAdvantageValue(mode)`
 to resolve the authored override or aspect default rather than assuming that
-all blunt manoeuvres share one value.
+all blunt Strength Trial attacks share one value.
 
 The player chooses how many earned advantages to spend; the default is zero.
 Multiply that count by the resolved value when assembling the Strength Trial's
 named modifiers. This is arithmetic assistance, not an automatic spend.
 
 The content guard reads the Unarmed Combat rule figures and the authored
-manoeuvre frontmatter, then compares them through the runtime value resolver.
-Keep these surfaces consistent when changing a manoeuvre's rules.
+technique frontmatter, then compares them through the runtime value resolver.
+Keep these surfaces consistent when changing a technique's rules.

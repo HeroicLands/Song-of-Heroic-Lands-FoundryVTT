@@ -1955,8 +1955,6 @@ export const {
     MELEE: "melee",
     MISSILE: "missile",
     MELEEMISSILE: "meleemissile",
-    MANEUVER: "maneuver",
-    MELEEMANEUVER: "meleemaneuver",
 });
 /** Union of all skill-combat-category values. */
 export type SkillCombatCategory =

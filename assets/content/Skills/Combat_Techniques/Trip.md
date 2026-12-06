@@ -59,7 +59,7 @@ sohl:
 
 A hooked ankle, a swept shin, a leg behind the knee. Like the press it does no harm of itself; what it does is put an opponent on the ground, and a prone fighter is a fighter at everyone's mercy — slow to rise, penalised while down, and unable to run.
 
-Winning the Melee test earns an opposed **Strength Trial** (`d6 + STR`), at +4 per Impact Tactical Advantage — the most generous bonus of the three manoeuvres, so a tripper who is thoroughly winning the exchange rarely fails. If the tripper wins the Trial as well, the margin decides what happens:
+Winning the Melee test earns an opposed **Strength Trial** (`d6 + STR`), at +4 per Impact Tactical Advantage — the most generous bonus of the three Strength Trial attacks, so a tripper who is thoroughly winning the exchange rarely fails. If the tripper wins the Trial as well, the margin decides what happens:
 
 | Margin | Effect on the opponent                                                                   |
 | ------ | ---------------------------------------------------------------------------------------- |
@@ -69,4 +69,4 @@ Winning the Melee test earns an opposed **Strength Trial** (`d6 + STR`), at +4 p
 
 Otherwise there is no effect.
 
-Only one Strength Trial is made per opposed Melee test, and only a combatant who _initiates_ one and wins it may inflict the special effect. A counterstriking manoeuvre therefore cancels the attacker's — whoever won the Melee test gets the Trial.
+Only one Strength Trial is made per opposed Melee test, and only a combatant who _initiates_ one and wins it may inflict the special effect. A counterstriking attack therefore cancels the attacker's — whoever won the Melee test gets the Trial.

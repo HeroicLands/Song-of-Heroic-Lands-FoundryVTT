@@ -69,4 +69,4 @@ Winning the Melee test earns an opposed **Strength Trial** (`d6 + STR`), at +2 p
 
 Otherwise there is no effect at all. A press against someone markedly stronger is simply a wasted turn.
 
-Only one Strength Trial is made per opposed Melee test, and only a combatant who _initiates_ one and wins it may inflict the special effect. A counterstriking manoeuvre therefore cancels the attacker's — whoever won the Melee test gets the Trial.
+Only one Strength Trial is made per opposed Melee test, and only a combatant who _initiates_ one and wins it may inflict the special effect. A counterstriking attack therefore cancels the attacker's — whoever won the Melee test gets the Trial.

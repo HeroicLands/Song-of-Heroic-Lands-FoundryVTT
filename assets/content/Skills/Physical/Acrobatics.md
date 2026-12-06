@@ -33,7 +33,7 @@ A Critical Failure puts the character on the edge of a fall: they test Agility, 
 
 **Tumbling.** An Acrobatics Success Value test taken over several minutes measures a performance, exactly as Dancing does, and its Value Diamonds may sway an audience the same way. A single vault, somersault or handspring attempted during a Move or Charge is instead a plain Success Test:
 
-| Level | Manoeuvre                                             |
+| Level | Result                                                |
 | ----- | ----------------------------------------------------- |
 | CF    | Fails; the character lands prone.                     |
 | MF    | Fails; a successful Strength test avoids going prone. |

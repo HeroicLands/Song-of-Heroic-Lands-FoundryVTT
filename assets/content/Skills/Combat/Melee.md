@@ -25,4 +25,4 @@ An experienced fighter can pick up nearly any object, or none, without falling a
 
 **Exotic weapons.** A weapon that both demands specialised handling and is foreign to the character's culture imposes −10 on tests with it. The GM may lift the penalty after a month of regular use, or at the character's next improvement in Melee.
 
-Melee is also the test made for Block and Counterstrike defences, for recovering a dropped weapon in a press, and for the unarmed manoeuvres that have no weapon behind them at all. Its Dodge subskill covers the one defence that is pure evasion.
+Melee is also the test made for Block and Counterstrike defences, for recovering a dropped weapon in a press, and for the unarmed attacks that have no weapon behind them at all. Its Dodge subskill covers the one defence that is pure evasion.
