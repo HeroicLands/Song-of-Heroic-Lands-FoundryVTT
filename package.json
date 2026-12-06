@@ -29,7 +29,7 @@
         "import": "./sohl.js"
     },
     "scripts": {
-        "prepare": "git config core.hooksPath node_modules/@heroiclands/package-build/githooks || true",
+        "prepare": "git config core.hooksPath .githooks || true",
         "ci": "node node_modules/@heroiclands/package-build/ci/ci-docker.mjs",
         "clean": "package-build clean",
         "distclean": "package-build clean --distclean",

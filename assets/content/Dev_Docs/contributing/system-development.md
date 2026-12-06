@@ -74,7 +74,12 @@ content will be removed immediately.
   `npm run push:dev` / `push:prod`, which use SFTP over SSH — no `rsync` needed) and
   `gh auth login` (the gh CLI, for the GitHub work the guide below asks for).
 - **First steps:** fork the repo, branch from `main`, run `npm ci`, and copy
-  `.env.local.example` to `.env.local` (gitignored; one per developer). See
+  `.env.local.example` to `.env.local` (gitignored; one per developer). `npm ci`
+  also runs `prepare`, which points `core.hooksPath` at the committed `.githooks`
+  so every worktree runs the same local hooks; without Node, run
+  `git config core.hooksPath .githooks` yourself. The `.githooks` files are
+  byte-identical to the canonical set in `HeroicLands/.github`, and a CI check
+  fails a copy that differs. See
   [[doc-gettingstarted|Getting Started]] for the full setup and codebase
   tour.
 - **Know the commands:** the
@@ -198,15 +203,10 @@ and the proposed fix go in a **comment**, not the body.
   human-readable label.
 - Issue-free types: `chore/<slug>`.
 
-**Committing on `main` is refused locally.** `main` is protected on GitHub, so a
-commit made on it could never be pushed — but that only becomes apparent at push
-time, once the commit exists and has to be moved off the branch. Two hooks in
-`.githooks/` (`pre-commit` and `pre-merge-commit`, sharing
-`protected-branch.sh`) move the refusal forward to the commit, where the fix is
-still just "branch first" — and `git switch -c <branch>` keeps whatever you have
-staged. There are two hooks because git runs `pre-merge-commit` _instead of_
-`pre-commit` for a merge, so guarding only the latter would still let a stray
-`git pull` on `main` write a merge commit.
+**Committing on `main` is refused locally.** The `pre-commit` hook in
+`.githooks/` refuses a commit made on `main`, where the fix is still just
+"branch first": `git switch -c <branch>` keeps whatever you have staged.
+`git config hooks.allowCommitOnMain true` opts a clone out.
 
 Like the `commit-msg` hook below, they are activated for you when `npm install`
 runs its `prepare` script. They are an accident guard, not a control:
@@ -302,8 +302,8 @@ explicit path, never the whole repo.
 Do **not** add AI/assistant attribution to commit messages, pull-request
 titles/bodies, or issues — no `Co-Authored-By:` trailer naming an assistant, and
 no "Generated with Claude Code"-style signature. A committed `commit-msg` hook
-(in `.githooks/`, activated for you when `npm install` runs its `prepare` script,
-which sets `core.hooksPath`) rejects such commits locally, and the **No
+(in `.githooks/`, plain POSIX shell that needs no Node, activated when `npm ci`
+runs its `prepare` script, which sets `core.hooksPath` to `.githooks`) rejects such commits locally, and the **No
 Attribution** GitHub Actions check fails any pull request whose title, body, or
 commit messages carry it. Neither guard edits anything — they only report and
 fail, so you decide how to fix it.
