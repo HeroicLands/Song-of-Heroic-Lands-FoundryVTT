@@ -54,7 +54,7 @@
         "build:compiledb": "package-build package compile",
         "build:unpackdb": "package-build package unpack",
         "build:deps": "package-build deps fetch",
-        "build:kb": "run-s build:deps && package-build site build",
+        "build:kb": "run-s build:deps && package-build site build --root heroiclands.org",
         "site:assemble": "node utils/build-site.mjs",
         "build:site": "run-s docs:prepare docs:html build:kb site:assemble",
         "build:pack-release": "npm run docs:html && package-build release",
