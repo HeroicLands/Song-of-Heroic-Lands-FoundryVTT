@@ -11,4 +11,4 @@ https://www.gnu.org/licenses/gpl-3.0.html
 SPDX-License-Identifier: GPL-3.0-or-later
 --}}
 
-<p>{{localize "SOHL.Grab.holdMaintenance" initiator=initiator target=target}}</p>
+<div class="sohl chat-card"><h3>{{localize "SOHL.StrengthTrial.title"}}</h3><p>{{initiator}}: {{trial.outcome.initiatorTotal}} — {{target}}: {{trial.outcome.targetTotal}}</p>{{#if trial.outcome.initiatorWins}}<p>{{localize "SOHL.StrengthTrial.won"}}</p>{{else}}<p>{{localize "SOHL.StrengthTrial.noEffect"}}</p>{{/if}}</div>

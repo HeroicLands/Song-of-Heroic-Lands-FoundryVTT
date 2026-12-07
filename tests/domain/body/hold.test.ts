@@ -16,15 +16,15 @@ import {
     canAnswerHold,
     nextHoldMaintenanceRound,
     holdLocation,
-    type GrabHoldState,
-} from "@src/entity/body/grabHold";
-import type { SettledGrabTrial } from "@src/entity/strikemode/grabTrial";
+    type HoldState,
+} from "@src/entity/body/hold";
+import type { SettledStrengthTrial } from "@src/entity/strikemode/strengthTrialOffer";
 const trial = {
-    choice: { manoeuvre: "hold" },
+    technique: "hold",
     outcome: { initiatorWins: true },
     targetPartCode: "arm",
-} as SettledGrabTrial;
-const hold: GrabHoldState = {
+} as SettledStrengthTrial;
+const hold: HoldState = {
     traumaId: "own",
     bodyLocationCode: "hand",
     status: "active",
@@ -43,15 +43,13 @@ describe("Hold identity and maintenance", () => {
             holdLocation(trial, [{ shortcode: "leg", locations: [{ shortcode: "foot" }] }]),
         ).toBeUndefined();
     });
-    it("does not apply a condition after a lost or Take trial", () => {
+    it("does not apply a condition after a lost trial or a Grab", () => {
         expect(
             holdLocation({ ...trial, outcome: { ...trial.outcome, initiatorWins: false } }, []),
         ).toBeUndefined();
-        expect(
-            holdLocation({ ...trial, choice: { ...trial.choice, manoeuvre: "take" } }, []),
-        ).toBeUndefined();
+        expect(holdLocation({ ...trial, technique: "grab" }, [])).toBeUndefined();
     });
-    it("accepts a current revision on the grabber turn", () => {
+    it("accepts a current revision on the holder turn", () => {
         expect(canAnswerHold(hold, { revision: 0, turnKey: "combat:2:1" }, "combat:2:1")).toBe(
             true,
         );
@@ -65,7 +63,7 @@ describe("Hold identity and maintenance", () => {
             canAnswerHold({ ...hold, lastTurnKey: "new" }, { revision: 0, turnKey: "new" }, "new"),
         ).toBe(false);
     });
-    it("a target turn supplies no grabber turn key and cannot reroll escape", () => {
+    it("a target turn supplies no holder turn key and cannot reroll escape", () => {
         expect(canAnswerHold(hold, { revision: 0, turnKey: "new" }, undefined)).toBe(false);
     });
     it("loss cleanup and released holds cannot be renewed", () => {
@@ -77,13 +75,13 @@ describe("Hold identity and maintenance", () => {
 });
 
 describe("counterstrike Hold maintenance timing", () => {
-    it("a grabber whose turn is still ahead maintains in this round", () => {
+    it("a holder whose turn is still ahead maintains in this round", () => {
         expect(nextHoldMaintenanceRound(4, 1, 3)).toBe(4);
     });
-    it("a grabber whose turn already passed maintains next round", () => {
+    it("a holder whose turn already passed maintains next round", () => {
         expect(nextHoldMaintenanceRound(4, 3, 1)).toBe(5);
     });
-    it("an attacking grabber on its current turn maintains next round", () => {
+    it("an attacking holder on its current turn maintains next round", () => {
         expect(nextHoldMaintenanceRound(4, 2, 2)).toBe(5);
     });
 });

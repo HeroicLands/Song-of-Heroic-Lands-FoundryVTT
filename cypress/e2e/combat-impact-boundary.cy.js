@@ -260,20 +260,22 @@ describe("automated combat impact boundaries", () => {
                 throw new Error(
                     `Counterstrike route returned no result: ${JSON.stringify({ warnings, prerequisites })}`,
                 );
-            const offer = Object.values(source.getFlag("sohl", "grabOffers") ?? {}).find(
+            const offer = Object.values(source.getFlag("sohl", "strengthTrialOffers") ?? {}).find(
                 (value) => value.initiatorUuid === target.uuid && value.targetUuid === source.uuid,
             );
             expect(offer, "swapped target-owned trial").to.exist;
             expect(offer.targetUserId).to.equal(win.game.user.id);
             expect(offer.initiatorUserId).to.equal(win.game.user.id);
             expect(offer.mode.itemUuid).to.equal(technique.uuid);
-            expect(target.getFlag("sohl", "grabOffers") ?? {}).to.deep.equal({});
+            expect(target.getFlag("sohl", "strengthTrialOffers") ?? {}).to.deep.equal({});
             expect(SimpleRoll.forcedRemaining, "only two combat test dice consumed").to.equal(1);
             const cards = win.game.messages.filter((message) =>
                 actors.includes(message.speaker?.actor),
             );
             expect(
-                cards.some((message) => message.content.includes('data-action="beginGrabTrial"')),
+                cards.some((message) =>
+                    message.content.includes('data-action="beginStrengthTrial"'),
+                ),
                 JSON.stringify({
                     ownActorFiltered: cards.map((message) => ({
                         id: message.id,

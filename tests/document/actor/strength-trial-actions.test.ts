@@ -27,12 +27,11 @@ vi.mock("@src/entity/strikemode/StrikeModeBase", () => ({
     StrikeModeBase: { fromPointerData: () => port.mode },
 }));
 import {
-    offerGrabTrial,
-    beginGrabTrial,
-    respondGrabTrial,
-    releaseGrabTake,
-    acceptGrabTake,
-} from "@src/document/actor/logic/grab-actions";
+    offerStrengthTrial,
+    beginStrengthTrial,
+    respondStrengthTrial,
+} from "@src/document/actor/logic/strength-trial-actions";
+import { releaseGrab, acceptGrab } from "@src/document/actor/logic/grab";
 function destinationDocument(data: any) {
     return {
         id: data._id,
@@ -99,7 +98,7 @@ function participant(id: string) {
 let source: ReturnType<typeof participant>, target: ReturnType<typeof participant>;
 const scope: any = { scope: { offerId: "trial", targetUuid: "Actor.target" } };
 function offer(settled = false) {
-    target.records.set("grabOffers.trial", {
+    target.records.set("strengthTrialOffers.trial", {
         id: "trial",
         initiatorUuid: source.actor.uuid,
         initiatorUserId: "source-owner",
@@ -113,7 +112,8 @@ function offer(settled = false) {
             {
                 settled: {
                     targetPartCode: "left",
-                    choice: { manoeuvre: "take" },
+                    technique: "grab",
+                    choice: { partCodes: ["right"], impactTacticalAdvantages: 0 },
                     outcome: { initiatorWins: true },
                 },
             }
@@ -137,7 +137,7 @@ beforeEach(() => {
     source = participant("source");
     target = participant("target");
     port.dialog.mockResolvedValue({
-        data: { manoeuvre: "take", firstHand: "right", targetPart: "left", impactTA: 0 },
+        data: { firstHand: "right", targetPart: "left", impactTA: 0 },
     });
     port.die.mockReturnValue(4);
     port.mode = {
@@ -170,7 +170,7 @@ describe("Grab offer struck-part resolution", () => {
         target.logic.body.structure.aimZone = aimZone;
         target.logic.body.structure.maxZoneNumber = 10;
         (target.parts[0] as any).zone = { zoneNumbers: [3] };
-        await offerGrabTrial(exchange("left", 4), {} as any);
+        await offerStrengthTrial(exchange("left", 4), {} as any);
         expect(aimZone).toHaveBeenCalledWith({ targetZoneNumber: 3, zoneDie: 4 });
         expect([...target.records.values()][0].targetPartCode).toBe("right");
         expect(source.actor.setFlag).not.toHaveBeenCalled();
@@ -187,7 +187,7 @@ describe("Grab offer struck-part resolution", () => {
             }));
             target.logic.body.structure.maxZoneNumber = 10;
             (target.parts[0] as any).zone = { zoneNumbers: [3] };
-            await offerGrabTrial(exchange(aim as string, spread as number), {} as any);
+            await offerStrengthTrial(exchange(aim as string, spread as number), {} as any);
             expect(target.logic.body.structure.aimZone).toHaveBeenCalledWith({
                 targetZoneNumber,
                 zoneDie,
@@ -197,13 +197,13 @@ describe("Grab offer struck-part resolution", () => {
     it("a scatter miss creates no trial offer or card", async () => {
         target.logic.body.structure.aimZone = vi.fn(() => ({ isMiss: true }));
         (target.parts[0] as any).zone = { zoneNumbers: [3] };
-        await offerGrabTrial(exchange(), {} as any);
+        await offerStrengthTrial(exchange(), {} as any);
         expect(target.actor.setFlag).not.toHaveBeenCalled();
         expect(port.card).not.toHaveBeenCalled();
     });
 });
-describe("participant-owned Grab trial documents", () => {
-    it("an explicit Take weapon can commit the hand gripping its carrier without anatomical roles", async () => {
+describe("participant-owned Strength Trial documents", () => {
+    it("an explicit take weapon can commit the hand gripping its carrier without anatomical roles", async () => {
         offer();
         port.mode.shortcode = "disarm";
         port.mode.parent = {
@@ -214,36 +214,35 @@ describe("participant-owned Grab trial documents", () => {
         port.mode.traits = { strRoll: true, take: true };
         source.parts[0]!.heldItemId = "other";
         source.parts[1]!.heldItemId = "carrier";
-        const result = await beginGrabTrial(source.logic, scope);
+        const result = await beginStrengthTrial(source.logic, scope);
         expect(result?.choice.partCodes).toEqual(["right"]);
-        expect(result?.choice.manoeuvre).toBe("take");
+        expect(result?.technique).toBe("grab");
         expect(source.actor.setFlag).toHaveBeenCalledTimes(1);
     });
 
-    it("a Grab technique offers only Take", async () => {
+    it("a Grab technique offers only a Grab", async () => {
         offer();
         port.mode.traits = { strRoll: true, take: true };
-        const result = await beginGrabTrial(source.logic, scope);
-        expect(port.dialog.mock.calls[0]![0].data).toMatchObject({
-            takeOnly: true,
-            holdOnly: false,
-        });
-        expect(result?.choice.manoeuvre).toBe("take");
+        const result = await beginStrengthTrial(source.logic, scope);
+        expect(Object.keys(port.dialog.mock.calls[0]![0].data).sort()).toEqual([
+            "availableTA",
+            "parts",
+            "targetParts",
+        ]);
+        expect(result?.technique).toBe("grab");
     });
 
-    it("a Hold technique offers only Hold", async () => {
+    it("a Hold technique offers only a Hold", async () => {
         offer();
         port.mode.shortcode = "hold";
         port.mode.traits = { strRoll: true, hold: true };
-        port.dialog.mockResolvedValue({
-            data: { manoeuvre: "hold", firstHand: "right", targetPart: "left", impactTA: 0 },
-        });
-        const result = await beginGrabTrial(source.logic, scope);
-        expect(port.dialog.mock.calls[0]![0].data).toMatchObject({
-            takeOnly: false,
-            holdOnly: true,
-        });
-        expect(result?.choice.manoeuvre).toBe("hold");
+        const result = await beginStrengthTrial(source.logic, scope);
+        expect(Object.keys(port.dialog.mock.calls[0]![0].data).sort()).toEqual([
+            "availableTA",
+            "parts",
+            "targetParts",
+        ]);
+        expect(result?.technique).toBe("hold");
     });
 
     it.each([
@@ -253,16 +252,8 @@ describe("participant-owned Grab trial documents", () => {
         offer();
         port.mode.shortcode = shortcode;
         port.mode.traits = { strRoll: true, ...trait };
-        port.dialog.mockResolvedValue({
-            data: {
-                manoeuvre: shortcode === "hold" ? "hold" : "take",
-                firstHand: "right",
-                targetPart: "left",
-                impactTA: 0,
-            },
-        });
         source.parts[1]!.heldItemId = "dagger";
-        await expect(beginGrabTrial(source.logic, scope)).rejects.toThrow("usable free hands");
+        await expect(beginStrengthTrial(source.logic, scope)).rejects.toThrow("usable free hands");
         expect(port.dialog.mock.calls[0]![0].data.parts).toEqual([{ code: "left", name: "left" }]);
     });
 
@@ -275,37 +266,46 @@ describe("participant-owned Grab trial documents", () => {
             data: { kind: "weapongear" },
         };
         port.mode.traits = { strRoll: true, hold: true, take: false };
-        port.dialog.mockResolvedValue({
-            data: { manoeuvre: "hold", firstHand: "right", targetPart: "left", impactTA: 0 },
-        });
         source.parts[0]!.heldItemId = "other";
         source.parts[1]!.heldItemId = "whip";
-        const result = await beginGrabTrial(source.logic, scope);
-        expect(port.dialog.mock.calls[0]![0].data.holdOnly).toBe(true);
-        expect(result?.choice).toMatchObject({ manoeuvre: "hold", partCodes: ["right"] });
+        const result = await beginStrengthTrial(source.logic, scope);
+        expect(result?.technique).toBe("hold");
+        expect(result?.choice).toMatchObject({ partCodes: ["right"] });
     });
 
-    it("a mode with both Hold and Take commits Hold regardless of submitted choice", async () => {
+    it("a mode with both hold and take traits commits a Hold", async () => {
         offer();
         port.mode.traits = { strRoll: true, take: true, hold: true };
-        const result = await beginGrabTrial(source.logic, scope);
-        expect(result?.choice.manoeuvre).toBe("hold");
+        const result = await beginStrengthTrial(source.logic, scope);
+        expect(result?.technique).toBe("hold");
     });
+
+    it.each(["grab", "hold"])(
+        "a %s category with no trait commits that technique",
+        async (category) => {
+            offer();
+            port.mode.shortcode = "";
+            port.mode.weaponCategory = category;
+            port.mode.traits = { strRoll: true };
+            const result = await beginStrengthTrial(source.logic, scope);
+            expect(result?.technique).toBe(category);
+        },
+    );
 
     it("reposts a committed winning effect card after chat failure without rerolling", async () => {
         offer();
         source.logic.getItemLogic = () => ({ score: { effective: 30 } });
-        await beginGrabTrial(source.logic, scope);
+        await beginStrengthTrial(source.logic, scope);
         port.user = "target-owner";
         port.card.mockRejectedValueOnce(new Error("ChatMessage create failed"));
-        await expect(respondGrabTrial(target.logic, scope)).rejects.toThrow(
+        await expect(respondStrengthTrial(target.logic, scope)).rejects.toThrow(
             "ChatMessage create failed",
         );
-        const committed = structuredClone(target.records.get("grabOffers.trial").settled);
+        const committed = structuredClone(target.records.get("strengthTrialOffers.trial").settled);
         port.card.mockClear();
         port.dialog.mockClear();
         port.die.mockClear();
-        const retried = await respondGrabTrial(target.logic, scope);
+        const retried = await respondStrengthTrial(target.logic, scope);
         expect(retried).toEqual(committed);
         expect(port.die).not.toHaveBeenCalled();
         expect(port.dialog).not.toHaveBeenCalled();
@@ -313,7 +313,7 @@ describe("participant-owned Grab trial documents", () => {
         expect(port.card.mock.lastCall?.[1].buttons).toEqual(
             expect.arrayContaining([
                 expect.objectContaining({
-                    action: "releaseGrabTake",
+                    action: "releaseGrab",
                     handlerUuid: target.actor.uuid,
                 }),
             ]),
@@ -321,45 +321,49 @@ describe("participant-owned Grab trial documents", () => {
     });
     it("rejects a changed canonical pending request after target confirmation", async () => {
         offer();
-        await beginGrabTrial(source.logic, scope);
+        await beginStrengthTrial(source.logic, scope);
         port.user = "target-owner";
         port.die.mockClear();
         port.dialog.mockImplementationOnce(async () => {
-            const pending = structuredClone(source.records.get("grabTrials.trial"));
+            const pending = structuredClone(source.records.get("strengthTrials.trial"));
             pending.choice.partCodes = ["different-hand"];
-            source.records.set("grabTrials.trial", pending);
+            source.records.set("strengthTrials.trial", pending);
             return { data: {} };
         });
-        await respondGrabTrial(target.logic, scope).catch(() => undefined);
+        await respondStrengthTrial(target.logic, scope).catch(() => undefined);
         expect(port.die).not.toHaveBeenCalled();
         expect(target.actor.setFlag).not.toHaveBeenCalled();
-        expect(target.records.get("grabOffers.trial").status).toBe("offered");
+        expect(target.records.get("strengthTrialOffers.trial").status).toBe("offered");
     });
     it("rejects an offer revoked while initiator chooses hands", async () => {
         offer();
         port.dialog.mockImplementationOnce(async () => {
-            target.records.delete("grabOffers.trial");
+            target.records.delete("strengthTrialOffers.trial");
             return {
-                data: { manoeuvre: "take", firstHand: "right", targetPart: "left", impactTA: 0 },
+                data: { firstHand: "right", targetPart: "left", impactTA: 0 },
             };
         });
-        await beginGrabTrial(source.logic, scope).catch(() => undefined);
+        await beginStrengthTrial(source.logic, scope).catch(() => undefined);
         expect(port.die).not.toHaveBeenCalled();
         expect(source.actor.setFlag).not.toHaveBeenCalled();
     });
     it.each([
-        ["take", "hold"],
-        ["hold", "take"],
-    ])("a %s-only mode cannot initiate %s", async (allowed, forbidden) => {
+        ["take", "grab", "hold"],
+        ["hold", "hold", "grab"],
+    ])("a %s mode commits a %s whatever the dialog submits", async (trait, technique, forged) => {
         offer();
-        port.mode.shortcode = allowed;
-        port.mode.traits = { strRoll: true, [allowed]: true };
+        port.mode.shortcode = technique;
+        port.mode.traits = { strRoll: true, [trait]: true };
         port.dialog.mockResolvedValueOnce({
-            data: { manoeuvre: forbidden, firstHand: "right", targetPart: "left", impactTA: 0 },
+            data: {
+                technique: forged,
+                firstHand: "right",
+                targetPart: "left",
+                impactTA: 0,
+            },
         });
-        await beginGrabTrial(source.logic, scope).catch(() => undefined);
-        expect(port.die).not.toHaveBeenCalled();
-        expect(source.actor.setFlag).not.toHaveBeenCalled();
+        const result = await beginStrengthTrial(source.logic, scope);
+        expect(result?.technique).toBe(technique);
     });
 
     it.each([
@@ -372,12 +376,12 @@ describe("participant-owned Grab trial documents", () => {
             offer();
             source.parts[0]!.shortcode = "larm";
             source.parts[1]!.shortcode = "rarm";
-            target.records.get("grabOffers.trial").availableTA = 2;
+            target.records.get("strengthTrialOffers.trial").availableTA = 2;
             port.mode.traits.impTA = 4;
             port.dialog.mockResolvedValueOnce({
-                data: { manoeuvre: "take", firstHand, secondHand, impactTA, targetPart: "left" },
+                data: { firstHand, secondHand, impactTA, targetPart: "left" },
             });
-            const result = await beginGrabTrial(source.logic, scope);
+            const result = await beginStrengthTrial(source.logic, scope);
             expect(result?.initiator.modifiers?.map((d) => d.value)).toEqual(values);
             expect(result?.choice.impactTacticalAdvantages).toBe(impactTA);
         },
@@ -385,8 +389,8 @@ describe("participant-owned Grab trial documents", () => {
 
     it("initiator writes only its own committed roll and retries without rerolling", async () => {
         offer();
-        await beginGrabTrial(source.logic, scope);
-        await beginGrabTrial(source.logic, scope);
+        await beginStrengthTrial(source.logic, scope);
+        await beginStrengthTrial(source.logic, scope);
         expect(port.die).toHaveBeenCalledTimes(1);
         expect(source.actor.setFlag).toHaveBeenCalledTimes(1);
         expect(target.actor.setFlag).not.toHaveBeenCalled();
@@ -396,7 +400,7 @@ describe("participant-owned Grab trial documents", () => {
         async (user) => {
             offer();
             port.user = user;
-            await beginGrabTrial(source.logic, scope);
+            await beginStrengthTrial(source.logic, scope);
             expect(port.dialog).not.toHaveBeenCalled();
             expect(port.die).not.toHaveBeenCalled();
             expect(source.actor.setFlag).not.toHaveBeenCalled();
@@ -405,26 +409,26 @@ describe("participant-owned Grab trial documents", () => {
     it("rejects an unowned initiator and a wrong actor", async () => {
         offer();
         source.actor.isOwner = false;
-        await beginGrabTrial(source.logic, scope);
-        await beginGrabTrial(target.logic, scope);
+        await beginStrengthTrial(source.logic, scope);
+        await beginStrengthTrial(target.logic, scope);
         expect(port.dialog).not.toHaveBeenCalled();
     });
     it("rejects stale target identity and occupied selected hands", async () => {
         offer();
-        await beginGrabTrial(source.logic, {
+        await beginStrengthTrial(source.logic, {
             scope: { offerId: "trial", targetUuid: "Actor.missing" },
         } as any);
         source.parts[1]!.heldItemId = "occupied";
-        await expect(beginGrabTrial(source.logic, scope)).rejects.toThrow("usable free hands");
+        await expect(beginStrengthTrial(source.logic, scope)).rejects.toThrow("usable free hands");
         expect(port.die).not.toHaveBeenCalled();
     });
     it("the addressed target settles a losing trial once and offers no effect", async () => {
         offer();
-        await beginGrabTrial(source.logic, scope);
+        await beginStrengthTrial(source.logic, scope);
         port.user = "target-owner";
         target.logic.getItemLogic = () => ({ score: { effective: 99 } });
-        const first = await respondGrabTrial(target.logic, scope);
-        const second = await respondGrabTrial(target.logic, scope);
+        const first = await respondStrengthTrial(target.logic, scope);
+        const second = await respondStrengthTrial(target.logic, scope);
         expect(first?.outcome.initiatorWins).toBe(false);
         expect(second).toEqual(first);
         expect(port.die).toHaveBeenCalledTimes(2);
@@ -434,29 +438,29 @@ describe("participant-owned Grab trial documents", () => {
     });
     it("rejects another controller answering even when both actors are owned", async () => {
         offer();
-        await beginGrabTrial(source.logic, scope);
+        await beginStrengthTrial(source.logic, scope);
         port.dialog.mockClear();
-        await respondGrabTrial(target.logic, scope);
+        await respondStrengthTrial(target.logic, scope);
         expect(port.dialog).not.toHaveBeenCalled();
         expect(target.actor.setFlag).not.toHaveBeenCalled();
     });
 });
-describe("Take escrow and inventory ownership", () => {
+describe("Grab escrow and inventory ownership", () => {
     it("refuses a fixed-ID collision before mutating inventory, body, or completion flags", async () => {
         offer(true);
         gear("sword");
         target.parts[0]!.heldItemId = "sword";
         port.user = "target-owner";
-        await releaseGrabTake(target.logic, scope);
-        const take = target.records.get("grabOffers.trial").take;
-        source.items.set(take.rootId, {
-            id: take.rootId,
+        await releaseGrab(target.logic, scope);
+        const escrow = target.records.get("strengthTrialOffers.trial").grab;
+        source.items.set(escrow.rootId, {
+            id: escrow.rootId,
             system: { isCarried: true },
             getFlag: () => ({ offerId: "another-transfer" }),
         });
         port.user = "source-owner";
-        await expect(acceptGrabTake(source.logic, scope)).rejects.toThrow(
-            "Take destination id belongs to another item",
+        await expect(acceptGrab(source.logic, scope)).rejects.toThrow(
+            "Grab destination id belongs to another item",
         );
         expect(source.actor.createEmbeddedDocuments).not.toHaveBeenCalled();
         expect(source.actor.updateEmbeddedDocuments).not.toHaveBeenCalled();
@@ -470,18 +474,18 @@ describe("Take escrow and inventory ownership", () => {
             gear("sword");
             target.parts[0]!.heldItemId = "sword";
             port.user = "target-owner";
-            await releaseGrabTake(target.logic, scope);
-            const take = target.records.get("grabOffers.trial").take;
-            source.items.set(take.rootId, destinationDocument(structuredClone(take.items[0])));
-            source.items.get(take.rootId).system.isCarried = true;
-            source.parts[0]!.heldItemId = take.rootId;
+            await releaseGrab(target.logic, scope);
+            const escrow = target.records.get("strengthTrialOffers.trial").grab;
+            source.items.set(escrow.rootId, destinationDocument(structuredClone(escrow.items[0])));
+            source.items.get(escrow.rootId).system.isCarried = true;
+            source.parts[0]!.heldItemId = escrow.rootId;
             source.parts[0]!.immobilized = true;
             if (!hasFreeHand) source.parts[1]!.heldItemId = "other";
             port.user = "source-owner";
-            await acceptGrabTake(source.logic, scope);
+            await acceptGrab(source.logic, scope);
             expect(source.parts[0]!.heldItemId).toBeNull();
-            expect(source.parts[1]!.heldItemId).toBe(hasFreeHand ? take.rootId : "other");
-            expect(source.items.get(take.rootId).system.isCarried).toBe(hasFreeHand);
+            expect(source.parts[1]!.heldItemId).toBe(hasFreeHand ? escrow.rootId : "other");
+            expect(source.items.get(escrow.rootId).system.isCarried).toBe(hasFreeHand);
             expect(source.actor.createEmbeddedDocuments).not.toHaveBeenCalled();
         },
     );
@@ -493,17 +497,17 @@ describe("Take escrow and inventory ownership", () => {
         gear("grandchild", "child");
         target.parts.forEach((p) => (p.heldItemId = "bag"));
         port.user = "target-owner";
-        await releaseGrabTake(target.logic, scope);
-        await releaseGrabTake(target.logic, scope);
+        await releaseGrab(target.logic, scope);
+        await releaseGrab(target.logic, scope);
         expect(target.items.size).toBe(0);
         expect(target.parts.map((p) => p.heldItemId)).toEqual([null, null]);
         expect(source.actor.setFlag).not.toHaveBeenCalled();
-        const escrow = target.records.get("grabOffers.trial").take;
+        const escrow = target.records.get("strengthTrialOffers.trial").grab;
         expect(escrow.items).toHaveLength(3);
         expect(escrow.items[1].system.containerId).toBe(escrow.rootId);
         port.user = "source-owner";
-        await acceptGrabTake(source.logic, scope);
-        await acceptGrabTake(source.logic, scope);
+        await acceptGrab(source.logic, scope);
+        await acceptGrab(source.logic, scope);
         expect(source.items.size).toBe(3);
         expect(source.actor.createEmbeddedDocuments).toHaveBeenCalledTimes(1);
         expect(source.actor.createEmbeddedDocuments.mock.calls[0]![2].keepId).toBe(true);
@@ -515,7 +519,7 @@ describe("Take escrow and inventory ownership", () => {
         gear("sword");
         target.parts[1]!.heldItemId = "sword";
         port.user = "target-owner";
-        await releaseGrabTake(target.logic, scope);
+        await releaseGrab(target.logic, scope);
         expect(target.items.size).toBe(1);
         expect(port.dialog).not.toHaveBeenCalled();
     });
@@ -526,14 +530,14 @@ describe("Take escrow and inventory ownership", () => {
             gear("sword");
             target.parts[0]!.heldItemId = "sword";
             port.user = "target-owner";
-            await releaseGrabTake(target.logic, scope);
+            await releaseGrab(target.logic, scope);
             source.parts.forEach((p) => {
                 if (kind === "full") p.heldItemId = "occupied";
                 else p.immobilized = true;
             });
             port.user = "source-owner";
-            await acceptGrabTake(source.logic, scope);
-            const done = source.records.get("grabTakeAccepted.trial");
+            await acceptGrab(source.logic, scope);
+            const done = source.records.get("grabAccepted.trial");
             expect(done.held).toBe(false);
             expect(source.items.get(done.itemId).system.isCarried).toBe(false);
             expect(source.logic.data.update).not.toHaveBeenCalled();
@@ -543,11 +547,11 @@ describe("Take escrow and inventory ownership", () => {
         offer(true);
         gear("sword");
         target.parts[0]!.heldItemId = "sword";
-        await releaseGrabTake(target.logic, scope);
+        await releaseGrab(target.logic, scope);
         expect(target.actor.deleteEmbeddedDocuments).not.toHaveBeenCalled();
         port.user = "target-owner";
-        await releaseGrabTake(target.logic, scope);
-        await acceptGrabTake(source.logic, scope);
+        await releaseGrab(target.logic, scope);
+        await acceptGrab(source.logic, scope);
         expect(source.actor.createEmbeddedDocuments).not.toHaveBeenCalled();
     });
     it.each([false, true])(
@@ -562,17 +566,15 @@ describe("Take escrow and inventory ownership", () => {
                 target.items.delete("bag");
                 throw new Error("interrupted delete");
             });
-            await expect(releaseGrabTake(target.logic, scope)).rejects.toThrow(
-                "interrupted delete",
-            );
-            expect(target.records.get("grabOffers.trial").take.status).toBe("prepared");
+            await expect(releaseGrab(target.logic, scope)).rejects.toThrow("interrupted delete");
+            expect(target.records.get("strengthTrialOffers.trial").grab.status).toBe("prepared");
             target.logic.data.update.mockClear();
             target.actor.deleteEmbeddedDocuments.mockClear();
             if (replacement) {
                 gear("bag");
                 target.items.get("bag").system.containerId = "unrelated";
                 target.parts[1]!.heldItemId = "bag";
-                await expect(releaseGrabTake(target.logic, scope)).rejects.toThrow(
+                await expect(releaseGrab(target.logic, scope)).rejects.toThrow(
                     "changed or was replaced",
                 );
                 expect(target.logic.data.update).not.toHaveBeenCalled();
@@ -580,12 +582,14 @@ describe("Take escrow and inventory ownership", () => {
                 expect(target.parts[1]!.heldItemId).toBe("bag");
                 expect(target.items.size).toBe(2);
             } else {
-                await releaseGrabTake(target.logic, scope);
+                await releaseGrab(target.logic, scope);
                 expect(target.actor.deleteEmbeddedDocuments).toHaveBeenCalledWith("Item", [
                     "child",
                 ]);
                 expect(target.items.size).toBe(0);
-                expect(target.records.get("grabOffers.trial").take.status).toBe("released");
+                expect(target.records.get("strengthTrialOffers.trial").grab.status).toBe(
+                    "released",
+                );
             }
         },
     );
@@ -595,8 +599,8 @@ describe("Take escrow and inventory ownership", () => {
         gear("child", "bag");
         target.parts[0]!.heldItemId = "bag";
         port.user = "target-owner";
-        await releaseGrabTake(target.logic, scope);
-        const take = target.records.get("grabOffers.trial").take;
+        await releaseGrab(target.logic, scope);
+        const escrow = target.records.get("strengthTrialOffers.trial").grab;
         port.user = "source-owner";
         source.actor.createEmbeddedDocuments.mockImplementationOnce(
             async (_: string, data: any[]) => {
@@ -604,12 +608,12 @@ describe("Take escrow and inventory ownership", () => {
                 throw new Error("interrupted create");
             },
         );
-        await expect(acceptGrabTake(source.logic, scope)).rejects.toThrow("interrupted create");
-        await acceptGrabTake(source.logic, scope);
+        await expect(acceptGrab(source.logic, scope)).rejects.toThrow("interrupted create");
+        await acceptGrab(source.logic, scope);
         expect(source.items.size).toBe(2);
         expect(
             source.actor.createEmbeddedDocuments.mock.calls[1]![1].map((d: any) => d._id),
-        ).toEqual([take.items[1]._id]);
+        ).toEqual([escrow.items[1]._id]);
     });
     it("revalidates the target grip after the release confirmation", async () => {
         offer(true);
@@ -620,7 +624,7 @@ describe("Take escrow and inventory ownership", () => {
             target.parts[0]!.heldItemId = null;
             return { data: {} };
         });
-        await releaseGrabTake(target.logic, scope);
+        await releaseGrab(target.logic, scope);
         expect(target.actor.deleteEmbeddedDocuments).not.toHaveBeenCalled();
         expect(target.actor.setFlag).not.toHaveBeenCalled();
     });

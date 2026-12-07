@@ -7,13 +7,14 @@
 
 import { describe, it, expect } from "vitest";
 import {
-    prepareGrabTrial,
-    answerGrabTrial,
+    prepareStrengthTrial,
+    answerStrengthTrial,
     isGrabOrHoldTechnique,
-    isGrabTrialMode,
-    type PendingGrabTrial,
-    type GrabTrialChoice,
-} from "@src/entity/strikemode/grabTrial";
+    isGrabOrHoldMode,
+    strengthTrialTechnique,
+    type PendingStrengthTrial,
+    type StrengthTrialChoice,
+} from "@src/entity/strikemode/strengthTrialOffer";
 import { StrikeModeBase } from "@src/entity/strikemode/StrikeModeBase";
 import { IMPACT_ASPECT } from "@src/utils/constants";
 const mode = Object.create(StrikeModeBase.prototype) as StrikeModeBase;
@@ -25,18 +26,17 @@ const available = {
     offSidePartCodes: ["left"],
     impactTacticalAdvantages: 2,
 };
-const choice: GrabTrialChoice = {
-    manoeuvre: "hold",
+const choice: StrengthTrialChoice = {
     partCodes: ["right"],
     impactTacticalAdvantages: 0,
 };
-describe("Owner-selected Grab trial", () => {
+describe("Owner-selected Strength Trial", () => {
     it("spends no Impact TA unless the owner chose a count", () => {
-        expect(prepareGrabTrial(mode, choice, available).map((d) => d.value)).toEqual([-2]);
+        expect(prepareStrengthTrial(mode, choice, available).map((d) => d.value)).toEqual([-2]);
     });
     it("uses the mode TA value and stacks one-hand/off-hand trial costs", () => {
         expect(
-            prepareGrabTrial(
+            prepareStrengthTrial(
                 mode,
                 { ...choice, partCodes: ["left"], impactTacticalAdvantages: 2 },
                 available,
@@ -45,7 +45,7 @@ describe("Owner-selected Grab trial", () => {
     });
     it("committing both hands removes both grip costs", () => {
         expect(
-            prepareGrabTrial(mode, { ...choice, partCodes: ["left", "right"] }, available),
+            prepareStrengthTrial(mode, { ...choice, partCodes: ["left", "right"] }, available),
         ).toEqual([]);
     });
     it.each(
@@ -53,7 +53,7 @@ describe("Owner-selected Grab trial", () => {
             partCodes,
         })),
     )("rejects unavailable or duplicate hand choices: %j", ({ partCodes }) => {
-        expect(() => prepareGrabTrial(mode, { ...choice, partCodes }, available)).toThrow(
+        expect(() => prepareStrengthTrial(mode, { ...choice, partCodes }, available)).toThrow(
             RangeError,
         );
     });
@@ -61,22 +61,23 @@ describe("Owner-selected Grab trial", () => {
         "rejects invalid or excessive TA spend: %s",
         (impactTacticalAdvantages) => {
             expect(() =>
-                prepareGrabTrial(mode, { ...choice, impactTacticalAdvantages }, available),
+                prepareStrengthTrial(mode, { ...choice, impactTacticalAdvantages }, available),
             ).toThrow(RangeError);
         },
     );
     it("revalidates a hand that became occupied after the card was posted", () => {
-        expect(() => prepareGrabTrial(mode, choice, { ...available, partCodes: ["left"] })).toThrow(
-            RangeError,
-        );
+        expect(() =>
+            prepareStrengthTrial(mode, choice, { ...available, partCodes: ["left"] }),
+        ).toThrow(RangeError);
     });
 });
 
-const pending: PendingGrabTrial = {
+const pending: PendingStrengthTrial = {
     id: "trial1",
     initiatorUuid: "Actor.initiator",
     targetUuid: "Actor.target",
     targetPartCode: "rarmpart",
+    technique: "hold",
     choice,
     initiator: {
         die: 4,
@@ -87,13 +88,13 @@ const pending: PendingGrabTrial = {
 };
 describe("Addressed trial response", () => {
     it("the initiator must win: a tied or lost trial has no effect", () => {
-        const tie = answerGrabTrial(pending, {
+        const tie = answerStrengthTrial(pending, {
             targetUuid: pending.targetUuid,
             die: 2,
             strength: 10,
         });
         expect(tie.outcome).toMatchObject({ initiatorWins: false, margin: 0 });
-        const loss = answerGrabTrial(pending, {
+        const loss = answerStrengthTrial(pending, {
             targetUuid: pending.targetUuid,
             die: 3,
             strength: 10,
@@ -102,23 +103,23 @@ describe("Addressed trial response", () => {
     });
     it("only the addressed target can answer", () => {
         expect(() =>
-            answerGrabTrial(pending, { targetUuid: "Actor.bystander", die: 1, strength: 1 }),
+            answerStrengthTrial(pending, { targetUuid: "Actor.bystander", die: 1, strength: 1 }),
         ).toThrow();
     });
     it("an answered trial cannot be answered again", () => {
-        const settled = answerGrabTrial(pending, {
+        const settled = answerStrengthTrial(pending, {
             targetUuid: pending.targetUuid,
             die: 1,
             strength: 10,
         });
         expect(settled.outcome.initiatorWins).toBe(true);
         expect(() =>
-            answerGrabTrial(settled, { targetUuid: pending.targetUuid, die: 1, strength: 10 }),
+            answerStrengthTrial(settled, { targetUuid: pending.targetUuid, die: 1, strength: 10 }),
         ).toThrow();
     });
     it.each([0, 7, 1.5, NaN])("rejects a forged d6 value: %s", (die) => {
         expect(() =>
-            answerGrabTrial(pending, { targetUuid: pending.targetUuid, die, strength: 10 }),
+            answerStrengthTrial(pending, { targetUuid: pending.targetUuid, die, strength: 10 }),
         ).toThrow();
     });
 });
@@ -148,29 +149,57 @@ describe("isGrabOrHoldTechnique", () => {
     });
 });
 
-describe("isGrabTrialMode", () => {
+describe("isGrabOrHoldMode", () => {
     const melee = (shortcode: string, traits: Record<string, unknown>, weaponCategory?: string) =>
         ({ isMelee: true, shortcode, traits, weaponCategory }) as never;
 
     it("recognizes a Grab whose shortcode the editor cleared, by its take trait", () => {
-        expect(isGrabTrialMode(melee("Item.k3Xp", { strRoll: true, take: true }))).toBe(true);
+        expect(isGrabOrHoldMode(melee("Item.k3Xp", { strRoll: true, take: true }))).toBe(true);
     });
 
     it("recognizes a Hold whose shortcode the editor cleared, by its hold trait", () => {
-        expect(isGrabTrialMode(melee("Item.k3Xp", { strRoll: true, hold: true }))).toBe(true);
+        expect(isGrabOrHoldMode(melee("Item.k3Xp", { strRoll: true, hold: true }))).toBe(true);
     });
 
     it("recognizes a mode by its grab or hold weapon category", () => {
-        expect(isGrabTrialMode(melee("Item.k3Xp", { strRoll: true }, "grab"))).toBe(true);
-        expect(isGrabTrialMode(melee("Item.k3Xp", { strRoll: true }, "hold"))).toBe(true);
+        expect(isGrabOrHoldMode(melee("Item.k3Xp", { strRoll: true }, "grab"))).toBe(true);
+        expect(isGrabOrHoldMode(melee("Item.k3Xp", { strRoll: true }, "hold"))).toBe(true);
     });
 
     it("never recognizes a mode by its shortcode alone", () => {
-        expect(isGrabTrialMode(melee("grab", { strRoll: true }))).toBe(false);
+        expect(isGrabOrHoldMode(melee("grab", { strRoll: true }))).toBe(false);
     });
 
     it("excludes Press and Trip, which share the Strength Trial", () => {
-        expect(isGrabTrialMode(melee("press", { strRoll: true }, "press"))).toBe(false);
-        expect(isGrabTrialMode(melee("trip", { strRoll: true }, "trip"))).toBe(false);
+        expect(isGrabOrHoldMode(melee("press", { strRoll: true }, "press"))).toBe(false);
+        expect(isGrabOrHoldMode(melee("trip", { strRoll: true }, "trip"))).toBe(false);
+    });
+});
+
+describe("strengthTrialTechnique", () => {
+    const of = (traits: Record<string, unknown>, weaponCategory?: string) =>
+        ({ traits, weaponCategory }) as never;
+
+    it("a Grab's take trait settles as a Grab", () => {
+        expect(strengthTrialTechnique(of({ take: true }))).toBe("grab");
+    });
+
+    it("a Hold's hold trait settles as a Hold, even beside a take trait", () => {
+        expect(strengthTrialTechnique(of({ hold: true }))).toBe("hold");
+        expect(strengthTrialTechnique(of({ hold: true, take: true }))).toBe("hold");
+    });
+
+    it("an entangling weapon's hold trait settles as a Hold", () => {
+        expect(strengthTrialTechnique(of({ hold: true, take: false }, "whip"))).toBe("hold");
+    });
+
+    it("a mode with neither trait is read by its grab or hold category", () => {
+        expect(strengthTrialTechnique(of({}, "grab"))).toBe("grab");
+        expect(strengthTrialTechnique(of({}, "hold"))).toBe("hold");
+    });
+
+    it("a mode that neither takes nor holds has no technique", () => {
+        expect(strengthTrialTechnique(of({ strRoll: true }, "press"))).toBeUndefined();
+        expect(strengthTrialTechnique(undefined)).toBeUndefined();
     });
 });

@@ -61,11 +61,11 @@ A hooked ankle, a swept shin, a leg behind the knee. Like the press it does no h
 
 Winning the Melee test earns an opposed **Strength Trial** (`d6 + STR`), at +4 per Impact Tactical Advantage — the most generous bonus of the three Strength Trial attacks, so a tripper who is thoroughly winning the exchange rarely fails. If the tripper wins the Trial as well, the margin decides what happens:
 
-| Margin | Effect on the opponent                                                                   |
-| ------ | ---------------------------------------------------------------------------------------- |
-| 1–4    | Knocked prone.                                                                           |
-| 5–9    | Thrown five feet and knocked prone.                                                      |
-| 10+    | Thrown five feet and knocked prone, and the tripper may succeed automatically on a Grab. |
+| Margin | Effect on the opponent                                                                             |
+| ------ | -------------------------------------------------------------------------------------------------- |
+| 1–4    | Knocked prone.                                                                                     |
+| 5–9    | Thrown five feet and knocked prone.                                                                |
+| 10+    | Thrown five feet and knocked prone, and the tripper may succeed automatically on a Grab or a Hold. |
 
 Otherwise there is no effect.
 

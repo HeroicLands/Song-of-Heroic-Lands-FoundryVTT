@@ -70,7 +70,7 @@ their own turn and defenses.
 Each of them reads its winning margin off its own table, and the tables are given with the techniques themselves. In outline:
 
 - **Press** knocks an opponent back, and at a wide enough margin puts them down and into [[doc-shock|shock]].
-- **Trip** puts them [[doc-prone|prone]], and at a wide margin throws them and leaves them open to an automatic Grab.
+- **Trip** puts them [[doc-prone|prone]], and at a wide margin throws them and leaves them open to an automatic Grab or Hold.
 - **Grab** **takes** whatever the limb struck is holding — the disarm.
 - **Hold** pins the limb struck fast. A Hold costs the victim their next turn, though they may still defend, and it must be renewed by a fresh Strength Trial every round. A held limb keeps what it was holding: a Hold is not a disarm, and a fighter who wants the weapon uses a Grab instead.
 

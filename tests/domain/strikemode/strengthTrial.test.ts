@@ -7,11 +7,11 @@
 
 import { describe, it, expect } from "vitest";
 import {
-    GRAB_OFF_HANDED_TRIAL_MODIFIER,
-    GRAB_ONE_HANDED_TRIAL_MODIFIER,
+    OFF_HANDED_TRIAL_MODIFIER,
+    ONE_HANDED_TRIAL_MODIFIER,
     STRENGTH_TRIAL_DIE,
     STRENGTH_TRIAL_SETTLED_BY,
-    grabTrialModifiers,
+    strengthTrialModifiers,
     resolveStrengthTrial,
     strengthTrialIsSettledByStrength,
     strengthTrialSideTotal,
@@ -86,57 +86,57 @@ describe("a side's total", () => {
 
 describe("Grab's trial modifiers", () => {
     it("are nothing at all when the grabber spends nothing and has both hands on", () => {
-        expect(grabTrialModifiers(blunt(), {})).toEqual([]);
+        expect(strengthTrialModifiers(blunt(), {})).toEqual([]);
     });
 
     it("are worth the mode's Impact TA value per advantage spent", () => {
         // Blunt is worth 3, which is where Grab's printed "+3 per Impact TA"
         // comes from — it is the aspect's value, not a Grab constant.
-        expect(delta(grabTrialModifiers(blunt(), { impactTacticalAdvantages: 1 }), "ImpTA")).toBe(
-            3,
-        );
-        expect(delta(grabTrialModifiers(blunt(), { impactTacticalAdvantages: 2 }), "ImpTA")).toBe(
-            6,
-        );
+        expect(
+            delta(strengthTrialModifiers(blunt(), { impactTacticalAdvantages: 1 }), "ImpTA"),
+        ).toBe(3);
+        expect(
+            delta(strengthTrialModifiers(blunt(), { impactTacticalAdvantages: 2 }), "ImpTA"),
+        ).toBe(6);
     });
 
     it("take an authored Impact TA value over the aspect's", () => {
         expect(
             delta(
-                grabTrialModifiers(blunt({ impTA: 6 }), { impactTacticalAdvantages: 2 }),
+                strengthTrialModifiers(blunt({ impTA: 6 }), { impactTacticalAdvantages: 2 }),
                 "ImpTA",
             ),
         ).toBe(12);
     });
 
     it("never assume a spend", () => {
-        expect(delta(grabTrialModifiers(blunt(), { impactTacticalAdvantages: 0 }), "ImpTA")).toBe(
-            undefined,
-        );
-        expect(delta(grabTrialModifiers(blunt(), { impactTacticalAdvantages: -1 }), "ImpTA")).toBe(
-            undefined,
-        );
+        expect(
+            delta(strengthTrialModifiers(blunt(), { impactTacticalAdvantages: 0 }), "ImpTA"),
+        ).toBe(undefined);
+        expect(
+            delta(strengthTrialModifiers(blunt(), { impactTacticalAdvantages: -1 }), "ImpTA"),
+        ).toBe(undefined);
     });
 
     it("cost two for one hand on the target and three for the off hand", () => {
-        expect(delta(grabTrialModifiers(blunt(), { oneHanded: true }), "OneHnd")).toBe(
-            GRAB_ONE_HANDED_TRIAL_MODIFIER,
+        expect(delta(strengthTrialModifiers(blunt(), { oneHanded: true }), "OneHnd")).toBe(
+            ONE_HANDED_TRIAL_MODIFIER,
         );
-        expect(GRAB_ONE_HANDED_TRIAL_MODIFIER).toBe(-2);
-        expect(delta(grabTrialModifiers(blunt(), { offHanded: true }), "OffHnd")).toBe(
-            GRAB_OFF_HANDED_TRIAL_MODIFIER,
+        expect(ONE_HANDED_TRIAL_MODIFIER).toBe(-2);
+        expect(delta(strengthTrialModifiers(blunt(), { offHanded: true }), "OffHnd")).toBe(
+            OFF_HANDED_TRIAL_MODIFIER,
         );
-        expect(GRAB_OFF_HANDED_TRIAL_MODIFIER).toBe(-3);
+        expect(OFF_HANDED_TRIAL_MODIFIER).toBe(-3);
     });
 
     it("charge both for a one-handed grab made with the off hand", () => {
-        const deltas = grabTrialModifiers(blunt(), { oneHanded: true, offHanded: true });
+        const deltas = strengthTrialModifiers(blunt(), { oneHanded: true, offHanded: true });
         expect(delta(deltas, "OneHnd")).toBe(-2);
         expect(delta(deltas, "OffHnd")).toBe(-3);
     });
 
     it("keep each modifier a named delta, so the trial can be audited", () => {
-        const deltas = grabTrialModifiers(blunt(), {
+        const deltas = strengthTrialModifiers(blunt(), {
             impactTacticalAdvantages: 1,
             oneHanded: true,
         });
@@ -181,7 +181,7 @@ describe("resolving the trial", () => {
             initiator: {
                 strength: 11,
                 die: 1,
-                modifiers: grabTrialModifiers(blunt(), { impactTacticalAdvantages: 2 }),
+                modifiers: strengthTrialModifiers(blunt(), { impactTacticalAdvantages: 2 }),
             },
             target: { strength: 11, die: 6 },
         });

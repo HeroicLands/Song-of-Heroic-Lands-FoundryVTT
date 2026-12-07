@@ -21,16 +21,16 @@ import {
 import type { SohlActor } from "@src/document/actor/foundry/SohlActor";
 import type { BeingLogic } from "@src/document/actor/logic/BeingLogic";
 import type { SohlActionContext } from "@src/entity/action/SohlActionContext";
-import type { GrabTrialOffer, GrabTrialScope } from "./grab-actions";
+import type { StrengthTrialOffer, StrengthTrialScope } from "./strength-trial-actions";
 import {
     canAnswerHold,
     holdLocation,
     holdExpired,
     nextHoldMaintenanceRound,
-    type GrabHoldState,
-} from "@src/entity/body/grabHold";
+    type HoldState,
+} from "@src/entity/body/hold";
 import { StrikeModeBase } from "@src/entity/strikemode/StrikeModeBase";
-import { isGrabOrHoldTechnique } from "@src/entity/strikemode/grabTrial";
+import { isGrabOrHoldTechnique } from "@src/entity/strikemode/strengthTrialOffer";
 import { IMMOBILIZED_CODE } from "@src/entity/body/impairment";
 import { SimpleRoll } from "@src/entity/roll/SimpleRoll";
 import { resolveStrengthTrial, type StrengthTrialSide } from "@src/entity/strikemode/strengthTrial";
@@ -42,7 +42,7 @@ interface FlagPort {
     getFlag(scope: string, key: string): unknown;
     setFlag(scope: string, key: string, value: unknown): Promise<unknown>;
 }
-type HoldOffer = GrabTrialOffer & { hold?: GrabHoldState };
+type HoldOffer = StrengthTrialOffer & { hold?: HoldState };
 interface Maintenance {
     revision: number;
     turnKey: string;
@@ -68,11 +68,11 @@ function actorAt(uuid: string): SohlActor | undefined {
  * @param id
  */
 function offerAt(actor: SohlActor, id: string): HoldOffer | undefined {
-    const offer = port(actor).getFlag("sohl", `grabOffers.${id}`) as HoldOffer | undefined;
+    const offer = port(actor).getFlag("sohl", `strengthTrialOffers.${id}`) as HoldOffer | undefined;
     return offer?.id === id && offer.targetUuid === actor.uuid ? offer : undefined;
 }
 /**
- * Committed grabbing limbs must remain free and usable throughout the hold.
+ * Committed holding limbs must remain free and usable throughout the hold.
  * @returns Whether every committed limb remains available.
  * @param source
  * @param offer
@@ -98,24 +98,24 @@ function limbsLive(source: SohlActor, offer: HoldOffer): boolean {
 }
 
 /**
- * Current grabber turn, bound to the combat identity as well as round and turn.
- * @returns A live grabber turn key, or undefined on another actor’s turn.
+ * Current holder turn, bound to the combat identity as well as round and turn.
+ * @returns A live holder turn key, or undefined on another actor’s turn.
  * @param actorUuid
  */
-export function grabHoldTurnKey(actorUuid: string | null): string | undefined {
+export function holdTurnKey(actorUuid: string | null): string | undefined {
     const combat = getActiveCombat();
     if (!actorUuid || combat?.combatant?.actor?.uuid !== actorUuid) return undefined;
     return `${combat.uuid}:${combat.round}:${combat.turn}`;
 }
 const released = (source: SohlActor, id: string) =>
-    !!port(source).getFlag("sohl", `grabHoldReleased.${id}`);
+    !!port(source).getFlag("sohl", `holdReleased.${id}`);
 /**
  * Persist the target-owned lifecycle record.
  * @param target
  * @param offer
  */
 async function save(target: SohlActor, offer: HoldOffer): Promise<void> {
-    await port(target).setFlag("sohl", `grabOffers.${offer.id}`, offer);
+    await port(target).setFlag("sohl", `strengthTrialOffers.${offer.id}`, offer);
 }
 /**
  * Delete only the marked Hold condition and record terminal state.
@@ -136,7 +136,7 @@ async function end(target: SohlActor, offer: HoldOffer): Promise<void> {
         if (hold.status !== "ending")
             await save(target, { ...offer, hold: { ...hold, status: "ending" } });
         const trauma = target.items.get(hold.traumaId);
-        const identity = trauma && port(trauma as unknown as SohlActor).getFlag("sohl", "grabHold");
+        const identity = trauma && port(trauma as unknown as SohlActor).getFlag("sohl", "hold");
         if (identity === offer.id) await target.deleteEmbeddedDocuments("Item", [hold.traumaId]);
         await save(target, { ...offer, hold: { ...hold, status: "ended" } });
     });
@@ -153,9 +153,9 @@ async function end(target: SohlActor, offer: HoldOffer): Promise<void> {
  * @param logic
  * @param context
  */
-export async function applyGrabHold(
+export async function applyHold(
     logic: BeingLogic,
-    context: SohlActionContext<Partial<GrabTrialScope>>,
+    context: SohlActionContext<Partial<StrengthTrialScope>>,
 ): Promise<void> {
     const target = logic.actor;
     const id = context.scope.offerId;
@@ -178,8 +178,8 @@ export async function applyGrabHold(
             const location = holdLocation(offer.settled, logic.body?.structure.parts ?? []);
             if (!location) return;
             const confirmed = await dialog({
-                title: sohl.i18n.localize("SOHL.Grab.applyHold"),
-                template: toFilePath("systems/sohl/templates/dialog/grab-hold-confirm.hbs"),
+                title: sohl.i18n.localize("SOHL.Hold.apply"),
+                template: toFilePath("systems/sohl/templates/dialog/hold-confirm.hbs"),
                 data: { initiator: source.name, target: target.name },
             });
             if (
@@ -224,7 +224,7 @@ export async function applyGrabHold(
             return;
         }
         const existing = target.items.get(hold.traumaId);
-        if (existing && port(existing as unknown as SohlActor).getFlag("sohl", "grabHold") !== id)
+        if (existing && port(existing as unknown as SohlActor).getFlag("sohl", "hold") !== id)
             return;
         if (!existing)
             await target.createEmbeddedDocuments(
@@ -232,14 +232,14 @@ export async function applyGrabHold(
                 [
                     {
                         _id: hold.traumaId,
-                        name: sohl.i18n.localize("SOHL.Grab.immobilized"),
+                        name: sohl.i18n.localize("SOHL.Hold.immobilized"),
                         type: "trauma",
                         system: {
                             subType: "physcond",
                             shortcode: IMMOBILIZED_CODE,
                             bodyLocationCode: hold.bodyLocationCode,
                         },
-                        flags: { sohl: { grabHold: id } },
+                        flags: { sohl: { hold: id } },
                     },
                 ],
                 { keepId: true },
@@ -250,13 +250,13 @@ export async function applyGrabHold(
     }
 }
 /**
- * Commit only the grabber's maintenance die, once per live turn and revision.
+ * Commit only the holder's maintenance die, once per live turn and revision.
  * @param logic
  * @param context
  */
-export async function beginMaintainGrabHold(
+export async function beginMaintainHold(
     logic: BeingLogic,
-    context: SohlActionContext<Partial<GrabTrialScope>>,
+    context: SohlActionContext<Partial<StrengthTrialScope>>,
 ): Promise<void> {
     const source = logic.actor,
         id = context.scope.offerId;
@@ -274,18 +274,18 @@ export async function beginMaintainGrabHold(
         !limbsLive(source, offer)
     )
         return;
-    const turnKey = grabHoldTurnKey(source.uuid);
+    const turnKey = holdTurnKey(source.uuid);
     if (!turnKey || offer.hold.lastTurnKey === turnKey) return;
     const key = `${source.uuid}:${id}`;
     if (busy.has(key)) return;
     busy.add(key);
     try {
-        const flagKey = `grabHoldMaintenance.${id}`;
+        const flagKey = `holdMaintenance.${id}`;
         let request = port(source).getFlag("sohl", flagKey) as Maintenance | undefined;
         if (request?.revision !== offer.hold.revision || request.turnKey !== turnKey) {
             const confirmed = await dialog({
-                title: sohl.i18n.localize("SOHL.Grab.maintainHold"),
-                template: toFilePath("systems/sohl/templates/dialog/grab-hold-confirm.hbs"),
+                title: sohl.i18n.localize("SOHL.Hold.maintain"),
+                template: toFilePath("systems/sohl/templates/dialog/hold-confirm.hbs"),
                 data: { initiator: source.name, target: target.name },
             });
             if (
@@ -293,7 +293,7 @@ export async function beginMaintainGrabHold(
                 !owned(source, offer.initiatorUserId) ||
                 !limbsLive(source, offer) ||
                 offerAt(target, id)?.hold?.revision !== offer.hold.revision ||
-                grabHoldTurnKey(source.uuid) !== turnKey ||
+                holdTurnKey(source.uuid) !== turnKey ||
                 released(source, id)
             )
                 return;
@@ -311,14 +311,14 @@ export async function beginMaintainGrabHold(
             await port(source).setFlag("sohl", flagKey, request);
         }
         await postActionCard(logic.speaker, {
-            template: toFilePath("systems/sohl/templates/chat/grab-hold-maintain.hbs"),
+            template: toFilePath("systems/sohl/templates/chat/hold-maintain.hbs"),
             data: { initiator: source.name, target: target.name },
             buttons: [
                 {
-                    action: "answerMaintainGrabHold",
+                    action: "answerMaintainHold",
                     handlerUuid: offer.targetUuid,
                     scope: { offerId: id, targetUuid: target.uuid },
-                    label: sohl.i18n.localize("SOHL.Grab.answer"),
+                    label: sohl.i18n.localize("SOHL.StrengthTrial.answer"),
                     skipDialog: false,
                 },
             ],
@@ -332,9 +332,9 @@ export async function beginMaintainGrabHold(
  * @param logic
  * @param context
  */
-export async function answerMaintainGrabHold(
+export async function answerMaintainHold(
     logic: BeingLogic,
-    context: SohlActionContext<Partial<GrabTrialScope>>,
+    context: SohlActionContext<Partial<StrengthTrialScope>>,
 ): Promise<void> {
     const target = logic.actor,
         id = context.scope.offerId;
@@ -346,27 +346,27 @@ export async function answerMaintainGrabHold(
         await end(target, offer);
         return;
     }
-    const request = port(source).getFlag("sohl", `grabHoldMaintenance.${id}`) as
+    const request = port(source).getFlag("sohl", `holdMaintenance.${id}`) as
         Maintenance | undefined;
-    if (!request || !canAnswerHold(offer.hold, request, grabHoldTurnKey(source.uuid))) return;
+    if (!request || !canAnswerHold(offer.hold, request, holdTurnKey(source.uuid))) return;
     const key = `${target.uuid}:${id}`;
     if (busy.has(key)) return;
     busy.add(key);
     try {
         const confirmed = await dialog({
-            title: sohl.i18n.localize("SOHL.Grab.answer"),
-            template: toFilePath("systems/sohl/templates/dialog/grab-hold-confirm.hbs"),
+            title: sohl.i18n.localize("SOHL.StrengthTrial.answer"),
+            template: toFilePath("systems/sohl/templates/dialog/hold-confirm.hbs"),
             data: { initiator: source.name, target: target.name },
         });
         const live = offerAt(target, id);
-        const liveRequest = port(source).getFlag("sohl", `grabHoldMaintenance.${id}`);
+        const liveRequest = port(source).getFlag("sohl", `holdMaintenance.${id}`);
         if (
             JSON.stringify(liveRequest) !== JSON.stringify(request) ||
             !confirmed ||
             !owned(target, offer.targetUserId) ||
             !limbsLive(source, offer) ||
             !live?.hold ||
-            !canAnswerHold(live.hold, request, grabHoldTurnKey(source.uuid)) ||
+            !canAnswerHold(live.hold, request, holdTurnKey(source.uuid)) ||
             released(source, id)
         )
             return;
@@ -401,9 +401,9 @@ export async function answerMaintainGrabHold(
  * @param logic
  * @param context
  */
-export async function releaseGrabHold(
+export async function releaseHold(
     logic: BeingLogic,
-    context: SohlActionContext<Partial<GrabTrialScope>>,
+    context: SohlActionContext<Partial<StrengthTrialScope>>,
 ): Promise<void> {
     const source = logic.actor,
         id = context.scope.offerId;
@@ -418,17 +418,17 @@ export async function releaseGrabHold(
         !owned(source, offer.initiatorUserId)
     )
         return;
-    await port(source).setFlag("sohl", `grabHoldReleased.${id}`, true);
+    await port(source).setFlag("sohl", `holdReleased.${id}`, true);
     if (owned(target, offer.targetUserId)) await end(target, offer);
 }
 /**
  * Target-owner hooks reconcile released holds without mutating another owner's actor.
  * @param logic
  */
-export async function reconcileGrabHolds(logic: BeingLogic): Promise<void> {
+export async function reconcileHolds(logic: BeingLogic): Promise<void> {
     const target = logic.actor;
     if (!target) return;
-    const offers = port(target).getFlag("sohl", "grabOffers") as
+    const offers = port(target).getFlag("sohl", "strengthTrialOffers") as
         Record<string, HoldOffer> | undefined;
     for (const offer of Object.values(offers ?? {})) {
         if (!owned(target, offer.targetUserId) || !offer.hold || offer.hold.status === "ended")

@@ -16,7 +16,6 @@
 
 export * from "./blankStrikeMode";
 export * from "./governing";
-export * from "./grabTrial";
 export * from "./heft";
 export * from "./impactTacticalAdvantage";
 export * from "./MeleeStrikeMode";
@@ -26,6 +25,7 @@ export * from "./prone";
 export * from "./shieldDefense";
 export * from "./strengthImpact";
 export * from "./strengthTrial";
+export * from "./strengthTrialOffer";
 export * from "./StrikeModeBase";
 
 export * from "./entangle";

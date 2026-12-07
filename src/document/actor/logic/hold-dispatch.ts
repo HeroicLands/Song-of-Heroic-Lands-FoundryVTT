@@ -14,20 +14,20 @@
 import { fvttCurrentUser, fvttWorldActors, getActiveCombat } from "@src/core/FoundryHelpers";
 import type { SohlActor } from "@src/document/actor/foundry/SohlActor";
 import type { BeingLogic } from "@src/document/actor/logic/BeingLogic";
-import type { GrabTrialOffer } from "./grab-actions";
-import type { GrabHoldState } from "@src/entity/body/grabHold";
-import { releaseGrabHold } from "./grab-hold";
+import type { StrengthTrialOffer } from "./strength-trial-actions";
+import type { HoldState } from "@src/entity/body/hold";
+import { releaseHold } from "./hold";
 
-type HoldOffer = GrabTrialOffer & { hold?: GrabHoldState };
+type HoldOffer = StrengthTrialOffer & { hold?: HoldState };
 interface FlagReader {
     getFlag(scope: string, key: string): unknown;
 }
 const MAINTENANCE_ACTIONS = new Set([
-    "beginMaintainGrabHold",
-    "answerMaintainGrabHold",
-    "releaseGrabHold",
+    "beginMaintainHold",
+    "answerMaintainHold",
+    "releaseHold",
     "editDocument",
-    "answerGrabTrial",
+    "answerStrengthTrial",
     "automatedBlockResume",
     "automatedCounterstrikeResume",
     "automatedDodgeResume",
@@ -41,7 +41,7 @@ const MAINTENANCE_ACTIONS = new Set([
  * Enumerate world and combat token actors without conflating synthetic identities.
  * @returns Unique live Being actors.
  */
-export function grabHoldActors(): SohlActor[] {
+export function holdActors(): SohlActor[] {
     const candidates = [
         ...fvttWorldActors(),
         ...[...(getActiveCombat()?.combatants ?? [])].map((c) => c.actor),
@@ -59,9 +59,9 @@ export function grabHoldActors(): SohlActor[] {
  * @returns Active offers owned by this target.
  * @param actor
  */
-export function activeGrabHoldOffers(actor: SohlActor): HoldOffer[] {
+export function activeHoldOffers(actor: SohlActor): HoldOffer[] {
     return Object.values(
-        ((actor as unknown as FlagReader).getFlag("sohl", "grabOffers") as Record<
+        ((actor as unknown as FlagReader).getFlag("sohl", "strengthTrialOffers") as Record<
             string,
             HoldOffer
         >) ?? {},
@@ -74,19 +74,19 @@ export function activeGrabHoldOffers(actor: SohlActor): HoldOffer[] {
  * @param actor
  * @param actionCode
  */
-export async function beforeGrabHoldAction(
+export async function beforeHoldAction(
     actor: SohlActor | undefined,
     actionCode: string,
 ): Promise<void> {
     if (!actor?.isOwner || MAINTENANCE_ACTIONS.has(actionCode)) return;
-    for (const target of grabHoldActors()) {
-        for (const offer of activeGrabHoldOffers(target)) {
+    for (const target of holdActors()) {
+        for (const offer of activeHoldOffers(target)) {
             if (
                 offer.initiatorUuid !== actor.uuid ||
                 offer.initiatorUserId !== fvttCurrentUser().id
             )
                 continue;
-            await releaseGrabHold(
+            await releaseHold(
                 actor.logic as BeingLogic,
                 { scope: { offerId: offer.id, targetUuid: target.uuid } } as any,
             );

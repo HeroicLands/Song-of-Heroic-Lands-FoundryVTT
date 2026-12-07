@@ -11,10 +11,10 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import type { SettledGrabTrial } from "@src/entity/strikemode/grabTrial";
+import type { SettledStrengthTrial } from "@src/entity/strikemode/strengthTrialOffer";
 
 /** Stable identity and lifecycle of one target-owned Hold condition. */
-export interface GrabHoldState {
+export interface HoldState {
     traumaId: string;
     bodyLocationCode: string;
     status: "prepared" | "active" | "ending" | "ended";
@@ -31,10 +31,10 @@ export interface GrabHoldState {
  * @param parts
  */
 export function holdLocation(
-    trial: SettledGrabTrial,
+    trial: SettledStrengthTrial,
     parts: readonly { shortcode: string; locations: readonly { shortcode: string }[] }[],
 ): string | undefined {
-    if (!trial.outcome.initiatorWins || trial.choice.manoeuvre !== "hold") return undefined;
+    if (!trial.outcome.initiatorWins || trial.technique !== "hold") return undefined;
     return parts.find((part) => part.shortcode === trial.targetPartCode)?.locations[0]?.shortcode;
 }
 
@@ -48,7 +48,7 @@ export function holdLocation(
  * @param currentTurnKey
  */
 export function canAnswerHold(
-    hold: GrabHoldState,
+    hold: HoldState,
     request: { revision: number; turnKey: string },
     currentTurnKey: string | undefined,
 ): boolean {
@@ -61,13 +61,13 @@ export function canAnswerHold(
 }
 
 /**
- * Whether the next grabber turn has passed without a successful renewal.
+ * Whether the next holder turn has passed without a successful renewal.
  * @returns Whether this condition has outlasted its offered maintenance turn.
  * @param hold
  * @param combat
  */
 export function holdExpired(
-    hold: GrabHoldState,
+    hold: HoldState,
     combat: { uuid: string; round: number; turn: number; sourceTurn: number } | undefined,
 ): boolean {
     if (!hold.combatUuid || hold.dueRound == null) return false;
@@ -79,11 +79,11 @@ export function holdExpired(
 }
 
 /**
- * A counterstrike can establish a Hold before the grabber's turn in this round.
+ * A counterstrike can establish a Hold before the holder's turn in this round.
  * @param currentRound - Live combat round.
  * @param currentTurn - The combatant whose turn is in progress.
- * @param sourceTurn - The grabber's index in the current turn order.
- * @returns The round containing the next grabber turn.
+ * @param sourceTurn - The holder's index in the current turn order.
+ * @returns The round containing the next holder turn.
  */
 export function nextHoldMaintenanceRound(
     currentRound: number,

@@ -11,4 +11,4 @@ https://www.gnu.org/licenses/gpl-3.0.html
 SPDX-License-Identifier: GPL-3.0-or-later
 --}}
 
-<div class="sohl chat-card"><h3>{{localize "SOHL.Grab.title"}}</h3><p>{{initiator}} → {{target}}</p><p>{{localize "SOHL.Grab.initiatorRoll"}}: {{trial.initiator.die}} + {{trial.initiator.strength}}</p>{{#each trial.initiator.modifiers}}<p>{{localize name}}: {{value}}</p>{{/each}}</div>
+<form><p>{{localize "SOHL.StrengthTrial.confirmAnswer" initiator=initiator act=(localize act)}}</p><p>{{localize "SOHL.StrengthTrial.consent"}}</p></form>

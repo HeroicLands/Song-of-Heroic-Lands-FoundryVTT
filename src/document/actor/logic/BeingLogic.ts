@@ -16,21 +16,23 @@ import {
     type EnvelopScope,
 } from "@src/document/actor/logic/envelop-actions";
 import {
-    applyGrabHold as applyGrabHoldAction,
-    beginMaintainGrabHold as beginMaintainGrabHoldAction,
-    answerMaintainGrabHold as answerMaintainGrabHoldAction,
-    releaseGrabHold as releaseGrabHoldAction,
-} from "@src/document/actor/logic/grab-hold";
+    applyHold as applyHoldAction,
+    beginMaintainHold as beginMaintainHoldAction,
+    answerMaintainHold as answerMaintainHoldAction,
+    releaseHold as releaseHoldAction,
+} from "@src/document/actor/logic/hold";
 import { entity } from "@src/entity/registry";
 import {
-    activateGrabTrial as activateGrabTrialAction,
-    type GrabTrialActivationScope,
-    beginGrabTrial as beginGrabTrialAction,
-    respondGrabTrial,
-    releaseGrabTake as releaseGrabTakeAction,
-    acceptGrabTake as acceptGrabTakeAction,
-    type GrabTrialScope,
-} from "@src/document/actor/logic/grab-actions";
+    activateStrengthTrial as activateStrengthTrialAction,
+    type StrengthTrialActivationScope,
+    beginStrengthTrial as beginStrengthTrialAction,
+    respondStrengthTrial,
+    type StrengthTrialScope,
+} from "@src/document/actor/logic/strength-trial-actions";
+import {
+    releaseGrab as releaseGrabAction,
+    acceptGrab as acceptGrabAction,
+} from "@src/document/actor/logic/grab";
 import { SafeExpression } from "@src/entity/expr/SafeExpression";
 import { expressionScopes } from "@src/entity/expr/ExpressionScopeRegistry";
 import { AffiliationLogic } from "@src/document/item/logic/AffiliationLogic";
@@ -2170,35 +2172,35 @@ export class BeingLogic<TData extends BeingData = BeingData> extends SohlActorBa
      * @param context - Canonical source activation lookup keys.
      * @returns The owner-addressed activation result.
      */
-    async activateGrabTrial(context: SohlActionContext<Partial<GrabTrialActivationScope>>) {
-        return activateGrabTrialAction(this, context);
+    async activateStrengthTrial(context: SohlActionContext<Partial<StrengthTrialActivationScope>>) {
+        return activateStrengthTrialAction(this, context);
     }
 
     /**
-     * Begin the owner-selected Grab trial from a successful melee offer.
+     * Begin the owner-selected Strength Trial from a successful melee offer.
      * @param context - Canonical participant lookup keys.
      * @returns The owner-controlled action result.
      */
-    async beginGrabTrial(context: SohlActionContext<Partial<GrabTrialScope>>) {
-        return beginGrabTrialAction(this, context);
+    async beginStrengthTrial(context: SohlActionContext<Partial<StrengthTrialScope>>) {
+        return beginStrengthTrialAction(this, context);
     }
 
     /**
-     * Answer a Grab trial on this target's controlling client.
+     * Answer a Strength Trial on this target's controlling client.
      * @param context - Canonical participant lookup keys.
      * @returns The owner-controlled action result.
      */
-    async answerGrabTrial(context: SohlActionContext<Partial<GrabTrialScope>>) {
-        return respondGrabTrial(this, context);
+    async answerStrengthTrial(context: SohlActionContext<Partial<StrengthTrialScope>>) {
+        return respondStrengthTrial(this, context);
     }
 
     /**
-     * Release a won Take on the target owner's client.
+     * Release a won Grab on the target owner's client.
      * @param context - Canonical participant lookup keys.
      * @returns The owner-controlled action result.
      */
-    async releaseGrabTake(context: SohlActionContext<Partial<GrabTrialScope>>) {
-        return releaseGrabTakeAction(this, context);
+    async releaseGrab(context: SohlActionContext<Partial<StrengthTrialScope>>) {
+        return releaseGrabAction(this, context);
     }
 
     /**
@@ -2206,8 +2208,8 @@ export class BeingLogic<TData extends BeingData = BeingData> extends SohlActorBa
      * @param context - Canonical participant lookup keys.
      * @returns The owner-controlled action result.
      */
-    async acceptGrabTake(context: SohlActionContext<Partial<GrabTrialScope>>) {
-        return acceptGrabTakeAction(this, context);
+    async acceptGrab(context: SohlActionContext<Partial<StrengthTrialScope>>) {
+        return acceptGrabAction(this, context);
     }
 
     /**
@@ -2215,8 +2217,8 @@ export class BeingLogic<TData extends BeingData = BeingData> extends SohlActorBa
      * @param context - Canonical participant lookup keys.
      * @returns The owner-controlled action result.
      */
-    async applyGrabHold(context: SohlActionContext<Partial<GrabTrialScope>>) {
-        return applyGrabHoldAction(this, context);
+    async applyHold(context: SohlActionContext<Partial<StrengthTrialScope>>) {
+        return applyHoldAction(this, context);
     }
 
     /**
@@ -2224,8 +2226,8 @@ export class BeingLogic<TData extends BeingData = BeingData> extends SohlActorBa
      * @param context - Canonical participant lookup keys.
      * @returns The owner-controlled action result.
      */
-    async beginMaintainGrabHold(context: SohlActionContext<Partial<GrabTrialScope>>) {
-        return beginMaintainGrabHoldAction(this, context);
+    async beginMaintainHold(context: SohlActionContext<Partial<StrengthTrialScope>>) {
+        return beginMaintainHoldAction(this, context);
     }
 
     /**
@@ -2233,8 +2235,8 @@ export class BeingLogic<TData extends BeingData = BeingData> extends SohlActorBa
      * @param context - Canonical participant lookup keys.
      * @returns The owner-controlled action result.
      */
-    async answerMaintainGrabHold(context: SohlActionContext<Partial<GrabTrialScope>>) {
-        return answerMaintainGrabHoldAction(this, context);
+    async answerMaintainHold(context: SohlActionContext<Partial<StrengthTrialScope>>) {
+        return answerMaintainHoldAction(this, context);
     }
 
     /**
@@ -2242,8 +2244,8 @@ export class BeingLogic<TData extends BeingData = BeingData> extends SohlActorBa
      * @param context - Canonical participant lookup keys.
      * @returns The owner-controlled action result.
      */
-    async releaseGrabHold(context: SohlActionContext<Partial<GrabTrialScope>>) {
-        return releaseGrabHoldAction(this, context);
+    async releaseHold(context: SohlActionContext<Partial<StrengthTrialScope>>) {
+        return releaseHoldAction(this, context);
     }
 
     /**
@@ -2270,19 +2272,19 @@ export class BeingLogic<TData extends BeingData = BeingData> extends SohlActorBa
                 group: SOHL_CONTEXT_MENU_SORT_GROUP.GENERAL,
             },
             ...Object.entries({
-                activateGrabTrial: "answer",
-                beginGrabTrial: "choose",
-                answerGrabTrial: "answer",
-                releaseGrabTake: "releaseTake",
-                acceptGrabTake: "acceptTake",
-                applyGrabHold: "applyHold",
-                beginMaintainGrabHold: "maintainHold",
-                answerMaintainGrabHold: "answer",
-                releaseGrabHold: "releaseHold",
+                activateStrengthTrial: "SOHL.StrengthTrial.answer",
+                beginStrengthTrial: "SOHL.StrengthTrial.choose",
+                answerStrengthTrial: "SOHL.StrengthTrial.answer",
+                releaseGrab: "SOHL.Grab.release",
+                acceptGrab: "SOHL.Grab.accept",
+                applyHold: "SOHL.Hold.apply",
+                beginMaintainHold: "SOHL.Hold.maintain",
+                answerMaintainHold: "SOHL.StrengthTrial.answer",
+                releaseHold: "SOHL.Hold.release",
             }).map(([executor, title]) => ({
                 shortcode: executor,
                 subType: ACTION_SUBTYPE.INTRINSIC,
-                title: `SOHL.Grab.${title}`,
+                title,
                 scope: SOHL_ACTION_SCOPE.SELF,
                 iconFAClass: "fa-solid fa-hand",
                 executor,

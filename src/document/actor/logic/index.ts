@@ -15,7 +15,6 @@
 // verifies every sibling module and subfolder here is re-exported.
 
 export * from "./BeingLogic";
-export * from "./grab-actions";
 export * from "./BodyLogic";
 export * from "./CohortLogic";
 export * from "./SohlActorBaseLogic";
@@ -28,7 +27,10 @@ export * from "./being-sheet-view";
 export * from "./cohort-shared-gear";
 export * from "./display-filter";
 export * from "./fear";
+export * from "./grab";
 export * from "./health";
+export * from "./hold";
+export * from "./hold-dispatch";
 export * from "./injury-actions";
 export * from "./keep-control";
 export * from "./morale";
@@ -37,9 +39,8 @@ export * from "./pall";
 export * from "./reach-helpers";
 export * from "./sheet-parts";
 export * from "./shock";
+export * from "./strength-trial-actions";
 export * from "./token-helpers";
-export * from "./grab-hold";
-export * from "./grab-hold-dispatch";
 
 export * from "./envelop-actions";
 

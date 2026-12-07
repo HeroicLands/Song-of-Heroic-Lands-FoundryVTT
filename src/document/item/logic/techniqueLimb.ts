@@ -38,7 +38,7 @@ import { MeleeStrikeMode } from "@src/entity/strikemode/MeleeStrikeMode";
 import type { StrikeModeBase } from "@src/entity/strikemode/StrikeModeBase";
 import { resolvePerformingLimbs, type PerformingLimbs } from "@src/entity/body/performingLimb";
 import type { BodySide } from "@src/utils/constants";
-import { isGrabOrHoldTechnique } from "@src/entity/strikemode/grabTrial";
+import { isGrabOrHoldTechnique } from "@src/entity/strikemode/strengthTrialOffer";
 
 /** The subset of a combat-technique skill's logic this wiring reads. */
 interface TechniqueCarrier {

@@ -365,13 +365,14 @@ be overturned, the widest swing two dice can produce being one less;
 {@link sohl.entity.strikemode.strengthTrialIsSettledByStrength} answers that
 directly.
 
-{@link sohl.entity.strikemode.grabTrialModifiers} assembles a Grab's side as
+{@link sohl.entity.strikemode.strengthTrialModifiers} assembles the initiator's
+side of a Grab or a Hold as
 **named deltas** so the arithmetic reads back: the mode's Impact Tactical
 Advantage value per advantage spent, then
-{@link sohl.entity.strikemode.GRAB_ONE_HANDED_TRIAL_MODIFIER} for one hand on the
-target and {@link sohl.entity.strikemode.GRAB_OFF_HANDED_TRIAL_MODIFIER} when
+{@link sohl.entity.strikemode.ONE_HANDED_TRIAL_MODIFIER} for one hand on the
+target and {@link sohl.entity.strikemode.OFF_HANDED_TRIAL_MODIFIER} when
 that hand is the off one. A contribution worth nothing is left out rather than
-added as a zero. The Impact TA term is **not a Grab constant** — it is
+added as a zero. The Impact TA term is **not a technique constant** — it is
 {@link sohl.entity.strikemode.impactTacticalAdvantageValue}; Grab and Hold each
 explicitly author their approved Strength Trial value of 3.
 Each delta is labeled from the shared `SOHL.INFO.*` delta namespace, so the
@@ -494,12 +495,17 @@ manual Add Injury flow:
 
 WeaponGearLogic.finalize applies weapon-owned Heft after Strength and grip resolve. applyWielderHeft uses the weapon’s effective Heft, heldBy and wielder dominance; positive shieldMod identifies shield weapons. It writes idempotent Heft deltas to melee attack/block/counterstrike and TwoHnd to qualifying swung impact. SkillLogic never calls this wiring, so combat techniques are excluded. Missile modes are excluded.
 
-## Owner-addressed Grab trials
+## Owner-addressed Strength Trials
 
-Successful Grab exchanges create a target-owned `grabOffers` record. Chat buttons
-carry only its id and target UUID; the handlers re-read live participants and
-controller ownership before committing dice or effects. Initiator dice persist
-in `grabTrials` before the target is invited. Settled results repost without
-rerolling. Take uses a target-owned item subtree escrow and fixed destination
-ids; Hold uses a marked Immobilized Trauma and per-turn maintenance records.
+A successful Grab or Hold exchange creates a target-owned `strengthTrialOffers`
+record. Chat buttons carry only its id and target UUID; the handlers re-read live
+participants and controller ownership before committing dice or effects. The
+technique comes from the initiating strike mode
+({@link sohl.entity.strikemode.strengthTrialTechnique}): a `hold` trait makes it a
+Hold, a `take` trait a Grab, and a mode with neither is read by its `hold` or
+`grab` weapon category. The initiator chooses only hands, target part and Impact
+Tactical Advantages. Initiator dice persist in `strengthTrials` before the target
+is invited. Settled results repost without rerolling. A Grab uses a target-owned
+item subtree escrow and fixed destination ids; a Hold uses a marked Immobilized
+Trauma and per-turn maintenance records.
 Weapon Heft never applies to these technique trials.

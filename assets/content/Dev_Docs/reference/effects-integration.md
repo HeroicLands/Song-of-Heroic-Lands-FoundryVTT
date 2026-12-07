@@ -240,5 +240,5 @@ replace the player's controller binding. There is no timer and no escape roll.
 {@link sohl.entity.strikemode.entangleAlternative} derives a zero-impact Hold
 option from an entangling melee mode. Its runtime shortcode is stable and avoids
 authored collisions; the original persisted mode is untouched. Skill, reach
-and grip belong to the weapon, while the shared Grab trial and Hold lifecycle
+and grip belong to the weapon, while the shared Strength Trial and Hold lifecycle
 remain the only resolution machinery.

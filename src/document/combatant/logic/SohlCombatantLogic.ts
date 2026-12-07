@@ -13,7 +13,7 @@
 
 import { spendImpactTAs as chooseImpactTAs, type ImpactTAScope } from "./impact-ta-spend";
 import { offerEnveloped } from "@src/document/actor/logic/envelop-actions";
-import { offerGrabTrial } from "@src/document/actor/logic/grab-actions";
+import { offerStrengthTrial } from "@src/document/actor/logic/strength-trial-actions";
 import { entity } from "@src/entity/registry";
 import type { MissileStrikeMode } from "@src/entity/strikemode/MissileStrikeMode";
 import type { MeleeStrikeMode } from "@src/entity/strikemode/MeleeStrikeMode";
@@ -778,7 +778,7 @@ export class SohlCombatantLogic<
         // Evaluate the combat result (both sides)
         await combatResult.evaluate();
         if (!context.noChat) {
-            await offerGrabTrial(combatResult, context.speaker);
+            await offerStrengthTrial(combatResult, context.speaker);
             await offerEnveloped(combatResult, context.speaker);
         }
         await this.recordBlockMode(blockStrikeMode);
@@ -828,7 +828,7 @@ export class SohlCombatantLogic<
         // Evaluate the combat result (both sides)
         await combatResult.evaluate();
         if (!context.noChat) {
-            await offerGrabTrial(combatResult, context.speaker);
+            await offerStrengthTrial(combatResult, context.speaker);
             await offerEnveloped(combatResult, context.speaker);
         }
 
@@ -934,7 +934,7 @@ export class SohlCombatantLogic<
         // Evaluate the combat result (both sides)
         await combatResult.evaluate();
         if (!context.noChat) {
-            await offerGrabTrial(combatResult, context.speaker);
+            await offerStrengthTrial(combatResult, context.speaker);
             await offerEnveloped(combatResult, context.speaker);
         }
         await this.recordAttackMode(attackMode);
@@ -987,7 +987,7 @@ export class SohlCombatantLogic<
         // Evaluate the combat result (both sides)
         await combatResult.evaluate();
         if (!context.noChat) {
-            await offerGrabTrial(combatResult, context.speaker);
+            await offerStrengthTrial(combatResult, context.speaker);
             await offerEnveloped(combatResult, context.speaker);
         }
 

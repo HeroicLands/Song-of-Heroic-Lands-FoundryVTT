@@ -33,5 +33,5 @@ export * from "./performingLimb";
 export * from "./planBodyShortcode";
 export * from "./weighted-random";
 
-export * from "./grabTake";
-export * from "./grabHold";
+export * from "./grab";
+export * from "./hold";

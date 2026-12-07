@@ -26,7 +26,10 @@ vi.mock("@src/entity/roll/SimpleRoll", () => ({
 vi.mock("@src/entity/strikemode/StrikeModeBase", () => ({
     StrikeModeBase: { fromPointerData: () => port.mode },
 }));
-import { offerGrabTrial, activateGrabTrial } from "@src/document/actor/logic/grab-actions";
+import {
+    offerStrengthTrial,
+    activateStrengthTrial,
+} from "@src/document/actor/logic/strength-trial-actions";
 
 function participant(id: string, owner: boolean) {
     const records = new Map<string, any>();
@@ -66,7 +69,7 @@ beforeEach(() => {
     port.mode = undefined;
 });
 
-describe("Grab offer exchange routing", () => {
+describe("Strength Trial offer exchange routing", () => {
     it("uses the already resolved blocking limb without drawing another location", async () => {
         const source = participant("source", false),
             target = participant("target", true);
@@ -76,7 +79,7 @@ describe("Grab offer exchange routing", () => {
             traits: { strRoll: true, take: true },
             pointerData: {},
         };
-        await offerGrabTrial(
+        await offerStrengthTrial(
             {
                 attackerLandsBlow: true,
                 limbBlockStrikesLimb: true,
@@ -110,7 +113,7 @@ describe("Grab offer exchange routing", () => {
             parent: { actor: source.actor },
         };
         port.mode = mode;
-        await offerGrabTrial(
+        await offerStrengthTrial(
             {
                 attackerLandsBlow: false,
                 targetWins: true,
@@ -135,21 +138,21 @@ describe("Grab offer exchange routing", () => {
         expect(activation.availableTA).toBe(2);
         expect(activation.initiatorUuid).toBe(source.actor.uuid);
         const button = port.card.mock.calls[0][1].buttons[0];
-        expect(button.action).toBe("activateGrabTrial");
+        expect(button.action).toBe("activateStrengthTrial");
         expect(button.handlerUuid).toBe(target.actor.uuid);
-        await activateGrabTrial(target.actor.logic, { scope: button.scope } as any);
+        await activateStrengthTrial(target.actor.logic, { scope: button.scope } as any);
         expect(target.actor.setFlag).not.toHaveBeenCalled();
         target.actor.isOwner = true;
         // Elevated ownership does not grant the initiating controller consent.
-        await activateGrabTrial(target.actor.logic, { scope: button.scope } as any);
+        await activateStrengthTrial(target.actor.logic, { scope: button.scope } as any);
         expect(target.actor.setFlag).not.toHaveBeenCalled();
         port.user = "target-owner";
-        await activateGrabTrial(target.actor.logic, { scope: button.scope } as any);
+        await activateStrengthTrial(target.actor.logic, { scope: button.scope } as any);
         const offer = [...target.records.values()][0];
         expect(offer.targetUserId).toBe("target-owner");
         expect(offer.initiatorUserId).toBe("source-owner");
         expect(offer.targetPartCode).toBe("arm");
-        await activateGrabTrial(target.actor.logic, { scope: button.scope } as any);
+        await activateStrengthTrial(target.actor.logic, { scope: button.scope } as any);
         expect(target.actor.setFlag).toHaveBeenCalledTimes(1);
         expect(port.card.mock.calls.at(-1)![1].buttons[0].handlerUuid).toBe(source.actor.uuid);
     });

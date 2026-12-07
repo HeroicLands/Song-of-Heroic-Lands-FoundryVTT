@@ -53,12 +53,12 @@ vi.mock("@src/entity/strikemode/StrikeModeBase", () => ({
     },
 }));
 import {
-    applyGrabHold,
-    beginMaintainGrabHold,
-    answerMaintainGrabHold,
-    releaseGrabHold,
-    reconcileGrabHolds,
-} from "@src/document/actor/logic/grab-hold";
+    applyHold,
+    beginMaintainHold,
+    answerMaintainHold,
+    releaseHold,
+    reconcileHolds,
+} from "@src/document/actor/logic/hold";
 function participant(id: string) {
     const records = new Map<string, any>(),
         items = new Map<string, any>();
@@ -80,10 +80,10 @@ function participant(id: string) {
         isOwner: true,
         items,
         getFlag: (_: string, key: string) =>
-            key === "grabOffers" ?
+            key === "strengthTrialOffers" ?
                 Object.fromEntries(
                     [...records]
-                        .filter(([key]) => key.startsWith("grabOffers."))
+                        .filter(([key]) => key.startsWith("strengthTrialOffers."))
                         .map(([key, value]) => [key.slice(11), value]),
                 )
             :   records.get(key),
@@ -114,7 +114,7 @@ function participant(id: string) {
 }
 let source: ReturnType<typeof participant>, target: ReturnType<typeof participant>;
 const context: any = { scope: { offerId: "trial", targetUuid: "Actor.target" } };
-const offer = () => target.records.get("grabOffers.trial");
+const offer = () => target.records.get("strengthTrialOffers.trial");
 beforeEach(() => {
     vi.clearAllMocks();
     mock.actors.clear();
@@ -127,7 +127,7 @@ beforeEach(() => {
     target = participant("target");
     target.parts[0]!.heldItemId = "sword";
     target.items.set("sword", { system: { isCarried: true } });
-    target.records.set("grabOffers.trial", {
+    target.records.set("strengthTrialOffers.trial", {
         id: "trial",
         initiatorUuid: source.actor.uuid,
         initiatorUserId: "source-owner",
@@ -135,7 +135,8 @@ beforeEach(() => {
         targetUserId: "target-owner",
         status: "settled",
         settled: {
-            choice: { manoeuvre: "hold", partCodes: ["arm"] },
+            technique: "hold",
+            choice: { partCodes: ["arm"] },
             targetPartCode: "arm",
             initiator: { modifiers: [] },
             outcome: { initiatorWins: true },
@@ -152,12 +153,12 @@ beforeEach(() => {
     };
 });
 async function activeHold() {
-    await applyGrabHold(target.logic, context);
+    await applyHold(target.logic, context);
 }
 async function maintenance() {
     await activeHold();
     mock.user = "source-owner";
-    await beginMaintainGrabHold(source.logic, context);
+    await beginMaintainHold(source.logic, context);
     mock.user = "target-owner";
 }
 describe("owner-controlled Hold documents", () => {
@@ -171,7 +172,7 @@ describe("owner-controlled Hold documents", () => {
             shortcode: "immob",
             bodyLocationCode: "hand",
         });
-        expect(trauma.getFlag("sohl", "grabHold")).toBe("trial");
+        expect(trauma.getFlag("sohl", "hold")).toBe("trial");
         expect(target.parts[0]!.heldItemId).toBe("sword");
         expect(target.items.get("sword").system.isCarried).toBe(true);
         expect(source.actor.setFlag).not.toHaveBeenCalled();
@@ -219,16 +220,16 @@ describe("owner-controlled Hold documents", () => {
         await activeHold();
         mock.user = "source-owner";
         mock.card.mockRejectedValueOnce(new Error("post failed"));
-        await expect(beginMaintainGrabHold(source.logic, context)).rejects.toThrow("post failed");
-        await beginMaintainGrabHold(source.logic, context);
+        await expect(beginMaintainHold(source.logic, context)).rejects.toThrow("post failed");
+        await beginMaintainHold(source.logic, context);
         expect(mock.die).toHaveBeenCalledTimes(1);
         expect(source.actor.setFlag).toHaveBeenCalledTimes(1);
     });
     it("maintenance win renews the same condition; repeated answer cannot reroll", async () => {
         await maintenance();
         target.logic.getItemLogic = () => ({ score: { effective: 1 } });
-        await answerMaintainGrabHold(target.logic, context);
-        await answerMaintainGrabHold(target.logic, context);
+        await answerMaintainHold(target.logic, context);
+        await answerMaintainHold(target.logic, context);
         expect(offer().hold.status).toBe("active");
         expect(offer().hold.revision).toBe(1);
         expect(mock.die).toHaveBeenCalledTimes(2);
@@ -236,7 +237,7 @@ describe("owner-controlled Hold documents", () => {
     });
     it("maintenance tie/loss removes only its marked trauma, preserving gear", async () => {
         await maintenance();
-        await answerMaintainGrabHold(target.logic, context);
+        await answerMaintainHold(target.logic, context);
         expect(offer().hold.status).toBe("ended");
         expect(target.items.size).toBe(1);
         expect(target.items.has("sword")).toBe(true);
@@ -244,20 +245,18 @@ describe("owner-controlled Hold documents", () => {
     it("loss cleanup interruption is retryable without another target die", async () => {
         await maintenance();
         target.actor.deleteEmbeddedDocuments.mockRejectedValueOnce(new Error("delete failed"));
-        await expect(answerMaintainGrabHold(target.logic, context)).rejects.toThrow(
-            "delete failed",
-        );
+        await expect(answerMaintainHold(target.logic, context)).rejects.toThrow("delete failed");
         expect(offer().hold.status).toBe("ending");
-        await reconcileGrabHolds(target.logic);
+        await reconcileHolds(target.logic);
         expect(offer().hold.status).toBe("ended");
         expect(mock.die).toHaveBeenCalledTimes(2);
     });
     it("cannot maintain on target turn or answer a request from an earlier turn", async () => {
         await maintenance();
         mock.combat.combatant.actor = target.actor;
-        await answerMaintainGrabHold(target.logic, context);
+        await answerMaintainHold(target.logic, context);
         mock.user = "source-owner";
-        await beginMaintainGrabHold(source.logic, context);
+        await beginMaintainHold(source.logic, context);
         expect(mock.die).toHaveBeenCalledTimes(1);
         expect(offer().hold.revision).toBe(0);
     });
@@ -265,34 +264,34 @@ describe("owner-controlled Hold documents", () => {
         await activeHold();
         const traumaId = offer().hold.traumaId;
         mock.user = "source-owner";
-        await releaseGrabHold(source.logic, context);
+        await releaseHold(source.logic, context);
         expect(target.items.has(traumaId)).toBe(true);
-        await reconcileGrabHolds(target.logic);
+        await reconcileHolds(target.logic);
         expect(target.items.has(traumaId)).toBe(true);
         mock.user = "target-owner";
-        await reconcileGrabHolds(target.logic);
+        await reconcileHolds(target.logic);
         expect(target.items.has(traumaId)).toBe(false);
         expect(offer().hold.status).toBe("ended");
     });
-    it("expires after the next grabber turn passes without maintenance", async () => {
+    it("expires after the next holder turn passes without maintenance", async () => {
         await activeHold();
         mock.combat.round = 3;
         mock.combat.turn = 2;
-        await reconcileGrabHolds(target.logic);
+        await reconcileHolds(target.logic);
         expect(offer().hold.status).toBe("ended");
         expect(mock.die).not.toHaveBeenCalled();
     });
-    it("keeps the condition while its next grabber turn is still awaiting an answer", async () => {
+    it("keeps the condition while its next holder turn is still awaiting an answer", async () => {
         await activeHold();
         mock.combat.round = 3;
         mock.combat.turn = 1;
-        await reconcileGrabHolds(target.logic);
+        await reconcileHolds(target.logic);
         expect(offer().hold.status).toBe("active");
     });
     it("combat deletion ends a combat-bound Hold", async () => {
         await activeHold();
         mock.combat = undefined;
-        await reconcileGrabHolds(target.logic);
+        await reconcileHolds(target.logic);
         expect(offer().hold.status).toBe("ended");
     });
     it("cleanup never removes an unrelated condition with a mismatched marker", async () => {
@@ -300,15 +299,15 @@ describe("owner-controlled Hold documents", () => {
         const id = offer().hold.traumaId;
         target.items.get(id).getFlag = () => "another-hold";
         mock.user = "source-owner";
-        await releaseGrabHold(source.logic, context);
+        await releaseHold(source.logic, context);
         mock.user = "target-owner";
-        await reconcileGrabHolds(target.logic);
+        await reconcileHolds(target.logic);
         expect(target.items.has(id)).toBe(true);
         expect(target.actor.deleteEmbeddedDocuments).not.toHaveBeenCalled();
     });
     it("coalesces simultaneous owner cleanup requests into one deletion", async () => {
         await activeHold();
-        source.records.set("grabHoldReleased.trial", true);
+        source.records.set("holdReleased.trial", true);
         const deleted = target.actor.deleteEmbeddedDocuments;
         let finish!: () => void;
         const gate = new Promise<void>((resolve) => {
@@ -318,10 +317,7 @@ describe("owner-controlled Hold documents", () => {
             await gate;
             ids.forEach((id) => target.items.delete(id));
         });
-        const pending = Promise.all([
-            reconcileGrabHolds(target.logic),
-            reconcileGrabHolds(target.logic),
-        ]);
+        const pending = Promise.all([reconcileHolds(target.logic), reconcileHolds(target.logic)]);
         await new Promise((resolve) => setTimeout(resolve, 0));
         const requests = deleted.mock.calls.length;
         finish();

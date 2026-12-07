@@ -13,7 +13,7 @@
 
 import type { StrikeModeBase } from "@src/entity/strikemode/StrikeModeBase";
 import {
-    grabTrialModifiers,
+    strengthTrialModifiers,
     resolveStrengthTrial,
     type StrengthTrialDelta,
     type StrengthTrialSide,
@@ -21,13 +21,11 @@ import {
 } from "@src/entity/strikemode/strengthTrial";
 import { ITEM_KIND, WEAPON_CATEGORY } from "@src/utils/constants";
 
-/** The maneuver the initiating owner chooses before either trial roll. */
-export type GrabManoeuvre = "take" | "hold";
+/** The technique a Strength Trial settles: a Grab takes, a Hold immobilizes. */
+export type StrengthTrialTechnique = "grab" | "hold";
 
-/** Human choices bound into an owner-addressed Grab trial request. */
-export interface GrabTrialChoice {
-    /** Take disarms; Hold immobilizes without disarming. */
-    manoeuvre: GrabManoeuvre;
+/** Human choices bound into an owner-addressed Strength Trial request. */
+export interface StrengthTrialChoice {
     /** Stable shortcodes of the usable free limbs committed to the attempt. */
     partCodes: string[];
     /** Impact advantages chosen by the owner; never inferred as spent. */
@@ -35,33 +33,26 @@ export interface GrabTrialChoice {
 }
 
 /**
- * Validate an owner's Grab choices and compute the trial's named deltas.
+ * Validate an owner's Grab or Hold choices and compute the trial's named deltas.
  * Revalidating against live available limbs prevents a stale card from using a
  * hand that was occupied or disabled after the melee exchange.
  * @param mode - The actual initiating strike mode supplying its Impact TA value.
- * @param choice - The owner's maneuver, participating limbs and explicit TA spend.
+ * @param choice - The owner's participating limbs and explicit TA spend.
  * @param available - Live usable/free limb codes, their off-side subset and earned TA count.
  * @param available.partCodes - Live usable participant limb codes.
  * @param available.offSidePartCodes - Non-primary subset of those limbs.
  * @param available.impactTacticalAdvantages - Earned TA budget.
  * @returns The named trial modifiers; this function rolls nothing and applies no effect.
  */
-export function prepareGrabTrial(
+export function prepareStrengthTrial(
     mode: StrikeModeBase,
-    choice: GrabTrialChoice,
+    choice: StrengthTrialChoice,
     available: {
         partCodes: readonly string[];
         offSidePartCodes: readonly string[];
         impactTacticalAdvantages: number;
     },
 ): StrengthTrialDelta[] {
-    if (choice.manoeuvre !== "take" && choice.manoeuvre !== "hold")
-        throw new RangeError("Choose Take or Hold");
-    if (
-        (mode.traits.hold && choice.manoeuvre !== "hold") ||
-        (mode.traits.take && !mode.traits.hold && choice.manoeuvre !== "take")
-    )
-        throw new RangeError("This technique does not permit that maneuver");
     const parts = choice.partCodes;
     if (
         !Array.isArray(parts) ||
@@ -74,7 +65,7 @@ export function prepareGrabTrial(
     const spent = choice.impactTacticalAdvantages;
     if (!Number.isSafeInteger(spent) || spent < 0 || spent > available.impactTacticalAdvantages)
         throw new RangeError("Choose an available Impact TA count");
-    return grabTrialModifiers(mode, {
+    return strengthTrialModifiers(mode, {
         impactTacticalAdvantages: spent,
         oneHanded: parts.length === 1,
         offHanded: parts.length === 1 && available.offSidePartCodes.includes(parts[0]!),
@@ -82,7 +73,7 @@ export function prepareGrabTrial(
 }
 
 /** Persisted, owner-addressed trial after the initiator has chosen and rolled. */
-export interface PendingGrabTrial {
+export interface PendingStrengthTrial {
     /** Stable request id shared by both participant-owned records. */
     id: string;
     /** Initiating actor's UUID. */
@@ -91,16 +82,18 @@ export interface PendingGrabTrial {
     targetUuid: string;
     /** Target body part struck by the melee exchange. */
     targetPartCode: string;
+    /** The technique the initiating mode performs, fixed before the trial. */
+    technique: StrengthTrialTechnique;
     /** Human choice fixed before the trial. */
-    choice: GrabTrialChoice;
+    choice: StrengthTrialChoice;
     /** Initiator's committed die, Strength and named modifiers. */
     initiator: StrengthTrialSide;
     /** A answered trial cannot be rolled again. */
     status: "awaiting-target";
 }
 
-/** Settled trial; only a positive margin permits the chosen maneuver. */
-export interface SettledGrabTrial extends Omit<PendingGrabTrial, "status"> {
+/** Settled trial; only a positive margin permits the technique's effect. */
+export interface SettledStrengthTrial extends Omit<PendingStrengthTrial, "status"> {
     /** Durable terminal state for duplicate-click protection. */
     status: "settled";
     /** Target's owner-controlled roll and Strength. */
@@ -119,13 +112,14 @@ export interface SettledGrabTrial extends Omit<PendingGrabTrial, "status"> {
  * @param response.die - Owner-confirmed d6 result.
  * @returns A terminal trial snapshot suitable for persisting before effect offers.
  */
-export function answerGrabTrial(
-    request: PendingGrabTrial | SettledGrabTrial,
+export function answerStrengthTrial(
+    request: PendingStrengthTrial | SettledStrengthTrial,
     response: { targetUuid: string; strength: number; die: number },
-): SettledGrabTrial {
-    if (request.status !== "awaiting-target") throw new Error("This Grab trial is already settled");
+): SettledStrengthTrial {
+    if (request.status !== "awaiting-target")
+        throw new Error("This Strength Trial is already settled");
     if (response.targetUuid !== request.targetUuid)
-        throw new Error("This Grab trial addresses another actor");
+        throw new Error("This Strength Trial addresses another actor");
     if (
         !Number.isInteger(response.die) ||
         response.die < 1 ||
@@ -168,21 +162,30 @@ export function isGrabOrHoldTechnique(
 }
 
 /**
- * Whether a melee mode invokes the Grab trial rather than a wound.
- * Press/Trip share strRoll but have distinct outcomes and are excluded.
- * The mode is recognized by its `take` or `hold` trait or its `grab` or `hold`
- * weapon category, never by its shortcode, which the strike-mode editor clears
- * on save.
+ * The technique a strike mode's Strength Trial settles. A `hold` trait makes it
+ * a Hold, even on a mode that also takes; otherwise a `take` trait makes it a
+ * Grab. A mode with neither trait is read by its `hold` or `grab` weapon
+ * category, never by its shortcode, which the strike-mode editor clears on save.
  * @param mode - The live mode, possibly absent on a stale exchange.
- * @returns Whether this mode is a take or hold Strength Trial maneuver.
+ * @returns The technique, or undefined for a mode that neither takes nor holds.
  */
-export function isGrabTrialMode(mode: StrikeModeBase | undefined): boolean {
-    return (
-        !!mode?.isMelee &&
-        !!mode.traits.strRoll &&
-        (!!mode.traits.take ||
-            !!mode.traits.hold ||
-            mode.weaponCategory === WEAPON_CATEGORY.GRAB ||
-            mode.weaponCategory === WEAPON_CATEGORY.HOLD)
-    );
+export function strengthTrialTechnique(
+    mode: Pick<StrikeModeBase, "traits" | "weaponCategory"> | undefined,
+): StrengthTrialTechnique | undefined {
+    if (!mode) return undefined;
+    if (mode.traits?.hold) return "hold";
+    if (mode.traits?.take) return "grab";
+    if (mode.weaponCategory === WEAPON_CATEGORY.HOLD) return "hold";
+    if (mode.weaponCategory === WEAPON_CATEGORY.GRAB) return "grab";
+    return undefined;
+}
+
+/**
+ * Whether a melee mode invokes a Grab or Hold Strength Trial rather than a wound.
+ * Press and Trip share `strRoll` but have distinct outcomes and are excluded.
+ * @param mode - The live mode, possibly absent on a stale exchange.
+ * @returns Whether this mode is a Grab or Hold Strength Trial technique.
+ */
+export function isGrabOrHoldMode(mode: StrikeModeBase | undefined): boolean {
+    return !!mode?.isMelee && !!mode.traits.strRoll && !!strengthTrialTechnique(mode);
 }

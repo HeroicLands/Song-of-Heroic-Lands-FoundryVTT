@@ -59,7 +59,7 @@ describe("Grab Hold limb condition", () => {
             offerId = win.foundry.utils.randomID();
             await target.setFlag(
                 "sohl",
-                `grabOffers.${offerId}`,
+                `strengthTrialOffers.${offerId}`,
                 win.structuredClone({
                     id: offerId,
                     initiatorUuid: source.uuid,
@@ -75,8 +75,8 @@ describe("Grab Hold limb condition", () => {
                         initiatorUuid: source.uuid,
                         targetUuid: target.uuid,
                         targetPartCode,
+                        technique: "hold",
                         choice: {
-                            manoeuvre: "hold",
                             partCodes: [sourceHand.shortcode],
                             impactTacticalAdvantages: 0,
                         },
@@ -85,7 +85,7 @@ describe("Grab Hold limb condition", () => {
                     },
                 }),
             );
-            pending = target.logic.applyGrabHold({ scope: { offerId, targetUuid: target.uuid } });
+            pending = target.logic.applyHold({ scope: { offerId, targetUuid: target.uuid } });
             return true;
         });
         cy.get('dialog button[data-action="ok"]').should("be.visible").click();
@@ -93,7 +93,7 @@ describe("Grab Hold limb condition", () => {
             await pending;
             const target = win.game.actors.get(targetId),
                 source = win.game.actors.get(sourceId);
-            const offer = target.getFlag("sohl", `grabOffers.${offerId}`);
+            const offer = target.getFlag("sohl", `strengthTrialOffers.${offerId}`);
             const trauma = target.items.get(offer.hold.traumaId);
             const part = target.logic.body.structure.parts.find(
                 (p) => p.shortcode === targetPartCode,
@@ -101,7 +101,7 @@ describe("Grab Hold limb condition", () => {
             expect(offer.hold.status).to.equal("active");
             expect(trauma.type).to.equal("trauma");
             expect(trauma.system.shortcode).to.equal("immob");
-            expect(trauma.getFlag("sohl", "grabHold")).to.equal(offerId);
+            expect(trauma.getFlag("sohl", "hold")).to.equal(offerId);
             expect(
                 part.locations.some(
                     (location) => location.shortcode === trauma.system.bodyLocationCode,
@@ -114,13 +114,15 @@ describe("Grab Hold limb condition", () => {
             expect(target.items.has(heldItemId)).to.equal(true);
             expect(part.roles.length).to.be.greaterThan(0);
             const itemCount = target.items.size;
-            await target.logic.applyGrabHold({ scope: { offerId, targetUuid: target.uuid } });
+            await target.logic.applyHold({ scope: { offerId, targetUuid: target.uuid } });
             expect(target.items.size).to.equal(itemCount);
-            await source.logic.releaseGrabHold({ scope: { offerId, targetUuid: target.uuid } });
+            await source.logic.releaseHold({ scope: { offerId, targetUuid: target.uuid } });
             const restored = target.logic.body.structure.parts.find(
                 (p) => p.shortcode === targetPartCode,
             );
-            expect(target.getFlag("sohl", `grabOffers.${offerId}`).hold.status).to.equal("ended");
+            expect(target.getFlag("sohl", `strengthTrialOffers.${offerId}`).hold.status).to.equal(
+                "ended",
+            );
             expect(target.items.has(trauma.id)).to.equal(false);
             expect(restored.immobilized).to.equal(false);
             expect(restored.canHoldItem).to.equal(true);

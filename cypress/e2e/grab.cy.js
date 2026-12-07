@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 /** Live document/escrow proof; document action owner gates are covered separately. */
-describe("Grab Take participant inventory", () => {
+describe("Grab participant inventory", () => {
     const ids = [];
     let sourceId, targetId, offerId, pending;
     before(() => cy.login());
@@ -29,12 +29,12 @@ describe("Grab Take participant inventory", () => {
                 "Item",
                 win.structuredClone([
                     {
-                        name: "Take test container",
+                        name: "Grab test container",
                         type: "containergear",
                         system: { shortcode: "taketestbag", isCarried: true },
                     },
                     {
-                        name: "Take test contents",
+                        name: "Grab test contents",
                         type: "miscgear",
                         system: { shortcode: "taketestcontents", isCarried: true },
                     },
@@ -42,7 +42,7 @@ describe("Grab Take participant inventory", () => {
             );
             await child.update(win.structuredClone({ "system.containerId": bag.id }));
             const hands = target.logic.body.structure.parts.filter((p) => p.canHoldItem);
-            if (hands.length < 2) throw new Error("Take fixture needs two holding limbs");
+            if (hands.length < 2) throw new Error("Grab fixture needs two holding limbs");
             await target.logic.data.update(
                 target.logic.body.structure.setPartFieldsUpdate(
                     hands
@@ -59,7 +59,7 @@ describe("Grab Take participant inventory", () => {
             offerId = win.foundry.utils.randomID();
             await target.setFlag(
                 "sohl",
-                `grabOffers.${offerId}`,
+                `strengthTrialOffers.${offerId}`,
                 win.structuredClone({
                     id: offerId,
                     initiatorUuid: source.uuid,
@@ -72,12 +72,13 @@ describe("Grab Take participant inventory", () => {
                     status: "settled",
                     settled: {
                         targetPartCode: hands[0].shortcode,
-                        choice: { manoeuvre: "take" },
+                        technique: "grab",
+                        choice: { partCodes: [], impactTacticalAdvantages: 0 },
                         outcome: { initiatorWins: true },
                     },
                 }),
             );
-            pending = target.logic.releaseGrabTake({ scope: { offerId, targetUuid: target.uuid } });
+            pending = target.logic.releaseGrab({ scope: { offerId, targetUuid: target.uuid } });
             return true;
         });
         cy.get('dialog button[data-action="ok"]')
@@ -89,15 +90,15 @@ describe("Grab Take participant inventory", () => {
             await pending;
             const target = win.game.actors.get(targetId),
                 source = win.game.actors.get(sourceId);
-            const take = target.getFlag("sohl", `grabOffers.${offerId}`).take;
-            expect(take.status).to.equal("released");
-            expect(take.sourceIds.every((id) => !target.items.has(id))).to.equal(true);
+            const escrow = target.getFlag("sohl", `strengthTrialOffers.${offerId}`).grab;
+            expect(escrow.status).to.equal("released");
+            expect(escrow.sourceIds.every((id) => !target.items.has(id))).to.equal(true);
             expect(
                 target.logic.body.structure.parts.every(
-                    (p) => !take.sourceIds.includes(p.heldItemId),
+                    (p) => !escrow.sourceIds.includes(p.heldItemId),
                 ),
             ).to.equal(true);
-            pending = source.logic.acceptGrabTake({ scope: { offerId, targetUuid: target.uuid } });
+            pending = source.logic.acceptGrab({ scope: { offerId, targetUuid: target.uuid } });
             return true;
         });
         cy.get('dialog button[data-action="ok"]')
@@ -109,18 +110,18 @@ describe("Grab Take participant inventory", () => {
             await pending;
             const target = win.game.actors.get(targetId),
                 source = win.game.actors.get(sourceId);
-            const take = target.getFlag("sohl", `grabOffers.${offerId}`).take;
+            const escrow = target.getFlag("sohl", `strengthTrialOffers.${offerId}`).grab;
             const before = source.items.size;
-            await source.logic.acceptGrabTake({ scope: { offerId, targetUuid: target.uuid } });
+            await source.logic.acceptGrab({ scope: { offerId, targetUuid: target.uuid } });
             expect(source.items.size).to.equal(before);
-            expect(take.items.every((data) => source.items.has(data._id))).to.equal(true);
-            const contents = take.items.find((data) => data.system.containerId === take.rootId);
-            expect(source.items.get(contents._id).system.containerId).to.equal(take.rootId);
+            expect(escrow.items.every((data) => source.items.has(data._id))).to.equal(true);
+            const contents = escrow.items.find((data) => data.system.containerId === escrow.rootId);
+            expect(source.items.get(contents._id).system.containerId).to.equal(escrow.rootId);
             expect(
-                source.logic.body.structure.parts.some((p) => p.heldItemId === take.rootId),
+                source.logic.body.structure.parts.some((p) => p.heldItemId === escrow.rootId),
             ).to.equal(true);
-            expect(source.getFlag("sohl", `grabTakeAccepted.${offerId}`).itemId).to.equal(
-                take.rootId,
+            expect(source.getFlag("sohl", `grabAccepted.${offerId}`).itemId).to.equal(
+                escrow.rootId,
             );
             return true;
         });

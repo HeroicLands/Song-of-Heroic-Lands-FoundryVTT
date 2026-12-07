@@ -12,14 +12,10 @@
  */
 
 import { fvttCurrentUser, getActiveCombat, fvttHookOnError } from "@src/core/FoundryHelpers";
-import {
-    beforeGrabHoldAction,
-    grabHoldActors,
-    activeGrabHoldOffers,
-} from "../logic/grab-hold-dispatch";
+import { beforeHoldAction, holdActors, activeHoldOffers } from "../logic/hold-dispatch";
 import type { SohlActor } from "@src/document/actor/foundry/SohlActor";
 import type { BeingLogic } from "@src/document/actor/logic/BeingLogic";
-import { reconcileGrabHolds, grabHoldTurnKey } from "../logic/grab-hold";
+import { reconcileHolds, holdTurnKey } from "../logic/hold";
 import { postActionCard } from "@src/document/chat/action-card";
 
 const reminded = new Set<string>();
@@ -30,15 +26,15 @@ let reconcileDirty = false;
  * Owner clients reconcile only their own affected target, even on another client's source update.
  * @returns A coalesced run that replays updates arriving during reconciliation.
  */
-export function reconcileOwnedGrabHolds(): Promise<void> {
+export function reconcileOwnedHolds(): Promise<void> {
     reconcileDirty = true;
     if (!reconciling) {
         reconciling = Promise.resolve().then(async () => {
             try {
                 do {
                     reconcileDirty = false;
-                    for (const actor of grabHoldActors())
-                        await reconcileGrabHolds(actor.logic as BeingLogic);
+                    for (const actor of holdActors())
+                        await reconcileHolds(actor.logic as BeingLogic);
                 } while (reconcileDirty);
             } finally {
                 reconciling = undefined;
@@ -49,13 +45,13 @@ export function reconcileOwnedGrabHolds(): Promise<void> {
 }
 
 /** Post only reminders and owner-addressed maintenance choices; never spend either turn. */
-export async function offerGrabHoldTurn(): Promise<void> {
+export async function offerHoldTurn(): Promise<void> {
     const combat = getActiveCombat(),
         active = combat?.combatant?.actor;
     if (!combat || !active) return;
     const turn = `${combat.uuid}:${combat.round}:${combat.turn}`;
-    for (const target of grabHoldActors()) {
-        for (const offer of activeGrabHoldOffers(target)) {
+    for (const target of holdActors()) {
+        for (const offer of activeHoldOffers(target)) {
             const targetTurn =
                 active.uuid === target.uuid &&
                 target.isOwner &&
@@ -64,7 +60,7 @@ export async function offerGrabHoldTurn(): Promise<void> {
                 active.uuid === offer.initiatorUuid &&
                 active.isOwner &&
                 offer.initiatorUserId === fvttCurrentUser().id &&
-                grabHoldTurnKey(active.uuid) === turn;
+                holdTurnKey(active.uuid) === turn;
             if (!targetTurn && !sourceTurn) continue;
             const key = `${offer.id}:${turn}:${targetTurn ? "pass" : "maintain"}:${fvttCurrentUser().id}`;
             if (reminded.has(key) || pending.has(key)) continue;
@@ -75,24 +71,23 @@ export async function offerGrabHoldTurn(): Promise<void> {
                     data: {
                         initiator: active.name,
                         target: target.name,
-                        message:
-                            targetTurn ? "SOHL.Grab.holdPassReminder" : "SOHL.Grab.holdMaintenance",
+                        message: targetTurn ? "SOHL.Hold.passReminder" : "SOHL.Hold.maintenance",
                     },
                     buttons:
                         sourceTurn ?
                             [
                                 {
-                                    action: "beginMaintainGrabHold",
+                                    action: "beginMaintainHold",
                                     handlerUuid: active.uuid,
                                     scope: { offerId: offer.id, targetUuid: target.uuid },
-                                    label: sohl.i18n.localize("SOHL.Grab.maintainHold"),
+                                    label: sohl.i18n.localize("SOHL.Hold.maintain"),
                                     skipDialog: false,
                                 },
                                 {
-                                    action: "releaseGrabHold",
+                                    action: "releaseHold",
                                     handlerUuid: active.uuid,
                                     scope: { offerId: offer.id, targetUuid: target.uuid },
-                                    label: sohl.i18n.localize("SOHL.Grab.releaseHold"),
+                                    label: sohl.i18n.localize("SOHL.Hold.release"),
                                     skipDialog: true,
                                 },
                             ]
@@ -106,35 +101,30 @@ export async function offerGrabHoldTurn(): Promise<void> {
     }
 }
 /** Observe actual token displacement, actor replication, and combat turn changes. */
-export function registerGrabHoldHooks(): void {
+export function registerHoldHooks(): void {
     const run = (task: Promise<void>) =>
         task.catch((error) =>
-            fvttHookOnError(
-                "SoHL.GrabHold",
-                error instanceof Error ? error : new Error(String(error)),
-            ),
+            fvttHookOnError("SoHL.Hold", error instanceof Error ? error : new Error(String(error))),
         );
     (Hooks as any).on(
         "updateToken",
         (token: { actor?: SohlActor }, changed: Record<string, unknown>) => {
             if (["x", "y", "elevation"].some((key) => key in changed))
-                void run(
-                    beforeGrabHoldAction(token.actor, "movement").then(reconcileOwnedGrabHolds),
-                );
+                void run(beforeHoldAction(token.actor, "movement").then(reconcileOwnedHolds));
         },
     );
-    (Hooks as any).on("updateActor", () => void run(reconcileOwnedGrabHolds()));
+    (Hooks as any).on("updateActor", () => void run(reconcileOwnedHolds()));
     (Hooks as any).on("updateItem", (item: { actor?: SohlActor }) => {
-        if (item.actor) void run(reconcileOwnedGrabHolds());
+        if (item.actor) void run(reconcileOwnedHolds());
     });
     (Hooks as any).on("updateCombat", (_combat: unknown, changed: Record<string, unknown>) => {
         if ("turn" in changed || "round" in changed)
-            void run(reconcileOwnedGrabHolds().then(offerGrabHoldTurn));
+            void run(reconcileOwnedHolds().then(offerHoldTurn));
     });
-    (Hooks as any).on("deleteCombat", () => void run(reconcileOwnedGrabHolds()));
+    (Hooks as any).on("deleteCombat", () => void run(reconcileOwnedHolds()));
     // This registration runs inside ready itself; replay persisted holds now.
-    void run(reconcileOwnedGrabHolds().then(offerGrabHoldTurn));
+    void run(reconcileOwnedHolds().then(offerHoldTurn));
 }
 
 // Register at startup after Foundry has initialized document collections.
-Hooks.once("ready", registerGrabHoldHooks);
+Hooks.once("ready", registerHoldHooks);

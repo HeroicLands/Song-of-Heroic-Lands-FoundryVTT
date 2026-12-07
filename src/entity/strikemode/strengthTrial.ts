@@ -44,22 +44,23 @@
  * produces **no effect at all** — not a reduced one — so a tie is a loss for the
  * initiator, who had to win it.
  *
- * ## Grab's modifiers
+ * ## Grab and Hold modifiers
  *
- * {@link grabTrialModifiers} assembles the grabber's side as **named deltas**, so
+ * {@link strengthTrialModifiers} assembles the initiator's side of a Grab or a
+ * Hold as **named deltas**, so
  * the Trial's arithmetic can be read back rather than arriving as a single
  * number:
  *
  * | Modifier                 | Value                                      |
  * | ------------------------ | ------------------------------------------ |
  * | per Impact Tactical Advantage | the mode's Impact TA value            |
- * | one hand on the target   | {@link GRAB_ONE_HANDED_TRIAL_MODIFIER}     |
- * | that hand the off one    | {@link GRAB_OFF_HANDED_TRIAL_MODIFIER}     |
+ * | one hand on the target   | {@link ONE_HANDED_TRIAL_MODIFIER}     |
+ * | that hand the off one    | {@link OFF_HANDED_TRIAL_MODIFIER}     |
  *
- * The Impact Tactical Advantage term is **not a Grab constant**. It is the
+ * The Impact Tactical Advantage term is **not a technique constant**. It is the
  * mode's own {@link sohl.entity.strikemode.impactTacticalAdvantageValue} — the
- * aspect default unless the mode authors an `impTA` of its own. Grab explicitly
- * authors its approved Strength Trial value of 3. Spending several multiplies.
+ * aspect default unless the mode authors an `impTA` of its own. Grab and Hold
+ * each author their approved Strength Trial value of 3. Spending several multiplies.
  *
  * **Nothing here spends a Tactical Advantage, and nothing rolls a die.** How
  * many advantages are spent is the player's decision and the referee's award,
@@ -87,21 +88,21 @@ export const STRENGTH_TRIAL_DIE = 6;
  */
 export const STRENGTH_TRIAL_SETTLED_BY = STRENGTH_TRIAL_DIE;
 
-/** What a Grab's Trial costs the grabber with only one hand on the target. */
-export const GRAB_ONE_HANDED_TRIAL_MODIFIER = -2;
+/** What a Grab's or Hold's Trial costs the initiator with only one hand on the target. */
+export const ONE_HANDED_TRIAL_MODIFIER = -2;
 
 /** What it costs further when that hand is the off one. */
-export const GRAB_OFF_HANDED_TRIAL_MODIFIER = -3;
+export const OFF_HANDED_TRIAL_MODIFIER = -3;
 
-/** Delta abbreviation identifying the one-handed cost on a Grab's Trial. */
-export const GRAB_ONE_HANDED_TRIAL_ABBREV = "OneHnd";
+/** Delta abbreviation identifying the one-handed cost on a Grab's or Hold's Trial. */
+export const ONE_HANDED_TRIAL_ABBREV = "OneHnd";
 
 /**
- * Delta abbreviation identifying the off-handed cost on a Grab's Trial. It is
+ * Delta abbreviation identifying the off-handed cost on a Grab's or Hold's Trial. It is
  * labeled and abbreviated as the off-hand reduction on an impact breakdown is,
  * being the same circumstance read by a different rule.
  */
-export const GRAB_OFF_HANDED_TRIAL_ABBREV = "OffHnd";
+export const OFF_HANDED_TRIAL_ABBREV = "OffHnd";
 
 /**
  * A named contribution to one side of a Strength Trial, in the shape every
@@ -127,16 +128,16 @@ export interface StrengthTrialSide {
     modifiers?: readonly StrengthTrialDelta[];
 }
 
-/** How a Grab is being attempted, for {@link grabTrialModifiers}. */
-export interface GrabTrialOptions {
+/** How a Grab or Hold is being attempted, for {@link strengthTrialModifiers}. */
+export interface StrengthTrialOptions {
     /**
-     * How many Tactical Advantages the grabber is spending on Impact. Defaults
+     * How many Tactical Advantages the initiator is spending on Impact. Defaults
      * to none, which is the only state the system assumes.
      */
     impactTacticalAdvantages?: number;
-    /** Whether the grabber has only one hand on the target. */
+    /** Whether the initiator has only one hand on the target. */
     oneHanded?: boolean;
-    /** Whether the hand on the target is the grabber's off hand. */
+    /** Whether the hand on the target is the initiator's off hand. */
     offHanded?: boolean;
 }
 
@@ -186,20 +187,20 @@ export function strengthTrialSideTotal(side: StrengthTrialSide): number {
 }
 
 /**
- * Assemble the grabber's side of a Grab's Strength Trial as named deltas.
+ * Assemble the initiator's side of a Grab's or Hold's Strength Trial as named deltas.
  *
  * A contribution worth nothing is left out rather than added as a zero, so the
  * breakdown states only what actually applied. The order is fixed — the
  * advantage spent, then the cost of the grip — so the breakdown reads the same
  * way every time.
  *
- * @param sm - The strike mode making the grab, read for its Impact TA value.
- * @param options - How many advantages are spent, and how the grab is gripped.
+ * @param sm - The strike mode making the Grab or Hold, read for its Impact TA value.
+ * @param options - How many advantages are spent, and how the target is gripped.
  * @returns The named deltas, in breakdown order.
  */
-export function grabTrialModifiers(
+export function strengthTrialModifiers(
     sm: StrikeModeBase,
-    options: GrabTrialOptions,
+    options: StrengthTrialOptions,
 ): StrengthTrialDelta[] {
     const deltas: StrengthTrialDelta[] = [];
 
@@ -217,15 +218,15 @@ export function grabTrialModifiers(
     if (options.oneHanded) {
         deltas.push({
             name: "SOHL.INFO.OneHand",
-            abbrev: GRAB_ONE_HANDED_TRIAL_ABBREV,
-            value: GRAB_ONE_HANDED_TRIAL_MODIFIER,
+            abbrev: ONE_HANDED_TRIAL_ABBREV,
+            value: ONE_HANDED_TRIAL_MODIFIER,
         });
     }
     if (options.offHanded) {
         deltas.push({
             name: "SOHL.INFO.OffHand",
-            abbrev: GRAB_OFF_HANDED_TRIAL_ABBREV,
-            value: GRAB_OFF_HANDED_TRIAL_MODIFIER,
+            abbrev: OFF_HANDED_TRIAL_ABBREV,
+            value: OFF_HANDED_TRIAL_MODIFIER,
         });
     }
     return deltas;

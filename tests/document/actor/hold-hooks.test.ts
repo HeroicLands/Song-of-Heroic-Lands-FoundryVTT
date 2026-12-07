@@ -29,20 +29,20 @@ vi.mock("@src/core/FoundryHelpers", () => ({
     fvttHookOnError: m.error,
 }));
 vi.mock("@src/document/chat/action-card", () => ({ postActionCard: m.card }));
-vi.mock("@src/document/actor/logic/grab-hold", () => ({
-    releaseGrabHold: m.release,
-    reconcileGrabHolds: m.reconcile,
-    grabHoldTurnKey: (id: string) =>
+vi.mock("@src/document/actor/logic/hold", () => ({
+    releaseHold: m.release,
+    reconcileHolds: m.reconcile,
+    holdTurnKey: (id: string) =>
         m.combat?.combatant?.actor?.uuid === id ?
             `${m.combat.uuid}:${m.combat.round}:${m.combat.turn}`
         :   undefined,
 }));
-import { beforeGrabHoldAction } from "@src/document/actor/logic/grab-hold-dispatch";
+import { beforeHoldAction } from "@src/document/actor/logic/hold-dispatch";
 import {
-    offerGrabHoldTurn,
-    registerGrabHoldHooks,
-    reconcileOwnedGrabHolds,
-} from "@src/document/actor/foundry/grab-hold-hooks";
+    offerHoldTurn,
+    registerHoldHooks,
+    reconcileOwnedHolds,
+} from "@src/document/actor/foundry/hold-hooks";
 let source: any, target: any;
 beforeEach(() => {
     vi.clearAllMocks();
@@ -95,16 +95,16 @@ describe("Hold lifecycle seams", () => {
                     release = resolve;
                 }),
         );
-        const first = reconcileOwnedGrabHolds();
+        const first = reconcileOwnedHolds();
         await Promise.resolve();
-        const second = reconcileOwnedGrabHolds();
+        const second = reconcileOwnedHolds();
         release!();
         await Promise.all([first, second]);
         expect(m.reconcile).toHaveBeenCalledTimes(4);
     });
 
     it("another action releases each source-owned Hold using canonical identities", async () => {
-        await beforeGrabHoldAction(source, "attack");
+        await beforeHoldAction(source, "attack");
         expect(m.release).toHaveBeenCalledTimes(1);
         expect(m.release.mock.calls[0][1].scope).toEqual({
             offerId: "trial",
@@ -112,8 +112,8 @@ describe("Hold lifecycle seams", () => {
         });
     });
     it("maintenance and target response never release the hold as another action", async () => {
-        await beforeGrabHoldAction(source, "beginMaintainGrabHold");
-        await beforeGrabHoldAction(source, "answerMaintainGrabHold");
+        await beforeHoldAction(source, "beginMaintainHold");
+        await beforeHoldAction(source, "answerMaintainHold");
         expect(m.release).not.toHaveBeenCalled();
     });
     it.each([
@@ -124,53 +124,53 @@ describe("Hold lifecycle seams", () => {
         "blockTest",
         "counterstrikeTest",
         "dodgeTest",
-        "answerGrabTrial",
+        "answerStrengthTrial",
     ])(
         "defence %s preserves an existing Hold while a subsequent attack releases it",
         async (action) => {
-            await beforeGrabHoldAction(source, action);
+            await beforeHoldAction(source, action);
             expect(m.release).not.toHaveBeenCalled();
-            await beforeGrabHoldAction(source, "automatedAttack");
+            await beforeHoldAction(source, "automatedAttack");
             expect(m.release).toHaveBeenCalledTimes(1);
         },
     );
     it("startup registration immediately reconciles and offers persisted Holds", async () => {
-        registerGrabHoldHooks();
+        registerHoldHooks();
         await vi.waitFor(() => expect(m.card).toHaveBeenCalledTimes(1));
         expect(m.reconcile).toHaveBeenCalledTimes(2);
         expect(m.handlers.has("ready")).toBe(false);
     });
     it("a different owner controller cannot release a source hold", async () => {
         m.user = "target-owner";
-        await beforeGrabHoldAction(source, "draw");
+        await beforeHoldAction(source, "draw");
         expect(m.release).not.toHaveBeenCalled();
     });
     it("target-turn Pass reminder has no action buttons and spends no turn", async () => {
         m.user = "target-owner";
         m.combat.combatant.actor = target;
-        await offerGrabHoldTurn();
-        await offerGrabHoldTurn();
+        await offerHoldTurn();
+        await offerHoldTurn();
         expect(m.card).toHaveBeenCalledTimes(1);
         expect(m.card.mock.calls[0][1].buttons).toBeUndefined();
-        expect(m.card.mock.calls[0][1].data.message).toBe("SOHL.Grab.holdPassReminder");
+        expect(m.card.mock.calls[0][1].data.message).toBe("SOHL.Hold.passReminder");
         expect(m.release).not.toHaveBeenCalled();
     });
-    it("grabber-turn offer only invites maintenance or release without rolling", async () => {
-        await offerGrabHoldTurn();
+    it("holder-turn offer only invites maintenance or release without rolling", async () => {
+        await offerHoldTurn();
         expect(m.card.mock.calls[0][1].buttons.map((b: any) => b.action)).toEqual([
-            "beginMaintainGrabHold",
-            "releaseGrabHold",
+            "beginMaintainHold",
+            "releaseHold",
         ]);
         expect(m.release).not.toHaveBeenCalled();
     });
     it("failed reminder post can be retried on the same turn", async () => {
         m.card.mockRejectedValueOnce(new Error("post failed"));
-        await expect(offerGrabHoldTurn()).rejects.toThrow("post failed");
-        await offerGrabHoldTurn();
+        await expect(offerHoldTurn()).rejects.toThrow("post failed");
+        await offerHoldTurn();
         expect(m.card).toHaveBeenCalledTimes(2);
     });
     it("actual token displacement triggers release but appearance-only updates do not", async () => {
-        registerGrabHoldHooks();
+        registerHoldHooks();
         m.handlers.get("updateToken")!({ actor: source }, { name: "new" });
         await Promise.resolve();
         expect(m.release).not.toHaveBeenCalled();

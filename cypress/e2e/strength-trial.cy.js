@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 /** Successful real melee resolution into owner-addressed Grab cards. */
-describe("Grab trial card flow", () => {
+describe("Strength Trial card flow", () => {
     const actors = [],
         scenes = [],
         combats = [],
@@ -137,7 +137,7 @@ describe("Grab trial card flow", () => {
             });
             win.Hooks.off("error", errorHook);
             for (const m of win.game.messages) if (!before.has(m.id)) messages.push(m.id);
-            const offers = target.getFlag("sohl", "grabOffers") ?? {};
+            const offers = target.getFlag("sohl", "strengthTrialOffers") ?? {};
             offerId = Object.keys(offers).find((id) => offers[id].initiatorUuid === source.uuid);
             if (!offerId)
                 throw new Error(
@@ -172,7 +172,7 @@ describe("Grab trial card flow", () => {
             return true;
         });
         cy.then(() => {
-            cy.get(`[data-action="beginGrabTrial"][data-handler-uuid="Actor.${sourceId}"]`)
+            cy.get(`[data-action="beginStrengthTrial"][data-handler-uuid="Actor.${sourceId}"]`)
                 .filter(":visible")
                 .last()
                 .scrollIntoView()
@@ -185,7 +185,7 @@ describe("Grab trial card flow", () => {
                 .and("not.be.empty");
             cy.get('dialog input[name="impactTA"]').clear().type("0");
             cy.get('dialog button[data-action="ok"]').filter(":visible").last().click();
-            cy.get(`[data-action="answerGrabTrial"][data-handler-uuid="Actor.${targetId}"]`)
+            cy.get(`[data-action="answerStrengthTrial"][data-handler-uuid="Actor.${targetId}"]`)
                 .filter(":visible")
                 .last()
                 .scrollIntoView()
@@ -199,8 +199,8 @@ describe("Grab trial card flow", () => {
         cy.foundry(async (win) => {
             const source = win.game.actors.get(sourceId),
                 target = win.game.actors.get(targetId);
-            const committed = source.getFlag("sohl", `grabTrials.${offerId}`);
-            const terminal = target.getFlag("sohl", `grabOffers.${offerId}`);
+            const committed = source.getFlag("sohl", `strengthTrials.${offerId}`);
+            const terminal = target.getFlag("sohl", `strengthTrialOffers.${offerId}`);
             expect(committed.initiator.die).to.equal(6);
             expect(committed.choice.impactTacticalAdvantages).to.equal(0);
             expect(terminal.status).to.equal("settled");
@@ -208,9 +208,9 @@ describe("Grab trial card flow", () => {
             const SimpleRoll = win.sohl.entity.roll.SimpleRoll;
             expect(SimpleRoll.forcedRemaining).to.equal(0);
             SimpleRoll.forceValues(3);
-            await target.logic.answerGrabTrial({ scope: { offerId, targetUuid: target.uuid } });
+            await target.logic.answerStrengthTrial({ scope: { offerId, targetUuid: target.uuid } });
             expect(SimpleRoll.forcedRemaining).to.equal(1);
-            expect(target.getFlag("sohl", `grabOffers.${offerId}`).settled).to.deep.equal(
+            expect(target.getFlag("sohl", `strengthTrialOffers.${offerId}`).settled).to.deep.equal(
                 terminal.settled,
             );
             SimpleRoll.clearForced();

@@ -12,7 +12,7 @@
  */
 
 /** Held-item identity is per body part, not per hit location. */
-export interface TakePart {
+export interface GrabPart {
     /** Stable part code. */
     shortcode: string;
     /** Item held by the part, if any. */
@@ -23,8 +23,8 @@ export interface TakePart {
     immobilized: boolean;
 }
 
-/** A won Take's grip changes; inventory writes are owner-controlled separately. */
-export interface TakePlan {
+/** A won Grab's grip changes; inventory writes are owner-controlled separately. */
+export interface GrabPlan {
     /** Object held in the struck part. */
     itemId: string;
     /** Every grip of that same object, including a two-handed grip. */
@@ -34,18 +34,18 @@ export interface TakePlan {
 }
 
 /**
- * Plan a won Take from live target/taker body parts.
+ * Plan a won Grab from live target/taker body parts.
  * A full-handed taker still disarms; an empty struck part has no effect.
  * @param struckPartCode - The part struck; location within it is irrelevant.
  * @param targetParts - Live target grips.
  * @param takerParts - Live taker hands, in preferred order.
  * @returns Grip changes, or undefined when there is no held item to take.
  */
-export function planGrabTake(
+export function planGrab(
     struckPartCode: string,
-    targetParts: readonly TakePart[],
-    takerParts: readonly TakePart[],
-): TakePlan | undefined {
+    targetParts: readonly GrabPart[],
+    takerParts: readonly GrabPart[],
+): GrabPlan | undefined {
     const itemId = targetParts.find((part) => part.shortcode === struckPartCode)?.heldItemId;
     if (!itemId) return undefined;
     return {
