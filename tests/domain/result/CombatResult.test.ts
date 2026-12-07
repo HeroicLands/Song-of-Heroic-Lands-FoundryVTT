@@ -536,7 +536,7 @@ describe("impact rolled on the blow landing", () => {
     });
     it("bare Grab with disabled impact creates no injury impact", () => {
         const attack = makeSide({ level: 1, withImpact: true });
-        attack.mode = { isMelee: true, shortcode: "grab", traits: { strRoll: true } };
+        attack.mode = { isMelee: true, shortcode: "grab", traits: { strRoll: true, take: true } };
         attack.impact.disabled = true;
         const result = makeCombat(attack, makeSide({ level: 0, testType: TEST_TYPE.DODGE.id }));
         result.opposedTestEvaluate();

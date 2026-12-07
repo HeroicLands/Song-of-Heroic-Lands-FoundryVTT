@@ -81,6 +81,7 @@ Editing the strike mode opens a small configuration window. Its **Type** (Melee 
 | ----------- | ------------------------------------ | --------------------------------------------------------------------------------------------- |
 | _Header_    | **Name**                             | What the mode is called — _Bite_, _Claw_, _Grapple_                                           |
 | _Header_    | **Shortcode**                        | The mode's short identifier                                                                   |
+| **General** | **Weapon Category**                  | The family the mode belongs to — _Sword_, _Punch_, _Grab_, _Hold_ — or _None_                 |
 | **General** | **Min Parts**                        | How many body parts the technique needs in order to be used                                   |
 | **General** | **Associated Skill**                 | Optional. Leave blank to use this skill's own mastery level; set it to borrow another skill's |
 | **General** | **Length** _(melee)_                 | The reach of the technique, in feet, before body reach is added                               |
@@ -93,7 +94,7 @@ Editing the strike mode opens a small configuration window. Its **Type** (Melee 
 | **Impact**  | **Num Dice**                         | How many dice of impact the technique does                                                    |
 | **Impact**  | **Die**                              | The size of those dice                                                                        |
 | **Impact**  | **Modifier**                         | A flat addition to the impact roll                                                            |
-| **Impact**  | **Aspect**                           | The kind of harm done — _Blunt_, _Edged_, _Piercing_, _Fire_, and so on                       |
+| **Impact**  | **Aspect**                           | The kind of harm done — _Blunt_, _Edged_, _Piercing_, _Fire_ — or _None_ for a harmless mode  |
 | **Defense** | **Block Modifier** _(melee)_         | A flat adjustment to the technique's block mastery level                                      |
 | **Defense** | **Counterstrike Modifier** _(melee)_ | A flat adjustment to its counterstrike mastery level                                          |
 

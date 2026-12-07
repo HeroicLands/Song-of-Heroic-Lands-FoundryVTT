@@ -61,6 +61,28 @@ describe("buildAttackCardData → ActionCardSpec", () => {
         }
     });
 
+    it("shows the aspect the strike mode declares", () => {
+        const ar = { ...attackResult(), mode: { aspect: "piercing" } };
+        const spec = buildAttackCardData({ ...baseInput, attackResult: ar, target: null });
+        expect(spec.data.aspect).toBe("piercing");
+    });
+
+    it("shows no aspect for a mode that does no damage", async () => {
+        vi.spyOn(FoundryHelpersMock, "toHTMLWithTemplate").mockImplementation(((
+            tpl: any,
+            data: any,
+        ) => Promise.resolve(renderTemplateReal(String(tpl), data))) as any);
+        const ar = {
+            ...attackResult(),
+            impact: { aspectType: "blunt" },
+            mode: { aspect: undefined },
+        };
+        const spec = buildAttackCardData({ ...baseInput, attackResult: ar, target: null });
+        expect(spec.data.aspect).toBe("");
+        const html = await buildActionCard(spec);
+        expect(html).not.toMatch(/Blunt/);
+    });
+
     it("emits no buttons when there is no target (informational card)", () => {
         const spec = buildAttackCardData({ ...baseInput, target: null });
         expect(spec.buttons).toBeUndefined();

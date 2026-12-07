@@ -38,6 +38,7 @@ import { MeleeStrikeMode } from "@src/entity/strikemode/MeleeStrikeMode";
 import type { StrikeModeBase } from "@src/entity/strikemode/StrikeModeBase";
 import { resolvePerformingLimbs, type PerformingLimbs } from "@src/entity/body/performingLimb";
 import type { BodySide } from "@src/utils/constants";
+import { isGrabOrHoldTechnique } from "@src/entity/strikemode/grabTrial";
 
 /** The subset of a combat-technique skill's logic this wiring reads. */
 interface TechniqueCarrier {
@@ -101,7 +102,7 @@ export function applyTechniqueLimbGate(logic: TechniqueCarrier): void {
 }
 
 /**
- * Apply the flat off-side roll penalty to Punch, Kick, Grab and Limb Block.
+ * Apply the flat off-side roll penalty to Punch, Kick, Grab, Hold and Limb Block.
  * Trip is deliberately exempt. The performing limbs use the same live role and
  * availability resolution as the limb gate; no weapon Heft is involved.
  * @param logic - The combat technique whose roll breakdowns are modified.
@@ -109,7 +110,8 @@ export function applyTechniqueLimbGate(logic: TechniqueCarrier): void {
 export function applyTechniqueOffSide(logic: TechniqueCarrier): void {
     const sm = logic.strikeMode;
     if (!(sm instanceof MeleeStrikeMode)) return;
-    const affected = ["punch", "kick", "grab", "limbblock"].includes(sm.shortcode);
+    const affected =
+        ["punch", "kick", "limbblock"].includes(sm.shortcode) || isGrabOrHoldTechnique(sm);
     const offSide =
         affected &&
         isOffSideLimb(

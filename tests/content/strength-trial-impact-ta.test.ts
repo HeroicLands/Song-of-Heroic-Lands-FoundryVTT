@@ -33,10 +33,11 @@ function authoredMode(name: string): StrikeModeBase {
     (mode as unknown as { impact: { aspectType: string } }).impact = {
         aspectType: data.impactBase.aspect,
     };
+    mode.aspect = data.impactBase.aspect ?? undefined;
     return mode;
 }
 describe("published Strength Trial TA bonuses agree with authored modes", () => {
-    it.each(["Press", "Grab", "Trip"])(
+    it.each(["Press", "Grab", "Hold", "Trip"])(
         "%s resolves the per-TA value stated by the rules",
         (name) => {
             const match = rules.match(new RegExp(`\\*\\*\\+(\\d+)\\*\\* for a ${name}`));
@@ -48,9 +49,12 @@ describe("published Strength Trial TA bonuses agree with authored modes", () => 
             expect(impactTacticalAdvantageBonus(mode, 0)).toBe(0);
         },
     );
-    it("Grab explicitly retains the approved +3 Strength Trial bonus", () => {
-        const mode = authoredMode("Grab");
-        expect(mode.traits.impTA).toBe(3);
-        expect(impactTacticalAdvantageValue(mode)).toBe(3);
-    });
+    it.each(["Grab", "Hold"])(
+        "%s explicitly retains the approved +3 Strength Trial bonus",
+        (name) => {
+            const mode = authoredMode(name);
+            expect(mode.traits.impTA).toBe(3);
+            expect(impactTacticalAdvantageValue(mode)).toBe(3);
+        },
+    );
 });

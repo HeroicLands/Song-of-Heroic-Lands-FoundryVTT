@@ -37,6 +37,19 @@ describe('Field hygiene — unset StringFields are null, not ""', () => {
         expectUnsetIsNull((StrikeModeBase.baseSchemaFields() as any).assocSkillCode);
     });
 
+    it("StrikeModeBase.weaponCategory", () => {
+        expectUnsetIsNull((StrikeModeBase.baseSchemaFields() as any).weaponCategory);
+    });
+
+    // A mode that does no damage states a null aspect; every other mode keeps
+    // the blunt default.
+    it("StrikeModeBase.impactBase.aspect is nullable", () => {
+        const aspect = (StrikeModeBase.baseSchemaFields() as any).impactBase.fields.aspect;
+        expect(aspect.options.nullable).toBe(true);
+        expect(aspect.options.blank).toBe(false);
+        expect(aspect.options.initial).toBe("blunt");
+    });
+
     // The shared duration-formula helper backs every `*DurationFormula` field
     // (Affliction onset/healingCheck/resolution, Trauma course/bloodLoss/…).
     it("durationFormulaField() helper", () => {

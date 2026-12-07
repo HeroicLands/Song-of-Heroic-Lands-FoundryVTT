@@ -44,8 +44,9 @@ These are the **Folk** unarmed techniques: the roster a folk character carries. 
 Where an entry is marked _Folk_ below, its impact dice describe a folk body part: a folk bite is `1d4` piercing where a cave bear's is `1d6+9`. The unmarked ones carry no impact dice — they are press, trip, hold and take attempts rather than body parts, and read Strength and reach from whoever performs them, so they hold for any creature able to perform them at all.
 
 - [[skill-bflkbite|Folk Bite]] - Teeth, at the range where nothing else will reach; small, precise, and it draws blood.
-- [[skill-bflkgrab|Grab]] - Seize a limb — to take the weapon out of it, or to hold it still.
+- [[skill-bflkgrab|Grab]] - Seize a limb and take what it holds — a weapon or anything else.
 - [[skill-bflkheadbutt|Folk Headbutt]] - The forehead driven into a face, from too close for anything else to work.
+- [[skill-bflkhold|Hold]] - Seize a limb and hold it fast, renewing the grip each round.
 - [[skill-bflkkick|Folk Kick]] - A boot driven out — the longest reach a person has without a weapon.
 - [[skill-limbblock|Limb Block]] - Warding a blow with a limb — desperate bare-armed, deliberate in a mail sleeve.
 - [[skill-press|Press]] - A shove: putting an opponent where you want them, and sometimes on the ground.

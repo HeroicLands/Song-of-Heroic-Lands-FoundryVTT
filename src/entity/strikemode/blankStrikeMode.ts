@@ -33,6 +33,7 @@ function baseBlank(name: string): Omit<StrikeModeBase.Data, "type"> {
         name,
         minParts: 1,
         assocSkillCode: "",
+        weaponCategory: null,
         attack: { disabled: false, spread: 0, modifier: 0 },
         impactBase: {
             numDice: 0,
@@ -82,4 +83,23 @@ export function blankStrikeMode(
             counterstrike: { disabled: false, modifier: 0, successLevelMod: 0 },
         },
     };
+}
+
+/**
+ * Turn the strike-mode editor's blank choices into stored `null`s. The blank
+ * option of the weapon-category and aspect selects is the _None_ choice, and
+ * both fields reject an empty string, so a blank submitted unchanged fails the
+ * item update. A field the submission omits is left alone.
+ *
+ * @param submitted - The expanded form submission, modified in place.
+ * @returns The same submission, for chaining.
+ */
+export function normalizeStrikeModeSubmission<T extends PlainObject>(submitted: T): T {
+    const form = submitted as {
+        weaponCategory?: unknown;
+        impactBase?: { aspect?: unknown };
+    };
+    if ("weaponCategory" in form) form.weaponCategory ||= null;
+    if (form.impactBase && "aspect" in form.impactBase) form.impactBase.aspect ||= null;
+    return submitted;
 }

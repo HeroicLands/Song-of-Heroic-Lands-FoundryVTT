@@ -162,6 +162,40 @@ describe("MeleeStrikeMode", () => {
         expect(sm.impact.base).toBe(0);
         expect(sm.impact.label).toBe("d10+0e");
     });
+
+    it("surfaces the declared impact aspect", () => {
+        const sm = new MeleeStrikeMode(MELEE_DATA, MOCK_LOGIC, MELEE_SHORTCODE);
+        expect(sm.aspect).toBe("edged");
+    });
+
+    it("leaves the aspect undefined for a mode that does no damage", () => {
+        const data = {
+            ...MELEE_DATA,
+            impactBase: { numDice: 0, die: null, modifier: 0, aspect: null },
+        };
+        const sm = new MeleeStrikeMode(data, MOCK_LOGIC, MELEE_SHORTCODE);
+        expect(sm.aspect).toBeUndefined();
+        expect(sm.impact).toBeDefined();
+    });
+
+    it("surfaces the weapon category the mode states", () => {
+        const sm = new MeleeStrikeMode(
+            { ...MELEE_DATA, weaponCategory: "sword" },
+            MOCK_LOGIC,
+            MELEE_SHORTCODE,
+        );
+        expect(sm.weaponCategory).toBe("sword");
+    });
+
+    it("leaves the weapon category undefined when the mode states none or an unknown one", () => {
+        expect(new MeleeStrikeMode(MELEE_DATA, MOCK_LOGIC, MELEE_SHORTCODE).weaponCategory).toBe(
+            undefined,
+        );
+        const unknown = { ...MELEE_DATA, weaponCategory: "lance" } as any;
+        expect(new MeleeStrikeMode(unknown, MOCK_LOGIC, MELEE_SHORTCODE).weaponCategory).toBe(
+            undefined,
+        );
+    });
 });
 
 describe("MissileStrikeMode", () => {

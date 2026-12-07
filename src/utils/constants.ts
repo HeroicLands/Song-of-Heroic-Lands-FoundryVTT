@@ -1896,6 +1896,57 @@ export const {
 export type StrikeModeType = (typeof STRIKE_MODE_TYPE)[keyof typeof STRIKE_MODE_TYPE];
 
 /**
+ * The closed set of weapon categories a strike mode belongs to. The weapon
+ * families come first; the unarmed families that follow are the body's natural
+ * weapons, one per combat-technique family, so a combat technique states the
+ * family of its single strike mode.
+ */
+export const {
+    /** Map of weapon-category key → value. */
+    kind: WEAPON_CATEGORY,
+    /** All weapon-category values, as an array. */
+    values: WeaponCategories,
+    /** Value-keyed label map for `StringField({ choices })` and select helpers. */
+    choices: WeaponCategoryChoices,
+    /** Type guard for weapon-category values. */
+    isValue: isWeaponCategory,
+} = defineType("SOHL.StrikeMode.WeaponCategory", {
+    AXE: "axe",
+    BOW: "bow",
+    CLUB: "club",
+    CROSSBOW: "crossbow",
+    FLAIL: "flail",
+    KNIFE: "knife",
+    NET: "net",
+    POLEARM: "polearm",
+    SHIELD: "shield",
+    SIEGE: "siege",
+    SLING: "sling",
+    SWORD: "sword",
+    THROWN: "thrown",
+    WHIP: "whip",
+    PUNCH: "punch",
+    KICK: "kick",
+    HEADBUTT: "headbutt",
+    BITE: "bite",
+    GRAB: "grab",
+    HOLD: "hold",
+    PRESS: "press",
+    TRIP: "trip",
+    LIMBBLOCK: "limbblock",
+    CLAW: "claw",
+    TALON: "talon",
+    TAIL: "tail",
+    GORE: "gore",
+    STING: "sting",
+    CONSTRICT: "constrict",
+    BREATH: "breath",
+    TRAMPLE: "trample",
+});
+/** Union of all weapon-category values. */
+export type WeaponCategory = (typeof WEAPON_CATEGORY)[keyof typeof WEAPON_CATEGORY];
+
+/**
  * The `projectileType` of a missile strike mode that launches no separate
  * ammunition — the weapon is itself the projectile, as a thrown axe or dart is.
  *

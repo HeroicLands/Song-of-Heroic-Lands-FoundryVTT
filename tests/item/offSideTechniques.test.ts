@@ -13,6 +13,7 @@ function technique(
     code: string,
     dominant: typeof BODY_SIDE.RIGHT | null = BODY_SIDE.RIGHT,
     availableDominant = false,
+    shortcode = code,
 ) {
     const actor = makeMockActor();
     actor.items.set("strength", makeAttributeStub("str", 11));
@@ -42,7 +43,7 @@ function technique(
             impairedByRoles: [code === "kick" || code === "trip" ? "locomotor" : "manipulator"],
             strikeMode: {
                 type: "melee",
-                shortcode: code,
+                shortcode,
                 name: code,
                 minParts: 1,
                 assocSkillCode: "melee",
@@ -54,7 +55,11 @@ function technique(
                     modifier: 0,
                     aspect: "blunt",
                 },
-                traits: { noStrMod: !["punch", "kick"].includes(code) },
+                traits: {
+                    noStrMod: !["punch", "kick"].includes(code),
+                    ...(code === "grab" ? { take: true } : {}),
+                    ...(code === "hold" ? { hold: true } : {}),
+                },
                 defense: { block: { modifier: 0 }, counterstrike: { modifier: 0 } },
             },
         },
@@ -67,7 +72,7 @@ function technique(
 }
 
 describe("off-side technique lifecycle", () => {
-    it.each(["punch", "kick", "grab", "limbblock", "trip"])(
+    it.each(["punch", "kick", "grab", "hold", "limbblock", "trip"])(
         "applies the specified roll and impact deltas for %s",
         (code) => {
             const skill = technique(code);
@@ -97,7 +102,7 @@ describe("off-side technique lifecycle", () => {
             );
         },
     );
-    it.each(["punch", "kick", "grab", "limbblock", "trip"])(
+    it.each(["punch", "kick", "grab", "hold", "limbblock", "trip"])(
         "leaves ambidextrous %s unpenalized",
         (code) => {
             const mode = technique(code, null).strikeMode!;
@@ -121,5 +126,13 @@ describe("off-side technique lifecycle", () => {
         skill.finalize();
         expect(mode.impact.effective).toBe(primary.impact.effective);
         expect(mode.attack.effective).toBe(primary.attack.effective);
+    });
+
+    // Saving a technique in the strike-mode editor clears its shortcode, and the
+    // runtime mode is then keyed by the item id; the penalty follows the trait.
+    it.each(["grab", "hold"])("penalizes a %s whose shortcode was cleared", (code) => {
+        const mode = technique(code, BODY_SIDE.RIGHT, false, "").strikeMode!;
+        expect(mode.shortcode).not.toBe(code);
+        expect(mode.attack.deltas.filter((d) => d.abbrev === "OffSide")).toHaveLength(1);
     });
 });

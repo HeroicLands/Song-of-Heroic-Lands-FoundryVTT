@@ -29,39 +29,40 @@ The techniques ordinary folk learn are these. **The values are those of a human-
 | **Kick**       | 1d6−2 blunt  | d4       | 2 ft  | The strongest opening, but it cannot reach high |
 | **Headbutt**   | 1d6−2 blunt  | d4       | —     | Delivered from a grapple, needing no hands      |
 | **Bite**       | 1d4 piercing | d2       | —     | The most precise, and the only piercing one     |
-| **Grab**       | —            | d4       | 1 ft  | Take what a limb holds, or hold the limb itself |
+| **Grab**       | —            | d4       | 1 ft  | Take what a limb holds                          |
+| **Hold**       | —            | d4       | 1 ft  | Pin a limb where it is                          |
 | **Press**      | —            | —        | 1 ft  | Drive an opponent off their footing             |
 | **Trip**       | —            | —        | 2 ft  | Put an opponent on the ground                   |
 | **Limb Block** | —            | —        | 1 ft  | Block with an arm or a leg, having nothing else |
 
 Reach is what the technique adds to the fighter's own bodily reach, so a bite or a headbutt reaches nothing at all beyond the body: the target must already be pressed against you, which is why neither ever opens an exchange and both so often close one.
 
-Four of these describe **anatomy** and four describe **a rule**. Punch, Kick, Headbutt and Bite say what a human fist, foot, skull and jaw do, and mean nothing on a creature built differently — a bear's paw is not a punch and a wolf's bite is not a person's. Grab, Press, Trip and Limb Block inflict no damage of their own, so their rules hold for any creature with the limbs to perform them.
+Four of these describe **anatomy** and five describe **a rule**. Punch, Kick, Headbutt and Bite say what a human fist, foot, skull and jaw do, and mean nothing on a creature built differently — a bear's paw is not a punch and a wolf's bite is not a person's. Grab, Hold, Press, Trip and Limb Block inflict no damage of their own, so their rules hold for any creature with the limbs to perform them.
 
 **Other creatures fight with their own techniques**, derived from their own anatomy and their own Strength: claws, gores, tail lashes, talons, stings, constricting coils, breath. Where such a creature does share a name with a folk technique — a bite is a bite — it does not share the numbers.
 
 ## The Strength Trial {#the-strength-trial}
 
-**Grab**, **Press** and **Trip** do not wound. Winning the exchange with one of them earns only the _attempt_; what settles it is an opposed **Strength Trial**.
+**Grab**, **Hold**, **Press** and **Trip** do not wound. Winning the exchange with one of them earns only the _attempt_; what settles it is an opposed **Strength Trial**.
 
 > **Both combatants roll `d6 + Strength`. The initiator must win it, and the margin decides how completely.**
 
-The Trial takes a bonus for each **Impact** [[doc-atkreslv#tactical-advantages|Tactical Advantage]] the winner chooses to spend from those earned in the exchange — **+2** for a Press, **+3** for a Grab, **+4** for a Trip — so a combatant who is comprehensively winning does these things almost at will, and one who scraped a narrow victory usually does not. Other circumstances adjust it too: pressing out of a charge, or having only one hand on an opponent.
+The Trial takes a bonus for each **Impact** [[doc-atkreslv#tactical-advantages|Tactical Advantage]] the winner chooses to spend from those earned in the exchange — **+2** for a Press, **+3** for a Grab, **+3** for a Hold, **+4** for a Trip — so a combatant who is comprehensively winning does these things almost at will, and one who scraped a narrow victory usually does not. Other circumstances adjust it too: pressing out of a charge, or having only one hand on an opponent.
 
-Before a Grab Trial, declare **Take** or **Hold**, the participating limbs, and
-how many Impact Tactical Advantages to spend (default **0**). Each spent
-advantage adds the strike mode's Impact TA value: normally **+3** for a blunt
-Grab, or the mode's explicit override. Using one hand applies **−2**; using only
+Before the Trial for a Grab or a Hold, declare the participating limbs and how
+many Impact Tactical Advantages to spend (default **0**). Each spent advantage
+adds the strike mode's Impact TA value: **+3** for a Grab or a Hold, or the
+mode's explicit override. Using one hand applies **−2**; using only
 the non-primary hand applies another **−3**. These are named adjustments to the
 Strength Trial, separate from off-side penalties on the preceding Melee test.
 Combat techniques have no Heft.
 
-A Take targets the **part struck**, irrespective of the location within it. It
+A Grab targets the **part struck**, irrespective of the location within it. It
 releases every grip on that part's held item; an empty part yields no effect.
-The item goes into a usable free hand of the taker, or falls uncarried when none
-is free. A Hold immobilizes the struck part for one round without releasing its
-grip. The grabber's next turn repeats the Trial to maintain it; any other action
-or movement ends the Hold. The victim receives a Pass reminder and still controls
+The item goes into a usable free hand of the grabber, or falls uncarried when
+none is free. A Hold immobilizes the struck part for one round without releasing
+its grip. The holder's next turn repeats the Trial to maintain it; any other
+action or movement ends the Hold. The victim receives a Pass reminder and still controls
 their own turn and defenses.
 
 **Only one Strength Trial is made per exchange**, and only the combatant who _initiated_ one and won the Melee test may inflict its effect. A counterstriking attack therefore cancels the attacker's: whoever won the exchange gets the Trial. If the initiator loses the Trial, nothing whatever happens — an attempt against a markedly stronger opponent is a wasted turn.
@@ -70,13 +71,14 @@ Each of them reads its winning margin off its own table, and the tables are give
 
 - **Press** knocks an opponent back, and at a wide enough margin puts them down and into [[doc-shock|shock]].
 - **Trip** puts them [[doc-prone|prone]], and at a wide margin throws them and leaves them open to an automatic Grab.
-- **Grab** either **takes** an object out of the limb struck — the disarm — or **holds** that limb fast. A hold costs the victim their next turn, though they may still defend, and it must be renewed by a fresh Strength Trial every round. A held limb keeps what it was holding: a hold is not a disarm, which is why the grabber must declare which of the two they are attempting before rolling.
+- **Grab** **takes** whatever the limb struck is holding — the disarm.
+- **Hold** pins the limb struck fast. A Hold costs the victim their next turn, though they may still defend, and it must be renewed by a fresh Strength Trial every round. A held limb keeps what it was holding: a Hold is not a disarm, and a fighter who wants the weapon uses a Grab instead.
 
 ## Entangling and enveloping weapons {#entangling-and-enveloping-weapons}
 
 A weapon carrying **Entangle** offers a Hold attack instead of its damaging
 strike, at that weapon's reach. Winning the Melee exchange earns the same
-opposed Strength Trial as Grab (Hold); the trial must be won before the hold
+opposed Strength Trial as a Hold; the trial must be won before the Hold
 begins. Entangling deals **no impact**, and a maintained hold follows the
 ordinary Hold rules above. It does not take the target's weapon.
 
@@ -103,8 +105,8 @@ Apply **−20** where the limb is at odds with the weapon's line — a leg raise
 Unarmed blows are the one case where the **attacker's** armor matters. A rigid helm, boot or gauntlet adds **2** to the impact of the strike it is worn on, which is most of the difference between a bare fist and a gauntleted one, and much of the reason an armored fighter is dangerous even having lost their weapon.
 
 The performing limb determines the off-side penalty. Punch and Kick from the
-non-dominant side take **−10 to the roll and −1 impact**. Grab and Limb Block
-from the non-dominant hand take **−10 to the roll**, with no impact reduction.
+non-dominant side take **−10 to the roll and −1 impact**. Grab, Hold and Limb
+Block from the non-dominant hand take **−10 to the roll**, with no impact reduction.
 **Trip is exempt**: either foot sweeps without an off-side penalty. A being with
 both dominance characteristics or neither has no off side and takes none of
 these penalties. The named off-side deltas appear in the roll and impact

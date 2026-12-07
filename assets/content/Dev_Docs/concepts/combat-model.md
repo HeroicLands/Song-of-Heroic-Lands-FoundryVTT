@@ -338,10 +338,13 @@ state in a few places (all verified against source):
 ## Strength Trial Impact advantages
 
 The authored technique supplies the value of each Impact Tactical Advantage:
-Press overrides `impTA` to **2**, Grab keeps the blunt aspect default of **3**,
-and Trip overrides `impTA` to **4**. Use `impactTacticalAdvantageValue(mode)`
-to resolve the authored override or aspect default rather than assuming that
-all blunt Strength Trial attacks share one value.
+Press overrides `impTA` to **2**, Grab and Hold each author `impTA: 3`, and Trip
+overrides `impTA` to **4**. Grab and Hold have no impact aspect, so they have no
+aspect default to fall back on, and their value is the authored one. An
+entangling weapon's Hold mode keeps the weapon's own `impTA` when the weapon
+states one, and takes **3** when it states none. Use
+`impactTacticalAdvantageValue(mode)` to resolve the authored override or aspect
+default rather than assuming that all Strength Trial attacks share one value.
 
 The player chooses how many earned advantages to spend; the default is zero.
 Multiply that count by the resolved value when assembling the Strength Trial's

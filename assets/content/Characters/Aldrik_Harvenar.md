@@ -51,6 +51,7 @@ sohl:
     - {model: skill-thro, initSkillMult: 2}
     - {model: skill-bflkbite, initSkillMult: 2}
     - {model: skill-bflkgrab, initSkillMult: 2}
+    - {model: skill-bflkhold, initSkillMult: 2}
     - {model: skill-bflkheadbutt, initSkillMult: 2}
     - {model: skill-bflkkick, initSkillMult: 2}
     - {model: skill-limbblock, initSkillMult: 2}

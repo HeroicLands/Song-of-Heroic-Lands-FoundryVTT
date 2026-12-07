@@ -22,6 +22,10 @@ import {
     type ImpactAspect,
     type StrikeModeType,
     ImpactAspectChoices,
+    WeaponCategoryChoices,
+    isImpactAspect,
+    isWeaponCategory,
+    type WeaponCategory,
 } from "@src/utils/constants";
 import { impactTacticalAdvantageValue } from "@src/entity/strikemode/impactTacticalAdvantage";
 import type { CombatModifier } from "@src/entity/modifier/CombatModifier";
@@ -88,6 +92,19 @@ export abstract class StrikeModeBase extends SohlEntity {
     minParts: number;
     /** Shortcode of the associated skill (resolved to SkillLogic at runtime). */
     assocSkillCode: string | null;
+    /**
+     * The weapon category this mode belongs to: the weapon's family, or for a
+     * combat technique the family of its natural weapon. `undefined` when the
+     * mode states none.
+     */
+    weaponCategory: WeaponCategory | undefined;
+    /**
+     * The impact aspect the mode declares. `undefined` for a mode that does no
+     * damage, such as a grab or a hold. The {@link impact} modifier still carries
+     * an aspect for its arithmetic, so read this property, not `impact`, to learn
+     * whether the mode has one.
+     */
+    aspect: ImpactAspect | undefined;
     /** How precisely this mode can target a specific body part. */
     spread: ValueModifier;
     /** Attack roll mastery level modifier. */
@@ -143,6 +160,9 @@ export abstract class StrikeModeBase extends SohlEntity {
         this.name = data.name;
         this.minParts = data.minParts;
         this.assocSkillCode = data.assocSkillCode;
+        this.weaponCategory =
+            isWeaponCategory(data.weaponCategory) ? data.weaponCategory : undefined;
+        this.aspect = isImpactAspect(data.impactBase.aspect) ? data.impactBase.aspect : undefined;
         this.spread = new entity.ValueModifier(parentLogic).setBase(data.attack.spread ?? 0);
         this.attack = new entity.CombatModifier(parentLogic);
         if (data.attack.modifier) {
@@ -163,7 +183,9 @@ export abstract class StrikeModeBase extends SohlEntity {
                     dieFaces: data.impactBase.die,
                     rolls: [],
                 } as any,
-                aspect: data.impactBase.aspect,
+                // A mode that does no damage seeds no aspect, and the
+                // modifier's arithmetic falls back to its default.
+                aspect: this.aspect,
             },
             { parent: parentLogic },
         ).setBase(data.impactBase.modifier ?? 0);
@@ -265,6 +287,12 @@ export abstract class StrikeModeBase extends SohlEntity {
                 blank: false,
                 initial: null,
             }),
+            weaponCategory: new StringField({
+                nullable: true,
+                blank: false,
+                choices: WeaponCategoryChoices,
+                initial: null,
+            }),
             attack: new SchemaField({
                 disabled: new BooleanField({ initial: false }),
                 spread: new NumberField({
@@ -293,6 +321,7 @@ export abstract class StrikeModeBase extends SohlEntity {
                     initial: null,
                 }),
                 aspect: new StringField({
+                    nullable: true,
                     blank: false,
                     choices: ImpactAspectChoices,
                     initial: IMPACT_ASPECT.BLUNT,
@@ -369,6 +398,11 @@ export namespace StrikeModeBase {
         minParts: number;
         /** Shortcode of the skill governing this mode, resolved to a SkillLogic at runtime. */
         assocSkillCode: string | null;
+        /**
+         * The weapon category the mode belongs to, from
+         * {@link sohl.utils.WEAPON_CATEGORY}. `null` when the mode states none.
+         */
+        weaponCategory?: WeaponCategory | null;
         /** Attack-roll configuration for this mode. */
         attack: {
             /** When `true`, the mode cannot be used to attack. */
@@ -401,8 +435,11 @@ export namespace StrikeModeBase {
              * `0` means an explicit modifier of none.
              */
             modifier: number | null;
-            /** Damage aspect (e.g., blunt, edged, piercing) this mode inflicts. */
-            aspect: ImpactAspect;
+            /**
+             * Damage aspect (e.g., blunt, edged, piercing) this mode inflicts.
+             * `null` for a mode that does no damage, such as a grab or a hold.
+             */
+            aspect: ImpactAspect | null;
         };
         /**
          * Arbitrary trait/flag bag. The flags the engine reads are

@@ -15,13 +15,22 @@
 import { describe, it, expect } from "vitest";
 import { renderTemplateReal } from "@tests/mocks/hbs-helpers";
 import { blankStrikeMode } from "@src/entity/strikemode/blankStrikeMode";
-import { ImpactAspectChoices, STRIKE_MODE_TYPE, type StrikeModeType } from "@src/utils/constants";
+import {
+    ImpactAspectChoices,
+    STRIKE_MODE_TYPE,
+    WeaponCategoryChoices,
+    type StrikeModeType,
+} from "@src/utils/constants";
 
 const TEMPLATE = "systems/sohl/templates/apps/strike-mode-config.hbs";
 
 /** Build the render context exactly as StrikeModeConfig._prepareContext does. */
-function context(type: StrikeModeType, name = "Cut", { shortcode = "cut", isMulti = true } = {}) {
-    const sm = blankStrikeMode(type, name) as any;
+function context(
+    type: StrikeModeType,
+    name = "Cut",
+    { shortcode = "cut", isMulti = true, overrides = {} as Record<string, unknown> } = {},
+) {
+    const sm = { ...(blankStrikeMode(type, name) as any), ...overrides };
     return {
         sm,
         smType: type,
@@ -36,6 +45,11 @@ function context(type: StrikeModeType, name = "Cut", { shortcode = "cut", isMult
             value,
             label,
             selected: value === sm.impactBase.aspect,
+        })),
+        weaponCategoryOptions: Object.entries(WeaponCategoryChoices).map(([value, label]) => ({
+            value,
+            label,
+            selected: value === sm.weaponCategory,
         })),
     };
 }
@@ -97,6 +111,34 @@ describe("strike-mode-config template", () => {
         expect(html).not.toContain('name="baseRangeBase"');
         // aspect select rendered from the choices
         expect(html).toContain('name="impactBase.aspect"');
+    });
+
+    it("offers a weapon category select whose blank option is selected when the mode states none", () => {
+        const html = renderTemplateReal(TEMPLATE, context("melee", "Cut"));
+        const select = html.match(/<select name="weaponCategory">[\s\S]*?<\/select>/)?.[0] ?? "";
+        expect(select).toMatch(/<option value="" selected>/);
+        expect(select).toContain('value="grab"');
+        expect(select).toContain('value="hold"');
+        expect(select).toContain('value="sword"');
+    });
+
+    it("selects the stated weapon category and a blank aspect for a mode that does no damage", () => {
+        const sm = blankStrikeMode("melee", "Hold") as any;
+        const html = renderTemplateReal(
+            TEMPLATE,
+            context("melee", "Hold", {
+                overrides: {
+                    weaponCategory: "hold",
+                    impactBase: { ...sm.impactBase, aspect: null },
+                },
+            }),
+        );
+        const category = html.match(/<select name="weaponCategory">[\s\S]*?<\/select>/)?.[0] ?? "";
+        expect(category).toMatch(/<option value="hold" selected>/);
+        expect(category).not.toMatch(/<option value="" selected>/);
+        const aspect = html.match(/<select name="impactBase.aspect">[\s\S]*?<\/select>/)?.[0] ?? "";
+        expect(aspect).toMatch(/<option value="" selected>/);
+        expect(aspect).not.toMatch(/<option value="blunt" selected>/);
     });
 
     it("renders missile fields (projectile, range, draw) and no melee defense", () => {

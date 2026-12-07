@@ -24,10 +24,11 @@ How a strike mode is then used to resolve an attack — the contest, the defense
 Every strike mode, whatever its type, records:
 
 - **Name** — the label for this mode of attack ("Cut", "Thrust", "Shoot").
+- **Weapon category** — the family the mode belongs to. A weapon's modes share its family (sword, axe, bow and so on), and a combat technique's mode names the family of the body's own weapon (punch, kick, grab, hold and so on). The full list is closed: axe, bow, club, crossbow, flail, knife, net, polearm, shield, siege, sling, sword, thrown and whip for weapons; punch, kick, headbutt, bite, grab, hold, press, trip, limb block, claw, talon, tail, gore, sting, constrict, breath and trample for the body.
 - **Associated skill** — the skill whose [[doc-mstrylvl#mastery-level|Mastery Level]] governs attacks made with this mode.
 - **Minimum body parts** — the number of body parts required to wield the weapon in this mode. A weapon is **held by body parts that can grip items** (for a human, the hands), and a strike mode is usable only while the weapon is actually held. When a mode needs **more than one** body part, the **same weapon** must be held by each of them: shooting a bow requires two body parts, so a human must hold the bow in **both** hands. If **fewer than the required number of body parts are available** to hold the weapon — a hand is maimed, occupied, or missing — the strike mode **cannot be used** at all.
 - **Attack modifier** — an adjustment to the attacker's Mastery Level when attacking with this mode.
-- **Impact** — the damage the blow inflicts, expressed as a number of dice, a die size, and a flat modifier, together with its **aspect** (blunt, edged, piercing, or fire).
+- **Impact** — the damage the blow inflicts, expressed as a number of dice, a die size, and a flat modifier, together with its **aspect** (blunt, edged, piercing, or fire). Grab and Hold do no damage and have no aspect.
 - **Spread** — how precisely the mode can be aimed at a specific body location.
 
 A strike mode may also be flagged so that it cannot attack at all — some modes exist only to enable a weapon's defensive use.
@@ -139,11 +140,11 @@ A **missile** strike mode is a ranged attack. In addition to the common properti
 
 A weapon's strike mode is available when enough limbs are gripping the weapon. A combat technique carries no weapon, so what it needs instead is **a limb of the right kind, free to perform it**.
 
-For the three techniques a hand performs — a [[doc-skills#skill-descriptions|Grab]], a [[doc-skills#skill-descriptions|Punch]] and a [[doc-unrmdcmb#limb-block|Limb Block]] — that means **one hand with nothing in it**. One is enough: a fighter with a sword in the right hand still has a left hand to grab with. A shield on that arm, or a weapon that wants both, leaves nothing to perform the technique with, and the technique is unavailable until something is sheathed, dropped, or taken. A hand held fast is no use either, though it keeps whatever it was holding.
+For the four techniques a hand performs — a [[doc-skills#skill-descriptions|Grab]], a [[doc-skills#skill-descriptions|Hold]], a [[doc-skills#skill-descriptions|Punch]] and a [[doc-unrmdcmb#limb-block|Limb Block]] — that means **one hand with nothing in it**. One is enough: a fighter with a sword in the right hand still has a left hand to grab with. A shield on that arm, or a weapon that wants both, leaves nothing to perform the technique with, and the technique is unavailable until something is sheathed, dropped, or taken. A hand held fast is no use either, though it keeps whatever it was holding.
 
 The techniques no hand performs are unaffected. A [[doc-unrmdcmb#the-strength-trial|Press]] drives with the body, a Trip sweeps with a leg, a Bite and a Headbutt need no hands at all — so a fighter with a dagger in each fist may still do any of them.
 
-**The same requirement settles which creatures have these techniques.** Most creatures have a limb for fine work and intentional force, but very few have one that can grip: a wolf takes hold of things with its jaws, and jaws are not a hand. So a grab, a punch and a limb block belong to creatures with hands, while every creature keeps the techniques its own anatomy performs.
+**The same requirement settles which creatures have these techniques.** Most creatures have a limb for fine work and intentional force, but very few have one that can grip: a wolf takes hold of things with its jaws, and jaws are not a hand. So a grab, a hold, a punch and a limb block belong to creatures with hands, while every creature keeps the techniques its own anatomy performs.
 
 ## Choosing a Strike Mode {#choosing-a-strike-mode}
 

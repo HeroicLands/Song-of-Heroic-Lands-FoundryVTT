@@ -66,6 +66,7 @@ sohl:
     - {model: skill-thro}
     - {model: skill-bflkbite}
     - {model: skill-bflkgrab}
+    - {model: skill-bflkhold}
     - {model: skill-bflkheadbutt}
     - {model: skill-bflkkick}
     - {model: skill-limbblock}

@@ -30,6 +30,7 @@ import {
     type GrabHoldState,
 } from "@src/entity/body/grabHold";
 import { StrikeModeBase } from "@src/entity/strikemode/StrikeModeBase";
+import { isGrabOrHoldTechnique } from "@src/entity/strikemode/grabTrial";
 import { IMMOBILIZED_CODE } from "@src/entity/body/impairment";
 import { SimpleRoll } from "@src/entity/roll/SimpleRoll";
 import { resolveStrengthTrial, type StrengthTrialSide } from "@src/entity/strikemode/strengthTrial";
@@ -88,7 +89,7 @@ function limbsLive(source: SohlActor, offer: HoldOffer): boolean {
         codes.every((code) =>
             parts.some((part) => {
                 if (part.shortcode !== code || part.immobilized || part.isUnusable) return false;
-                if (mode.shortcode === "grab") return part.canHoldItem && !part.heldItemId;
+                if (isGrabOrHoldTechnique(mode)) return part.canHoldItem && !part.heldItemId;
                 if (roles.length) return part.roles.some((role) => roles.includes(role));
                 return part.canHoldItem && (!part.heldItemId || part.heldItemId === weaponId);
             }),

@@ -23,6 +23,7 @@ function fixture() {
         pointerData: pointer,
         parent: { actor },
         traits: {},
+        aspect: "blunt",
         impact: { aspectType: "blunt" },
         fullLabel: "Sword Cut",
     };

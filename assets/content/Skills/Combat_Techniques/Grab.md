@@ -3,7 +3,7 @@ shortcode: bflkgrab
 name: {full: Grab}
 type: skill
 subType: combattechnique
-description: "Seize a limb — to take the weapon out of it, or to hold it still."
+description: "Seize a limb and take what it holds — a weapon or anything else."
 tags: []
 data: {icon: grab, templatePriority: 0, packFolder: combat}
 sohl:
@@ -14,8 +14,9 @@ sohl:
     name: Grab
     minParts: 1
     assocSkillCode: melee
+    weaponCategory: grab
     attack: {disabled: false, spread: 4, modifier: 0}
-    impactBase: {numDice: 0, die: null, modifier: 0, aspect: blunt}
+    impactBase: {numDice: 0, die: null, modifier: 0, aspect: null}
     lengthBase: 1
     defense:
       block: {disabled: true, modifier: 0, successLevelMod: 0}
@@ -48,6 +49,7 @@ sohl:
       halfImpact: false
       lowAim: false
       strRoll: true
+      take: true
   system:
     skillBaseFormula: sb(attr.dex, attr.agl)
     improveFlag: false
@@ -57,14 +59,10 @@ sohl:
     impairedByRoles: [manipulator]
 ---
 
-A grab is the opening of a wrestle rather than a blow, and the grabber declares which of two things they are attempting before any roll is made:
-
-**Take** an object held by the target in the zone struck — a left or right arm — pulling a weapon out of the hand that holds it. The hit _location_ within that zone is irrelevant; it is the limb you have hold of that matters. Disarming a swordsman ends a fight about as reliably as wounding him, and rather more cheaply.
-
-**Hold** that zone immobile for a round, which is how you pin the arm holding the knife while somebody else deals with it.
+A grab is the opening of a wrestle rather than a blow. It **takes** whatever the target holds in the zone struck — a left or right arm — pulling a weapon, or anything else, out of the hand that grips it. The hit _location_ within that zone is irrelevant; it is the limb you have hold of that matters. Disarming a swordsman ends a fight about as reliably as wounding him, and rather more cheaply. Holding the limb still instead is a different technique, [[skill-bflkhold|Hold]].
 
 Winning the Melee test only earns the attempt. Both combatants then make an opposed **Strength Trial** (`d6 + STR`), at +3 per Impact Tactical Advantage, −2 if you have only one hand on them and −3 off-handed. The grab happens only if the grabber wins the Trial as well; otherwise the grab simply fails and nothing at all occurs.
 
-**A hold that lands** forces the target to Pass on their next turn, though they may still defend if able. On the grabber's next turn the Strength Trial repeats: win and the hold continues, lose and it is broken. Holding a stronger opponent is therefore a losing game played one round at a time.
+**A grab that lands** releases every grip on the item in the struck part. The item goes into a free hand of the grabber, or falls when none is free. A struck part that holds nothing yields nothing.
 
 Only one Strength Trial is made per opposed Melee test, and only a combatant who _initiates_ one and wins it may inflict the special effect. A counterstriking attack therefore cancels the attacker's — whoever won the Melee test gets the Trial.

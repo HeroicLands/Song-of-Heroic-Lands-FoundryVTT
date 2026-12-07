@@ -100,7 +100,11 @@ performing limb is on the non-dominant side. A two-handed grip including the
 dominant limb is not off-side, and a being with no dominance takes no penalty.
 
 {@link sohl.document.item.logic.applyTechniqueOffSide} applies a named `OffSide`
-−10 to Punch, Kick, Grab and Limb Block rolls. Trip is expressly exempt.
+−10 to Punch, Kick, Grab, Hold and Limb Block rolls. Trip is expressly exempt.
+Grab and Hold are recognized by their `take` or `hold` trait or their `grab` or
+`hold` weapon category
+({@link sohl.entity.strikemode.isGrabOrHoldTechnique}), never by shortcode,
+since saving a technique in the strike-mode editor clears its shortcode.
 {@link sohl.document.item.logic.applyWielderStrengthImpact} uses that same limb
 resolution for the existing named `OffHnd` −1 impact on Punch and Kick only.
 The modifiers replace prior contributions when finalization runs again.

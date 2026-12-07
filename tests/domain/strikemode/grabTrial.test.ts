@@ -9,6 +9,8 @@ import { describe, it, expect } from "vitest";
 import {
     prepareGrabTrial,
     answerGrabTrial,
+    isGrabOrHoldTechnique,
+    isGrabTrialMode,
     type PendingGrabTrial,
     type GrabTrialChoice,
 } from "@src/entity/strikemode/grabTrial";
@@ -17,6 +19,7 @@ import { IMPACT_ASPECT } from "@src/utils/constants";
 const mode = Object.create(StrikeModeBase.prototype) as StrikeModeBase;
 mode.traits = {};
 (mode as { impact: unknown }).impact = { aspectType: IMPACT_ASPECT.BLUNT };
+mode.aspect = IMPACT_ASPECT.BLUNT;
 const available = {
     partCodes: ["left", "right"],
     offSidePartCodes: ["left"],
@@ -117,5 +120,57 @@ describe("Addressed trial response", () => {
         expect(() =>
             answerGrabTrial(pending, { targetUuid: pending.targetUuid, die, strength: 10 }),
         ).toThrow();
+    });
+});
+
+describe("isGrabOrHoldTechnique", () => {
+    const technique = { data: { kind: "skill" } };
+    const weapon = { data: { kind: "weapongear" } };
+    const of = (parent: unknown, traits: Record<string, unknown>, weaponCategory?: string) =>
+        ({ parent, traits, weaponCategory }) as never;
+
+    it.each([
+        ["a take trait", of(technique, { take: true })],
+        ["a hold trait", of(technique, { hold: true })],
+        ["the grab category", of(technique, {}, "grab")],
+        ["the hold category", of(technique, {}, "hold")],
+    ])("recognizes a technique by %s, whatever its shortcode", (_label, mode) => {
+        expect(isGrabOrHoldTechnique(mode)).toBe(true);
+    });
+
+    it("never recognizes a weapon mode that takes or holds", () => {
+        expect(isGrabOrHoldTechnique(of(weapon, { hold: true }, "hold"))).toBe(false);
+    });
+
+    it("rejects a technique with neither trait nor category, and an absent mode", () => {
+        expect(isGrabOrHoldTechnique(of(technique, {}, "punch"))).toBe(false);
+        expect(isGrabOrHoldTechnique(undefined)).toBe(false);
+    });
+});
+
+describe("isGrabTrialMode", () => {
+    const melee = (shortcode: string, traits: Record<string, unknown>, weaponCategory?: string) =>
+        ({ isMelee: true, shortcode, traits, weaponCategory }) as never;
+
+    it("recognizes a Grab whose shortcode the editor cleared, by its take trait", () => {
+        expect(isGrabTrialMode(melee("Item.k3Xp", { strRoll: true, take: true }))).toBe(true);
+    });
+
+    it("recognizes a Hold whose shortcode the editor cleared, by its hold trait", () => {
+        expect(isGrabTrialMode(melee("Item.k3Xp", { strRoll: true, hold: true }))).toBe(true);
+    });
+
+    it("recognizes a mode by its grab or hold weapon category", () => {
+        expect(isGrabTrialMode(melee("Item.k3Xp", { strRoll: true }, "grab"))).toBe(true);
+        expect(isGrabTrialMode(melee("Item.k3Xp", { strRoll: true }, "hold"))).toBe(true);
+    });
+
+    it("never recognizes a mode by its shortcode alone", () => {
+        expect(isGrabTrialMode(melee("grab", { strRoll: true }))).toBe(false);
+    });
+
+    it("excludes Press and Trip, which share the Strength Trial", () => {
+        expect(isGrabTrialMode(melee("press", { strRoll: true }, "press"))).toBe(false);
+        expect(isGrabTrialMode(melee("trip", { strRoll: true }, "trip"))).toBe(false);
     });
 });

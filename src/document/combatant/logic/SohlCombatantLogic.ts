@@ -2121,7 +2121,9 @@ export function buildAttackCardData(input: AttackCardInput): ActionCardSpec {
             actorId: input.actorId,
             defenderName: target?.name ?? "",
             aimLabel: input.aimLabel,
-            aspect: ar.impact?.aspectType ?? "",
+            // The aspect the strike mode declares, blank for a mode that does
+            // no damage; the impact modifier's own aspect is only arithmetic.
+            aspect: ar.mode ? (ar.mode.aspect ?? "") : (ar.impact?.aspectType ?? ""),
             aml: ar.masteryLevelModifier?.constrainedEffective ?? 0,
         },
         buttons,

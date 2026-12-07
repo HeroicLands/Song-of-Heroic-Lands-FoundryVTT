@@ -20,6 +20,9 @@ const mock = vi.hoisted(() => ({
     die: vi.fn(),
     combat: undefined as any,
     seq: 0,
+    shortcode: "hold",
+    traits: { strRoll: true, hold: true } as Record<string, unknown>,
+    weaponCategory: undefined as string | undefined,
 }));
 vi.mock("@src/core/FoundryHelpers", () => ({
     dialog: mock.dialog,
@@ -39,8 +42,13 @@ vi.mock("@src/entity/roll/SimpleRoll", () => ({
 vi.mock("@src/entity/strikemode/StrikeModeBase", () => ({
     StrikeModeBase: {
         fromPointerData: () => ({
-            shortcode: "grab",
-            parent: { actor: mock.actors.get("Actor.source"), data: {} },
+            shortcode: mock.shortcode,
+            traits: mock.traits,
+            weaponCategory: mock.weaponCategory,
+            parent: {
+                actor: mock.actors.get("Actor.source"),
+                data: { impairedByRoles: ["manipulator"] },
+            },
         }),
     },
 }));
@@ -60,6 +68,7 @@ function participant(id: string) {
             canHoldItem: true,
             heldItemId: null as string | null,
             immobilized: false,
+            roles: ["manipulator"],
             locations: [{ shortcode: "hand" }],
         },
     ];
@@ -111,6 +120,9 @@ beforeEach(() => {
     mock.actors.clear();
     mock.user = "target-owner";
     mock.seq = 0;
+    mock.shortcode = "hold";
+    mock.traits = { strRoll: true, hold: true };
+    mock.weaponCategory = undefined;
     source = participant("source");
     target = participant("target");
     target.parts[0]!.heldItemId = "sword";
@@ -185,14 +197,24 @@ describe("owner-controlled Hold documents", () => {
         expect(mock.dialog).not.toHaveBeenCalled();
         expect(target.actor.setFlag).not.toHaveBeenCalled();
     });
-    it("revalidates controller and grabbing limbs after confirmation", async () => {
-        mock.dialog.mockImplementationOnce(async () => {
-            source.parts[0]!.heldItemId = "axe";
-            return {};
-        });
-        await activeHold();
-        expect(target.actor.createEmbeddedDocuments).not.toHaveBeenCalled();
-    });
+    it.each([
+        ["a Hold", "hold", { strRoll: true, hold: true }],
+        ["a Hold whose shortcode the editor cleared", "Item.k3Xp", { strRoll: true, hold: true }],
+        ["a technique of the hold category", "Item.k3Xp", { strRoll: true }, "hold"],
+    ])(
+        "revalidates controller and the free hand of %s after confirmation",
+        async (_label, shortcode, traits, weaponCategory?: string) => {
+            mock.shortcode = shortcode as string;
+            mock.traits = traits as Record<string, unknown>;
+            mock.weaponCategory = weaponCategory;
+            mock.dialog.mockImplementationOnce(async () => {
+                source.parts[0]!.heldItemId = "axe";
+                return {};
+            });
+            await activeHold();
+            expect(target.actor.createEmbeddedDocuments).not.toHaveBeenCalled();
+        },
+    );
     it("commits only source die and retries a failed maintenance card without reroll", async () => {
         await activeHold();
         mock.user = "source-owner";

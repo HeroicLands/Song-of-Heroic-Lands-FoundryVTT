@@ -23,9 +23,9 @@ describe("Grab Hold limb condition", () => {
             const source = win.game.actors.get(sourceId),
                 target = win.game.actors.get(targetId);
             const technique = source.items.find(
-                (item) => item.type === "skill" && item.system.shortcode === "bflkgrab",
+                (item) => item.type === "skill" && item.system.shortcode === "bflkhold",
             );
-            if (!technique) throw new Error("Fixture lacks shipped Grab technique");
+            if (!technique) throw new Error("Fixture lacks shipped Hold technique");
             const sourceHand = source.logic.body.structure.parts.find(
                 (part) => part.canHoldItem && !part.immobilized,
             );

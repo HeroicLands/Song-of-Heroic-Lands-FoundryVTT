@@ -25,7 +25,7 @@ describe("Entangle alternative", () => {
             minParts: 1,
             attack: lash.attack,
         });
-        expect(mode?.impactBase).toEqual({ numDice: 0, die: null, modifier: 0, aspect: "blunt" });
+        expect(mode?.impactBase).toEqual({ numDice: 0, die: null, modifier: 0, aspect: null });
         expect(mode?.traits).toMatchObject({
             hold: true,
             take: false,
@@ -39,6 +39,11 @@ describe("Entangle alternative", () => {
         expect(lash.impactBase.numDice).toBe(1);
         expect(lash.traits.entangle).toBe(true);
     });
+    it("gives a weapon that states no Impact TA value the Hold's value of 3", () => {
+        const plain = { ...lash, traits: { ...lash.traits, impTA: undefined } };
+        expect(entangleAlternative(plain as any, "lash-hold", "Entangle")?.traits.impTA).toBe(3);
+    });
+
     it("creates no alternative for an ordinary mode or missile mode", () => {
         expect(
             entangleAlternative({ ...lash, traits: {} }, "alternate", "Entangle"),

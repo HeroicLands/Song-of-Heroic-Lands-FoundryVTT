@@ -73,7 +73,7 @@ describe("Grab offer exchange routing", () => {
         const mode: any = {
             isMelee: true,
             shortcode: "grab",
-            traits: { strRoll: true },
+            traits: { strRoll: true, take: true },
             pointerData: {},
         };
         await offerGrabTrial(
@@ -105,7 +105,7 @@ describe("Grab offer exchange routing", () => {
         const mode: any = {
             isMelee: true,
             shortcode: "grab",
-            traits: { strRoll: true },
+            traits: { strRoll: true, take: true },
             pointerData: {},
             parent: { actor: source.actor },
         };

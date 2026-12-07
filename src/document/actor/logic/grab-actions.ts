@@ -24,6 +24,7 @@ import { planGrabTake } from "@src/entity/body/grabTake";
 import { bodyPartSide } from "@src/entity/body/laterality";
 import {
     answerGrabTrial,
+    isGrabOrHoldTechnique,
     isGrabTrialMode,
     prepareGrabTrial,
     type GrabTrialChoice,
@@ -311,11 +312,15 @@ export async function beginGrabTrial(
                 return undefined;
             const roles =
                 (mode.parent.data as { impairedByRoles?: string[] }).impairedByRoles ?? [];
+            // A weapon that takes or holds is gripped by the hand that wields
+            // it; a combat technique needs a free hand of its own.
+            const weaponMode =
+                !isGrabOrHoldTechnique(mode) && !!(mode.traits.take || mode.traits.hold);
             const freeParts = () =>
                 logic.body?.structure.parts.filter(
                     (p) =>
                         !p.immobilized &&
-                        (mode.traits.take || mode.traits.hold ?
+                        (weaponMode ?
                             roles.length ?
                                 p.roles.some((role) => roles.includes(role))
                             :   p.canHoldItem &&

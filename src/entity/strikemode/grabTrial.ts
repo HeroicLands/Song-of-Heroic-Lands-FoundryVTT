@@ -19,6 +19,7 @@ import {
     type StrengthTrialSide,
     type StrengthTrialOutcome,
 } from "@src/entity/strikemode/strengthTrial";
+import { ITEM_KIND, WEAPON_CATEGORY } from "@src/utils/constants";
 
 /** The maneuver the initiating owner chooses before either trial roll. */
 export type GrabManoeuvre = "take" | "hold";
@@ -143,15 +144,45 @@ export function answerGrabTrial(
 }
 
 /**
+ * Whether a strike mode is a combat technique that takes or holds — a Grab or a
+ * Hold. Such a technique is performed by a free hand of its own and takes the
+ * off-side penalty. It is decided by the mode's `take` or `hold` trait or its
+ * `grab` or `hold` weapon category, never by its shortcode, because saving a
+ * technique in the strike-mode editor clears its shortcode. A weapon mode that
+ * takes or holds is gripped by the hand wielding it, so it is not one.
+ * @param mode - The live mode, possibly absent on a stale exchange.
+ * @returns Whether the mode is a Grab or Hold combat technique.
+ */
+export function isGrabOrHoldTechnique(
+    mode: Pick<StrikeModeBase, "traits" | "weaponCategory" | "parent"> | undefined,
+): boolean {
+    if (!mode) return false;
+    const kind = (mode.parent as { data?: { kind?: string } } | undefined)?.data?.kind;
+    if (kind === ITEM_KIND.WEAPONGEAR) return false;
+    return (
+        !!mode.traits?.take ||
+        !!mode.traits?.hold ||
+        mode.weaponCategory === WEAPON_CATEGORY.GRAB ||
+        mode.weaponCategory === WEAPON_CATEGORY.HOLD
+    );
+}
+
+/**
  * Whether a melee mode invokes the Grab trial rather than a wound.
  * Press/Trip share strRoll but have distinct outcomes and are excluded.
+ * The mode is recognized by its `take` or `hold` trait or its `grab` or `hold`
+ * weapon category, never by its shortcode, which the strike-mode editor clears
+ * on save.
  * @param mode - The live mode, possibly absent on a stale exchange.
- * @returns Whether this mode is a Grab or explicitly Take/Hold strength maneuver.
+ * @returns Whether this mode is a take or hold Strength Trial maneuver.
  */
 export function isGrabTrialMode(mode: StrikeModeBase | undefined): boolean {
     return (
         !!mode?.isMelee &&
         !!mode.traits.strRoll &&
-        (mode.shortcode === "grab" || !!mode.traits.take || !!mode.traits.hold)
+        (!!mode.traits.take ||
+            !!mode.traits.hold ||
+            mode.weaponCategory === WEAPON_CATEGORY.GRAB ||
+            mode.weaponCategory === WEAPON_CATEGORY.HOLD)
     );
 }

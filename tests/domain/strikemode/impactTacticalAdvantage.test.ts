@@ -14,8 +14,8 @@ import {
 import { IMPACT_ASPECT, ImpactAspects } from "@src/utils/constants";
 
 /** A strike mode stub carrying only what the rule reads. */
-function mode(aspect: string, traits: Record<string, unknown> = {}) {
-    return { impact: { aspectType: aspect }, traits } as never;
+function mode(aspect: string | undefined, traits: Record<string, unknown> = {}) {
+    return { aspect, traits } as never;
 }
 
 describe("IMPACT_TA_DEFAULT", () => {
@@ -55,13 +55,24 @@ describe("impactTacticalAdvantageValue", () => {
     });
 
     it("a mode with no traits bag at all resolves by aspect", () => {
-        expect(
-            impactTacticalAdvantageValue({ impact: { aspectType: IMPACT_ASPECT.EDGED } } as never),
-        ).toBe(5);
+        expect(impactTacticalAdvantageValue({ aspect: IMPACT_ASPECT.EDGED } as never)).toBe(5);
     });
 
     it("an unrecognized aspect yields no value", () => {
         expect(impactTacticalAdvantageValue(mode("frost"))).toBeUndefined();
+    });
+
+    it("a mode with no aspect and no impTA yields no value", () => {
+        expect(impactTacticalAdvantageValue(mode(undefined))).toBeUndefined();
+    });
+
+    it("a mode with no aspect takes the value its impTA states", () => {
+        expect(impactTacticalAdvantageValue(mode(undefined, { impTA: 3 }))).toBe(3);
+    });
+
+    it("reads the declared aspect, not the impact modifier's arithmetic default", () => {
+        const noAspect = { aspect: undefined, impact: { aspectType: IMPACT_ASPECT.BLUNT } };
+        expect(impactTacticalAdvantageValue(noAspect as never)).toBeUndefined();
     });
 });
 

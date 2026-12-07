@@ -17,7 +17,7 @@ function impact() {
         { parent },
     );
 }
-const mode = { traits: {}, impact: { aspectType: "blunt" } } as any;
+const mode = { traits: {}, aspect: "blunt", impact: { aspectType: "blunt" } } as any;
 describe("chosen Impact Tactical Advantage arithmetic", () => {
     it("adds a named bonus without mutating the original or drawing dice", () => {
         const original = impact();

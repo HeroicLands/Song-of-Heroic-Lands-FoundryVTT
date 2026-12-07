@@ -301,8 +301,9 @@ which is what {@link sohl.entity.strikemode.isShieldStrikeMode} answers.
 {@link sohl.entity.strikemode.impactTacticalAdvantageValue} resolves what one
 Tactical Advantage spent on Impact is worth behind a strike mode: the `impTA`
 trait where it states one, else {@link sohl.entity.strikemode.IMPACT_TA_DEFAULT}
-keyed by the mode's aspect. An explicitly authored `impTA: 0` means no
-Impact bonus; only an absent value uses the aspect default.
+keyed by the mode's declared aspect ({@link sohl.entity.strikemode.StrikeModeBase.aspect}).
+An explicitly authored `impTA: 0` means no Impact bonus; only an absent value
+uses the aspect default. A mode with no aspect and no `impTA` has no value.
 
 The value is exposed as `StrikeModeBase.impactTA` for the strike-mode ledgers and
 carried onto the attack-result card beside the Tactical Advantage count, so the
@@ -333,7 +334,7 @@ melee/missile (a grab is melee, a thrown net is missile):
 | ------------------- | ---------------------------- | ------------------------------ |
 | impact              | the mode's own dice          | nearly all of them             |
 | projectile-supplied | the ammunition               | bows, crossbows, siege engines |
-| trial               | a Strength Trial             | Grab, Press, Trip              |
+| trial               | a Strength Trial             | Grab, Hold, Press, Trip        |
 | envelop             | an owner-confirmed condition | the Net                        |
 
 An impact-free mode is therefore ordinary rather than anomalous — a longbow has
@@ -371,8 +372,8 @@ Advantage value per advantage spent, then
 target and {@link sohl.entity.strikemode.GRAB_OFF_HANDED_TRIAL_MODIFIER} when
 that hand is the off one. A contribution worth nothing is left out rather than
 added as a zero. The Impact TA term is **not a Grab constant** — it is
-{@link sohl.entity.strikemode.impactTacticalAdvantageValue}; Grab explicitly authors
-its approved Strength Trial value of 3.
+{@link sohl.entity.strikemode.impactTacticalAdvantageValue}; Grab and Hold each
+explicitly author their approved Strength Trial value of 3.
 Each delta is labeled from the shared `SOHL.INFO.*` delta namespace, so the
 off-hand cost on a Trial reads as the off-hand reduction on an impact breakdown
 does.
@@ -400,6 +401,26 @@ emitted verbatim by the pack pipeline, so the schema is the only statement of a
 strike mode's shape, and Foundry drops any key it does not declare.
 `tests/content/strike-mode-shape.test.ts` derives the allowed key set from those
 schemas at runtime and fails a note that spells one differently.
+
+### Weapon category and impact aspect {#weapon-category-and-impact-aspect}
+
+Every strike mode may state a `weaponCategory` from the closed
+{@link sohl.utils.WEAPON_CATEGORY} set: the weapon families (axe, bow, club,
+crossbow, flail, knife, net, polearm, shield, siege, sling, sword, thrown, whip)
+and one family per combat technique (punch, kick, headbutt, bite, grab, hold,
+press, trip, limbblock, claw, talon, tail, gore, sting, constrict, breath,
+trample). The field is nullable and initially `null`, meaning the mode states
+none; {@link sohl.entity.strikemode.StrikeModeBase.weaponCategory} carries it as
+`undefined` in that case.
+
+`impactBase.aspect` is nullable too. A mode that does no damage, such as Grab or
+Hold, states `null`, and
+{@link sohl.entity.strikemode.StrikeModeBase.aspect} is then `undefined`. The
+mode's `impact` modifier still carries an aspect for its arithmetic, so code
+that asks what aspect a mode has reads `aspect`, never `impact.aspectType`: the
+attack card shows no aspect for such a mode, and its Impact Tactical Advantage
+value comes from `impTA` alone. The strike-mode editor offers _None_ for both
+fields and stores it as `null`.
 
 That guard stops at `traits`, which is an `ObjectField` and declares no keys at
 all, so a trait authored there compiles into the pack and reaches whatever reader

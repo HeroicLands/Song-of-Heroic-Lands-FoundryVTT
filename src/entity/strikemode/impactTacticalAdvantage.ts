@@ -72,14 +72,19 @@ export const IMPACT_TA_ABBREV = "ImpTA";
  * An explicitly authored zero is an override yielding no bonus. Only a
  * missing numeric override falls back to the aspect default.
  *
+ * The aspect is the one the mode declares ({@link StrikeModeBase.aspect}), so a
+ * mode that does no damage and states no `impTA` has no value.
+ *
  * @param sm - The strike mode delivering the blow.
- * @returns The value per Tactical Advantage, or `undefined` when the mode's
- *   aspect carries none.
+ * @returns The value per Tactical Advantage, or `undefined` when the mode has
+ *   no aspect or its aspect carries none.
  */
-export function impactTacticalAdvantageValue(sm: StrikeModeBase): number | undefined {
+export function impactTacticalAdvantageValue(
+    sm: Pick<StrikeModeBase, "traits" | "aspect">,
+): number | undefined {
     const override = sm.traits?.impTA;
     if (typeof override === "number") return override;
-    const aspect = sm.impact?.aspectType;
+    const aspect = sm.aspect;
     return isImpactAspect(aspect) ? IMPACT_TA_DEFAULT[aspect] : undefined;
 }
 

@@ -8,7 +8,8 @@ import type { MeleeStrikeMode } from "@src/entity/strikemode/MeleeStrikeMode";
  * @param mode - Persisted weapon mode.
  * @param shortcode - Stable runtime alternative identity within the weapon.
  * @param name - Localized option name.
- * @returns A zero-impact Hold mode, or undefined without a melee entangle trait.
+ * @returns A Hold mode that does no damage, so it states no impact aspect, or
+ *   undefined without a melee entangle trait.
  */
 export function entangleAlternative(
     mode: StrikeModeBase.Data,
@@ -22,11 +23,14 @@ export function entangleAlternative(
         shortcode,
         name,
         attack: { ...melee.attack },
-        impactBase: { numDice: 0, die: null, modifier: 0, aspect: "blunt" },
+        impactBase: { numDice: 0, die: null, modifier: 0, aspect: null },
         traits: {
             ...melee.traits,
             hold: true,
             take: false,
+            // A mode with no aspect has no aspect default to fall back on, so
+            // a weapon that states no value of its own takes the Hold's 3.
+            impTA: typeof melee.traits?.impTA === "number" ? melee.traits.impTA : 3,
             strRoll: true,
             noStrMod: true,
             swung: false,

@@ -27,6 +27,7 @@ function mode(aspect: string, traits: Record<string, unknown> = {}) {
     const sm = Object.create(StrikeModeBase.prototype) as StrikeModeBase;
     sm.traits = traits;
     (sm as { impact: unknown }).impact = { aspectType: aspect };
+    sm.aspect = aspect as StrikeModeBase["aspect"];
     return sm;
 }
 

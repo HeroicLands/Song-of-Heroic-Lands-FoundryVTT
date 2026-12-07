@@ -12,7 +12,10 @@
  */
 
 import type { SohlItem } from "@src/document/item/foundry/SohlItem";
-import { blankStrikeMode } from "@src/entity/strikemode/blankStrikeMode";
+import {
+    blankStrikeMode,
+    normalizeStrikeModeSubmission,
+} from "@src/entity/strikemode/blankStrikeMode";
 import { planShortcodeSave } from "@src/entity/strikemode/planShortcodeSave";
 import { actorItemRefOptions } from "@src/document/item/logic/refOptions";
 import {
@@ -20,6 +23,7 @@ import {
     ITEM_KIND,
     STRIKE_MODE_TYPE,
     StrikeModeTypeChoices,
+    WeaponCategoryChoices,
     type StrikeModeType,
 } from "@src/utils/constants";
 import type { StrikeModeBase } from "@src/entity/strikemode/StrikeModeBase";
@@ -153,6 +157,13 @@ export class StrikeModeConfig extends (StrikeModeConfig_Base as typeof foundry.a
             label,
             selected: value === sm.impactBase?.aspect,
         }));
+        const weaponCategoryOptions = Object.entries(WeaponCategoryChoices).map(
+            ([value, label]) => ({
+                value,
+                label,
+                selected: value === sm.weaponCategory,
+            }),
+        );
         return {
             sm,
             smType,
@@ -166,6 +177,7 @@ export class StrikeModeConfig extends (StrikeModeConfig_Base as typeof foundry.a
             // The melee attack scatter is always presented as a Zone Die.
             spreadLabel: "Zone Die",
             aspectOptions,
+            weaponCategoryOptions,
             // Associated-skill dropdown: the owning actor's skills when the
             // weapon/technique is embedded; empty for a world item, so the field
             // falls back to free-text entry.
@@ -194,7 +206,9 @@ export class StrikeModeConfig extends (StrikeModeConfig_Base as typeof foundry.a
         _form: HTMLFormElement,
         formData: any,
     ): Promise<void> {
-        const submitted = foundry.utils.expandObject(formData.object) as any;
+        const submitted = normalizeStrikeModeSubmission(
+            foundry.utils.expandObject(formData.object) as any,
+        );
         // The type is read-only (not a form field), so preserve the stored
         // mode's type rather than reading it from the submission.
         const type: StrikeModeType = this.#current()?.type ?? STRIKE_MODE_TYPE.MELEE;

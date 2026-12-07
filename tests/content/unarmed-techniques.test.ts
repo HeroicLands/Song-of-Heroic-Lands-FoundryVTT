@@ -41,14 +41,16 @@ const HUMANOIDS = readdirSync(path.join(CONTENT, "Characters"))
 /**
  * One row of the unarmed table:
  * `[shortcode, name, LNG, ZD, impact die, impact modifier, aspect, role]`.
- * A `null` die is an attack that inflicts no impact of its own.
+ * A `null` die is an attack that inflicts no impact of its own, and a `null`
+ * aspect is a mode that does no damage at all.
  */
-type Row = [string, string, number, number, number | null, number, string, string];
+type Row = [string, string, number, number, number | null, number, string | null, string];
 
 const ROWS: Row[] = [
     ["bflkbite", "Folk Bite", 0, 2, 4, 0, "piercing", "vital"],
-    ["bflkgrab", "Grab", 1, 4, null, 0, "blunt", "manipulator"],
+    ["bflkgrab", "Grab", 1, 4, null, 0, null, "manipulator"],
     ["bflkheadbutt", "Folk Headbutt", 0, 4, 6, -2, "blunt", "vital"],
+    ["bflkhold", "Hold", 1, 4, null, 0, null, "manipulator"],
     ["bflkkick", "Folk Kick", 2, 4, 6, -2, "blunt", "locomotor"],
     ["limbblock", "Limb Block", 1, 0, null, 0, "blunt", "manipulator"],
     ["press", "Press", 1, 0, null, 0, "blunt", "core"],
@@ -59,13 +61,20 @@ const ROWS: Row[] = [
 /** Traits the printed TRAITS column calls for, beyond the shared ones. */
 const TRAITS: Record<string, Record<string, unknown>> = {
     bflkbite: { impTA: 3 },
-    bflkgrab: { strRoll: true },
+    bflkgrab: { strRoll: true, take: true },
     bflkheadbutt: {},
+    bflkhold: { strRoll: true, hold: true },
     bflkkick: { lowAim: true },
     limbblock: { noAttack: true },
     press: { strRoll: true, impTA: 2 },
     bflkpunch: { impTA: 2 },
     trip: { strRoll: true, impTA: 4 },
+};
+
+/** The weapon category each technique states; a technique absent here states none. */
+const CATEGORIES: Record<string, string> = {
+    bflkgrab: "grab",
+    bflkhold: "hold",
 };
 
 /** Read one item's `sohl` frontmatter, with its top-level fields. */
@@ -104,12 +113,17 @@ describe.each(ROWS)("unarmed %s", (code, name, lng, zd, die, mod, aspect, role) 
             // An attack resolved by an opposed Strength roll, not a blow.
             expect(sm.impactBase.numDice, "IMP").toBe(0);
             expect(sm.impactBase.die, "IMP").toBeNull();
+            expect(sm.impactBase.aspect, "aspect").toBe(aspect);
         } else {
             expect(sm.impactBase.numDice).toBe(1);
             expect(sm.impactBase.die, "IMP die").toBe(die);
             expect(sm.impactBase.modifier, "IMP modifier").toBe(mod);
             expect(sm.impactBase.aspect).toBe(aspect);
         }
+    });
+
+    it("states its weapon category", () => {
+        expect(fm.sohl.strikeMode.weaponCategory ?? null).toBe(CATEGORIES[code] ?? null);
     });
 
     it("carries the traits the table prints", () => {
@@ -152,5 +166,19 @@ describe("everyone who fights with their hands", () => {
             (i: { system?: { subType?: string } }) => i.system?.subType === "combattechnique",
         );
         expect(inline, "bespoke technique duplicating a shared one").toEqual([]);
+    });
+});
+
+describe("Grab and Hold are two techniques, one act each", () => {
+    it("Grab takes and never holds", () => {
+        const traits = FILES.bflkgrab.sohl.strikeMode.traits;
+        expect(traits.take).toBe(true);
+        expect(traits.hold ?? false).toBe(false);
+    });
+
+    it("Hold holds and never takes", () => {
+        const traits = FILES.bflkhold.sohl.strikeMode.traits;
+        expect(traits.hold).toBe(true);
+        expect(traits.take ?? false).toBe(false);
     });
 });

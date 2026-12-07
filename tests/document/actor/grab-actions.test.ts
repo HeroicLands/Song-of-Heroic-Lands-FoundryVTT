@@ -143,7 +143,7 @@ beforeEach(() => {
     port.mode = {
         isMelee: true,
         shortcode: "grab",
-        traits: { strRoll: true },
+        traits: { strRoll: true, take: true },
         parent: { actor: source.actor, data: { impairedByRoles: ["hand"] } },
     };
 });
@@ -218,6 +218,71 @@ describe("participant-owned Grab trial documents", () => {
         expect(result?.choice.partCodes).toEqual(["right"]);
         expect(result?.choice.manoeuvre).toBe("take");
         expect(source.actor.setFlag).toHaveBeenCalledTimes(1);
+    });
+
+    it("a Grab technique offers only Take", async () => {
+        offer();
+        port.mode.traits = { strRoll: true, take: true };
+        const result = await beginGrabTrial(source.logic, scope);
+        expect(port.dialog.mock.calls[0]![0].data).toMatchObject({
+            takeOnly: true,
+            holdOnly: false,
+        });
+        expect(result?.choice.manoeuvre).toBe("take");
+    });
+
+    it("a Hold technique offers only Hold", async () => {
+        offer();
+        port.mode.shortcode = "hold";
+        port.mode.traits = { strRoll: true, hold: true };
+        port.dialog.mockResolvedValue({
+            data: { manoeuvre: "hold", firstHand: "right", targetPart: "left", impactTA: 0 },
+        });
+        const result = await beginGrabTrial(source.logic, scope);
+        expect(port.dialog.mock.calls[0]![0].data).toMatchObject({
+            takeOnly: false,
+            holdOnly: true,
+        });
+        expect(result?.choice.manoeuvre).toBe("hold");
+    });
+
+    it.each([
+        ["grab", { take: true }],
+        ["hold", { hold: true }],
+    ])("a %s technique needs a free hand of its own", async (shortcode, trait) => {
+        offer();
+        port.mode.shortcode = shortcode;
+        port.mode.traits = { strRoll: true, ...trait };
+        port.dialog.mockResolvedValue({
+            data: {
+                manoeuvre: shortcode === "hold" ? "hold" : "take",
+                firstHand: "right",
+                targetPart: "left",
+                impactTA: 0,
+            },
+        });
+        source.parts[1]!.heldItemId = "dagger";
+        await expect(beginGrabTrial(source.logic, scope)).rejects.toThrow("usable free hands");
+        expect(port.dialog.mock.calls[0]![0].data.parts).toEqual([{ code: "left", name: "left" }]);
+    });
+
+    it("an entangling weapon's Hold offers only Hold through the hand wielding it", async () => {
+        offer();
+        port.mode.shortcode = "lash-hold";
+        port.mode.parent = {
+            actor: source.actor,
+            item: { id: "whip" },
+            data: { kind: "weapongear" },
+        };
+        port.mode.traits = { strRoll: true, hold: true, take: false };
+        port.dialog.mockResolvedValue({
+            data: { manoeuvre: "hold", firstHand: "right", targetPart: "left", impactTA: 0 },
+        });
+        source.parts[0]!.heldItemId = "other";
+        source.parts[1]!.heldItemId = "whip";
+        const result = await beginGrabTrial(source.logic, scope);
+        expect(port.dialog.mock.calls[0]![0].data.holdOnly).toBe(true);
+        expect(result?.choice).toMatchObject({ manoeuvre: "hold", partCodes: ["right"] });
     });
 
     it("a mode with both Hold and Take commits Hold regardless of submitted choice", async () => {

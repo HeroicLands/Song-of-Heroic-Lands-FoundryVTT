@@ -27,6 +27,13 @@ SPDX-License-Identifier: GPL-3.0-or-later
     <div class="grid grid-2col">
         <label class="form-group stacked"><span>{{localize "SOHL.StrikeMode.FIELDS.minParts.label"}}</span>
             <input type="number" name="minParts" value="{{sm.minParts}}" /></label>
+        <label class="form-group stacked"><span>{{localize "SOHL.StrikeMode.FIELDS.weaponCategory.label"}}</span>
+            <select name="weaponCategory">
+                <option value="" {{#unless sm.weaponCategory}}selected{{/unless}}>{{localize "SOHL.Common.none"}}</option>
+                {{#each weaponCategoryOptions}}
+                <option value="{{this.value}}" {{#if this.selected}}selected{{/if}}>{{localize this.label}}</option>
+                {{/each}}
+            </select></label>
         {{> shortcodeRefField embedded=embedded name="assocSkillCode" value=sm.assocSkillCode options=assocSkillCodeOptions label="SOHL.StrikeMode.FIELDS.assocSkillCode.label" hint="SOHL.StrikeMode.FIELDS.assocSkillCode.hint" blankLabel=(localize "SOHL.Common.none")}}
         {{#if isMelee}}
         <label class="form-group stacked"><span>{{localize "SOHL.MeleeWeaponStrikeMode.FIELDS.lengthBase.label"}}</span>
@@ -66,6 +73,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
             <input type="number" name="impactBase.modifier" value="{{sm.impactBase.modifier}}" /></label>
         <label class="form-group stacked"><span>{{localize "SOHL.StrikeMode.FIELDS.impactBase.aspect.label"}}</span>
             <select name="impactBase.aspect">
+                <option value="" {{#unless sm.impactBase.aspect}}selected{{/unless}}>{{localize "SOHL.Common.none"}}</option>
                 {{#each aspectOptions}}
                 <option value="{{this.value}}" {{#if this.selected}}selected{{/if}}>{{localize this.label}}</option>
                 {{/each}}
