@@ -64,7 +64,7 @@ describe("buildAttackCardData → ActionCardSpec", () => {
     it("shows the aspect the strike mode declares", () => {
         const ar = { ...attackResult(), mode: { aspect: "piercing" } };
         const spec = buildAttackCardData({ ...baseInput, attackResult: ar, target: null });
-        expect(spec.data.aspect).toBe("piercing");
+        expect(spec.data?.aspect).toBe("piercing");
     });
 
     it("shows no aspect for a mode that does no damage", async () => {
@@ -78,7 +78,7 @@ describe("buildAttackCardData → ActionCardSpec", () => {
             mode: { aspect: undefined },
         };
         const spec = buildAttackCardData({ ...baseInput, attackResult: ar, target: null });
-        expect(spec.data.aspect).toBe("");
+        expect(spec.data?.aspect).toBe("");
         const html = await buildActionCard(spec);
         expect(html).not.toMatch(/Blunt/);
     });
