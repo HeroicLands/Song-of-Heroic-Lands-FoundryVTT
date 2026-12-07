@@ -15,7 +15,7 @@ An attack is resolved in six steps:
 
 1. The attacker chooses a [[doc-strkmds|strike mode]] and, if they wish, a body part to [[#aiming-and-hit-location|aim]] at.
 2. The attacker makes the [[#the-attack-test|attack test]].
-3. The defender chooses a [[#the-defence|defence]] and tests it.
+3. The defender chooses a [[#the-defence|defense]] and tests it.
 4. The two results are compared — the [[#resolving-the-exchange|exchange]] — settling who, if anyone, lands a blow.
 5. A landed blow rolls its [[#impact-and-aspect|impact]], and the [[#aiming-and-hit-location|hit location]] is determined.
 6. The blow becomes an injury, and the injury has consequences — [[#from-blow-to-trauma|shock, and then nerve]].
@@ -34,44 +34,44 @@ Three kinds of adjustment reach that Mastery Level:
 
 The [[doc-sccsstst#success-level|success level]] of that roll is the attacker's side of the contest. It is not yet a hit.
 
-## The Defence {#the-defence}
+## The Defense {#the-defence}
 
-A defender who is aware of the attack and able to respond chooses **one** of four defences, and tests it in the same instant:
+A defender who is aware of the attack and able to respond chooses **one** of four defenses, and tests it in the same instant:
 
-| Defence           | What it is                                            | Tested with                                                  |
+| Defense           | What it is                                            | Tested with                                                  |
 | ----------------- | ----------------------------------------------------- | ------------------------------------------------------------ |
 | **Block**         | Interposing a weapon, a shield, or a limb             | **Melee**, using the blocking strike mode's block capability |
 | **Counterstrike** | Answering the attack with an attack of your own       | **Melee**, as an attack in its own right                     |
 | **Dodge**         | Not being there — a step off the line, a drop, a lean | **Dodge**                                                    |
-| **Ignore**        | Taking it: no defence at all                          | nothing is rolled                                            |
+| **Ignore**        | Taking it: no defense at all                          | nothing is rolled                                            |
 
 Which of them are available depends on the attack and on the defender. A strike mode may be barred from blocking, or from counterstriking; a defender with nothing in hand blocks with a limb and takes the consequences; a defender pinned, stunned or otherwise unable to act can only Ignore. Missile attacks admit a narrower set still — see [[doc-msslattc#defending-against-missiles|Missile Attacks]].
 
-**Ignore is a defence, not the absence of one.** An ignored attack is resolved against nothing: it lands if it simply succeeds, and no contest is made.
+**Ignore is a defense, not the absence of one.** An ignored attack is resolved against nothing: it lands if it simply succeeds, and no contest is made.
 
 ## Resolving the Exchange {#resolving-the-exchange}
 
-Attack and defence are compared by [[doc-sccsstst#success-level|success level]], and the gap between them is counted in [[doc-oppsdtst#victory-stars|Victory Stars]]. That gap is what the rest of the exchange reads.
+Attack and defense are compared by [[doc-sccsstst#success-level|success level]], and the gap between them is counted in [[doc-oppsdtst#victory-stars|Victory Stars]]. That gap is what the rest of the exchange reads.
 
 Two conditions govern whether a blow lands, and both must hold:
 
 - **The attack test must have succeeded.** A failed attack is a miss. However badly the defender blundered, a swing that never found its line does not arrive.
-- **The attack must have beaten the defence** by the margin that defence demands, which differs from one defence to another:
+- **The attack must have beaten the defense** by the margin that defense demands, which differs from one defense to another:
 
-| Defence           | The attacker lands a blow when…         | The defender lands a blow when…   |
+| Defense           | The attacker lands a blow when…         | The defender lands a blow when…   |
 | ----------------- | --------------------------------------- | --------------------------------- |
 | **Block**         | the attack out-levels the block         | never                             |
 | **Counterstrike** | the counterstrike does not out-level it | the counterstrike itself succeeds |
 | **Dodge**         | the attack out-levels the dodge         | never                             |
 | **Ignore**        | always — there is no contest to win     | never                             |
 
-The asymmetries are deliberate, and each says something about what the defence is doing:
+The asymmetries are deliberate, and each says something about what the defense is doing:
 
 **A block need only tie.** Meeting the blow with steel is a contest of contact, and equal skill means the blow was met. On a successful tie, the blocking weapon or shield receives an [[#mishaps|impact-damage offer]] for its owner to accept. A limb block makes no gear-damage offer.
 
 **A dodge must win outright.** Total evasion at arm's length is a much harder thing than deflection, and the tiebreak is where that difficulty is expressed — a tied dodge is settled by the ordinary [[doc-oppsdtst#tiebreaks|tiebreak rules]], and a dodger who loses the tiebreak is struck.
 
-**A counterstrike is not a defence at all** — it is a second attack, made in the same instant, that happens to occupy the defender's response. Neither combatant is warding, so **both may land in the same exchange**: the counterstriker's blow arrives on its own success, quite independently of whose was the better roll. Trading blows with someone stronger is a fast way to die, and this is why.
+**A counterstrike is not a defense at all** — it is a second attack, made in the same instant, that happens to occupy the defender's response. Neither combatant is warding, so **both may land in the same exchange**: the counterstriker's blow arrives on its own success, quite independently of whose was the better roll. Trading blows with someone stronger is a fast way to die, and this is why.
 
 When neither side lands, the exchange still happened: stars were counted, positions were taken, and [[#tactical-advantages|Tactical Advantages]] may have been earned by the winner.
 
@@ -98,9 +98,9 @@ The attacks that call for a [[doc-unrmdcmb#the-strength-trial|Strength Trial]] a
 
 ## Mishaps {#mishaps}
 
-A [[doc-sccsstst#success-level|Critical Failure]] on an attack or a defence is not merely a bad result — it is an accident, and which accident depends on the units digit of the roll that produced it:
+A [[doc-sccsstst#success-level|Critical Failure]] on an attack or a defense is not merely a bad result — it is an accident, and which accident depends on the units digit of the roll that produced it:
 
-| Roll          | On a melee attack or defence                  | On a missile attack                                             |
+| Roll          | On a melee attack or defense                  | On a missile attack                                             |
 | ------------- | --------------------------------------------- | --------------------------------------------------------------- |
 | Ends in **0** | **Fumble** — the weapon is dropped, or nearly | **Fumble**                                                      |
 | Ends in **5** | **Stumble** — the footing goes, or nearly     | **Misfire** — the shot is spoiled and the weapon may be damaged |
@@ -129,13 +129,13 @@ Impact is rolled only when a blow lands. Two things describe it:
 
 **Impact** is the force of the blow, expressed as dice plus a modifier — the strike mode's own impact, adjusted by the wielder's [[doc-strkmds#the-strength-impact-modifier|Strength Impact Modifier]], by a missile's [[doc-msslattc#range|range band]], and by any **Impact** Tactical Advantages spent on it. A missile weapon that launches separate ammunition combines the strike mode's impact with the projectile's.
 
-**Aspect** is the kind of harm it does — **blunt**, **edged**, **piercing** or **fire** — and it decides which protection answers it. Armour is tracked separately for each aspect: mail that turns a cut is far less use against a spike, and a padded jack that soaks a club does little against flame. A strike mode has exactly one aspect, which is why a weapon that can cut and thrust carries two strike modes rather than one.
+**Aspect** is the kind of harm it does — **blunt**, **edged**, **piercing** or **fire** — and it decides which protection answers it. Armor is tracked separately for each aspect: mail that turns a cut is far less use against a spike, and a padded jack that soaks a club does little against flame. A strike mode has exactly one aspect, which is why a weapon that can cut and thrust carries two strike modes rather than one.
 
 The struck location's protection — its natural toughness plus whatever is worn there, for that aspect — is subtracted from the impact. What remains is the **effective impact**, and it is the only number the wound is read from.
 
 ## From Blow to Trauma {#from-blow-to-trauma}
 
-Effective impact becomes an **Injury Level** against the victim's own thresholds, so the same blow reads differently on a cat, a person and a bull. A light edged or piercing blow against rigid armour glances off instead, inflicting no wound but still jarring the victim.
+Effective impact becomes an **Injury Level** against the victim's own thresholds, so the same blow reads differently on a cat, a person and a bull. A light edged or piercing blow against rigid armor glances off instead, inflicting no wound but still jarring the victim.
 
 From there the blow leaves combat's hands and becomes [[doc-traumaintro|Trauma]]:
 

@@ -53,19 +53,19 @@ These live sheet captures use sample documents. The labels point out the sheet h
 
 ## Being
 
-![Being sheet with its header, tab strip, and active Facade body labelled.](images/sheets/actorbeing.png){size=full-width}
+![Being sheet with its header, tab strip, and active Facade body labeled.](images/sheets/actorbeing.png){size=full-width}
 
 ## Cohort
 
-![Cohort sheet with its header, tab strip, and active Facade body labelled.](images/sheets/actorcohort.png){size=full-width}
+![Cohort sheet with its header, tab strip, and active Facade body labeled.](images/sheets/actorcohort.png){size=full-width}
 
 ## Structure
 
-![Structure sheet with its header, tab strip, and active Facade body labelled.](images/sheets/actorstructure.png){size=full-width}
+![Structure sheet with its header, tab strip, and active Facade body labeled.](images/sheets/actorstructure.png){size=full-width}
 
 ## Vehicle
 
-![Vehicle sheet with its header, tab strip, and active Facade body labelled.](images/sheets/actorvehicle.png){size=full-width}
+![Vehicle sheet with its header, tab strip, and active Facade body labeled.](images/sheets/actorvehicle.png){size=full-width}
 
 # Common Actor Tabs {#sheets-actor-tabs}
 

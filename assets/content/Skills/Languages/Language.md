@@ -24,8 +24,8 @@ Language is fluency and comprehension in one particular tongue; each language is
 | Index | Complexity | What it supports                                                                   |
 | ----- | ---------- | ---------------------------------------------------------------------------------- |
 | 0–2   | Limited    | Simple questions and answers; narrow vocabulary; halting or ungrammatical speech.  |
-| 3–5   | Basic      | Routine social exchange; unspecialised vocabulary. The average native speaker.     |
-| 6–7   | Advanced   | Intricate social exchange; specialised vocabulary. The educated and the well-born. |
+| 3–5   | Basic      | Routine social exchange; unspecialized vocabulary. The average native speaker.     |
+| 6–7   | Advanced   | Intricate social exchange; specialized vocabulary. The educated and the well-born. |
 | 8+    | Profound   | Erudite, detailed, and equal to any concept. The scholar, the jurist, the herald.  |
 
 That ceiling limits persuasion as much as conversation. A character with Limited fluency may still lie, but only in short, plain sentences — and being reduced to short, plain sentences is itself conspicuous.

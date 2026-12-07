@@ -426,7 +426,7 @@ icons:
     shield:
         style: solid
         icon: shield-halved
-        label: armour
+        label: armor
     shock-coma-course-test:
         family: game-icons
         icon: heart-beats

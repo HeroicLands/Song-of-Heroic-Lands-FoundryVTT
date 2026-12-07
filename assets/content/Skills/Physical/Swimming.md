@@ -47,6 +47,6 @@ The adjusted Success Value gives the distance covered in that minute:
 
 A strong swimmer on flat water covers ground quickly; the same swimmer in a gale needs a Critical Success merely to keep their face above the surface. A character who sinks is in immediate danger of drowning, and Mastery Level in Swimming greatly extends how long they can hold their breath while it is resolved.
 
-**Encumbrance.** For swimming purposes, multiply base encumbrance from armour and gear by four before modifying for Strength. Soaked clothing weighs even where dry clothing does not — an ordinary suit of clothes carries ENC 10 in the water and a heavy one ENC 20. A Swimming EML reduced below zero permits no test: the character goes under.
+**Encumbrance.** For swimming purposes, multiply base encumbrance from armor and gear by four before modifying for Strength. Soaked clothing weighs even where dry clothing does not — an ordinary suit of clothes carries ENC 10 in the water and a heavy one ENC 20. A Swimming EML reduced below zero permits no test: the character goes under.
 
 **Fatigue.** Swimming at the full rate is fast swimming and accrues windedness fatigue every minute. A character who reaches at least SV 1 may instead swim slowly, covering at most half the distance but accruing only weariness fatigue, and then only once an hour.

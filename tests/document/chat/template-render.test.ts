@@ -337,7 +337,7 @@ describe("injury-card zone-die states", () => {
         expect(html).not.toContain("Hit Location Roll:");
     });
 
-    it("says the defence set the location when a limb block decided it", () => {
+    it("says the defense set the location when a limb block decided it", () => {
         const html = renderTemplateReal(`${CHAT}/injury-card.hbs`, {
             ...base,
             isMiss: false,
@@ -345,7 +345,7 @@ describe("injury-card zone-die states", () => {
             locationOverridden: false,
             locationSetByDefence: true,
         });
-        expect(html).toContain("Location set by the defence (Limb Block)");
+        expect(html).toContain("Location set by the defense (Limb Block)");
         expect(html).not.toContain("Location overridden by player");
         expect(html).not.toContain("Hit Location Roll:");
     });

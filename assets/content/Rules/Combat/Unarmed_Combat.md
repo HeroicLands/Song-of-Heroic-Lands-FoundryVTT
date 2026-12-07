@@ -11,7 +11,7 @@ data: {packFolder: rulescombat}
 
 Fighting with no weapon is not a separate system. An empty hand, a boot, a set of teeth and a wrestler's grip are all **[[doc-strkmds|strike modes]]** like any other, and they resolve through the ordinary [[doc-atkreslv#resolving-an-attack|attack sequence]] against the **Melee** skill. What distinguishes them is where they come from: not from a weapon carried, but from a **combat technique** the character has trained.
 
-Unarmed attacks are weak, short, and — except for press, trip, hold and take — poorly suited to hurting an armoured opponent. They matter because they are always available, because they work in places a weapon cannot be brought to bear, and because several of them do things no weapon does at all.
+Unarmed attacks are weak, short, and — except for press, trip, hold and take — poorly suited to hurting an armored opponent. They matter because they are always available, because they work in places a weapon cannot be brought to bear, and because several of them do things no weapon does at all.
 
 ## Combat Techniques {#combat-techniques}
 
@@ -62,7 +62,7 @@ The item goes into a usable free hand of the taker, or falls uncarried when none
 is free. A Hold immobilizes the struck part for one round without releasing its
 grip. The grabber's next turn repeats the Trial to maintain it; any other action
 or movement ends the Hold. The victim receives a Pass reminder and still controls
-their own turn and defences.
+their own turn and defenses.
 
 **Only one Strength Trial is made per exchange**, and only the combatant who _initiated_ one and won the Melee test may inflict its effect. A counterstriking attack therefore cancels the attacker's: whoever won the exchange gets the Trial. If the initiator loses the Trial, nothing whatever happens — an attempt against a markedly stronger opponent is a wasted turn.
 
@@ -82,25 +82,25 @@ ordinary Hold rules above. It does not take the target's weapon.
 
 A weapon carrying **Envelop**, such as a net, leaves a struck target
 **Enveloped**. The initial attack is defended normally unless the target is
-already Enveloped. While the condition remains, attacks and **every defence,
+already Enveloped. While the condition remains, attacks and **every defense,
 including Dodge, take −20**. Enveloped lasts until removed: it has **no timer
 and no escape roll**. The table decides when it can be removed.
 
 ## Limb Block {#limb-block}
 
-**Limb Block** is the defence of last resort — no weapon, no shield, and something already coming at you. It is a Block made with a forearm, a shin or a shoulder, and it is genuinely dangerous.
+**Limb Block** is the defense of last resort — no weapon, no shield, and something already coming at you. It is a Block made with a forearm, a shin or a shoulder, and it is genuinely dangerous.
 
 Where an ordinary block wards the blow on a tie, a limb block wards it safely only on a **clear victory**: a higher success level than the attacker, with no tiebreak to help. On **tied successes the attack lands on the blocking limb itself** — the blow strikes that limb, a `d10` deciding where within it, and only **2** points are subtracted from the impact for the partial ward. Two points is nothing against a sword.
 
 Against a fist, a club or a kick that is a reasonable trade; the worst case is a bruised arm. Against an edge and a bare arm it is a choice to make only when the alternative is worse — a blade in the forearm being better than a blade in the throat.
 
-**Armour changes the arithmetic entirely.** A limb block is the only defence that decides _where_ a blow lands, and a fighter armoured unevenly can use that deliberately: a mail sleeve over an unprotected body turns the raised arm from a gamble into a plan. The limb's own protection applies as normal, and the block's two points come off on top of it.
+**Armor changes the arithmetic entirely.** A limb block is the only defense that decides _where_ a blow lands, and a fighter armored unevenly can use that deliberately: a mail sleeve over an unprotected body turns the raised arm from a gamble into a plan. The limb's own protection applies as normal, and the block's two points come off on top of it.
 
 Apply **−20** where the limb is at odds with the weapon's line — a leg raised against a punch — and the GM may disallow the block outright where it would be absurd.
 
-## Armour on the Attacker {#armour-on-the-attacker}
+## Armor on the Attacker {#armour-on-the-attacker}
 
-Unarmed blows are the one case where the **attacker's** armour matters. A rigid helm, boot or gauntlet adds **2** to the impact of the strike it is worn on, which is most of the difference between a bare fist and a gauntleted one, and much of the reason an armoured fighter is dangerous even having lost their weapon.
+Unarmed blows are the one case where the **attacker's** armor matters. A rigid helm, boot or gauntlet adds **2** to the impact of the strike it is worn on, which is most of the difference between a bare fist and a gauntleted one, and much of the reason an armored fighter is dangerous even having lost their weapon.
 
 The performing limb determines the off-side penalty. Punch and Kick from the
 non-dominant side take **−10 to the roll and −1 impact**. Grab and Limb Block
@@ -118,6 +118,6 @@ keep their separate Heft adjustment; this flat −10 belongs to techniques.
 ## See also {#see-also}
 
 - [[doc-atkreslv|Attack Resolution]] — the exchange in full
-- [[doc-mlattcks|Melee Attacks]] — reach, engagement, and the melee defences
+- [[doc-mlattcks|Melee Attacks]] — reach, engagement, and the melee defenses
 - [[doc-strkmds|Strike Modes]] — the structure every technique is expressed in, and [[doc-strkmds#the-limb-a-technique-needs|the limb each technique needs]]
 - [[doc-skills#skill-descriptions|Skill Descriptions]] — the individual techniques and their tables

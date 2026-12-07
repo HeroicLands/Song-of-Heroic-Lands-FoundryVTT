@@ -232,7 +232,7 @@ Three things follow from a folder being a note:
 
 - **`parent` is an address**, resolved and checked like every other reference. A
   parent that names nothing is an ordinary dead-address finding.
-- **Where a folder materialises is derived from what points at it.** A
+- **Where a folder materializes is derived from what points at it.** A
   documentation journal is filed beside the item it describes, so a pack cannot
   fail to declare a folder something in it points at.
 - **The Foundry id is derived from the address**, the way a page id is hashed
@@ -309,7 +309,7 @@ entry's first page.
 **"Nothing else" is the whole convention.** A description that is only a link is
 unmistakably a pointer; anything alongside it would make the field ordinary prose
 that the runtime shows verbatim, and the two would drift. So the pointer stands
-alone, labelled with the item's name so that a target which ever fails to resolve
+alone, labeled with the item's name so that a target which ever fails to resolve
 degrades to a named broken link rather than a bare UUID.
 
 Two passes write those two documents, and they share no state: the items pass

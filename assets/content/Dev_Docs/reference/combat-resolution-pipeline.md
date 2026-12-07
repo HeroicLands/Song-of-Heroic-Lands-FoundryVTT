@@ -193,7 +193,7 @@ The full combat exchange — composes AttackResult + DefendResult via opposed te
 
 Per-defense outcome. Every attacker cell is additionally conditional on
 `attackResult.isSuccess` — **a failed attack never lands**, however badly the
-defence blundered:
+defense blundered:
 
 | Defense       | Attacker delivers                                         | Defender delivers          | Notes                                                          |
 | ------------- | --------------------------------------------------------- | -------------------------- | -------------------------------------------------------------- |
@@ -230,9 +230,9 @@ It differs from an ordinary block in three places, all in `CombatResult`:
   `impairedByRoles`, one of those parts is drawn by its selection weight, and a
   location within it follows. The code rides the attack-result card's injury
   button as `bodyLocationCode`, so the injury stage uses it rather than drawing
-  again — and the limb's own armour is then the armour that answers the blow.
+  again — and the limb's own armor is then the armor that answers the blow.
 - **Two points come off the impact**, as a named `LmbBlk` delta so the damage
-  card shows where they went. The ward is subtracted before armour, which is the
+  card shows where they went. The ward is subtracted before armor, which is the
   same arithmetic as subtracting it after.
 
 No limb block offers gear damage: there is no blocking weapon.
@@ -309,7 +309,7 @@ carried onto the attack-result card beside the Tactical Advantage count, so the
 count and its worth arrive together.
 
 The attacking controller may choose **Spend Impact TAs** on a landed damage
-result. The dialog defaults to zero and can be cancelled. The count displayed
+result. The dialog defaults to zero and can be canceled. The count displayed
 by the exchange is information, not a spending instruction; referee-granted
 advantages can also be included. The action validates the source combatant,
 mode owner and original controller, then replaces the named `ImpTA` contribution
@@ -373,7 +373,7 @@ that hand is the off one. A contribution worth nothing is left out rather than
 added as a zero. The Impact TA term is **not a Grab constant** — it is
 {@link sohl.entity.strikemode.impactTacticalAdvantageValue}; Grab explicitly authors
 its approved Strength Trial value of 3.
-Each delta is labelled from the shared `SOHL.INFO.*` delta namespace, so the
+Each delta is labeled from the shared `SOHL.INFO.*` delta namespace, so the
 off-hand cost on a Trial reads as the off-hand reduction on an impact breakdown
 does.
 
@@ -383,7 +383,7 @@ the player's decision and the referee's award. Every function takes the dice and
 the spend as arguments and answers only the arithmetic — the same shape, and for
 the same reason, as the Impact Tactical Advantage bonus above.
 
-### Strike-mode defence modifiers {#strike-mode-defence-modifiers}
+### Strike-mode defense modifiers {#strike-mode-defence-modifiers}
 
 A melee strike mode's `defense.block.modifier` and
 `defense.counterstrike.modifier` are folded into
@@ -392,7 +392,7 @@ A melee strike mode's `defense.block.modifier` and
 `defense.counterstrike` {@link sohl.entity.modifier.CombatModifier}s. The
 defender's automated-combat resume clones the relevant one as the
 {@link sohl.entity.result.DefendResult}'s mastery-level modifier, so the authored
-number reaches the defence roll with its name intact.
+number reaches the defense roll with its name intact.
 
 Content authors them in exactly that nested shape, which is the shape the
 DataModel declares — `MeleeStrikeMode.schemaFields()`. The strike-mode list is

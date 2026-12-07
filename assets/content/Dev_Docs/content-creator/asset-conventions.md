@@ -74,7 +74,7 @@ is almost certainly an SVG.
 
 **A `provenance.yaml` sits beside the files it covers**, at any level inside an
 asset root, and records who holds the rights, where the file came from, whether a
-machine made it, the licence, and anything else an attribution needs. It is not
+machine made it, the license, and anything else an attribution needs. It is not
 itself an asset: the walk takes image and audio extensions alone, so an
 attribution record is read as attribution.
 
@@ -117,7 +117,7 @@ Across roots they collide with nothing: `icon-anvil` and `image-anvil` are
 different addresses.
 
 **Layout is free.** Rearranging `assets/icons/` wholesale changes no address and
-no note, so the trees are organised for whoever maintains them — by contributor,
+no note, so the trees are organized for whoever maintains them — by contributor,
 by subject, by source set.
 
 **A shortcode is lowercase alphanumerics.** A filename carrying a hyphen, a
@@ -236,7 +236,7 @@ svg-theme` in `package-build.config.mjs`), which inserts a `<style>` block
 carrying a `@media (prefers-color-scheme: dark)` fill swap: iron-gall ink
 `#211d16` in light, cream `#ece3cf` in dark, mirroring
 `--sohl-color-text-primary` (see [[doc-cssarchitecture|CSS Architecture]]). The
-two colours are kept in sync with `scss/abstracts/_tokens.scss` **by hand**,
+two colors are kept in sync with `scss/abstracts/_tokens.scss` **by hand**,
 because a build script cannot read the SCSS maps.
 
 **This happens at build time only, and to `assets/icons` only.** The source SVGs
@@ -253,14 +253,14 @@ carrying **no** `fill` attribute at all.
 1. It has an `<svg …>` open tag.
 2. It contains no `prefers-color-scheme` (already-themed files are left alone,
    which is what makes the injection idempotent).
-3. No drawable states its colour as a `fill` declaration inside a `style`
+3. No drawable states its color as a `fill` declaration inside a `style`
    attribute. The guard keys on the **property**, so `fill-rule`, `fill-opacity`
    and `paint-order: fill` are all fine — only `fill:` itself disqualifies a
    file.
 4. Its drawables either carry a black `fill` attribute or no `fill` attribute.
 
 Each of the first three bail-outs returns the file **unchanged** rather than
-half-recolouring it — a deliberate choice, since a partly recoloured two-tone
+half-recoloring it — a deliberate choice, since a partly recolored two-tone
 badge is worse than an untouched one.
 
 ### `fill="currentColor"` is not a theming mechanism here
@@ -274,13 +274,13 @@ fill to match, so they are unaffected rather than broken. Do not reach for
 ### An inline fill style skips the file entirely
 
 An inline `style` attribute wins over a `<style>` rule, so `injectAdaptiveFill`
-declines to touch such a file. **State an icon's colour as a `fill` attribute,
+declines to touch such a file. **State an icon's color as a `fill` attribute,
 never as a `fill:` declaration** — or drop it entirely, so the shape defaults to
 black and the injected rule picks it up through `:not([fill])`.
 
 An icon authored the other way ships black on the dark compendium and directory
 windows, so bundled icons carry `fill` attributes rather than inline `fill:`
-declarations. The two name the same colour, so the rendered artwork is identical.
+declarations. The two name the same color, so the rendered artwork is identical.
 
 `tests/build/icon-theming.test.ts` is the standing gate. It walks every `.svg`
 under `assets/icons`, fails on any the injection declines, and separately
@@ -288,12 +288,12 @@ requires each `ItemMetadatas` / `ActorMetadatas` default art to theme. A new ico
 carrying inline fills fails there rather than shipping un-themed.
 
 That suite carries one allowlist entry: `other/mantle.svg` is drawn entirely in
-**strokes**, whose colour lives in an inline `stroke:` that no injected rule can
-override, and rewriting only its fills would half-recolour it. Stroke theming is
+**strokes**, whose color lives in an inline `stroke:` that no injected rule can
+override, and rewriting only its fills would half-recolor it. Stroke theming is
 unimplemented; other icons carrying a black `stroke` attribute alongside a themed
 fill are affected the same way.
 
-### The webfont normaliser is a separate pass
+### The webfont normalizer is a separate pass
 
 `utils/transparentize-svg.mjs` forces a Game-Icons SVG to black-on-transparent:
 it drops the full-canvas background rect (the lone `d="M0 0h512v512H0z"` path
@@ -339,9 +339,9 @@ a square box and will letterbox anything else.
    shortcode, and check that no other file under the same root already carries
    that basename.
 3. Record its provenance in the `provenance.yaml` beside it — attribution,
-   source, licence, and whether a machine made it.
+   source, license, and whether a machine made it.
 4. If it is an SVG, check it against the four conditions above; move any
-   `style="…fill:…"` colour out to a `fill` attribute.
+   `style="…fill:…"` color out to a `fill` attribute.
    `tests/build/icon-theming.test.ts` checks this for you.
 5. Address it from the note by its shortcode — `icon: relic` — and from a body
    image by the ownership pathname.

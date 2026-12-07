@@ -44,7 +44,7 @@ What the cohort does read back from its members is their condition. Each row of 
 
 # Fighting as a Cohort
 
-A cohort does not fight. It is not a creature, it has no health to lose and no body to strike, and the system offers it no attack, defence or morale procedure. The attack procedures require a [[doc-beingug|Being]] as the attacker, so a combat is always a set of individual Beings attacking and defending.
+A cohort does not fight. It is not a creature, it has no health to lose and no body to strike, and the system offers it no attack, defense or morale procedure. The attack procedures require a [[doc-beingug|Being]] as the attacker, so a combat is always a set of individual Beings attacking and defending.
 
 To run a group in a fight, expand it into its members (see _What the Roster Feeds_ below) and let each member act on its own turn, with its own initiative, attacks and wounds. Which members are on which side is a matter for [[doc-cmbtntug|combat groups]], which are separate from cohort membership. If you want the whole body to be treated as one unit, as a mob or a rank of soldiers, that is a ruling you make and a single Being you stand in for it; the system does not combine members' scores for you.
 
@@ -84,7 +84,7 @@ A member is a reference to an actor — never a copy of one. The reference is a 
 - **A shortcode** — for an ordinary actor in your world or a compendium. This is the handle to use for named characters: `aldric`, `sergeant-vell`.
 - **A UUID** — for a **token actor**: one of a band of orcs who are each their own unlinked token off a single shared orc actor. No shortcode can tell those apart, because they all share one, so the cohort names them by UUID instead (`Scene.abc.Token.def.Actor.ghi`).
 
-Whichever form a member carries, its row shows the actor's real name. If the actor cannot be found — it was deleted, it lives in a compendium you have not loaded, or you lack permission to see it — the row stays, greyed, showing the raw handle instead. Nothing is silently dropped from the roster; you can always see what is missing, and remove it.
+Whichever form a member carries, its row shows the actor's real name. If the actor cannot be found — it was deleted, it lives in a compendium you have not loaded, or you lack permission to see it — the row stays, grayed, showing the raw handle instead. Nothing is silently dropped from the roster; you can always see what is missing, and remove it.
 
 ## Adding a Member
 

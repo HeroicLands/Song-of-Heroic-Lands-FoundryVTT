@@ -52,7 +52,7 @@ This is a **choice**, not a new requirement. The **Documentation** field is unch
 | A link to _Weaponcraft_                                  | A pointer — shows Weaponcraft's text   |
 | A link to _Weaponcraft_, then "— the craft it draws on." | Ordinary prose, shown exactly as typed |
 
-The second line is the one that catches people out: a sentence that merely _begins_ with a link is your own writing, and your words are never thrown away in favour of the target's.
+The second line is the one that catches people out: a sentence that merely _begins_ with a link is your own writing, and your words are never thrown away in favor of the target's.
 
 **Reading one.** The **Documentation** tab shows the linked text rather than the link, so the description is in front of you without leaving the sheet. Links inside that text stay live — click one to open the page itself. If the target has been deleted or moved, the tab shows the broken link instead of going blank, so you can see what went wrong and re-aim it.
 
@@ -208,7 +208,7 @@ A fourth, [[#editing-a-posted-test-result-gm|the GM's result edit]], re-opens th
 | **Blind**   | Only the GM sees it — **not even you**, the roller              |
 | **Self**    | Only you see it                                                 |
 
-**Cancelling abandons the test.** Dismissing the dialog — the :icon close:, or Escape — rolls nothing, posts nothing, and changes nothing. A test you started by mistake costs you a keystroke, not a re-write of the chat log.
+**Canceling abandons the test.** Dismissing the dialog — the :icon close:, or Escape — rolls nothing, posts nothing, and changes nothing. A test you started by mistake costs you a keystroke, not a re-write of the chat log.
 
 Some tests add extra fields to this same window when their action needs them — an aim, an impact modifier, a target's movement. Those belong to combat and are described with the actions that use them; see [[doc-cmbtbscsug|Combat Basics]] and [[doc-cmbtntug|Combatant]].
 
@@ -272,7 +272,7 @@ This is the GM's counterpart to [[doc-thftsystug|Fate]]: where a player spends F
 - **Situational Modifier** — changes the effective target, so the success level re-derives from the same frozen roll.
 - **Success Level Modifier** — a flat shift applied to the settled result.
 
-Submitting re-evaluates the test on that original die and **reposts the card** with the corrected outcome. Cancelling changes nothing, and pressing OK without having changed a field does nothing at all — no re-evaluation, no second card.
+Submitting re-evaluates the test on that original die and **reposts the card** with the corrected outcome. Canceling changes nothing, and pressing OK without having changed a field does nothing at all — no re-evaluation, no second card.
 
 The dialog is the standard test dialog, so it also shows **Roll Visibility** — but changing it here has no effect: the reposted card keeps the visibility the original roll was made with.
 

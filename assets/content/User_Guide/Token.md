@@ -48,7 +48,7 @@ You never pick this action off the token. You pick **Opposed Test** on the skill
 
 ## What happens on screen
 
-1. **The standard test dialog opens** for your skill or attribute — the same pre-roll dialog every test uses (Target, the modifier breakdown, Situational Modifier, Success Level Modifier, and Roll Visibility). Its fields are described once on [[doc-baseitemug|Base Item]]. Cancelling it abandons the whole contest.
+1. **The standard test dialog opens** for your skill or attribute — the same pre-roll dialog every test uses (Target, the modifier breakdown, Situational Modifier, Success Level Modifier, and Roll Visibility). Its fields are described once on [[doc-baseitemug|Base Item]]. Canceling it abandons the whole contest.
    - A contest adds one field the other tests do not have: a **Break Ties** checkbox, off by default. Leave it off and a tied contest is reported as a tie. Tick it when the situation cannot end in a draw — someone must go first, or one grip must give — and a tie will be settled for you: the higher d100 takes it, failing that the higher Mastery Level, failing that a d10 roll-off. Only the side starting the contest is asked, and the answer carries through to the result.
 2. **Your roll posts to chat** as an ordinary test result card, showing the roll, the effective mastery level, and your success level.
 3. **The opposed-request card posts**, inviting the other side to answer.
@@ -65,7 +65,7 @@ You never pick this action off the token. You pick **Opposed Test** on the skill
 
 The card sits in the chat log until someone answers it. Nothing is applied and nothing is locked in the meantime: the contest is only settled when the target's side is rolled, and the card can be answered later — or ignored entirely, and the outcome ruled by hand.
 
-**Only a user who owns the target token (the GM always does) can use the Respond button.** Everyone sees the button, but a click from anyone else is ignored — no one can roll another player's defence for them.
+**Only a user who owns the target token (the GM always does) can use the Respond button.** Everyone sees the button, but a click from anyone else is ignored — no one can roll another player's defense for them.
 
 # Responding to an Opposed Test {#responding-to-an-opposed-test}
 
@@ -96,7 +96,7 @@ If the character has no usable skill or attribute at all, you are told so and th
 
 ## What happens next
 
-1. **The standard test dialog opens** for the skill or attribute you picked — the same pre-roll dialog as any other test (see [[doc-baseitemug|Base Item]]). Cancelling it leaves the contest unanswered.
+1. **The standard test dialog opens** for the skill or attribute you picked — the same pre-roll dialog as any other test (see [[doc-baseitemug|Base Item]]). Canceling it leaves the contest unanswered.
 2. **The result card posts**, settling the contest.
 
 ## The Opposed Action Result card
@@ -133,14 +133,14 @@ What it does and does not do:
 - **Neither side is re-rolled.** Both d100s stay exactly as they fell; only the numbers they are measured against change, so the success levels — and possibly the winner — re-derive from the same dice.
 - **No Fate is spent.** This is a correction, not a second chance; Fate remains the player-facing way to improve an outcome.
 - **Nothing is overwritten.** The original card stays in the log and the corrected one posts beneath it, so the change is visible rather than silent.
-- **Cancelling either dialog cancels the whole edit** — nothing is re-scored and no card is posted.
+- **Canceling either dialog cancels the whole edit** — nothing is re-scored and no card is posted.
 - Confirming both dialogs without changing anything is a no-op.
 
 # See also
 
 - [[doc-sklltestug|Skill Tests and Opposed Tests]] — the d100 roll-under test both sides of a contest make, and the GM's per-result edit.
 - [[doc-oppsdtst|Opposed Tests]] (rules) — Victory Stars, ties, and tiebreaks.
-- [[doc-cmbtbscsug|Combat Basics]] — attack against defence, the combat-specific form of an opposed test.
+- [[doc-cmbtbscsug|Combat Basics]] — attack against defense, the combat-specific form of an opposed test.
 - [[doc-scnsetuptokug|Scene Setup and Tokens]] — placing tokens and configuring them.
 - [[doc-baseitemug|Base Item]] — the standard test dialog every roll uses.
 - [[doc-userguide|User Guide]] — back to the index.

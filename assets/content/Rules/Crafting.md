@@ -10,7 +10,7 @@ data: {packFolder: rules}
 **Crafting** is the making of a thing — a blade, a pot, a bow, a lock, a coat. Every trade that produces an article follows the same short routine, and the trades differ only in the detail they hang on it.
 
 1. The crafter works in a [[#workshop|workshop]], rated one to five stars.
-2. They spend the article's [[#craft-expense|expense]]: materials in money, labour in time.
+2. They spend the article's [[#craft-expense|expense]]: materials in money, labor in time.
 3. They make one [[#craft-test|Success Value test]] of the trade's skill.
 4. They read it on the [[#craft-result|result ladder]] — flawed, sound, or masterwork.
 5. A masterwork result buys [[#masterwork|masterwork rolls]] or [[#fast-crafting|faster work]], as the crafter chooses.
@@ -37,20 +37,20 @@ A trade may require a workshop of its own kind — a lock is not made at a tanne
 
 # Expense {#craft-expense}
 
-Before any test is made, the article's expense is spent. **Materials** are reckoned in money and **labour** in time, and a crafter puts in up to **ten hours a day**. Work measured in months is measured in the same working days.
+Before any test is made, the article's expense is spent. **Materials** are reckoned in money and **labor** in time, and a crafter puts in up to **ten hours a day**. Work measured in months is measured in the same working days.
 
 Trades state that expense in one of two ways, and each says which it uses:
 
 - **Per article.** A table gives the cost and the hours for each thing the trade makes — a dagger, a horseshoe, a saddle.
 - **By price.** Cost and time are derived from what the finished article sells for, at a rate the trade gives — so many hours or days per so much of the sale price, at so much a day in materials.
 
-**Cast work takes a quarter longer.** Where an article is founded rather than worked — melted, poured into a mould and then finished — add a quarter to the time the trade gives. Bronze, brass and pewter are cast; copper, silver, gold and iron are raised, drawn and hammered. This applies to every craft, whether or not the trade's own entry mentions it, and a trade that already prices its cast and wrought articles separately says so.
+**Cast work takes a quarter longer.** Where an article is founded rather than worked — melted, poured into a mold and then finished — add a quarter to the time the trade gives. Bronze, brass and pewter are cast; copper, silver, gold and iron are raised, drawn and hammered. This applies to every craft, whether or not the trade's own entry mentions it, and a trade that already prices its cast and wrought articles separately says so.
 
 The expense is what the work costs when it goes normally. A [[#craft-result|Critical Failure]] adds to the time, [[#fast-crafting|fast crafting]] takes some of it away, and casting adds to it as above.
 
-## Armour Expense {#armour-expense}
+## Armor Expense {#armour-expense}
 
-Armour materials and labour are derived from authored sale price and body coverage. The plain-grade price is coverage times the material base rate. Labour costs `(1 − materials share) × min(sale price, plain-grade price)`; materials cost the remainder of the sale price. Hours are labour cost divided by the daily rate, times ten. Luxury grades therefore add stock expense without adding hours; cheap grades reduce both.
+Armor materials and labor are derived from the armor's sale price and body coverage. The plain-grade price is coverage times the material base rate. Labor costs `(1 − materials share) × min(sale price, plain-grade price)`; materials cost the remainder of the sale price. Hours are labor cost divided by the daily rate, times ten. Luxury grades therefore add stock expense without adding hours; cheap grades reduce both.
 
 | Material                | Plain-grade rate (d per full-body coverage) | Craft        |
 | ----------------------- | ------------------------------------------: | ------------ |
@@ -144,7 +144,7 @@ Each diamond committed to fine work rolls **one d10 against a Target Number equa
 | 4   | Quality +2, modifier +2 | ×5    |
 | 5   | Quality +3, modifier +2 | ×6    |
 
-**Quality** is the article's own quality rating. The **modifier** is the second measure the trade keeps beside it — a weapon's impact, a bow's range, a suit of armour's Armour Value — and each trade says what its modifier does. **Value** multiplies what the finished article is worth.
+**Quality** is the article's own quality rating. The **modifier** is the second measure the trade keeps beside it — a weapon's impact, a bow's range, a suit of armor's Armor Value — and each trade says what its modifier does. **Value** multiplies what the finished article is worth.
 
 **Not every success can be applied.** However many are rolled, an article will only take so much fine work: a plain material or a modest design caps what the crafter can put into it, and the surplus is simply pride. Each trade states its own cap.
 

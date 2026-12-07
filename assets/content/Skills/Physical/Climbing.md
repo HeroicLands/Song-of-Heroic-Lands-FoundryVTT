@@ -46,4 +46,4 @@ A Critical Failure forces a Fumble Test on a units digit of 0 or a Stumble Test 
 
 **Aid.** Pitons take ten minutes to set per thirty feet, after which the setter makes a Survival (Climbing) Success Value test; each Value Diamond grants a +1 SV bonus to everyone who follows. A fixed rope is worth +2 SV. Climbing a bare rope is its own problem — a Strength (Climbing) Success Value test needing at least SV 4 if the rope is knotted, SV 6 if it is not.
 
-**Falling.** A fall from anything less than sheer is softened. On a steep incline a Marginal or Critical Success on the fall test means no impact at all, and otherwise the strike impact is halved before armour; on a very steep incline the impact is halved regardless.
+**Falling.** A fall from anything less than sheer is softened. On a steep incline a Marginal or Critical Success on the fall test means no impact at all, and otherwise the strike impact is halved before armor; on a very steep incline the impact is halved regardless.

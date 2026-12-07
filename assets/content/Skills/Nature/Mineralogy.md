@@ -34,7 +34,7 @@ Mineralogy is practical earth-knowledge: simple chemistry, geology, prospecting,
 
 **Mixtures.** Exotic preparations made with Mineralogy are mixtures, and the two best known are both thrown weapons.
 
-A **fire pot** is a glass jar of pitch, sulphur, resin and oil, lit and thrown by hand or slung with a staff sling. The jar breaks on landing and floods a five-foot circle with fire; anything in that space takes an area attack of **d4 + 4** fire impact. It costs **12d** to make.
+A **fire pot** is a glass jar of pitch, sulfur, resin and oil, lit and thrown by hand or slung with a staff sling. The jar breaks on landing and floods a five-foot circle with fire; anything in that space takes an area attack of **d4 + 4** fire impact. It costs **12d** to make.
 
 A **quicklime pot** is a two-quart ceramic pot of burnt limestone. It bursts into a ten-foot cloud of caustic powder, and targets caught inside are incapacitated by choking and blindness, with a shock reroll **2d3 rounds** later. Usually lobbed by a light engine, though a strong arm will manage a short throw. It costs **24d** to make.
 

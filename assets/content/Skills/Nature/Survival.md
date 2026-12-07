@@ -17,7 +17,7 @@ sohl:
     impairedByRoles: [core, vital, locomotor, manipulator]
 ---
 
-Survival is wilderness competence: travelling through country nobody maintains, finding or building shelter, finding water, and knowing the wild animals of a region — what they are, what they do, and where they will be. A great many livelihoods develop it, and anyone at all may attempt it untrained on the strength of common sense, though not very well.
+Survival is wilderness competence: traveling through country nobody maintains, finding or building shelter, finding water, and knowing the wild animals of a region — what they are, what they do, and where they will be. A great many livelihoods develop it, and anyone at all may attempt it untrained on the strength of common sense, though not very well.
 
 Most of its use is folded into overland travel. Beyond that:
 

@@ -138,7 +138,7 @@ Use it for any single attempt with a clear pass/fail shape: picking a lock, spot
 
 ## What happens on screen
 
-1. **The standard test dialog opens.** Target, the modifier breakdown, Situational Modifier, Success Level Modifier, and Roll Visibility — its fields are described once on [[doc-baseitemug|Base Item]]. Cancelling it rolls nothing and posts nothing. Clicking the EML cell with **Shift** held skips the dialog and rolls at once.
+1. **The standard test dialog opens.** Target, the modifier breakdown, Situational Modifier, Success Level Modifier, and Roll Visibility — its fields are described once on [[doc-baseitemug|Base Item]]. Canceling it rolls nothing and posts nothing. Clicking the EML cell with **Shift** held skips the dialog and rolls at once.
 2. **The d100 is rolled** against the effective mastery level.
 3. **A test-result card posts to chat** showing the modifier breakdown, the Target, the Roll, and the outcome, colored by success or failure.
 
@@ -339,7 +339,7 @@ without allocating any.
 The choice is made after the roll; fast crafting requires no pre-roll promise.
 The original test and its dice remain unchanged. Repeating an accepted spending
 choice returns its recorded allocation and does not draw more qualifier dice.
-Cancelling or choosing zero leaves a later offer available. When the routine supplies a
+Canceling or choosing zero leaves a later offer available. When the routine supplies a
 Target Number and effect ladder, only your chosen qualifier count is rolled.
 Otherwise the summary records that count for the referee or routine to resolve.
 The time reduction is a percentage, not an automatic change to a clock, cost,

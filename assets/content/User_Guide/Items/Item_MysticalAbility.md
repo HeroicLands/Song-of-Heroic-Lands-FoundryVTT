@@ -34,7 +34,7 @@ Each sub-type shows only the columns that mean something for it, so the ledgers 
 | **Improve control**  | Flags the ability for improvement — see [[#toggle-improve-flag\|Toggle Improve Flag]]                                                                                        | Abilities with no association     |
 | **:icon menu: menu** | The Actions context menu — every action on this page                                                                                                                         | Every sub-type                    |
 
-**A greyed-out row cannot be invoked.** An ability is greyed and its EML cell stops being a button when it is **out of charges**, or when it is a Spirit Rite or Spirit Action with **no valid Spirit Power** associated. The EML is still shown, so you can see what the roll _would_ be; see [[#before-you-start|Before you start]].
+**A grayed-out row cannot be invoked.** An ability is grayed and its EML cell stops being a button when it is **out of charges**, or when it is a Spirit Rite or Spirit Action with **no valid Spirit Power** associated. The EML is still shown, so you can see what the roll _would_ be; see [[#before-you-start|Before you start]].
 
 # Additional Properties
 
@@ -42,8 +42,8 @@ Along with the [[doc-baseitemug|Standard Item Properties]], the following proper
 
 - **Mastery Level:** The ability's _own_ internal mastery level. It is used **only** when no Associated Skill (or Spirit Power) is set — see [[#how-the-effective-mastery-level-is-determined|_How the Effective Mastery Level Is Determined_]] below. On an ability that does draw on a skill, this box is ignored, and editing it changes nothing.
 - **Improvement Flag:** Marks the ability as one the character is trying to improve. The same flag is the **improve control** on the ability's row on the Mysteries tab, and what [[#improve-with-sdr|Improve with SDR]] spends. It only means something on an ability with **no Associated Skill** — one that draws its mastery level from a skill improves when that _skill_ does, so it shows no improve control and offers no improvement actions.
-- **Associated Skill:** Which Skill governs this ability's roll (optional), chosen from the character's own skills. On a **Spirit Rite** or **Spirit Action** this same selector names a **Spirit Power** instead — one of the character's own Spirit Power abilities — and the sheet column is labelled accordingly.
-- **Associated Affiliation:** Which [[doc-affltnug|Affiliation]] this ability draws its standing from (optional) — the church, arcane or alchemical school, or ancestor/totem/spirit whose membership the ability belongs to. Recording it lets the ability's behaviour take the character's **rank** in that body into account (its **Level**): a full priest and a layperson of the same faith can differ in what they can invoke. This only _informs_ the ability — the player still deliberately triggers every invocation.
+- **Associated Skill:** Which Skill governs this ability's roll (optional), chosen from the character's own skills. On a **Spirit Rite** or **Spirit Action** this same selector names a **Spirit Power** instead — one of the character's own Spirit Power abilities — and the sheet column is labeled accordingly.
+- **Associated Affiliation:** Which [[doc-affltnug|Affiliation]] this ability draws its standing from (optional) — the church, arcane or alchemical school, or ancestor/totem/spirit whose membership the ability belongs to. Recording it lets the ability's behavior take the character's **rank** in that body into account (its **Level**): a full priest and a layperson of the same faith can differ in what they can invoke. This only _informs_ the ability — the player still deliberately triggers every invocation.
 
   On an **Arcane Incantation** or a **Divine Incantation**, the standing asked is the ability's own **Level**: a level-3 incantation is taught at standing 3. Where the character's standing in that body is lower, the Mysteries tab shows a :icon warning: beside the Affiliation and its tooltip says what is asked and what is held. **Nothing is blocked by it** — the row stays rollable and the EML is unchanged, because standing governs what a character may be _taught_ rather than what they may do with what they already know. The other sub-types ask no standing at all.
 
@@ -58,7 +58,7 @@ An ability's **sub-type is fixed when it is created** — you choose it with the
 - **Spirit Rite:** A prepared ceremony by which a practitioner petitions the spirit world.
 - **Spirit Action:** A discrete supernatural act performed through an allied or bound spirit.
 - **Spirit Power:** A standing power conferred on its bearer by a spirit.
-- **Ritual Action:** A prescribed ritual act performed to earn the favour of a deity.
+- **Ritual Action:** A prescribed ritual act performed to earn the favor of a deity.
 - **Divine Incantation:** A spoken invocation channelling the power of a deity.
 - **Arcane Incantation:** A formally learned spell, invoked by word and gesture.
 - **Arcane Talent:** An innate arcane knack, possessed without formal training.
@@ -91,7 +91,7 @@ Two sub-types read that rule differently:
 
 Abilities with no level (and abilities at Level 0) take no penalty, and other subtypes — talents, rites, ritual actions, and the like — are not affected.
 
-The penalty is itemized wherever the roll is broken down: hovering the EML cell shows it as **LvlPen −6**, and it gets its own row — labelled _Level Penalty_ — in the test dialog's and the test card's Adjustment table.
+The penalty is itemized wherever the roll is broken down: hovering the EML cell shows it as **LvlPen −6**, and it gets its own row — labeled _Level Penalty_ — in the test dialog's and the test card's Adjustment table.
 
 # The Mystical Ability Actions
 
@@ -131,13 +131,13 @@ What happens on a success — what the spell does, to whom, for how long — com
 
 ## Before you start {#before-you-start}
 
-- **A charge is spent by rolling.** If the ability has a **Maximum Charges**, a completed roll takes one off **Current Charges**. Cancelling the dialog spends nothing. Spending the charge needs no separate confirmation — it is the direct consequence of your own roll.
-- **An exhausted ability refuses.** With no charges left, the row is greyed, the EML cell is no longer a button, and running the action any other way is refused with _"{name}" has no charges remaining._ — nothing is rolled and nothing is posted. Raise **Current Charges** on the ability's sheet to recharge it.
-- **A Spirit Rite or Spirit Action needs its Spirit Power.** Without a valid one associated, the ability is likewise greyed and refuses with _"{name}" has no valid Spirit Power and cannot be invoked._ Set the **Spirit Power** selector on its Properties tab to one of the character's own Spirit Power abilities.
+- **A charge is spent by rolling.** If the ability has a **Maximum Charges**, a completed roll takes one off **Current Charges**. Canceling the dialog spends nothing. Spending the charge needs no separate confirmation — it is the direct consequence of your own roll.
+- **An exhausted ability refuses.** With no charges left, the row is grayed, the EML cell is no longer a button, and running the action any other way is refused with _"{name}" has no charges remaining._ — nothing is rolled and nothing is posted. Raise **Current Charges** on the ability's sheet to recharge it.
+- **A Spirit Rite or Spirit Action needs its Spirit Power.** Without a valid one associated, the ability is likewise grayed and refuses with _"{name}" has no valid Spirit Power and cannot be invoked._ Set the **Spirit Power** selector on its Properties tab to one of the character's own Spirit Power abilities.
 
 ## What happens on screen
 
-1. **The standard test dialog opens.** Target, the modifier breakdown, Situational Modifier, Success Level Modifier, and Roll Visibility — its fields are described once on [[doc-baseitemug|Base Item]]. Cancelling it rolls nothing, posts nothing, and spends no charge. Clicking the EML cell with **Shift** held skips the dialog and rolls at once.
+1. **The standard test dialog opens.** Target, the modifier breakdown, Situational Modifier, Success Level Modifier, and Roll Visibility — its fields are described once on [[doc-baseitemug|Base Item]]. Canceling it rolls nothing, posts nothing, and spends no charge. Clicking the EML cell with **Shift** held skips the dialog and rolls at once.
 2. **The d100 is rolled** against the effective mastery level.
 3. **A charge is spent**, if the ability uses them.
 4. **A test-result card posts to chat** with the modifier breakdown, the Target, the Roll, and the outcome, colored by success or failure.
@@ -175,7 +175,7 @@ There is **no dialog, no roll, and no chat card**: the flag flips and the improv
 
 The star on the row is a shortcut for the identical change. It is shown only on an ability you may improve — you own the character (or you are the GM), the ability's mastery level is live, and the ability has **no Associated Skill or Spirit Power**. An ability that borrows its mastery level has nothing of its own to raise, so it shows no star and offers neither improvement action.
 
-This is the same action, with the same behaviour, that a [[doc-skillug|Skill]] carries — including the **two hidden half-toggles**, _Flag for Improvement_ (`setImproveFlag`) and _Clear Improvement Flag_ (`unsetImproveFlag`), which set and clear the flag outright rather than flipping it. Neither appears in the context menu; they are kept for scripts and macros that want a known state.
+This is the same action, with the same behavior, that a [[doc-skillug|Skill]] carries — including the **two hidden half-toggles**, _Flag for Improvement_ (`setImproveFlag`) and _Clear Improvement Flag_ (`unsetImproveFlag`), which set and clear the flag outright rather than flipping it. Neither appears in the context menu; they are kept for scripts and macros that want a known state.
 
 # Improve with SDR {#improve-with-sdr}
 

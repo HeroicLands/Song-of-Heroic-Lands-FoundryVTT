@@ -11,7 +11,7 @@ Divination by the residue left in a drained cup — tea leaves, grounds, wine le
 
 Tasseomancy is the most **domestic** of the divinatory arts and the most narrowly aimed: it reads the **drinker**, and no one else. Their near future, the state of their health, what they are carrying that they have not mentioned, whether they mean what they have just said. It has nothing to say about armies, places, or absent people, and a reader asked about them will turn the cup over and say so.
 
-Its requirement is simple and absolute: the subject must have **drunk from the cup**, in the reader's presence, and the cup must come to the reader undisturbed. A cup carried across a room by a third party is no good; a cup the subject drained yesterday is no good. This is why tasseomancy happens at tables, in kitchens and inns, between people who are already talking — and why it is the divination most often practised on a guest who did not ask for it.
+Its requirement is simple and absolute: the subject must have **drunk from the cup**, in the reader's presence, and the cup must come to the reader undisturbed. A cup carried across a room by a third party is no good; a cup the subject drained yesterday is no good. This is why tasseomancy happens at tables, in kitchens and inns, between people who are already talking — and why it is the divination most often practiced on a guest who did not ask for it.
 
 - **Medium** — the residue in a cup the subject has drained
 - **Requires** — the subject present, drinking, and the cup handed straight over

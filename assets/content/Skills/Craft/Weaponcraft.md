@@ -17,11 +17,11 @@ sohl:
     impairedByRoles: [core, vital, manipulator]
 ---
 
-Weaponcraft is the making and repair of arms and armour. It is the most exacting of the metal trades because the product is expected to survive being used as intended, and the difference between a sound blade and a brittle one is invisible until somebody is depending on it.
+Weaponcraft is the making and repair of arms and armor. It is the most exacting of the metal trades because the product is expected to survive being used as intended, and the difference between a sound blade and a brittle one is invisible until somebody is depending on it.
 
 # Crafting {#crafting}
 
-Arms and armour are made by the common [[doc-crafting|crafting routine]] — workshop, expense, test, result, masterwork rolls, repair. A weaponsmith works in a workshop matching the skill tested below. What follows is what is particular to this bench.
+Arms and armor are made by the common [[doc-crafting|crafting routine]] — workshop, expense, test, result, masterwork rolls, repair. A weaponsmith works in a workshop matching the skill tested below. What follows is what is particular to this bench.
 
 ## Weapons
 
@@ -66,9 +66,9 @@ Arms and armour are made by the common [[doc-crafting|crafting routine]] — wor
 
 **Masterwork** reads as Weapon Quality and impact — impact being this trade's modifier. Applicable successes are capped at the weapon's base Weapon Quality minus eight, so a WQ 10 weapon takes at most two.
 
-## Armour
+## Armor
 
-Armour follows the same shape, with the test set by the material rather than by the article. Materials and hours are derived from sale price and coverage, with labour capped at the plain grade's price; see the generated [[doc-crafting#armour-expense|armour expense tables]].
+Armor follows the same shape, with the test set by the material rather than by the article. Materials and hours are derived from sale price and coverage, with labor capped at the plain grade's price; see the generated [[doc-crafting#armour-expense|armor expense tables]].
 
 | Material                         | Success Value test                    |
 | -------------------------------- | ------------------------------------- |
@@ -78,9 +78,9 @@ Armour follows the same shape, with the test set by the material rather than by 
 | Scale                            | Weaponcraft (Hideworking, Metalcraft) |
 | Mail, plate                      | Weaponcraft (Metalcraft, Mineralogy)  |
 
-**A flaw** costs the article one Armour Quality and one Armour Value — two of each at SV 0 or less.
+**A flaw** costs the article one Armor Quality and one Armor Value — two of each at SV 0 or less.
 
-**Masterwork** reads as Armour Quality and Armour Value in place of weapon quality and impact, and the material itself caps how many successes can actually be applied:
+**Masterwork** reads as Armor Quality and Armor Value in place of weapon quality and impact, and the material itself caps how many successes can actually be applied:
 
 | Material | Max MWS | Material | Max MWS |
 | -------- | ------- | -------- | ------- |

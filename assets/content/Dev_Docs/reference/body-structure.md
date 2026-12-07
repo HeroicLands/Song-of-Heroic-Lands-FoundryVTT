@@ -120,7 +120,7 @@ A body location is a specific hit point within a part — Skull, Thorax, Right E
 | `amputability`           | tier                             | `none` / `low` / `medium` / `high`. Drives the Strength-test modifier when a G5 Edge injury would amputate; see `AmputationDefaults`. `none` means amputation is disallowed at this location. |
 | `protectionBase`         | `{blunt, edged, piercing, fire}` | Natural armor values per [`ImpactAspect`](../../../../src/utils/constants.ts). **May be negative** — see below.                                                                               |
 
-Both tiers map to the rulebook's shaded markers (none/white/grey/black for bleeding; same for amputability).
+Both tiers map to the rulebook's shaded markers (none/white/gray/black for bleeding; same for amputability).
 
 ### Negative natural armor
 
@@ -329,7 +329,7 @@ test, since being out of action implies being immobilized.
 `applyTechniqueLimbGate` ({@link sohl.document.item.logic.applyTechniqueLimbGate})
 is the document-layer wiring, called from `SkillLogic.finalize` — after the body's
 parts have learned they are held fast or out of action. It sets the reason on the
-mode's attack **and** both defences, so the technique appears **disabled with an
+mode's attack **and** both defenses, so the technique appears **disabled with an
 explanation** rather than vanishing from the combat tab: a missing option reads as
 a bug, and naming the constraint says what to do about it.
 
@@ -353,7 +353,7 @@ from `((typical species STR) / 11) ^ 0.65` — 11 being the human strength the
 master table is calibrated for, so Strength 11 maps to exactly 1.0.
 
 The exponent compresses the ends. A linear `STR / 11` spread the bestiary from
-0.18 to 5.45 and put most of that range in the tails; at 0.65 it centres on
+0.18 to 5.45 and put most of that range in the tails; at 0.65 it centers on
 **1.30** with two standard deviations covering roughly 0.3 to 2.3, and a scale
 of 3 sits at about +3 sd — reached by the largest dragon at 3.01 and by nothing
 else. The low end barely moves (a wolf goes 0.91 to 0.94); the compression is
@@ -390,7 +390,7 @@ injury, where the largest impact in the game is its own 33-point bite, so nothin
 — not another dragon, not a trebuchet — could wound it at all.
 
 At the cap a body has thresholds `[3, 15, 30, 45, 60]`, which keeps the top of
-the range hard but reachable. **Natural armour, not body scale, is what makes a
+the range hard but reachable. **Natural armor, not body scale, is what makes a
 dragon proof against swords**: a hand weapon maxes at 15 impact and cannot pass a
 dragon's 28-point hide whatever the thresholds say, while a siege engine or a
 spell that does get through now wounds in proportion.
@@ -419,7 +419,7 @@ Zone order therefore **matters**: `moveZoneUpdate` re-allocates every subsequent
 
 ## Aimed-strike drift
 
-Zones also supply the part neighbourhood. {@link sohl.entity.body.BodyStructure.getNeighborParts} returns the nearest ring of candidates:
+Zones also supply the part neighborhood. {@link sohl.entity.body.BodyStructure.getNeighborParts} returns the nearest ring of candidates:
 
 1. The part's own **zone siblings** (a left arm drifts to the right arm first).
 2. Failing that, parts of the nearest zones by index distance, widening one step at a time in both directions at once.
@@ -429,7 +429,7 @@ Only the closest non-empty ring is returned, so a strike drifts exactly one step
 1. Roll `1..spread`.
 2. If the roll ≤ the current target part's `probWeight`, that part is hit.
 3. Otherwise, reduce remaining spread by `probWeight` and drift to a random part of the nearest ring. Repeat.
-4. If no unvisited neighbour remains, hit the current part.
+4. If no unvisited neighbor remains, hit the current part.
 
 ## Hit-location pipeline
 

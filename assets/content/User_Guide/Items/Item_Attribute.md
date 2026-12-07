@@ -82,7 +82,7 @@ Reach for it when no skill really covers the attempt and the question is about t
 
 ## What happens on screen
 
-1. **The standard test dialog opens.** Target, the modifier breakdown, Situational Modifier, Success Level Modifier, and Roll Visibility — its fields are described once on [[doc-baseitemug|Base Item]]. Cancelling it rolls nothing and posts nothing.
+1. **The standard test dialog opens.** Target, the modifier breakdown, Situational Modifier, Success Level Modifier, and Roll Visibility — its fields are described once on [[doc-baseitemug|Base Item]]. Canceling it rolls nothing and posts nothing.
 2. **The d100 is rolled** against the attribute's Target Level.
 3. **A test-result card posts to chat** with the modifier breakdown, the Target, the Roll, and the outcome, colored by success or failure.
 

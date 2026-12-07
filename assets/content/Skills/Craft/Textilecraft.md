@@ -17,7 +17,7 @@ sohl:
     impairedByRoles: [core, vital, manipulator]
 ---
 
-Textilecraft covers cloth from the fibre onward — spinning, weaving, fulling, dyeing — and then the knitting, tailoring and embroidery that turn cloth into goods. The workhorse material for garments in temperate country is buckram: hard-wearing, cheap, and about as comfortable as sailcloth. Fine wool, soft leather and silk are what the money is spent on, and silk in particular multiplies in price many times over on its way from the countries that produce it.
+Textilecraft covers cloth from the fiber onward — spinning, weaving, fulling, dyeing — and then the knitting, tailoring and embroidery that turn cloth into goods. The workhorse material for garments in temperate country is buckram: hard-wearing, cheap, and about as comfortable as sailcloth. Fine wool, soft leather and silk are what the money is spent on, and silk in particular multiplies in price many times over on its way from the countries that produce it.
 
 What a character wears announces their class, or the class they wish to be taken for, and the price of a suit of clothes is mostly a statement about that.
 
@@ -40,4 +40,4 @@ Cloth and clothing are made by the common [[doc-crafting|crafting routine]] — 
 | Buckram Cloak  | 53d  | 13h  | Tent, Dome          | 432d | 15h  |
 | Padded Cloak   | 99d  | 20h  | Tent, Ridged, large | 518d | 20h  |
 
-**Armour.** Textilecraft is also the skill that fashions cloth, padded, quilted and gambeson armour, following the [[docskill-wpnc#crafting|armour-making routine]] under Weaponcraft.
+**Armor.** Textilecraft is also the skill that fashions cloth, padded, quilted and gambeson armor, following the [[docskill-wpnc#crafting|armor-making routine]] under Weaponcraft.

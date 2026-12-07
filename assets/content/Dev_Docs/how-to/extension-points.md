@@ -331,7 +331,7 @@ Foundry-free {@link sohl.entity.archetype} module and are unit-tested
 independently of any dialog: {@link sohl.entity.archetype.resolveArchetypes}
 filters by `(type, subType)`, dedups by shortcode, and returns winners sorted
 best-first; {@link sohl.entity.archetype.buildArchetypeOptions} turns those into
-UUID-valued `<option>`s (labelled `Name (shortcode)`) plus **(none)**, defaulting
+UUID-valued `<option>`s (labeled `Name (shortcode)`) plus **(none)**, defaulting
 to the top winner (or **(none)** when the type has no archetype). The Foundry
 boundary that gathers candidates from the world directory and every matching
 compendium pack is `fvttDiscoverArchetypes` in `FoundryHelpers.ts`.

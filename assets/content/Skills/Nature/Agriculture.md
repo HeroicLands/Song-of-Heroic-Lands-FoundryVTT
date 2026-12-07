@@ -17,7 +17,7 @@ sohl:
     impairedByRoles: [core, vital, locomotor, manipulator]
 ---
 
-Agriculture is the knowledge of growing crops and of managing everything on a holding that is not under the plough — pasture, orchard, coppice and wood. A character knows the plants native to their own country, can judge the condition of land and equipment, and can put a price on a standing crop.
+Agriculture is the knowledge of growing crops and of managing everything on a holding that is not under the plow — pasture, orchard, coppice and wood. A character knows the plants native to their own country, can judge the condition of land and equipment, and can put a price on a standing crop.
 
 In temperate country the principal crops are wheat, barley, rye, oats, vetch, hay and flax. The basic unit of land is the **acre**, roughly two hundred feet square. Beyond a cottage garden, holdings run something like this:
 

@@ -171,7 +171,7 @@ What still holds for any tracked work, wherever it lands:
 - A correctly named branch in that repository.
 - Verification appropriate to that repository — a site build that succeeds, a
   pack build that compiles, a page that renders.
-- Documentation updated for the changed behaviour.
+- Documentation updated for the changed behavior.
 - A commit or PR description saying what changed and why.
 - If the work also closes an issue **here**, that issue is closed **by hand**,
   with a comment linking the delivering commit or PR. `Closes #<n>` does not work

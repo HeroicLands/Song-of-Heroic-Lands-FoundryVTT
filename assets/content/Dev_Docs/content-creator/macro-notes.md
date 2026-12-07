@@ -89,7 +89,7 @@ type: macro
 
 ### `sohl.macroType` — and why `chat` is rejected
 
-Foundry's Macro schema initialises `type` to `CHAT`, so a script macro must state
+Foundry's Macro schema initializes `type` to `CHAT`, so a script macro must state
 its type explicitly; the compiler always does, defaulting the authored field to
 `script`.
 

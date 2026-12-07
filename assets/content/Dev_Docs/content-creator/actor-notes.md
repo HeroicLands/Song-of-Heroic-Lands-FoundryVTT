@@ -80,7 +80,7 @@ Weathered, and taller than most.
 Known to the watch at Kaldor.
 ```
 
-They become `system.appearance` and `system.dossier`. Prose outside a recognised
+They become `system.appearance` and `system.dossier`. Prose outside a recognized
 anchor is not compiled anywhere — unlike an item note, whose whole body becomes
 its documentation journal.
 
@@ -122,7 +122,7 @@ sohl:
 ```
 
 Attributes and skills are not keys of their own. Each is an entry in
-`sohl.items` that names the catalogue item it copies, with the score or the
+`sohl.items` that names the catalog item it copies, with the score or the
 mastery level as that entry's `system` overlay.
 
 ## The address space
@@ -212,7 +212,7 @@ and never reaches the network. A cold cache fails the compile naming the
 
 A local item shadows a foreign one with the same address, while two _local_
 packs claiming one address still collide. An address that resolves in no
-catalogue is a hard error, and generation refuses to compile any pack from
+catalog is a hard error, and generation refuses to compile any pack from
 incomplete output, so one broken Actor pack stops the Item packs with it.
 
 ### An entry that carries its item inline
@@ -233,7 +233,7 @@ sohl:
         qualityBase: 3
 ```
 
-Prefer an address wherever the item exists in a catalogue: an inline item is
+Prefer an address wherever the item exists in a catalog: an inline item is
 data the note owns, with nothing to keep it in step with the item it resembles.
 Cross-package _links_ in prose go through the
 [[doc-linkmanifest|link manifest]]; an embedded item is data that has to exist

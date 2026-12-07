@@ -19,7 +19,7 @@ sohl:
 
 Dancing is command of the forms current in one's own culture and station — the figures of a hall, the rounds of a village green, the processional steps of a feast day. What it measures is not whether the character completes the dance but how they looked doing it, which in the right room is a matter of some consequence.
 
-An hour or so of dancing is resolved with a single Dancing Success Value test, and the result colours every attempt at persuasion made over the same hour.
+An hour or so of dancing is resolved with a single Dancing Success Value test, and the result colors every attempt at persuasion made over the same hour.
 
 | SV  | Performance                                                  |
 | --- | ------------------------------------------------------------ |

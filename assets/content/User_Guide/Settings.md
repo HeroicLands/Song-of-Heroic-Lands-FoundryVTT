@@ -106,7 +106,7 @@ Open **Configure Asset Packs** to see one row per package:
 Pressing **Fix** does the following for each package:
 
 1. **Default** needs nothing downloaded: every icon and image goes back to the files the package ships with.
-2. **Any other pack** asks for a folder in the world's storage — user data, an S3 bucket or the Forge Assets Library — offering the folder last used for that pack. A warning follows, because files in that folder's `icons/` and `images/` with the same names are overwritten. Cancelling either question leaves that package as it was.
+2. **Any other pack** asks for a folder in the world's storage — user data, an S3 bucket or the Forge Assets Library — offering the folder last used for that pack. A warning follows, because files in that folder's `icons/` and `images/` with the same names are overwritten. Canceling either question leaves that package as it was.
 3. Fix downloads every file the pack lists that the folder lacks or holds at a different size, then points every actor, item, journal page, scene, macro and roll table in the world at the files. A report shows what was downloaded, what was already present, what failed, and how many documents changed.
 
 Things to know:
@@ -171,6 +171,6 @@ Controls the verbosity of SoHL's system log messages in the browser console. Thi
 
 - [[doc-thftsystug|The Fate System]] — what the **Fate** setting turns on.
 - [[doc-afflinjug|Afflictions and Injuries]] — what the **Healing Interval** setting paces.
-- [[doc-cmbtbscsug|Combat Basics]] — the combat behaviour the projectile, gear damage, and distance settings affect.
+- [[doc-cmbtbscsug|Combat Basics]] — the combat behavior the projectile, gear damage, and distance settings affect.
 - [[doc-usingpacksug|Using Compendiums]] — the content a new world starts from.
 - [[doc-userguide|User Guide]] — back to the index.

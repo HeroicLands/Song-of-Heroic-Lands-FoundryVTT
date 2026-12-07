@@ -17,7 +17,7 @@ Each mode is a distinct attack with its **own properties** — a different **asp
 
 Strike modes are not exclusive to gear. **Combat techniques** — a character's trained unarmed and natural attacks (a punch, a kick, a bite, a claw) — are expressed through strike modes as well, using exactly the same structure. That is why strike modes are documented here as an independent concept rather than buried inside weapons. The techniques themselves, and the attacks that inflict no damage at all, are covered in [[doc-unrmdcmb|Unarmed Combat]].
 
-How a strike mode is then used to resolve an attack — the contest, the defences, the margin, and what a landed blow does — is [[doc-atkreslv|Attack Resolution]].
+How a strike mode is then used to resolve an attack — the contest, the defenses, the margin, and what a landed blow does — is [[doc-atkreslv|Attack Resolution]].
 
 ## Common Properties {#common-properties}
 
@@ -101,7 +101,7 @@ A **melee** strike mode is a close-combat attack. In addition to the common prop
   - **Counterstrike** — defending by striking back, a defense that is itself an attack.
 
   Each carries **its own modifier**, applied to the defender's Mastery Level when
-  the mode is used for that defence. They are properties of the mode rather than
+  the mode is used for that defense. They are properties of the mode rather than
   of the weapon, so a flail blocks worse than a broadsword and a mode's thrust
   and swing can defend differently. Either defense can also be individually
   disabled — a weapon that cannot block, or a mode with no counterstrike.

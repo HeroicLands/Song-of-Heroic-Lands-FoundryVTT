@@ -17,13 +17,13 @@ sohl:
     impairedByRoles: [core, vital, manipulator]
 ---
 
-Metalcraft is the everyday smith's trade: the tools, fittings and household metal that a settlement cannot function without. Nails, hinges, pot-hooks, ploughshares, cauldrons, horseshoes, chain. It is the skill that keeps a manor working, and it is the substrate under half the other crafts — the fletcher's arrowheads, the lockmaker's wards, the armourer's plate all begin here.
+Metalcraft is the everyday smith's trade: the tools, fittings and household metal that a settlement cannot function without. Nails, hinges, pot-hooks, plowshares, cauldrons, horseshoes, chain. It is the skill that keeps a manor working, and it is the substrate under half the other crafts — the fletcher's arrowheads, the lockmaker's wards, the armorer's plate all begin here.
 
 # Crafting {#crafting}
 
 Ironmongery is made by the common [[doc-crafting|crafting routine]] — workshop, expense, test, result, masterwork rolls, repair. What follows is what is particular to the forge.
 
-**Test.** A Metalcraft Success Value test, read on the standard ladder, made after the cost and time below have been spent. Weapons marked **[M]** are made by the [[docskill-wpnc#crafting|weaponmaking]] routine instead, and Metalcraft serves as a Secondary Modifier in making metal armour.
+**Test.** A Metalcraft Success Value test, read on the standard ladder, made after the cost and time below have been spent. Weapons marked **[M]** are made by the [[docskill-wpnc#crafting|weaponmaking]] routine instead, and Metalcraft serves as a Secondary Modifier in making metal armor.
 
 | Item           | Cost | Time | Item               | Cost | Time |
 | -------------- | ---- | ---- | ------------------ | ---- | ---- |
@@ -34,7 +34,7 @@ Ironmongery is made by the common [[doc-crafting|crafting routine]] — workshop
 | Chain, light   | 1d   | 3h   | Piton              | ¼d   | 2h   |
 | Crowbar        | 5d   | 10h  | Plate, pewter      | 1¾d  | 10h  |
 | Fetters        | 3d   | 15h  | Plate, tin         | 1d   | 3h   |
-| Goblet, pewter | 1¼d  | 5h   | Ploughshare        | 15d  | 60h  |
+| Goblet, pewter | 1¼d  | 5h   | Plowshare          | 15d  | 60h  |
 | Grainflail [M] | 6d   | 25h  | Scythe             | 6d   | 30h  |
 | Grappling Hook | 5d   | 40h  | Sickle [M]         | 3d   | 20h  |
 | Hammer         | 2d   | 10h  | Spade              | 3d   | 15h  |

@@ -127,7 +127,7 @@ and `cypress/e2e/seedable-random.cy.js` for worked examples, and the
 {@link sohl.entity.result.SuccessTestResult} and offers its controller the choice.
 It returns a separate allocation record: `qualifiers`, `timeDiamonds`,
 `timeReductionPercent`, `unspent`, and an optional `qualifierResult`. It never
-changes the originating roll, expenses, time, items or actors. Cancelling or
+changes the originating roll, expenses, time, items or actors. Canceling or
 losing source ownership returns `undefined`; both input counts default to zero.
 Whole nonnegative counts must fit the earned diamonds, and at most three can
 buy a 10% time reduction each. Set `allowTimeReduction: false` for a routine that
@@ -183,6 +183,6 @@ or modifying an article remains a separate accepted routine action.
 
 One accepted spending choice is retained for each local recorded result. Repeating
 the direct offer returns a copy of that receipt without another dialog, summary,
-or qualifier roll. Cancelling or accepting zero spend permits a later offer.
+or qualifier roll. Canceling or accepting zero spend permits a later offer.
 Unspent diamonds remain explicitly reported for adjudication; the helper does
 not automatically consume them or schedule another allocation.

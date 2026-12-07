@@ -7,13 +7,13 @@ tags: [rules-esoterica]
 data: {packFolder: esoterica}
 ---
 
-**Esoterica** gathers the supernatural rules of _Song of Heroic Lands_: the standing mystical conditions a character carries, and the mystical acts they perform. This introduction explains the two kinds of thing the rest of the section is built from, how mystical acts are tested, and the general mysteries that belong to no single tradition. The particular powers themselves are organised by **tradition** — see [[doc-estrcint|Arcane]], [[doc-estrcint|Divine]], and [[doc-estrcint|Spirit]].
+**Esoterica** gathers the supernatural rules of _Song of Heroic Lands_: the standing mystical conditions a character carries, and the mystical acts they perform. This introduction explains the two kinds of thing the rest of the section is built from, how mystical acts are tested, and the general mysteries that belong to no single tradition. The particular powers themselves are organized by **tradition** — see [[doc-estrcint|Arcane]], [[doc-estrcint|Divine]], and [[doc-estrcint|Spirit]].
 
 # Mysteries and Mystical Abilities
 
 The supernatural is carried by two different kinds of thing, and the distinction between them matters at the table.
 
-A **Mystery** is something a character _is_: a standing supernatural condition, gift, or connection. A character does not "use" their birthsign or their piety in the moment — those simply describe how the character stands in relation to the unseen world, and they colour other rolls in the background. A Mystery may name an **associated skill** it works upon, may carry a **Level** measuring its strength, and may track **charges**.
+A **Mystery** is something a character _is_: a standing supernatural condition, gift, or connection. A character does not "use" their birthsign or their piety in the moment — those simply describe how the character stands in relation to the unseen world, and they color other rolls in the background. A Mystery may name an **associated skill** it works upon, may carry a **Level** measuring its strength, and may track **charges**.
 
 A **Mystical Ability** is something a character _does_: a spell, rite, prayer, or invocation that is deliberately performed to produce a specific effect. Invoking one is an act, resolved with a test, and it either works or it doesn't.
 

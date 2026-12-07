@@ -85,7 +85,7 @@ with each subtype showing only the columns that mean something for it — a
 Spirit Rite's row names its Spirit Power where an Incantation's names its
 Associated Skill, for instance. Each row's **EML** cell is the roll; an
 ability that is out of charges, or a Spirit Rite or Spirit Action with no
-valid Spirit Power, is greyed out and cannot be rolled.
+valid Spirit Power, is grayed out and cannot be rolled.
 
 Removing either is the same action every item carries: open its context menu
 and choose **Delete** — described on [[doc-baseitemug|Base Item]].

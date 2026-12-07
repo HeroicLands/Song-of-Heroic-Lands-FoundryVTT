@@ -7,7 +7,7 @@ tags: [rules-esoterica, rules-esoterica-mystical-abilities-divination-the-arts]
 data: {packFolder: mysticalabilitiesdivination}
 ---
 
-Divination by the entrails of a beast killed for the purpose. The haruspex opens the carcass, examines the liver above all — its lobes, its colour, its marks — and reads there the condition of whatever the sacrifice was made on behalf of.
+Divination by the entrails of a beast killed for the purpose. The haruspex opens the carcass, examines the liver above all — its lobes, its color, its marks — and reads there the condition of whatever the sacrifice was made on behalf of.
 
 Of all the divinatory arts this one reads **conditions rather than events**: not what will happen, but what is wrong. Is the sickness in this house natural? Is the herd sound? Is the field blighted? Is this man poisoned, and by what? Is there something on this place that should not be here? Where scrying shows and cartomancy tells a story, haruspicy diagnoses, and it is the readiest art for hidden corruption of any kind.
 

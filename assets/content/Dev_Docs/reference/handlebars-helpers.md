@@ -114,7 +114,7 @@ When **Calendaria** is active and exposes its public picker API, the date action
 first offers **Pick date**, **Use basic editor**, **Now**, **Clear**, and **Cancel**. **Pick date** opens
 Calendaria's date/time picker. Month and day use that API's one-based values;
 year uses the calendar's display-year offset. Hours and minutes are editable,
-and seconds retain their stored value. Cancelling either dialog leaves the
+and seconds retain their stored value. Canceling either dialog leaves the
 field untouched. **Now** stores the current world time and **Clear** stores
 `null`. **Use basic editor** opens SoHL's editor for any valid date in the active
 calendar, including leap days, and allows editing seconds.

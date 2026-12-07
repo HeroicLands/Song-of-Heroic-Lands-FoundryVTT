@@ -13,7 +13,7 @@ sohl: {kbcat: devdocs}
 
 See also: [[doc-contentlinks|Linking Between Content Notes]], [[doc-shortcodeintegrity|Shortcode Integrity]], [[doc-systemdevelopment|System Development]]
 
-A catalog table — every cloth armour, every animal's attributes, every trauma of a
+A catalog table — every cloth armor, every animal's attributes, every trauma of a
 category — is data that already lives in the frontmatter of the notes it describes.
 Authoring such a table by hand duplicates that data and guarantees drift: the item's
 weight changes, the table does not, and nothing in the build notices.
@@ -187,7 +187,7 @@ WHERE type = 'concoctiongear'
 
 ## Failure and where it runs
 
-A query that cannot be honoured — a syntax error, an unknown column, a column
+A query that cannot be honored — a syntax error, an unknown column, a column
 resolving to a struct — is a **build error** naming the query, and the block is left in
 the body verbatim so the failure is visible in the output as well as on the console.
 In the pack build the note fails to compile; in the knowledgebase build the run exits

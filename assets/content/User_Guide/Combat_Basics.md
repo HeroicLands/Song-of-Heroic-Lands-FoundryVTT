@@ -99,7 +99,7 @@ Every automated action lives on the **combatant** — the tracker row, not the c
 Starting an automated attack opens a small dialog with three fields:
 
 - **Strike Mode** — how you are attacking: one entry per strike mode that can actually reach the target, drawn from the weapons you have readied and the combat techniques you know (melee modes whose reach covers the distance, missile modes within their base range). It is pre-selected for you — the mode this combatant last attacked with in this fight if it is still available (or the weapon whose own action started the attack), otherwise the one with the best chance to hit — so you can usually just press OK. The damage aspect follows from the mode you pick; it is not chosen separately.
-- **Aim** — the body part you are striking at, listed from the defender's own body. What you pick matters when the blow lands: an aimed strike hits that part when your accuracy is good enough, and otherwise drifts outward to a neighbour (see [[#hit-location-aimed-vs-unaimed-strikes|Hit location: aimed vs. unaimed strikes]]).
+- **Aim** — the body part you are striking at, listed from the defender's own body. What you pick matters when the blow lands: an aimed strike hits that part when your accuracy is good enough, and otherwise drifts outward to a neighbor (see [[#hit-location-aimed-vs-unaimed-strikes|Hit location: aimed vs. unaimed strikes]]).
 - **Additional Modifier** — a whole-number bonus or penalty for the circumstances (cover, footing, a called shot's difficulty, a house rule). Leave it at `0` when nothing applies; type a negative number for a penalty.
 
 Press OK to roll the attack, or dismiss the dialog to call the whole thing off — nothing is rolled and nothing is posted.
@@ -119,7 +119,7 @@ Below the card body sit the **defense buttons** — Dodge, Counterstrike, Block,
 Pressing a defense resolves the exchange and posts a result card:
 
 - **Adjustment tables** — every modifier that went into the attacker's roll, and the defender's too when they contested (Block or Dodge).
-- **Attack / Defend columns** — the weapon and defense used, each side's effective mastery level (Eff. AML and Eff. DML), the roll, and the success level, coloured by success or failure.
+- **Attack / Defend columns** — the weapon and defense used, each side's effective mastery level (Eff. AML and Eff. DML), the roll, and the success level, colored by success or failure.
 - **Victory Stars** — the victory margin as stars, filled when the attacker took the exchange and hollow when the defender did; "None" on a tie.
 - **The outcome** — "_attacker_ strikes!" or "Attack misses.", plus any Tactical Advantages earned, whether a weapon broke, and whether either side must make a **Fumble** or **Stumble** test.
 - **Attack Impact** — the impact (damage) formula, when a blow connected.
@@ -230,7 +230,7 @@ deals no impact, and offers the target the normal Hold Strength Trial. A won
 trial offers temporary immobilization and the Hold maintenance loop.
 
 A landed enveloping attack posts **Apply Enveloped** to the affected actor's
-controller. It does not penalize that initial defence or change their character
+controller. It does not penalize that initial defense or change their character
 without confirmation. Accepting creates an **Enveloped** physical-condition
 Trauma. It contributes a named −20 to attacks, Block, Counterstrike and Dodge.
 The trauma stays until its owner deletes it; no clock or automatic escape test
@@ -239,7 +239,7 @@ removes it. Deleting the trauma restores the combat modifiers.
 ## Choosing Impact Tactical Advantages
 
 On a landed damage result, the attacking player may select **Spend Impact TAs**
-and enter how many advantages to use. The count starts at **0**; cancelling or
+and enter how many advantages to use. The count starts at **0**; canceling or
 leaving the original result alone spends none. Include any additional advantages
 the referee awarded. The system applies the mode’s per-advantage value and posts
 an adjusted impact card without rerolling the damage dice. The recorded dice

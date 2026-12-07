@@ -138,12 +138,12 @@ Deltas are never persisted. To change the base value permanently, update the und
 
 ### Test methods
 
-| Method                       | Returns                              | Description                                                                                                                                 |
-| ---------------------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `successTest(context)`       | `SuccessTestResult \| null \| false` | Standard d100 test. Shows dialog for situational modifiers, rolls, evaluates, posts to chat. Returns `null` if cancelled, `false` on error. |
-| `successValueTest(context)`  | `SuccessTestResult \| null \| false` | Like `successTest` but produces a quality-of-result value rather than just pass/fail.                                                       |
-| `opposedTestStart(context)`  | `OpposedTestResult \| null`          | Starts an opposed test: performs the source actor's success test, creates an `OpposedTestResult` awaiting the target's response.            |
-| `opposedTestResume(context)` | `OpposedTestResult \| null \| false` | Completes an opposed test: performs the target's success test and evaluates the opposed outcome.                                            |
+| Method                       | Returns                              | Description                                                                                                                                |
+| ---------------------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `successTest(context)`       | `SuccessTestResult \| null \| false` | Standard d100 test. Shows dialog for situational modifiers, rolls, evaluates, posts to chat. Returns `null` if canceled, `false` on error. |
+| `successValueTest(context)`  | `SuccessTestResult \| null \| false` | Like `successTest` but produces a quality-of-result value rather than just pass/fail.                                                      |
+| `opposedTestStart(context)`  | `OpposedTestResult \| null`          | Starts an opposed test: performs the source actor's success test, creates an `OpposedTestResult` awaiting the target's response.           |
+| `opposedTestResume(context)` | `OpposedTestResult \| null \| false` | Completes an opposed test: performs the target's success test and evaluates the opposed outcome.                                           |
 
 ### Prior test results
 

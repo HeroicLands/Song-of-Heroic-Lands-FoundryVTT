@@ -17,7 +17,7 @@ sohl:
     impairedByRoles: [core, vital, manipulator]
 ---
 
-Fishing is the taking of fish and other water creatures by whatever means the water rewards — hook and line, spear, net, weir, or bare hands. Culture, geography and quarry decide which technique is favoured; the skill covers competence in all of them.
+Fishing is the taking of fish and other water creatures by whatever means the water rewards — hook and line, spear, net, weir, or bare hands. Culture, geography and quarry decide which technique is favored; the skill covers competence in all of them.
 
 A Fishing Success Value test is made **once per four hours**, modified for technique and water. What it yields is **food-days**: a day's fish weighs about six pounds, of which half is edible.
 

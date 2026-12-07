@@ -55,7 +55,7 @@ async treatInjury(context: SohlActionContext) {
     let hr = context.scope?.healingRate;              // 1. card pre-filled it
     if (hr == null && !context.skipDialog) {          // 2. run by hand → ask
         const form = await dialog({ /* Healing Rate */ });
-        if (!form) return undefined;                  //    cancelled → abort
+        if (!form) return undefined;                  //    canceled → abort
         hr = Number(form.healingRate);
     }
     if (hr == null) return undefined;                 // 3. skipDialog + nothing → abort

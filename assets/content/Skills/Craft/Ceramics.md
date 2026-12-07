@@ -22,7 +22,7 @@ Ceramics is making durable things out of clay and heat. A potter is nominally a 
 
 The shaping is quick. An experienced potter throws a bowl on a stick wheel in minutes and works several pieces at once. What takes time is everything after: drying without cracking, firing without exploding, glazing without ruin.
 
-Knowing the craft's history, or recognising an unfamiliar technique or an anomalous clay, is a different question from throwing a pot — that is a Reasoning (Ceramics) test rather than a Ceramics one.
+Knowing the craft's history, or recognizing an unfamiliar technique or an anomalous clay, is a different question from throwing a pot — that is a Reasoning (Ceramics) test rather than a Ceramics one.
 
 # Crafting {#crafting}
 

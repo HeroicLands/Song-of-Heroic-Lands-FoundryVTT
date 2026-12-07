@@ -154,7 +154,7 @@ condition, and no reader distinguishes them, so `false` carries both. A
 **A document's flag is independent of the prose it was compiled with.** A being
 whose source note is unfinished also carries a notice in `system.dossier` — that
 sentence is what the author published, while `isDraft` is the referee's own
-judgement about their world. Clearing the flag leaves the sentence, and that is
+judgment about their world. Clearing the flag leaves the sentence, and that is
 deliberate; the two are never derived from one another at runtime.
 
 **Where a referee sets it.** The identity block of every Actor and Item sheet
@@ -173,7 +173,7 @@ rule: whoever can edit the sheet can set the mark.
 **Where the flag shows.** A draft document's image carries an amber outline on
 its own sheet, in the sidebar directory and in the compendium browser. One class
 (`sohl-draft`, from {@link sohl.apps.foundry.DRAFT_MARK_CLASS}) and one
-stylesheet rule serve all three, so they cannot drift; the colour is overridable
+stylesheet rule serve all three, so they cannot drift; the color is overridable
 as `--sohl-draft-mark-color`.
 
 Two Foundry facts make the directories reachable, and both are worth knowing

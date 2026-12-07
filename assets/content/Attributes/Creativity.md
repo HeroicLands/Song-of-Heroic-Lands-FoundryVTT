@@ -37,4 +37,4 @@ Visionaries perceive possibilities that others cannot imagine. They conceive of 
 
 ### In Practice
 
-When a carpenter is asked to design a new market stall, the banal one repeats the existing design exactly. The predictable one suggests minor variations. The average carpenter improves the drainage slightly. The innovative one reorganises the interior to hold fifty per cent more goods without additional footprint. The visionary suggests a design that changes how markets are built throughout the realm.
+When a carpenter is asked to design a new market stall, the banal one repeats the existing design exactly. The predictable one suggests minor variations. The average carpenter improves the drainage slightly. The innovative one reorganizes the interior to hold fifty per cent more goods without additional footprint. The visionary suggests a design that changes how markets are built throughout the realm.

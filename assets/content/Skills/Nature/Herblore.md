@@ -53,6 +53,6 @@ An apothecary preserves and stores herbs in a dry, dark workshop with a Herblore
 | Strong  | 3d        | 12d — or (3d8)d       | 48d         |
 | Great   | 30d       | 120d — or (3d8 × 10)d | 480d        |
 
-Wholesale is what a forager charges a herbalist; where the herbalist gathered it themselves, there is no such cost. Retail is what a herbalist charges a professional buying ingredients. The potion price is what a customer pays, and randomises as four times the ingredient dice.
+Wholesale is what a forager charges a herbalist; where the herbalist gathered it themselves, there is no such cost. Retail is what a herbalist charges a professional buying ingredients. The potion price is what a customer pays, and randomizes as four times the ingredient dice.
 
 Herblore is one of the trades that develops a nose, and a character distracted or unfocused tests their best olfactory skill to register a smell at all.

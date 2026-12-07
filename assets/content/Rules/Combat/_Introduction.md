@@ -11,7 +11,7 @@ data: {packFolder: rulescombat}
 
 **Combat** resolves as a contest between two characters rather than as a roll against a fixed difficulty: attacker and defender each test, and the margin between their [[doc-sccsstst#success-level|success levels]] decides how decisively the exchange went. Nothing about that is peculiar to fighting — it is an ordinary [[doc-oppsdtst#opposed-test|Opposed Test]], applied to the one situation in the game where the stakes are usually mortal.
 
-Combat is the most rules-dense part of play because it is where the most is at risk, but the shape of it is small. **One exchange is one contest.** Everything else — reach, aim, impact, armour, the wound, the shock, the nerve that fails afterwards — hangs off that single comparison.
+Combat is the most rules-dense part of play because it is where the most is at risk, but the shape of it is small. **One exchange is one contest.** Everything else — reach, aim, impact, armor, the wound, the shock, the nerve that fails afterwards — hangs off that single comparison.
 
 ## Rounds and Turns {#rounds-and-turns}
 
@@ -35,7 +35,7 @@ An attack and the response to it are a single **exchange**, resolved at once rat
 
 How an attack is delivered depends on the strike mode being used — the specific way a weapon, a natural weapon, or an empty hand is brought to bear — and on whether the attacker closes to melee, looses at range, or fights unarmed:
 
-**[[doc-mlattcks|Melee]]** — at contact, tested against **Melee**, with all four defences available and both combatants inside each other's reach.
+**[[doc-mlattcks|Melee]]** — at contact, tested against **Melee**, with all four defenses available and both combatants inside each other's reach.
 
 **[[doc-msslattc|Missile]]** — across ground the attacker does not cross, tested against **Archery**, **Throwing** or **Sling**, where range costs precision and the target usually cannot strike back.
 

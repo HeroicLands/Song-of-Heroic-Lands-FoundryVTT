@@ -18,13 +18,13 @@ SoHL uses **test-driven development (TDD)**. Tests are written before the code t
 
 SoHL has two complementary test suites with very different scope and cadence:
 
-|                  | **Unit tests (vitest)**                                                                                           | **Integration tests (Cypress)**                                                                                                                             |
-| ---------------- | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Scope**        | The Foundry-free **logic layer** — Logic classes and domain objects, in Node                                      | The **running system** in a real Foundry instance — sheets, hooks, documents, the full client                                                               |
-| **Needs**        | Just `npm` (no Foundry, no browser)                                                                               | Foundry (Docker/felddy container) **+ a Foundry license**                                                                                                   |
-| **When it runs** | **Every CI build** — unit tests (plus the purity smoke test) are part of the build pipeline and gate every change | **Nightly and on request on Intrepid** — 01:30 America/Los_Angeles, manual dispatch, or an `e2e`-labelled PR; local iteration uses focused `e2e:fast` specs |
-| **Speed**        | Seconds                                                                                                           | Minutes (seeds a world, serves it, drives a browser)                                                                                                        |
-| **Guide**        | [Running tests](#running-tests) and below                                                                         | [Browser end-to-end tests (Cypress)](#browser-end-to-end-tests-cypress) (near the end)                                                                      |
+|                  | **Unit tests (vitest)**                                                                                           | **Integration tests (Cypress)**                                                                                                                            |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Scope**        | The Foundry-free **logic layer** — Logic classes and domain objects, in Node                                      | The **running system** in a real Foundry instance — sheets, hooks, documents, the full client                                                              |
+| **Needs**        | Just `npm` (no Foundry, no browser)                                                                               | Foundry (Docker/felddy container) **+ a Foundry license**                                                                                                  |
+| **When it runs** | **Every CI build** — unit tests (plus the purity smoke test) are part of the build pipeline and gate every change | **Nightly and on request on Intrepid** — 01:30 America/Los_Angeles, manual dispatch, or an `e2e`-labeled PR; local iteration uses focused `e2e:fast` specs |
+| **Speed**        | Seconds                                                                                                           | Minutes (seeds a world, serves it, drives a browser)                                                                                                       |
+| **Guide**        | [Running tests](#running-tests) and below                                                                         | [Browser end-to-end tests (Cypress)](#browser-end-to-end-tests-cypress) (near the end)                                                                     |
 
 The rule of thumb: **push as much logic as possible into the Foundry-free layer so it can be unit-tested**, and reserve the integration suite for what only a live client can prove (sheet and canvas rendering, persistence, cross-document flows). Card and dialog **HTML** is an exception — it renders in Node and is asserted in the unit suite (see [Asserting rendered HTML in unit tests](#asserting-rendered-html-in-unit-tests)). Both suites are written test-first; the Cypress suite doubles as an executable specification (see below).
 
@@ -382,7 +382,7 @@ Once a container is up, reach for `npm run e2e:fast` instead — it rebuilds, re
 cycles the world, waits for it to serve, and runs the specs you name, which is
 the loop you actually want while writing a spec or chasing a failure. See
 [Fast iteration](#fast-iteration-npm-run-e2efast). Do not hand-roll that sequence:
-every step of it has a quiet failure mode, catalogued there. The harness is fully
+every step of it has a quiet failure mode, cataloged there. The harness is fully
 isolated from your dev/qa worlds:
 
 **The harness is not this repository's.** Standing a licensed Foundry up,
@@ -425,7 +425,7 @@ Node, which sets neither header a browser would, so a POST carries
 
 **Foundry licensing for the test container.** The `test` container runs under the
 same Foundry key the owner already holds for the `dev` and `qa` installations; no
-separate or spare licence is needed. Foundry's terms allow one key to run any
+separate or spare license is needed. Foundry's terms allow one key to run any
 number of instances so long as at most one of them is reachable past the login
 screen by anyone other than the key's owner. Every container this harness starts
 is an owner-only installation, so they share the key, and a design that opened a
@@ -442,7 +442,7 @@ then persists in that root's `Config/license.json`:
 FOUNDRYVTT_TEST_DATA=/Users/you/Games/fvtt/data-e2e   # its own directory, never dev's or qa's
 FOUNDRY_LICENSE_KEY=XXXXX-XXXXX-XXXXX-XXXXX-XXXXX-XXXXX  # the key the other stages use
 FOUNDRY_USERNAME=your-foundry-account     # account-wide; downloads Foundry
-FOUNDRY_PASSWORD=your-foundry-password    # download credentials, not licence signing
+FOUNDRY_PASSWORD=your-foundry-password    # download credentials, not license signing
 ```
 
 `FOUNDRYVTT_<STAGE>_LICENSE_KEY` sets the key for one stage's container and takes
@@ -458,12 +458,12 @@ FOUNDRYVTT_TEST_WORLD= npm run container:test -- recreate
 
 The empty value is a declared "never auto-launch a world". An unset
 `FOUNDRYVTT_TEST_WORLD` instead leaves the image's own `FOUNDRY_WORLD` in
-effect, so a world could launch before the licence is signed. `recreate` is
+effect, so a world could launch before the license is signed. `recreate` is
 required because an existing container keeps the environment and the data-root
 mount it was created with: `start` on it reuses them, so it would run against
 the old data root and sign the wrong installation. `recreate` removes only the
 disposable `test` container; the `dev` and `qa` containers are untouched. Then
-open `http://localhost:30003/setup` in a browser and accept the licence agreement
+open `http://localhost:30003/setup` in a browser and accept the license agreement
 once. When the container reports "software license requires signature", the
 signature is missing for that data root; the run stops with those instructions
 instead of waiting for the world to activate. The e2e run itself recreates the
@@ -504,7 +504,7 @@ for the container details and download cache.
 `heroiclands-foundry-test` and signed against that one hostname.
 The two suites recreate and reseed the same container and its data root, so they
 never run at once: finish one `e2e:full` or `e2e:fast` run before starting the
-other's. The limit is the shared container and data root, not the licence.
+other's. The limit is the shared container and data root, not the license.
 
 ### Which build the suite runs on — the two tracks {#which-build-the-suite-runs-on-the-two-tracks}
 
@@ -1007,7 +1007,7 @@ container:
 - **Foundry's `awsConfig`**: `cypress/s3/aws-e2e.json` copied into the data
   root's `Config/`, and `FOUNDRY_AWS_CONFIG=aws-e2e.json` in the environment
   when the container is created (the harness passes every `FOUNDRY_*` variable
-  through), so `FilePicker.matchS3URL` recognises the bucket.
+  through), so `FilePicker.matchS3URL` recognizes the bucket.
 
 With SeaweedFS as the server:
 

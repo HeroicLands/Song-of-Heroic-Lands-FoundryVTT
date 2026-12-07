@@ -168,7 +168,7 @@ const PROSE_ICONS = {
     "not-applicable": { style: "solid", icon: "xmark", label: "not applicable" },
     menu: { style: "solid", icon: "ellipsis-vertical", fixedWidth: true, label: "actions menu" },
     run: { style: "solid", icon: "play", label: "run this action" },
-    shield: { style: "solid", icon: "shield-halved", label: "armour" },
+    shield: { style: "solid", icon: "shield-halved", label: "armor" },
     compass: { style: "solid", icon: "compass", label: "guided tour" },
     flask: { style: "solid", icon: "flask", label: "under construction" },
 };

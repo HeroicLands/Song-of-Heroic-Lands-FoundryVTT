@@ -17,7 +17,7 @@ sohl:
     impairedByRoles: [core, vital, locomotor, manipulator]
 ---
 
-Animalcraft is the domestication, breeding, keeping and handling of animals, droving and driving included. Individual livelihoods specialise, but the skill applies across all the domesticated animals of a culture — in temperate country, four broad groups: birds, dogs, horses, and livestock, the last taking in sheep, goats, oxen, cattle, pigs, chickens, ducks and geese. Other cultures add their own.
+Animalcraft is the domestication, breeding, keeping and handling of animals, droving and driving included. Individual livelihoods specialize, but the skill applies across all the domesticated animals of a culture — in temperate country, four broad groups: birds, dogs, horses, and livestock, the last taking in sheep, goats, oxen, cattle, pigs, chickens, ducks and geese. Other cultures add their own.
 
 **Animal lore.** A character may test Animalcraft to read a domesticated animal's health or temper:
 

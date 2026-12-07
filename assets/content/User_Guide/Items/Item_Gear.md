@@ -104,7 +104,7 @@ Gear adds these actions to the standard item actions. Condition and repair actio
 
 **Edit**, **Delete**, and **Output Description to Chat** belong to every item and are described once on [[doc-baseitemug|Base Item]] — they behave no differently on gear.
 
-Individual gear types add further actions of their own: a weapon has its attack and defence actions ([[doc-weapongearug|Weapon]]) and armor has **Toggle Worn** ([[doc-armorgearug|Armor]]). The types that add nothing — [[doc-containergearug|Containers]], [[doc-concoctiongearug|Concoctions]], [[doc-projectilegearug|Projectiles]], and [[doc-miscgearug|Miscellaneous Gear]] — inherit **Toggle Carried** exactly as described below.
+Individual gear types add further actions of their own: a weapon has its attack and defense actions ([[doc-weapongearug|Weapon]]) and armor has **Toggle Worn** ([[doc-armorgearug|Armor]]). The types that add nothing — [[doc-containergearug|Containers]], [[doc-concoctiongearug|Concoctions]], [[doc-projectilegearug|Projectiles]], and [[doc-miscgearug|Miscellaneous Gear]] — inherit **Toggle Carried** exactly as described below.
 
 # Toggle Carried {#toggle-carried}
 

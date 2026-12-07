@@ -85,7 +85,7 @@ Armor defines **no hidden actions** — Toggle Worn is the whole of what armor a
 
 **The armor must be carried.** Toggle Worn is refused while the armor's **Is Carried** is false — you cannot put on something that is not on your person. While the armor is not carried:
 
-- the :icon shield: button on the Gear tab row is greyed out, with the tooltip _"Armor must be carried before it can be worn"_;
+- the :icon shield: button on the Gear tab row is grayed out, with the tooltip _"Armor must be carried before it can be worn"_;
 - the **Worn** checkbox on the armor's own Properties tab is disabled;
 - and the action refuses to run however it is invoked.
 
@@ -120,9 +120,9 @@ Two consequences are worth knowing at the table:
 - **It does not check whether anything fits.** Nothing stops a character from wearing four hauberks at once; layering is the table's judgment, not the system's.
 - **It does not pick the armor up.** Toggle Worn works on armor already carried; use **Toggle Carried** to get it there.
 
-> **Known gap.** **Toggle Worn is missing from the Gear row's :icon menu: Actions context menu**, even while the armor is carried. The menu shows only Edit, Toggle Carried, Delete, and Output Description to Chat. Use the :icon shield: button on the row, or the :icon run: on the armor's **Actions** tab, both of which work correctly. The same defect hides a weapon's attack and defence actions from that menu.
+> **Known gap.** **Toggle Worn is missing from the Gear row's :icon menu: Actions context menu**, even while the armor is carried. The menu shows only Edit, Toggle Carried, Delete, and Output Description to Chat. Use the :icon shield: button on the row, or the :icon run: on the armor's **Actions** tab, both of which work correctly. The same defect hides a weapon's attack and defense actions from that menu.
 >
-> Relatedly, the armor's **Actions** tab lists _Toggle Worn_ with an active :icon run: even when the armor is not carried; clicking it there simply does nothing rather than telling you why. The greyed :icon shield: button on the Gear tab is the honest indicator.
+> Relatedly, the armor's **Actions** tab lists _Toggle Worn_ with an active :icon run: even when the armor is not carried; clicking it there simply does nothing rather than telling you why. The grayed :icon shield: button on the Gear tab is the honest indicator.
 
 # See also
 

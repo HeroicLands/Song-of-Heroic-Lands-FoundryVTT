@@ -34,4 +34,4 @@ Leather goods are made by the common [[doc-crafting|crafting routine]] — works
 | Bow case                | 10d  | 20h  | Sling                        | ½d   | 5h   |
 | Waterskin, 2qt.         | 9d   | 50h  | Whip                         | 4d   | 25h  |
 
-**Armour.** Hideworking makes leather armour outright, and lends its Secondary Modifier to the crafting of kurbul and scale — the first being hide hardened in wax, the second hide or fabric carrying metal or horn plates that somebody still has to sew on.
+**Armor.** Hideworking makes leather armor outright, and lends its Secondary Modifier to the crafting of kurbul and scale — the first being hide hardened in wax, the second hide or fabric carrying metal or horn plates that somebody still has to sew on.

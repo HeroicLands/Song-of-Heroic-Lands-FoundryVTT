@@ -48,9 +48,9 @@ The **Spirit** tradition draws its power from spirits — ancestors, totems, and
 
 # Birthsign
 
-A passive influence conferred by the celestial sign under which the character was born. A birthsign is never invoked; it quietly shapes the character, strengthening the aptitudes it favours and weakening others.
+A passive influence conferred by the celestial sign under which the character was born. A birthsign is never invoked; it quietly shapes the character, strengthening the aptitudes it favors and weakening others.
 
-A birthsign is a standing **Mystery** the character carries: attach the sign the character was born under, and it adjusts the [[doc-mstrylvl#effective-mastery-level|Effective Mastery Level]] of the skills it governs — a bonus to those the sign favours, a penalty to those it hinders. Each sign is named, and a character bears the one under which they were born.
+A birthsign is a standing **Mystery** the character carries: attach the sign the character was born under, and it adjusts the [[doc-mstrylvl#effective-mastery-level|Effective Mastery Level]] of the skills it governs — a bonus to those the sign favors, a penalty to those it hinders. Each sign is named, and a character bears the one under which they were born.
 
 # Mysteries
 
@@ -58,7 +58,7 @@ Standing arcane conditions a character carries. (The tradition-agnostic mysterie
 
 ## Fate
 
-The measure of a character's power to bend destiny in their favour — the pool of **Fate** a character holds. Fate is not performed as an ability; it is a resource the character spends. After a roll has settled, a character may spend Fate to improve that roll's outcome, raising its [[doc-sccsstst#success-level|success level]]. See [[doc-fatepnts|Fate]] for how Fate is held and spent, and _Divination_ below for the arcane act of reading fate.
+The measure of a character's power to bend destiny in their favor — the pool of **Fate** a character holds. Fate is not performed as an ability; it is a resource the character spends. After a roll has settled, a character may spend Fate to improve that roll's outcome, raising its [[doc-sccsstst#success-level|success level]]. See [[doc-fatepnts|Fate]] for how Fate is held and spent, and _Divination_ below for the arcane act of reading fate.
 
 # Mystical Abilities
 

@@ -88,7 +88,7 @@ it, see [[doc-extensionpoints|Extension Points]].
 Treat both surfaces as **read-first**. To _change_ state, prefer a document's own
 actions and the system's mutation paths over writing fields directly: an actor
 mutates only itself, and cross-actor effects route through a target-addressed
-acknowledgement flow — see
+acknowledgment flow — see
 [[doc-architecture#actor-state-sovereignty|actor state sovereignty]].
 
 ## See also

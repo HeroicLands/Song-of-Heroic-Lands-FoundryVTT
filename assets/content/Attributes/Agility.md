@@ -37,4 +37,4 @@ Graceful folk possess movement that is almost beautiful to behold. Every gesture
 
 ### In Practice
 
-When a rope breaks beneath a person climbing a cliff, the blundering climber falls helplessly. The clumsy one makes a desperate grab and tumbles onto a ledge below. The average climber falls far but lands on stone somehow and survives maimed. The nimble climber catches themselves with a hand and stabilises on a hold. The graceful climber somehow twists mid-fall and lands running, barely bruised, as though they had planned for this eventuality.
+When a rope breaks beneath a person climbing a cliff, the blundering climber falls helplessly. The clumsy one makes a desperate grab and tumbles onto a ledge below. The average climber falls far but lands on stone somehow and survives maimed. The nimble climber catches themselves with a hand and stabilizes on a hold. The graceful climber somehow twists mid-fall and lands running, barely bruised, as though they had planned for this eventuality.

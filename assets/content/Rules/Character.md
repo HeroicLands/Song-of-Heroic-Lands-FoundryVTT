@@ -249,7 +249,7 @@ A wound that was slow to mend can leave a mark that never heals — a withered a
 
 A limb can be out of the fight in two quite different ways, and the difference decides what happens to whatever it was carrying.
 
-**Immobilized** — the limb is held fast: pinned in a wrestler's grip, tangled in a net, bound with rope, or locked rigid by a spell. It cannot be moved, so it cannot strike, block, parry, or be brought to bear on anything, and any test needing it fails. But it is still a working limb: the fingers still close, and **it keeps whatever it was holding**. A hold is not a disarm — taking the weapon out of a pinned hand is a separate act of prising it loose.
+**Immobilized** — the limb is held fast: pinned in a wrestler's grip, tangled in a net, bound with rope, or locked rigid by a spell. It cannot be moved, so it cannot strike, block, parry, or be brought to bear on anything, and any test needing it fails. But it is still a working limb: the fingers still close, and **it keeps whatever it was holding**. A hold is not a disarm — taking the weapon out of a pinned hand is a separate act of prying it loose.
 
 Immobilization is recorded as the **Immobilized** condition naming the affected limb, whatever imposed it. A grappler's hold and a binding spell impart exactly the same condition, and both end the same way: remove the condition and the limb is free again on the spot.
 
@@ -419,6 +419,6 @@ The band is the number in words — what a companion would say, looking at them.
 
 Health measures **bodily injury only**. It is deliberately blind to every other way a character can be taken out of a fight — being [[doc-fatigue|winded or weary]], [[doc-shock|stunned or unconscious]], [[doc-fear|afraid]], or otherwise overcome. Those are tracked separately and have their own effects.
 
-So Health is not a readiness score. A character can read **Excellent** and still be unconscious, exhausted, or paralysed with fear. Read Health for _how hurt they are_, and read their conditions for _whether they can act_.
+So Health is not a readiness score. A character can read **Excellent** and still be unconscious, exhausted, or paralyzed with fear. Read Health for _how hurt they are_, and read their conditions for _whether they can act_.
 
 See also: [[doc-injrylvl|Injury]] for how wounds and their impairments are determined, [[doc-traumaintro|Trauma]] for the wider picture of harm, and [[doc-hlngbs|Healing Base]] for recovery.

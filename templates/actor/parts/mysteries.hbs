@@ -139,7 +139,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
                 </div>
                 {{#each section.items as |ability|}}
                 {{!-- A disabled ability — out of charges, or a spirit-power
-                subtype without a valid Spirit Power — is greyed out and its EML
+                subtype without a valid Spirit Power — is grayed out and its EML
                 roll is blocked until the condition clears. --}}
                 <li class="ledger__row item{{#if ability.logic.isDisabled}} ledger__row--disabled{{/if}}" data-search-name="{{ability.name}}" data-item-id="{{ability.id}}" data-item-name="{{ability.name}}">
                     <div class="ledger__icon default-action">

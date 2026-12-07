@@ -11,7 +11,7 @@ data: {packFolder: rules}
 
 Every term these rules define, and where it is defined. This is an index, not a second set of definitions: each entry points at the one place the term is settled, so that a chapter using a word as though you already know it has somewhere to send you.
 
-Terms are listed under the name the rules use for them. Where a term is a kind of something else — a defence, a body role, a success level — the entry points at the passage that lists the whole set, because the set is what makes the member intelligible.
+Terms are listed under the name the rules use for them. Where a term is a kind of something else — a defense, a body role, a success level — the entry points at the passage that lists the whole set, because the set is what makes the member intelligible.
 
 ## A
 
@@ -31,7 +31,7 @@ Terms are listed under the name the rules use for them. Where a term is a kind o
 - **Basic Test** — [[doc-sccsstst#basic-test|Success Tests: Basic tests]]
 - **Birthsign** — [[doc-brthsgn|Birthsign]]
 - **Bleeding** — [[doc-bleeding|Bleeding]]
-- **Block** — [[doc-atkreslv#the-defence|Attack Resolution: The Defence]]
+- **Block** — [[doc-atkreslv#the-defence|Attack Resolution: The Defense]]
 - **Blood Loss Advance Test** — [[doc-bleeding#blood-loss-advance-test|Bleeding: Blood Loss Advance Test]]
 - **Blood Stoppage Test** — [[doc-bleeding#blood-stoppage-test|Bleeding: Blood Stoppage Test]]
 - **Body Part** — [[doc-character#body-parts|Body Structure: Body Parts]]
@@ -46,16 +46,16 @@ Terms are listed under the name the rules use for them. Where a term is a kind o
 - **Combat Technique** — [[doc-unrmdcmb#combat-techniques|Unarmed Combat: Combat Techniques]]
 - **Competence** — [[doc-mstrylvl#competence|Mastery Level: Competence]]
 - **Core** (body role) — [[doc-character#body-part-roles|Body Structure: Body Part Roles]]
-- **Counterstrike** — [[doc-atkreslv#the-defence|Attack Resolution: The Defence]]
+- **Counterstrike** — [[doc-atkreslv#the-defence|Attack Resolution: The Defense]]
 - **Course Test** — [[doc-afflctnrules#course-test|Afflictions: Course Test]]
 - **Critical Failure (CF)** — [[doc-sccsstst#success-level|Success Tests: Success Level]]
 - **Critical Success (CS)** — [[doc-sccsstst#success-level|Success Tests: Success Level]]
 
 ## D
 
-- **Defence** — [[doc-atkreslv#the-defence|Attack Resolution: The Defence]]
+- **Defense** — [[doc-atkreslv#the-defence|Attack Resolution: The Defense]]
 - **Divination** — [[doc-divintro|Divination]]
-- **Dodge** — [[doc-atkreslv#the-defence|Attack Resolution: The Defence]]
+- **Dodge** — [[doc-atkreslv#the-defence|Attack Resolution: The Defense]]
 - **Dominance** — [[doc-character#dominance|Body Structure: Dominance]]
 
 ## E
@@ -92,7 +92,7 @@ Terms are listed under the name the rules use for them. Where a term is a kind o
 
 ## I
 
-- **Ignore** (defence) — [[doc-atkreslv#the-defence|Attack Resolution: The Defence]]
+- **Ignore** (defense) — [[doc-atkreslv#the-defence|Attack Resolution: The Defense]]
 - **Immobilized** — [[doc-physclcn#immobilized|Physical Condition: Immobilized]]
 - **Impact** — [[doc-atkreslv#impact-and-aspect|Attack Resolution: Impact and Aspect]]
 - **Impairment** — [[doc-imprmnt|Impairment]]

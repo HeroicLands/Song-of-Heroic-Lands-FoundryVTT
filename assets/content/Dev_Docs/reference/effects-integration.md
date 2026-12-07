@@ -189,7 +189,7 @@ SoHL ships its own dispatcher for document-level subscriptions ([[doc-eventqueue
 | `turnStart`       | `combat, combatant, turn, round, skipped` | `combatTurn` (derived)  |
 | `turnEnd`         | `combat, combatant, turn, round, skipped` | `combatTurn` (derived)  |
 
-`roundEnd` / `turnEnd` are synthesised in [`SohlHookBridge`](../../../../src/core/logic/SohlHookBridge.ts) by tracking the prior state per combat across `combatRound` / `combatTurn` fires.
+`roundEnd` / `turnEnd` are synthesized in [`SohlHookBridge`](../../../../src/core/logic/SohlHookBridge.ts) by tracking the prior state per combat across `combatRound` / `combatTurn` fires.
 
 ### Custom triggers
 
@@ -224,14 +224,14 @@ See [[doc-eventqueue|Event Queue]] for the subscription model, cascading dispatc
 Enveloped is a persistent `physcond` Trauma with shortcode `enveloped`, not a
 timed Active Effect or an automatic escape routine. Like the Prone combat
 penalty, it has a named modifier contribution: `Env`, −20. It covers every
-weapon/technique attack and melee defence plus the Dodge skill's mastery level.
+weapon/technique attack and melee defense plus the Dodge skill's mastery level.
 {@link sohl.document.item.logic.applyEnvelopedCombat} reads the owner's trauma
 during finalization. Removing the trauma removes the delta through the modifier's
 `delete` API, which also invalidates its cached effective value.
 
 {@link sohl.document.actor.logic.offerEnveloped} records a successful enveloping
 exchange on a participant controlled by the posting client and addresses
-**Apply Enveloped** to the affected controller. It adds no initial-defence
+**Apply Enveloped** to the affected controller. It adds no initial-defense
 penalty. {@link sohl.document.actor.logic.applyEnveloped} revalidates ownership,
 the bound controller and the immutable offer after confirmation. A fixed
 trauma identity and offer marker make retry safe; a GM's ownership does not

@@ -33,7 +33,7 @@ provides a known sequence: the human's attack is stopped by Block, then the
 orc's attack gets through and causes an **S2** injury on the human.
 
 Impact is calculated automatically when an attack gets through. The defender
-then uses **Calculate Injury**, which takes location and armour into account.
+then uses **Calculate Injury**, which takes location and armor into account.
 Check **create injury on character sheet** in the injury dialog so the tutorial
 records the wound regardless of the world's normal setting. The GM can see and
 operate both sides' controls during this lesson.

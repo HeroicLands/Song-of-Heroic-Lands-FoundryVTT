@@ -23,7 +23,7 @@ Shipwright is the building of ships and boats and much of what goes on them, sai
 
 **Clinker** planking overlaps, giving a lighter and far more flexible hull — fast, forgiving in a seaway, and limited in the size it can reach before the method defeats itself.
 
-Which tradition a shipwright learned depends entirely on where they were raised, and their Mastery Level is keyed to that home region. Building in the foreign style reduces Mastery Level by **40**. In the border regions where both are practised, a shipwright must still commit to one, but the foreign penalty is only **20**. A handful of great shipyards work both, and those are the places where new designs come from.
+Which tradition a shipwright learned depends entirely on where they were raised, and their Mastery Level is keyed to that home region. Building in the foreign style reduces Mastery Level by **40**. In the border regions where both are practiced, a shipwright must still commit to one, but the foreign penalty is only **20**. A handful of great shipyards work both, and those are the places where new designs come from.
 
 **Construction** is measured in worker-months of 24 days. A shipyard typically carries about five workers per point of the settlement's Market Size, which is why serious hulls only come out of serious ports.
 

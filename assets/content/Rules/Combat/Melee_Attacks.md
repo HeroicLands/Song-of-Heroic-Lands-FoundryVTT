@@ -11,7 +11,7 @@ data: {packFolder: rulescombat}
 
 A **melee attack** is one delivered at arm's length or a weapon's length — close enough that both combatants can reach each other, and close enough that the answer comes back in the same instant. It resolves by the ordinary [[doc-atkreslv#resolving-an-attack|attack sequence]]; what follows is what is particular to fighting at contact.
 
-Every melee attack is made with a **melee [[doc-strkmds|strike mode]]** and tested against the **Melee** skill, whatever the weapon. A fighter's training does not fragment along weapon lines: the same Mastery Level serves a sword, an axe, a staff or a bare fist, and what changes between them is the strike mode — its reach, its impact, its aspect, its precision, and what it can do in defence.
+Every melee attack is made with a **melee [[doc-strkmds|strike mode]]** and tested against the **Melee** skill, whatever the weapon. A fighter's training does not fragment along weapon lines: the same Mastery Level serves a sword, an axe, a staff or a bare fist, and what changes between them is the strike mode — its reach, its impact, its aspect, its precision, and what it can do in defense.
 
 ## Reach and Engagement {#reach-and-engagement}
 
@@ -31,15 +31,15 @@ Two conditions of the attacker's body bear on whether the attack can be made at 
 
 **The weapon must be held, in enough parts.** Every melee strike mode names the number of body parts it takes to wield — a hand for a knife, two for a greatsword's proper swing. Those parts must all be holding **that weapon**. A hand that is maimed, bound, or full of something else is not available, and a strike mode short of the parts it needs simply cannot be used. This is checked against those specific limbs, not against the fighter in general: a ruined off-hand does not spoil a one-handed cut with the good hand.
 
-**The off hand strikes weaker.** A weapon wielded only in the non-favoured hand loses a point of impact, on top of whatever the fighter's clumsiness with it costs the attack roll. See [[doc-character#dominance|Dominance]].
+**The off hand strikes weaker.** A weapon wielded only in the non-favored hand loses a point of impact, on top of whatever the fighter's clumsiness with it costs the attack roll. See [[doc-character#dominance|Dominance]].
 
 ## Defending in Melee {#defending-in-melee}
 
-All four defences are available in melee to a combatant who can act:
+All four defenses are available in melee to a combatant who can act:
 
 **Block** — meeting the blow with a weapon, a shield, or a limb. It is tested against **Melee** using the blocking strike mode's block capability, so what you block _with_ matters as much as how well you block: a shield blocks better than a dagger, and some strike modes cannot block at all. A block wards the blow on a tie as well as on a win, and a successful tied weapon block offers the opposing impact against the blocking item. Its owner may accept the damage: impact above twice current durability destroys it; otherwise, impact above current durability removes one point. Equal thresholds do not trigger the greater outcome. A limb block makes no gear-damage offer. See [[doc-atkreslv#mishaps|Blocked impact]] for the acceptance and condition rules.
 
-**Counterstrike** — answering an attack with an attack. It is a melee attack in every respect, made with one of the defender's own strike modes and tested against **Melee**, and it is resolved as part of the same exchange. Because neither combatant is warding, **both blows can land**. A counterstrike is the defence of someone who intends to end the fight rather than survive it.
+**Counterstrike** — answering an attack with an attack. It is a melee attack in every respect, made with one of the defender's own strike modes and tested against **Melee**, and it is resolved as part of the same exchange. Because neither combatant is warding, **both blows can land**. A counterstrike is the defense of someone who intends to end the fight rather than survive it.
 
 **Dodge** — evading entirely, tested against **Dodge**. It leaves the defender untouched when it works and nothing at all when it does not: a dodger must out-level the attack, and a tie goes to the [[doc-oppsdtst#tiebreaks|tiebreak]]. Its virtue is that it costs no weapon, offers no gear damage, and works against attacks that a block would be foolish against.
 
@@ -63,15 +63,15 @@ They are described with the unarmed techniques, in [[doc-unrmdcmb|Unarmed Combat
 
 Melee is where a fighter's physical state tells hardest, because the roll happens at contact and there is no distance to hide in:
 
-- A [[doc-prone|prone]] combatant takes **−20** to every melee attack and every melee defence, is easier for enemies to aim at, and must spend a quarter of their Move getting up.
+- A [[doc-prone|prone]] combatant takes **−20** to every melee attack and every melee defense, is easier for enemies to aim at, and must spend a quarter of their Move getting up.
 - [[doc-imprmnt|Impairment]] of a limb the strike mode needs applies its penalty, and an **unusable** limb the mode requires fails the attack outright.
-- [[doc-fatigue|Fatigue]] applies to the attack and the defence alike.
+- [[doc-fatigue|Fatigue]] applies to the attack and the defense alike.
 - A combatant in any [[doc-shock|shock state]] is compromised: an incapacitated one can only Ignore melee attacks, and an unconscious one is Helpless — a melee attacker against them simply scores a Critical Success.
 
 ## See also {#see-also}
 
 - [[doc-atkreslv|Attack Resolution]] — the exchange in full
-- [[doc-strkmds|Strike Modes]] — reach, impact, aspect, and defence capability
+- [[doc-strkmds|Strike Modes]] — reach, impact, aspect, and defense capability
 - [[doc-unrmdcmb|Unarmed Combat]] — techniques, Strength Trial attacks, and the Strength Trial
 - [[doc-msslattc|Missile Attacks]] — attacking at a distance
 - [[doc-prone|Prone]] — fighting from the ground

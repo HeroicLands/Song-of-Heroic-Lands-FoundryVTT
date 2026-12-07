@@ -18,7 +18,7 @@ The core discipline is simple — four axes, each answering a different question
 
 - **Type** — _"what shape of work is this?"_ One per issue, from a closed set of five.
 - **Priority** — _"how soon and how badly does this need doing?"_ A GitHub issue field, one value, defaults to Medium.
-- **Labels** — _"what is this about?"_ Categorization only, chosen **only** from the organisation's label set (§3). Never invent a label.
+- **Labels** — _"what is this about?"_ Categorization only, chosen **only** from the organization's label set (§3). Never invent a label.
 - **Milestone** — _"which capability gate does this advance?"_ A native GitHub milestone (no due date), at most one, selected from a curated set (see §4).
 
 Type, priority, and milestone are structured single values (one each). Labels
@@ -69,12 +69,12 @@ priority answers "when I next sit down, what deserves my time?" not "what is due
 
 - **MUST** set a priority on every issue.
 - **Default to Medium.** Anything higher MUST be justified in the body (one line: why the impact warrants it). Do not inflate — not everything is High.
-- Priority is independent of type, labels, **and** milestone. A `flag/security`-labelled issue is **not** automatically Urgent: a hardening task with no known exploit can be Low; an exploit in the wild is Urgent. Judge impact, not the topic.
+- Priority is independent of type, labels, **and** milestone. A `flag/security`-labeled issue is **not** automatically Urgent: a hardening task with no known exploit can be Low; an exploit in the wild is Urgent. Judge impact, not the topic.
 - An **epic**'s priority reflects the initiative's importance, not the max of its children.
 
 ## 3. Labels
 
-Labels are defined once for the whole organisation, in `labels.yml` of the
+Labels are defined once for the whole organization, in `labels.yml` of the
 `HeroicLands/.github` repository. This repository keeps no registry of its own,
 and does not create labels; a label that does not exist there is not applied.
 If none fits, note the gap in the issue body for a maintainer to decide.
@@ -98,7 +98,7 @@ If none fits, note the gap in the issue body for a maintainer to decide.
 - `area/tests` — Vitest, Quench, or Cypress test suites and harness.
 - `flag/breaking-change` — alters a public API, data schema, or save compatibility.
 - `flag/security` — touches an attack surface: auth, data integrity, macro/script execution, injection, or anything warranting private disclosure (§7).
-- `ci/e2e` — on a pull request, runs the full Foundry end-to-end suite on the dedicated runner before merge. New commits on a labelled pull request request a fresh run. The same workflow runs nightly at 01:30 America/Los_Angeles and can be started manually with `workflow_dispatch`. Local iteration uses focused `e2e:fast` specs.
+- `ci/e2e` — on a pull request, runs the full Foundry end-to-end suite on the dedicated runner before merge. New commits on a labeled pull request request a fresh run. The same workflow runs nightly at 01:30 America/Los_Angeles and can be started manually with `workflow_dispatch`. Local iteration uses focused `e2e:fast` specs.
 
 **Label rules**
 
@@ -284,7 +284,7 @@ Note that follow-up feature/task/bug issues will be filed from the outcome.
 
 ## 7. Security issues — special handling
 
-If an issue would be labelled `flag/security` **and** describes an exploitable weakness
+If an issue would be labeled `flag/security` **and** describes an exploitable weakness
 (not merely hardening), **do not open a public issue**. Use GitHub's private
 security advisories / vulnerability reporting instead. SoHL ships into users'
 Foundry instances, so a disclosed macro-injection or data-execution path has a
@@ -356,7 +356,7 @@ consumer's — the theme carries no addresses.
 **Every repository runs the same four axes.** Types and the Priority field are
 organization-level, so they are literally shared. The issue forms and the §1–§8 rules
 are duplicated into each repository and kept deliberately identical — a contributor
-who knows one tracker knows them all. Labels are the same everywhere: they come from the organisation set in §3, and each
+who knows one tracker knows them all. Labels are the same everywhere: they come from the organization set in §3, and each
 repository applies the ones that fit what it holds.
 
 ### Choosing the repository
@@ -397,7 +397,7 @@ You should confirm all of these before submitting an issue:
 
 - Exactly **one type** assigned, chosen via the §5 procedure.
 - A **priority** is set. If above Medium, the body justifies it in one line.
-- Every label comes from the organisation set in §3. **Zero** invented labels.
+- Every label comes from the organization set in §3. **Zero** invented labels.
 - No label duplicates what the type, priority field, or milestone already says.
 - **Milestone** set only when the issue clearly advances one existing capability gate (§4); otherwise unset. **Never** invented.
 - Title is imperative and specific; body follows the §6 shape for its type. Title should not encode labels or other field information.

@@ -122,7 +122,7 @@ Hover any of those cells to see the breakdown without rolling.
 ## What happens on screen
 
 1. **The strike-mode picker opens** — but only when SoHL cannot tell which mode you meant: two or more modes on the weapon, and the action reached from the Actions tab rather than a Combat-tab cell. A single-mode weapon never asks, and clicking a Combat-tab cell has already said which mode you meant. The dialog is described once on [[doc-baseitemug|Base Item]], under _The Strike-Mode Picker_.
-2. **The standard test dialog opens** — Target, the modifier breakdown, Situational Modifier, Success Level Modifier, and Roll Visibility, described once on [[doc-baseitemug|Base Item]]. Cancelling it rolls nothing and posts nothing. Shift-clicking the cell skips this step.
+2. **The standard test dialog opens** — Target, the modifier breakdown, Situational Modifier, Success Level Modifier, and Roll Visibility, described once on [[doc-baseitemug|Base Item]]. Canceling it rolls nothing and posts nothing. Shift-clicking the cell skips this step.
 3. **The d100 is rolled** against the target.
 4. **A test-result card posts to chat.**
 

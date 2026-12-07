@@ -151,7 +151,7 @@ depend on it, and an index edge pointing into it is exactly such a dependency.
 
 Once every linkable package is either built locally or fetched, an address that
 resolves nowhere can only be a typo, so an address failing to resolve fails the
-build. A link that is not written as an address at all — unlabelled, or naming
+build. A link that is not written as an address at all — unlabeled, or naming
 no known type — is a separate finding, because the correction is a different
 one: it has to _become_ an address, where a dead address has a shortcode to fix.
 
@@ -173,7 +173,7 @@ The appearance is not shared, because the two hosts theme differently. In
 Foundry it comes from `scss/components/_unresolved-link.scss`, which uses
 `light-dark()` — Foundry drives its themes through `color-scheme`. On the
 knowledgebase it comes from the site theme, which is single-mode dark and pins
-the dark value; `light-dark()` there would resolve to the _light_ colour and
+the dark value; `light-dark()` there would resolve to the _light_ color and
 render the marker at roughly 2.5:1 against the page, which is a marker nobody
 can see.
 

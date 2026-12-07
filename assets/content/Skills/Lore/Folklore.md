@@ -19,7 +19,7 @@ sohl:
 
 Folklore is what an educated person of a realm knows about that realm — traditionally parcelled out among six disciplines: geography, history, the nature of the world, mythic beasts, poetics and society. It is the skill that answers "have I heard of this?", and it covers a very great deal of ground because in a world without reference libraries, one well-read head is the reference library.
 
-**Recalling something specific** — a name, a date, a custom, which family holds which honour — is a plain Folklore test, and the success level sets how much comes back:
+**Recalling something specific** — a name, a date, a custom, which family holds which honor — is a plain Folklore test, and the success level sets how much comes back:
 
 | CF      | MF         | MS      | CS       |
 | ------- | ---------- | ------- | -------- |

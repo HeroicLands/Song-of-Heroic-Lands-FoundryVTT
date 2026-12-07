@@ -103,7 +103,7 @@ column headings, a card's sections. Spell it PascalCase:
 **ALL-CAPS group names are reserved for segments Foundry itself defines** — `FIELDS`
 above all, plus `TYPES` in the `TYPES.*` root. An ALL-CAPS segment therefore reads as
 "this one is Foundry's"; anything shouting that Foundry does not read is
-mis-signalling. Do not add `SOHL.X.CODE.*`, `SOHL.X.TERM.*`, `SOHL.X.ACTION_SCOPE.*`
+mis-signaling. Do not add `SOHL.X.CODE.*`, `SOHL.X.TERM.*`, `SOHL.X.ACTION_SCOPE.*`
 style groups.
 
 The group segment is **optional**. Use one when the keys form a set; a handful of
@@ -170,7 +170,7 @@ Not permitted:
 
 - **`snake_case`** (`volley_2`, `broken_ground`) — nothing else in the file uses it.
 - **Bare numbers** (`SOHL.ValueDelta.Operator.3`) where a name would read. A numeric
-  enum should be labelled by its constant's key, which `defineType` already does for
+  enum should be labeled by its constant's key, which `defineType` already does for
   non-string values; a numeric leaf tells a translator nothing about what they are
   translating.
 - **ALL-CAPS** leaves. Case carries meaning only at the group level.

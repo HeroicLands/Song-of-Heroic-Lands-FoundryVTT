@@ -19,7 +19,7 @@ and into an ordinary markdown link for the knowledgebase, so it has to be writte
 once and be correct in both.
 
 This page is for anyone authoring notes under `assets/content/` — including the
-prose that becomes an **item's documentation**. The one thing to internalise is
+prose that becomes an **item's documentation**. The one thing to internalize is
 in [An item and its documentation are two documents](#an-item-and-its-documentation-are-two-documents):
 the link that opens a skill's _sheet_ is not the link that opens its _write-up_.
 
@@ -165,9 +165,9 @@ change and by the knowledgebase build before it writes a page. Resolving it woul
 mean choosing an output syntax for a field whose renderer the build does not
 know — a markdown link is inert in a template that prints the value as text, and
 an `<a>` is unusable in one that escapes it — and it would bless an authoring
-habit the pack build has no way to honour at all.
+habit the pack build has no way to honor at all.
 
-Write the value as plain text and put the link in the prose the field summarises:
+Write the value as plain text and put the link in the prose the field summarizes:
 
 ```yaml
 government:

@@ -41,7 +41,7 @@ tour can _wait for the human to act_, not act on their behalf. See
 
 Every step is one of {@link sohl.entity.tour.TOUR_STEP_KIND}:
 
-| Kind         | Behaviour                                                           | Declare with                                    |
+| Kind         | Behavior                                                            | Declare with                                    |
 | ------------ | ------------------------------------------------------------------- | ----------------------------------------------- |
 | `free`       | Advances on **Next** regardless of what the user did.               | No `gate` (the default).                        |
 | `value-gate` | **Next** disabled until a target control holds the required value.  | `gate: TourGate.value(predicate)`               |
@@ -193,13 +193,13 @@ return new SohlTour(config);
 
 ### Gate on eligibility, or coach the prerequisite?
 
-`canStart` is a **hard eligibility gate**: when it returns `false`, Foundry greys
+`canStart` is a **hard eligibility gate**: when it returns `false`, Foundry grays
 out the tour's **Start** button — with **no reason shown** to the user. That is the
 right behavior only when the tour genuinely cannot run and the user cannot fix it
 from within the tour (a feature is disabled, the wrong document type is open).
 
 When the prerequisite is something the user _can_ satisfy — owning a populated
-Being, having a particular item — **do not gate `canStart` on it.** A greyed-out
+Being, having a particular item — **do not gate `canStart` on it.** A grayed-out
 Start with no explanation is a dead end. Instead leave the tour **always startable**
 and make its **first step a Next-disabled state gate that coaches the user to
 satisfy the prerequisite**, so the later steps (which assume it) always have a

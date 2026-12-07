@@ -24,7 +24,7 @@ A body is described by five levels of decomposition, and the pace depends on cli
 | Level   | Condition                                        |
 | ------- | ------------------------------------------------ |
 | Minimal | Some skin slippage and hair loss.                |
-| Slight  | Grey-green discoloration, bloating.              |
+| Slight  | Gray-green discoloration, bloating.              |
 | Partial | Brown to black, flesh caving, some bone exposed. |
 | Most    | Advanced decay, most bone exposed.               |
 | Whole   | Dry bone; a skeleton.                            |

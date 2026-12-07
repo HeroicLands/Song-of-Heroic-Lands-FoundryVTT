@@ -65,7 +65,7 @@ A target who does not know the shot is coming defends not at all: the attack is 
 
 - **Block**, if they carry something to block with. A shield is the reason shields exist; interposing one against an arrow is its plainest use.
 - **Dodge**, if they have room and warning enough to move.
-- **Ignore**, and trust to armour.
+- **Ignore**, and trust to armor.
 
 **Counterstrike is not available** against a shooter out of the defender's own [[doc-mlattcks#reach-and-engagement|reach]]. You cannot answer an archer at two hundred feet with a blow; you can only close, and closing is a different turn's business.
 
@@ -90,7 +90,7 @@ See [[doc-atkreslv#mishaps|Mishaps]] for the keep-control tests both lead to.
 
 ## Spent Ammunition {#spent-ammunition}
 
-A shaft is not destroyed by being loosed, but neither does it often come back as it left. Arrows that miss bury themselves in soft turf or snap against stone; they wedge in timber and are cut out ruined; they go into an animal that runs off with them. An arrow that strikes armour or a shield has usually done its work at some cost to itself — a shaft sprung or bent, a head turned or blunted, fletching stripped away by the impact — and is not simply picked up and shot again.
+A shaft is not destroyed by being loosed, but neither does it often come back as it left. Arrows that miss bury themselves in soft turf or snap against stone; they wedge in timber and are cut out ruined; they go into an animal that runs off with them. An arrow that strikes armor or a shield has usually done its work at some cost to itself — a shaft sprung or bent, a head turned or blunted, fletching stripped away by the impact — and is not simply picked up and shot again.
 
 Recovery therefore has three outcomes rather than two. A projectile comes back **serviceable**, comes back **damaged** — recovered, but not fit to shoot until it has been worked on — or does not come back at all.
 
@@ -103,15 +103,15 @@ The GM adjudicates recovery. Head type and the material struck may inform that j
 | A butt, a straw target, soft turf           | Serviceable                             |
 | Missed into hard ground, stone or gravel    | Damaged, often broken                   |
 | Missed into timber                          | Damaged, sometimes unrecoverable intact |
-| Struck an unarmoured target                 | Serviceable or damaged                  |
-| Struck armour, a shield or a helm           | Damaged, sometimes broken               |
+| Struck an unarmored target                  | Serviceable or damaged                  |
+| Struck armor, a shield or a helm            | Damaged, sometimes broken               |
 | Struck game that ran, or a foe who withdrew | Lost                                    |
 
 **A field given up gives back nothing.** An archer who withdraws leaves their arrows where they fell, and one who routs is fortunate to keep the quiver. Water, deep snow, thick undergrowth and a night's delay each take their share of whatever would otherwise have been found.
 
 A shaft carried away by fleeing game or a withdrawing foe is normally lost, but may be recovered if the characters find it later.
 
-The GM may settle a volley in bulk rather than shaft by shaft. At the butts nearly everything comes back fit to shoot again. Shot at armoured men across hard ground, with the field held afterwards, use **about half to come back needing work, a quarter serviceable, and a quarter gone** as a rough guideline — and expect nothing whatever if the field is lost.
+The GM may settle a volley in bulk rather than shaft by shaft. At the butts nearly everything comes back fit to shoot again. Shot at armored men across hard ground, with the field held afterwards, use **about half to come back needing work, a quarter serviceable, and a quarter gone** as a rough guideline — and expect nothing whatever if the field is lost.
 
 This is why ammunition is a supply rather than a consumable, and why an archer's evening belongs to their tackle. A full quiver is a real expense; holding the field recovers part of it, and the rest is recovered at the [[skill-fltch#crafting|bench]].
 

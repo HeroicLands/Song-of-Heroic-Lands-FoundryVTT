@@ -565,7 +565,7 @@ export function buildAutomatedCombatTour(): AutomatedCombatTour {
             step(
                 "injury",
                 "Calculate Injury",
-                "Click Calculate Injury for the human. The dialog applies the hit location and armour before determining severity. Ensure create injury on character sheet is checked, then accept the defaults and press OK. This records an S2 injury regardless of the world's normal recording setting.",
+                "Click Calculate Injury for the human. The dialog applies the hit location and armor before determining severity. Ensure create injury on character sheet is checked, then accept the defaults and press OK. This records an S2 injury regardless of the world's normal recording setting.",
                 {
                     selector: '[data-action="resolveInjury"]',
                     ...gated((tour) => {

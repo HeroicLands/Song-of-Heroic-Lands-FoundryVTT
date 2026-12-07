@@ -241,7 +241,7 @@ Neither test changes anything on the sheet — the card is the record, and what 
 
 ## The standard test dialog {#the-standard-test-dialog}
 
-Both tests open the ordinary pre-roll dialog — Target, the modifier breakdown, **Situational Modifier**, **Success Level Modifier**, and **Roll Visibility** — described once on [[doc-baseitemug|Base Item]]. Cancelling it abandons the test.
+Both tests open the ordinary pre-roll dialog — Target, the modifier breakdown, **Situational Modifier**, **Success Level Modifier**, and **Roll Visibility** — described once on [[doc-baseitemug|Base Item]]. Canceling it abandons the test.
 
 # Fear Test {#fear-test}
 
