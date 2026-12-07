@@ -24,7 +24,7 @@
  * **The technique is disabled, not removed.** A missing option reads as a bug,
  * and the constraint is worth stating: a character holding a sword and a shield
  * sees the grab with "no free hand" against it, which also says what to do about
- * it. Both the attack and the two defences are disabled, because a technique
+ * it. Both the attack and the two defenses are disabled, because a technique
  * nobody can perform cannot block or counterstrike either.
  *
  * It runs in the **finalize** phase: the body's parts learn they are unusable or

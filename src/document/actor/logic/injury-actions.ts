@@ -76,7 +76,7 @@ export type LocationSource = "player" | "defence";
 
 /**
  * The source of the final hit location once the dialog has been confirmed. A
- * location forwarded by the defence stays the defence's while the dialog leaves
+ * location forwarded by the defense stays the defense's while the dialog leaves
  * it alone; any other supplied location is the player's.
  *
  * @param scopeSource - The source the action scope declared for its location.
@@ -316,7 +316,7 @@ export function buildInjuryCardData(
         // A resolved injury is never a miss; the miss card is built separately.
         isMiss: false,
         // How the location was determined: the zone-die aim trace (derived), a
-        // player override notice, or a defence notice — mutually exclusive on
+        // player override notice, or a defense notice — mutually exclusive on
         // the card.
         locationDerived: !!ctx.aim,
         locationOverridden: !ctx.aim && ctx.locationSource === "player",

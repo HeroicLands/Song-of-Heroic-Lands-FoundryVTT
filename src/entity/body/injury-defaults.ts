@@ -38,7 +38,7 @@ export type InjurySeverity = "S3" | "G4" | "G5";
  *                        S3          G4          G5
  *   NONE   (no circle)   —           —           —
  *   LOW    (white)       —           —           E P B
- *   MEDIUM (grey)        —           E P         E P B
+ *   MEDIUM (gray)        —           E P         E P B
  *   HIGH   (black)       E           E P         E P B
  *
  * The table is keyed by tier first, severity second, returning a Set of
@@ -110,7 +110,7 @@ export function isBleeder(
  *
  *   NONE   — no triangle; not amputable.
  *   LOW    — white triangle;  +20.
- *   MEDIUM — grey triangle;     0.
+ *   MEDIUM — gray triangle;     0.
  *   HIGH   — black triangle;  −20.
  *
  * Outcome by Strength-test result:

@@ -103,7 +103,7 @@ function optionalCalendariaPicker(): CalendariaPicker | undefined {
  * @param current - The field's current worldTime (seconds since epoch), or
  *   `null`/`undefined` when unset (the dialog then opens on the current world time).
  * @returns The chosen worldTime number, `null` to clear the field, or `undefined`
- *   if the dialog was cancelled/dismissed.
+ *   if the dialog was canceled/dismissed.
  */
 export async function openDatePickerDialog(
     current: number | null | undefined,
@@ -228,7 +228,7 @@ function formToParts(form: Record<string, unknown>): DateParts {
 }
 
 /**
- * Wire the dialog's live behaviour: recompute the preview / validity on any
+ * Wire the dialog's live behavior: recompute the preview / validity on any
  * field change, and apply the day-skip stepper. The `set` button is disabled
  * while the entered parts are invalid.
  * @param element - The dialog's rendered root element.

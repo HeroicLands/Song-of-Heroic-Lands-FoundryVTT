@@ -16,7 +16,7 @@
  * circled "?" icon appended to the group's label, carrying the hint text as the
  * icon's tooltip. The guidance stays one hover away without the hint competing
  * visually with the field value. Shared by the item and actor sheet bases so the
- * behaviour is identical on every SoHL sheet.
+ * behavior is identical on every SoHL sheet.
  *
  * Idempotent: on a re-render, a group already bearing a `.hint-help` icon simply
  * has any freshly re-emitted `.hint` dropped.

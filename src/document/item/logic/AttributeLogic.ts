@@ -173,7 +173,7 @@ export class AttributeLogic<
      * rolls a skill.
      *
      * @param context - The action context (speaker, scope) for the test.
-     * @returns The test result, `undefined` if cancelled, or `false` on error.
+     * @returns The test result, `undefined` if canceled, or `false` on error.
      */
     async successTest(context: SohlActionContext): Promise<SuccessTestResult | undefined | false> {
         return this.masteryLevel.successTest(context);
@@ -188,7 +188,7 @@ export class AttributeLogic<
      * `logicUuid` as the source — the same delegation the skill uses.
      *
      * @param context - The action context (speaker, scope) for the test.
-     * @returns The opposed test result, or `null` if cancelled or unavailable.
+     * @returns The opposed test result, or `null` if canceled or unavailable.
      */
     async opposedTestStart(context: SohlActionContext): Promise<OpposedTestResult | null> {
         const tokenLogic = fvttActiveTokenLogicForActor(this.actor);

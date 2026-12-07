@@ -46,9 +46,9 @@ import { ITEM_KIND, MYSTERY_SUBTYPE, MysterySubType } from "@src/utils/constants
  * Subtypes ({@link MysterySubType}):
  * - **Boon** — a flat `±N` modifier to an associated skill's mastery level, from any source.
  * - **Boost** — one or more temporary Mastery Boosts to an associated skill (the Mastery Boost table).
- * - **Fate** — quantifies the ability to alter destiny or fate (the stored fate pool). The "Fate" *invocation* is a Divination {@link MysticalAbilityLogic | Mystical Ability}; a per-skill fate bonus is modelled with Active Effects, and a fate-point bonus is not yet modelled.
- * - **Grace** — quantifies the ability to call effectually on divine favour.
- * - **Other** — a mechanically inert carrier with no behaviour of its own; a birthsign (a passive standing influence on whole classes of skills) is authored this way, carrying its effect entirely in {@link MysteryData.skillAptitudes}.
+ * - **Fate** — quantifies the ability to alter destiny or fate (the stored fate pool). The "Fate" *invocation* is a Divination {@link MysticalAbilityLogic | Mystical Ability}; a per-skill fate bonus is modeled with Active Effects, and a fate-point bonus has no mechanic.
+ * - **Grace** — quantifies the ability to call effectually on divine favor.
+ * - **Other** — a mechanically inert carrier with no behavior of its own; a birthsign (a passive standing influence on whole classes of skills) is authored this way, carrying its effect entirely in {@link MysteryData.skillAptitudes}.
  * - **Piety** — quantifies devotion to a religion.
  *
  * A **Boon** or **Boost** mystery names its target skill via

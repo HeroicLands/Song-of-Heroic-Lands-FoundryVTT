@@ -16,7 +16,7 @@ interface EnvelopedCarrier {
 }
 
 /**
- * Apply or remove the named Enveloped penalty from all attack and defence rolls.
+ * Apply or remove the named Enveloped penalty from all attack and defense rolls.
  * It depends on the ongoing trauma, never on the incoming weapon's trait.
  * @param logic - Owned weapon or skill whose rolls are being finalized.
  */

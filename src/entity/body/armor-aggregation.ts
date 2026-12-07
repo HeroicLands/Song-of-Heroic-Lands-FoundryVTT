@@ -55,7 +55,7 @@ export interface ArmorLocationFacing {
 }
 
 /**
- * Which side of a covered location an armour layer protects.
+ * Which side of a covered location an armor layer protects.
  *
  * Returns {@link sohl.utils.ARMOR_FACING}`.ALL` unless the layer records an
  * explicit side for that location — a cloak's rear-facing torso, a
@@ -69,7 +69,7 @@ export interface ArmorLocationFacing {
  * Pure and Foundry-free. Not consulted during combat resolution — see
  * {@link sohl.utils.ArmorFacing} for why facing stays a human judgement.
  *
- * @param layer - The worn armour layer to inspect.
+ * @param layer - The worn armor layer to inspect.
  * @param location - Shortcode of the body location in question.
  * @returns The protected side, defaulting to `ALL`.
  */

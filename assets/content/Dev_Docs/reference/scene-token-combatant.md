@@ -45,7 +45,7 @@ therefore lives in **flags**, under the `sohl` scope.
 - `SohlScene.logic` wraps a transient adapter (`createSceneData`) that reads
   those flags live, mirroring `SohlTokenDocument.logic` — the token document is
   likewise untyped.
-- The only scene state today is Theatre of the Mind: `scene.logic.isTotm` reads
+- The only scene state today is Theater of the Mind: `scene.logic.isTotm` reads
   the `sohl.isTotm` flag, and `scene.setTotm(value)` writes it. The Scene
   config's **Sohl** tab writes the same flag through its form
   (`name="flags.sohl.isTotm"`).

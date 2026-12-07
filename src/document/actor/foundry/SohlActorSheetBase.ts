@@ -232,7 +232,7 @@ export abstract class SohlActorSheetBase extends SohlActorSheetBase_Base {
             let moveQty = qty;
             if (qty > 1 && !event.shiftKey) {
                 const chosen = await this._promptMoveQuantity(droppedItem.name, qty);
-                if (chosen === undefined) return; // cancelled
+                if (chosen === undefined) return; // canceled
                 moveQty = chosen;
             }
             (data.system as any).quantity = moveQty;
@@ -257,11 +257,11 @@ export abstract class SohlActorSheetBase extends SohlActorSheetBase_Base {
 
     /**
      * Prompt for how many of a stacked gear item to move (1..max). Yields the
-     * chosen count, or `undefined` if the dialog was cancelled or dismissed.
+     * chosen count, or `undefined` if the dialog was canceled or dismissed.
      *
      * @param name - The item's name, shown in the dialog title.
      * @param max - The source stack size (the upper bound and default).
-     * @returns The chosen quantity, or `undefined` when cancelled.
+     * @returns The chosen quantity, or `undefined` when canceled.
      */
     private async _promptMoveQuantity(name: string, max: number): Promise<number | undefined> {
         const result = await dialog({
@@ -308,7 +308,7 @@ export abstract class SohlActorSheetBase extends SohlActorSheetBase_Base {
         // `[data-actor-id]` ancestor; without this marker no actor sheet
         // provided one, so `itemLogic` was always undefined and *every*
         // action whose `visible`/`trigger` names it stayed hidden from the
-        // row ⋮ menus — armour's Toggle Worn, a weapon's Attack/Block/
+        // row ⋮ menus — armor's Toggle Worn, a weapon's Attack/Block/
         // Counterstrike, a combat technique's Improve with SDR.
         if (el && this.document.id) el.dataset.actorId = this.document.id;
 

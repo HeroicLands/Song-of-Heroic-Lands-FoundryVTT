@@ -25,9 +25,9 @@ import {
     type EncumbranceGroup,
 } from "@src/utils/constants";
 
-/** Keep armour protection nonnegative after effects, and zero when destroyed. */
+/** Keep armor protection nonnegative after effects, and zero when destroyed. */
 class ArmorProtectionModifier extends ValueModifier {
-    /** Final armour bound, preserving the existing modifier and effect bindings. */
+    /** Final armor bound, preserving the existing modifier and effect bindings. */
     override get effective(): number {
         return (this.parent as ArmorGearLogic).isDestroyed ? 0 : Math.max(0, super.effective);
     }

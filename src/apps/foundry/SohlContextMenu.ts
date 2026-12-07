@@ -31,7 +31,7 @@ import {
  *
  * Extends the base context menu to accept {@link SohlContextMenu.Entry}
  * definitions whose `condition` may be a string SafeExpression
- * (compiled to a predicate) and whose `callback` may be omitted in favour of a
+ * (compiled to a predicate) and whose `callback` may be omitted in favor of a
  * named logic method (`functionName`). The constructor normalizes those entries
  * into the function-based shape Foundry expects, and the class adds custom
  * positioning (`_setPosition`) plus static helpers for resolving the

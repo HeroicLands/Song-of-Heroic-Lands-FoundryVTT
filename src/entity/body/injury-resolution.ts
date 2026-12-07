@@ -81,8 +81,8 @@ export interface ResolvedInjury {
     /**
      * `max(0, impact - clamp(armorValue - armorReduction))`, where the
      * reduction is clamped at `min(armorValue, 0)` — so a negative natural
-     * armour value raises the effective impact, and a reduction can never push
-     * a positive armour value below zero.
+     * armor value raises the effective impact, and a reduction can never push
+     * a positive armor value below zero.
      */
     effectiveImpact: number;
     /** Numeric injury level 0–5 (0 = no injury). */

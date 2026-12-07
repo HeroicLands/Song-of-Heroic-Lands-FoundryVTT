@@ -224,7 +224,7 @@ import type { ImpactResult } from "@src/entity/result/ImpactResult";
 import { DamageCardInput } from "@src/document/combatant/logic/SohlCombatantLogic";
 
 /**
- * Wire the Resolve Injury dialog's dynamic behaviour: **Target ZN** and **Zone
+ * Wire the Resolve Injury dialog's dynamic behavior: **Target ZN** and **Zone
  * Die** are enabled and required only while the **Location** is left at its
  * default "(derive from Target ZN + ZD)"; choosing a specific location disables
  * and un-requires them. Passed as the dialog's `render` hook, so it runs on the
@@ -754,7 +754,7 @@ export class BeingLogic<TData extends BeingData = BeingData> extends SohlActorBa
      * @param options.type - The chat test-type id.
      * @param options.title - The chat card title.
      * @returns The roll result (or `null` when none was rolled), the final index,
-     *   and the target shock state; or `undefined` if the roll was cancelled.
+     *   and the target shock state; or `undefined` if the roll was canceled.
      */
     private async resolveShockRoll(
         baseIndex: number,
@@ -786,7 +786,7 @@ export class BeingLogic<TData extends BeingData = BeingData> extends SohlActorBa
             title: options.title ?? sohl.i18n.localize("SOHL.Being.Action.shockTest"),
             situationalModifier: options.situationalModifier ?? 0,
         });
-        if (!result) return undefined; // cancelled or unowned
+        if (!result) return undefined; // canceled or unowned
         const finalIndex = baseIndex + shockIndexAdjustment(result.normSuccessLevel);
         return {
             result,
@@ -907,7 +907,7 @@ export class BeingLogic<TData extends BeingData = BeingData> extends SohlActorBa
                         ),
                     rejectClose: false,
                 })) as { shockIndex: number } | null;
-                if (!collected) return null; // dismissed / cancelled
+                if (!collected) return null; // dismissed / canceled
                 baseIndex = collected.shockIndex;
             }
         }
@@ -1994,7 +1994,7 @@ export class BeingLogic<TData extends BeingData = BeingData> extends SohlActorBa
         const result = await physicianSkill.masteryLevel.successValueTest(
             context as SohlActionContext<any>,
         );
-        if (result === undefined) return undefined; // cancelled
+        if (result === undefined) return undefined; // canceled
         const valueDiamonds = result ? result.valueDiamonds : 0;
 
         await postActionCard(this.speaker, {
@@ -2920,8 +2920,8 @@ export class BeingLogic<TData extends BeingData = BeingData> extends SohlActorBa
         // the body's max zone number so an unaimed derive can land anywhere.
         if (data.zoneDie < 1) data.zoneDie = body.maxZoneNumber || 1;
         // What the scope said about its location, kept apart from the dialog's
-        // answer so a defence-set location the player leaves alone stays the
-        // defence's.
+        // answer so a defense-set location the player leaves alone stays the
+        // defense's.
         const scopeLocationCode = data.bodyLocationCode;
         const scopeLocationSource = data.locationSource;
 
@@ -3205,7 +3205,7 @@ export class BeingLogic<TData extends BeingData = BeingData> extends SohlActorBa
             title: sohl.i18n.localize("SOHL.Trauma.Action.treatmenttest.title"),
             situationalModifier: req?.modifier ?? 0,
         });
-        if (result === undefined) return undefined; // cancelled
+        if (result === undefined) return undefined; // canceled
         const sl = result ? result.normSuccessLevel : CRITICAL_FAILURE;
         const outcome = treatmentOutcome(aspect, band, req?.code, sl);
         const healingRate = outcome.healingRate;
@@ -3282,7 +3282,7 @@ export class BeingLogic<TData extends BeingData = BeingData> extends SohlActorBa
             title: sohl.i18n.localize("SOHL.Being.Action.performBloodStoppage"),
             situationalModifier: bonus,
         });
-        if (result === undefined) return undefined; // cancelled
+        if (result === undefined) return undefined; // canceled
         const sl = result ? result.normSuccessLevel : CRITICAL_FAILURE;
         const outcome = bloodStoppageOutcome(sl);
 

@@ -42,7 +42,7 @@ function actorAt(uuid: string): SohlActor | undefined {
 
 /**
  * Offer the struck target's owner an Enveloped condition after a landed attack.
- * The initial defence is unchanged. No injury, condition or target roll is automatic.
+ * The initial defense is unchanged. No injury, condition or target roll is automatic.
  * @param result - Evaluated combat exchange.
  * @param speaker - Current controller's posting speaker.
  */

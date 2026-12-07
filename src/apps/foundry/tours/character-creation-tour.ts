@@ -135,7 +135,7 @@ function limbHolding(state: Record<string, string>, ...patterns: RegExp[]): stri
  * Build the flagship **Character Creation** tour — the first content story on the
  * {@link SohlTour} framework. It *coaches and waits* the user from an
  * empty sidebar to a combat-ready Being: create from the *Basic Folk* archetype,
- * flesh out the Facade / Profile / Skills, arm and armour the character on the
+ * flesh out the Facade / Profile / Skills, arm and armor the character on the
  * Gear and Combat tabs, add an Arcane Talent, and pack a container — teaching most
  * of the Being sheet along the way.
  *
@@ -305,7 +305,7 @@ export function buildCharacterCreationTour(): SohlTour {
             },
         },
         {
-            // 13 — Free (display): the tunic's armour now protects the torso.
+            // 13 — Free (display): the tunic's armor now protects the torso.
             id: "combat-armor",
             title: "SOHL.Tour.CharCreation.combatArmor.title",
             content: "SOHL.Tour.CharCreation.combatArmor.content",

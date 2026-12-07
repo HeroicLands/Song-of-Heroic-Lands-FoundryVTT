@@ -17,10 +17,10 @@
  *
  * A row matches when:
  * - `query` is blank → always visible (all rows revealed).
- * - `rgx` is provided → the regexp tests the normalised search-name.
- * - otherwise → the normalised search-name includes the normalised query.
+ * - `rgx` is provided → the regexp tests the normalized search-name.
+ * - otherwise → the normalized search-name includes the normalized query.
  *
- * Normalisation is done via `sohl.i18n.normalizeText` (case-insensitive, ASCII).
+ * Normalization is done via `sohl.i18n.normalizeText` (case-insensitive, ASCII).
  *
  * @param query - The raw search string from the input element.
  * @param rgx - Optional compiled regexp (from the Foundry SearchFilter).

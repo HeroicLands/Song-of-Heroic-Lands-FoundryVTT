@@ -66,7 +66,7 @@ function copyAllocation<T>(allocation: ValueDiamondAllocation<T>): ValueDiamondA
  * choice; otherwise its chosen count is returned for the routine to resolve.
  * @param result - The recorded Success Value test that earned the diamonds.
  * @param options - Optional qualifier ladder and routine-specific availability.
- * @returns The accepted allocation, or undefined when refused or cancelled.
+ * @returns The accepted allocation, or undefined when refused or canceled.
  */
 export async function offerValueDiamondAllocation<T = unknown>(
     result: SuccessTestResult,

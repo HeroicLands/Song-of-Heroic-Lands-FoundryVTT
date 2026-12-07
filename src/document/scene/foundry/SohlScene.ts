@@ -51,10 +51,10 @@ export class SohlScene extends Scene {
     }
 
     /**
-     * Sets this scene's Theatre of the Mind toggle. The Scene config writes the
+     * Sets this scene's Theater of the Mind toggle. The Scene config writes the
      * flag directly through its form; this is the programmatic equivalent for
      * macros and modules.
-     * @param isTotm - Whether the scene runs as Theatre of the Mind.
+     * @param isTotm - Whether the scene runs as Theater of the Mind.
      * @returns The updated scene.
      */
     async setTotm(isTotm: boolean): Promise<this> {

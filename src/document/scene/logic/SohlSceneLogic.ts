@@ -16,7 +16,7 @@ import type { SohlScene } from "@src/document/scene/foundry/SohlScene";
 /** The flag scope SoHL persists scene-scoped state under. */
 export const SCENE_FLAG_SCOPE = "sohl";
 
-/** The flag key holding a scene's Theatre of the Mind toggle. */
+/** The flag key holding a scene's Theater of the Mind toggle. */
 export const TOTM_FLAG_KEY = "isTotm";
 
 /**
@@ -44,7 +44,7 @@ export interface SceneFlagStore {
  * flags, and this adapter reads them live.
  */
 export interface SceneData {
-    /** Whether the scene is flagged as Theatre of the Mind. */
+    /** Whether the scene is flagged as Theater of the Mind. */
     readonly isTotm: boolean;
     /** The scene the state was read from. */
     readonly scene: SohlScene;
@@ -53,7 +53,7 @@ export interface SceneData {
 /**
  * Builds the {@link SceneData} adapter over a live scene document. Every
  * property is a live read of the scene's flags, so state written after the
- * adapter was built (a GM ticking Theatre of the Mind in the Scene config) is
+ * adapter was built (a GM ticking Theater of the Mind in the Scene config) is
  * picked up without rebuilding the logic.
  * @param scene - The scene whose flags back the adapter.
  * @returns The Foundry-free scene data adapter.
@@ -71,7 +71,7 @@ export function createSceneData(scene: SohlScene & SceneFlagStore): SceneData {
 
 /**
  * Scene-scoped gameplay logic for the SoHL system. Lightweight by design:
- * the only scene-level state today is the Theatre of the Mind toggle, which
+ * the only scene-level state today is the Theater of the Mind toggle, which
  * gameplay code reads through {@link isTotm}. Future scene-scoped logic
  * (encounter rolls, biome lookups, etc.) lives here.
  *
@@ -102,7 +102,7 @@ export class SohlSceneLogic {
     }
 
     /**
-     * Whether this scene is being run as Theatre of the Mind — a narrative,
+     * Whether this scene is being run as Theater of the Mind — a narrative,
      * non-tactical scene. When enabled, tactical distances between tokens
      * are abstracted to zero by `SohlTokenDocument.getRangeTo`.
      */

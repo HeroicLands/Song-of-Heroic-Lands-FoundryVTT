@@ -76,7 +76,7 @@ export const AFFILIATION_GATED_SUBTYPES: ReadonlySet<string> = new Set<string>([
  * - Spirit Rite: Perform a spirit rite on target(s)
  * - Spirit Action: Spirit world interaction (Roaming, Sensing, Communing, etc.)
  * - Spirit Power: Channel spirit power (Ancestor, Totem, or Energy)
- * - Ritual Action: Perform a prescribed ritual to earn a deity's favour
+ * - Ritual Action: Perform a prescribed ritual to earn a deity's favor
  * - Divine Incantation: Cast divine spells
  * - Arcane Incantation: Cast arcane spells
  * - Arcane Talent: Intrinsic spell-like arcane powers
@@ -161,7 +161,7 @@ export class MysticalAbilityLogic<
 
     /**
      * Whether the ability cannot currently be invoked (its Being-sheet row is
-     * greyed out and its EML roll is blocked): either it is
+     * grayed out and its EML roll is blocked): either it is
      * {@link isExhausted | out of charges}, or it is a
      * {@link usesSpiritPower | spirit-power subtype} without a
      * {@link hasValidSpiritPower | valid Spirit Power}.
@@ -254,7 +254,7 @@ export class MysticalAbilityLogic<
 
     /**
      * Whether the ability uses finite, capped charges and none remain.
-     * An exhausted ability's Being-sheet row is greyed out and its EML roll is
+     * An exhausted ability's Being-sheet row is grayed out and its EML roll is
      * blocked until it is recharged. This is distinct from an ability that does
      * not use charges (`max` disabled), one with infinite remaining charges
      * (`value` disabled), or one with no maximum cap (`max` effective `0`, shown
@@ -400,7 +400,7 @@ export class MysticalAbilityLogic<
      * no separate consent.
      *
      * @param context - The action context (speaker, scope) for the test.
-     * @returns The test result, `undefined` if cancelled/blocked, or `false` on error.
+     * @returns The test result, `undefined` if canceled/blocked, or `false` on error.
      */
     async successTest(context: SohlActionContext): Promise<SuccessTestResult | undefined | false> {
         if (this.isDisabled) {

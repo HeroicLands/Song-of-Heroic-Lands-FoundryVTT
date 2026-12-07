@@ -30,7 +30,7 @@ all four carry an exported Scene:
 | `battlemap`   | A tactical map at combat scale.                         |
 | `localmap`    | A settlement or local area.                             |
 | `regionalmap` | A large-scale chart.                                    |
-| `totm`        | A theatre-of-the-mind map, essentially one large image. |
+| `totm`        | A theater-of-the-mind map, essentially one large image. |
 
 A `totm` map can carry lighting and sound like any other Scene. The subtype also
 selects the page layout when the map is printed in a book.

@@ -9,13 +9,13 @@
  */
 
 /**
- * Theatre of the Mind. A Scene is not a typed document, so the
+ * Theater of the Mind. A Scene is not a typed document, so the
  * toggle lives in the `sohl.isTotm` scene flag and is read through
  * `scene.logic`. Only a live client can prove the flag round-trips — that the
  * logic accessor exists on a real Scene, and that the Scene config's SoHL tab
  * actually persists the checkbox.
  */
-describe("scene: Theatre of the Mind", () => {
+describe("scene: Theater of the Mind", () => {
     before(() => cy.login().then(() => cy.cleanupWorld()));
     afterEach(() => {
         cy.closeAllSheets();

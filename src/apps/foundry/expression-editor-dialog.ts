@@ -70,7 +70,7 @@ export interface ExpressionEditorDialogOptions {
  *   when unset (the editor opens empty).
  * @param options - Autocomplete context (see {@link ExpressionEditorDialogOptions}).
  * @returns The edited expression string on Save, `null` to clear the field, or
- *   `undefined` if the dialog was cancelled or dismissed.
+ *   `undefined` if the dialog was canceled or dismissed.
  */
 export async function openExpressionEditorDialog(
     current: string | null | undefined,
@@ -135,7 +135,7 @@ export async function openExpressionEditorDialog(
 }
 
 /**
- * Wire the editor's live behaviour: mount the CodeMirror editor, revalidate on
+ * Wire the editor's live behavior: mount the CodeMirror editor, revalidate on
  * every edit (updating the shared `state.source`, the status line, and the Save
  * button's enabled state), and make each helper chip insert `name()` at the
  * cursor.

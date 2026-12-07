@@ -45,7 +45,7 @@ export function subTypeAptitudeKey(subType: string): string {
  * per selector**.
  *
  * Aptitudes never sum. Where two sources speak to the same selector the greater
- * wins, so a character under several influences is as apt as the most favourable
+ * wins, so a character under several influences is as apt as the most favorable
  * of them and no more — which is exactly what makes a two-sign birth a cusp
  * rather than a doubling. The rule is monotonic by design: each further source
  * can only raise a selector, never lower it.
@@ -78,7 +78,7 @@ export function mergeSkillAptitudes(
  * shortcode match and its subtype match.
  *
  * A skill can be named twice — once by shortcode and once through its subtype —
- * and the two need not agree (a birthsign favours one element by subtype while
+ * and the two need not agree (a birthsign favors one element by subtype while
  * claiming a differently-elemented skill by name). The same rule that merges
  * sources resolves the overlap: the better of the two applies, never their sum.
  *

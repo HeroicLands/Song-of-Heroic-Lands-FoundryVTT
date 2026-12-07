@@ -402,7 +402,7 @@ export class MasteryLevelModifier extends ValueModifier {
      * @param context - The context in which to perform the test. Its `scope` is a
      *   `Partial<`{@link sohl.entity.result.SuccessTestResult.ContextScope}`>`;
      *   the recognized fields are listed above.
-     * @returns A Promise resolving to `undefined` if the test was cancelled, `false`
+     * @returns A Promise resolving to `undefined` if the test was canceled, `false`
      * if there was an error during the test (including an unowned speaker), or the
      * result of the success test.
      * @throws {Error} If `SuccessTestResult` construction fails (internal error).
@@ -599,7 +599,7 @@ export class MasteryLevelModifier extends ValueModifier {
      * rather than reported as a simple pass/fail.
      *
      * @param context - The action context for the test.
-     * @returns The evaluated {@link sohl.entity.result.SuccessTestResult}, `null` if cancelled, or
+     * @returns The evaluated {@link sohl.entity.result.SuccessTestResult}, `null` if canceled, or
      *   `false` on error.
      */
     async successValueTest(
@@ -736,7 +736,7 @@ export class MasteryLevelModifier extends ValueModifier {
      * @param context - The action context; must carry the in-progress opposed
      *   result in `scope.priorTestResult` (from {@link opposedTestStart}).
      * @returns The evaluated {@link OpposedTestResult}, `false` if a side's test
-     *   was cancelled or failed, or `null`.
+     *   was canceled or failed, or `null`.
      * @throws If `scope.priorTestResult` is missing.
      */
     async opposedTestResume(

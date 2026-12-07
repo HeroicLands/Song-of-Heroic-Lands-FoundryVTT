@@ -68,7 +68,7 @@ export interface TimedTestOptions {
  * @param eml - The effective mastery level to roll under.
  * @param options - See {@link TimedTestOptions}.
  * @returns The evaluated {@link sohl.entity.result.SuccessTestResult}, `undefined`
- *   if cancelled, or `false` on error (e.g. the speaker is not owned).
+ *   if canceled, or `false` on error (e.g. the speaker is not owned).
  */
 export async function rollTimedTest(
     parent: SohlLogic<any>,

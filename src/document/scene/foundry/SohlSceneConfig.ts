@@ -58,7 +58,7 @@ function buildTabs(): Record<string, any> {
 /**
  * Sohl-owned Scene configuration sheet. Extends Foundry's default
  * {@link foundry.applications.sheets.SceneConfig} with a single extra tab
- * that exposes scene-scoped Sohl settings (currently just the Theatre of
+ * that exposes scene-scoped Sohl settings (currently just the Theater of
  * the Mind toggle).
  *
  * The TotM checkbox writes directly to the `flags.sohl.isTotm` scene flag via

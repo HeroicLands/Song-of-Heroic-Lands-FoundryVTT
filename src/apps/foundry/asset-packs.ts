@@ -98,7 +98,7 @@ export interface ContentPackage {
 export interface FixPrompts {
     /**
      * Ask for the folder a pack downloads into.
-     * @returns The folder, or `null` when cancelled.
+     * @returns The folder, or `null` when canceled.
      */
     chooseFolder(pkg: ContentPackage, pack: StoredAssetPack): Promise<string | null>;
     /**

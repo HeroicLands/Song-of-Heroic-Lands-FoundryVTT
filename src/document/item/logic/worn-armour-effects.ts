@@ -12,7 +12,7 @@
  */
 
 /**
- * The two things worn armour does to its wearer beyond protecting them: it can
+ * The two things worn armor does to its wearer beyond protecting them: it can
  * obstruct the senses, and a harness of small arm pieces encumbers once enough
  * of them are worn together.
  *

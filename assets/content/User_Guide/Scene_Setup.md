@@ -9,7 +9,7 @@ data: {packFolder: userguide}
 
 # Overview {#scene-overview}
 
-Scenes in SoHL work like standard Foundry VTT scenes, with some additional features specific to SoHL. This guide covers placing tokens on scenes, Theatre of the Mind mode, and the Cohort expand feature.
+Scenes in SoHL work like standard Foundry VTT scenes, with some additional features specific to SoHL. This guide covers placing tokens on scenes, Theater of the Mind mode, and the Cohort expand feature.
 
 See also: [[doc-beingug|Beings]], [[doc-cohortug|Cohorts]]
 
@@ -68,21 +68,21 @@ This is useful when a group encounter transitions into individual combat — sta
 
 Expanding touches only the token, never the Cohort actor's own record: its sheet, its members list, and anything on it are untouched by either direction of the move. An effect applied directly to the cohort's token stops being represented on the canvas once that token is gone — it is not carried onto any member's token, and a member's own effects are unaffected by the cohort's.
 
-# Theatre of the Mind {#scene-totm}
+# Theater of the Mind {#scene-totm}
 
-Theatre of the Mind (TotM) mode is a per-scene toggle that changes how the scene behaves for narrative, non-tactical play.
+Theater of the Mind (TotM) mode is a per-scene toggle that changes how the scene behaves for narrative, non-tactical play.
 
-## Enabling Theatre of the Mind
+## Enabling Theater of the Mind
 
 1. Open the scene's configuration (right-click the scene tab > Configure).
-2. Open the **Sohl** tab and find the **Theatre of the Mind** checkbox.
+2. Open the **Sohl** tab and find the **Theater of the Mind** checkbox.
 3. Check it and save.
 
 The setting is per-scene, so a campaign can mix narrative scenes with tactical ones.
 
 ## What It Changes
 
-When Theatre of the Mind is enabled, SoHL stops measuring tactical distance on that scene: the distance between any two tokens resolves to zero. In practice that means range and reach never rule an action out — a missile shot or a melee attack is always considered close enough, and the GM narrates whether the distance is plausible.
+When Theater of the Mind is enabled, SoHL stops measuring tactical distance on that scene: the distance between any two tokens resolves to zero. In practice that means range and reach never rule an action out — a missile shot or a melee attack is always considered close enough, and the GM narrates whether the distance is plausible.
 
 Nothing else changes: the grid, token movement, vision, and the combat sequence all behave exactly as they do on a tactical scene.
 

@@ -18,7 +18,7 @@ SoHL gives you **two ways to run combat**, and you can freely mix them:
 | What it does              | Makes the individual **rolls** for you, with all weapon modifiers applied | Runs the whole **exchange** as a guided workflow |
 | Opinion                   | None — rolls anytime                                                      | Highly opinionated — drives the sequence         |
 | Needs a combat encounter? | No                                                                        | Yes                                              |
-| Best for                  | Theatre of the Mind, one-off rolls, edge cases                            | Standard tactical fights                         |
+| Best for                  | Theater of the Mind, one-off rolls, edge cases                            | Standard tactical fights                         |
 
 Both modes use the **same underlying rules and the same dice** — they differ only in how much of the sequence the system drives for you. You are never locked into one; a fight can start automated and drop to assisted the moment something unusual comes up, then pick back up.
 
@@ -38,7 +38,7 @@ The great strength of Assisted Combat is that it is **unopinionated and context-
 - whether or not it is your turn,
 - even if your character has no token on the scene.
 
-That makes it ideal for **Theatre of the Mind**, for quick "just roll it" moments, and for any situation where the full Automated Combat workflow would get in the way. Because there is no context behind an Assisted roll, it can be made at any time.
+That makes it ideal for **Theater of the Mind**, for quick "just roll it" moments, and for any situation where the full Automated Combat workflow would get in the way. Because there is no context behind an Assisted roll, it can be made at any time.
 
 ## How to use it
 

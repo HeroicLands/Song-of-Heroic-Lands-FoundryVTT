@@ -925,7 +925,7 @@ export function filterHeldWeapons<W>(
  * (`minParts`) — a longbow's missile mode is `minParts: 2` because it takes two
  * hands to draw — so a mode whose `minParts` exceeds the holding-limb count is
  * dropped. Intrinsic sources that no limb "holds" (combat-technique skills,
- * signalled by `heldLimbs === null`) keep every mode.
+ * signaled by `heldLimbs === null`) keep every mode.
  *
  * Mirrors the availability rule in
  * {@link sohl.document.actor.logic.BeingLogic.availableStrikeModes} so the combat-tab
@@ -956,7 +956,7 @@ export function usableHeldStrikeModes<SM extends object>(
  * - `"block"` → `sm.defense.block` (melee only)
  * - `"counterstrike"` → `sm.defense.counterstrike` (melee only)
  *
- * Returns `undefined` for an unrecognised kind or when a defense kind is
+ * Returns `undefined` for an unrecognized kind or when a defense kind is
  * requested but the mode is not a {@link MeleeStrikeMode}.
  *
  * @param sm - The strike mode to read the modifier from.

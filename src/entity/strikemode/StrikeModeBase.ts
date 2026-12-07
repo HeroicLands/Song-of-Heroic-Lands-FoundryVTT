@@ -411,7 +411,7 @@ export namespace StrikeModeBase {
          * (a block made with a limb — see
          * {@link sohl.entity.result.CombatResult.isLimbBlock}), `impTA` (the
          * Impact Tactical Advantage value, overriding the aspect default) and
-         * `shieldMod` (the wielder-level defence bonus a held shield confers).
+         * `shieldMod` (the wielder-level defense bonus a held shield confers).
          * Anything else a note writes is carried and left to its author;
          * `tests/build/authored-traits-are-read.test.ts` is what keeps that set
          * honest.

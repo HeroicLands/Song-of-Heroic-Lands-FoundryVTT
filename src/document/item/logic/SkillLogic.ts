@@ -433,7 +433,7 @@ export class SkillLogic<TData extends SkillData = SkillData> extends SohlItemBas
      * {@link sohl.entity.modifier.MasteryLevelModifier.successTest}.
      *
      * @param context - The action context (speaker, scope) for the test.
-     * @returns The test result, `null` if cancelled, or `false` on error.
+     * @returns The test result, `null` if canceled, or `false` on error.
      */
     async successTest(context: SohlActionContext): Promise<SuccessTestResult | undefined | false> {
         return this.masteryLevel.successTest(context);
@@ -457,7 +457,7 @@ export class SkillLogic<TData extends SkillData = SkillData> extends SohlItemBas
      * including when allocation chat is suppressed. Stale output is cleared first.
      * The original test result is returned unchanged; no expense or timer is mutated.
      * @param context - The action context (speaker, scope) for the test.
-     * @returns The graded test result, `undefined` if cancelled, or `false` on error.
+     * @returns The graded test result, `undefined` if canceled, or `false` on error.
      */
     async successValueTest(
         context: SohlActionContext<SuccessValueTestScope>,
@@ -480,7 +480,7 @@ export class SkillLogic<TData extends SkillData = SkillData> extends SohlItemBas
      * too — a technique always has exactly one strike mode ({@link strikeModes}),
      * so it is auto-selected and never prompts.
      * @param context - The action context; `scope.strikeModeId` selects the mode.
-     * @returns The test result, `undefined` if the roll was cancelled, or `false`
+     * @returns The test result, `undefined` if the roll was canceled, or `false`
      *   when no strike mode could be resolved.
      */
     async attackTest(
@@ -496,7 +496,7 @@ export class SkillLogic<TData extends SkillData = SkillData> extends SohlItemBas
      * only). A block requested on a non-melee mode resolves to `false` (see
      * {@link runStrikeModeTest}).
      * @param context - The action context; `scope.strikeModeId` selects the mode.
-     * @returns The test result, `undefined` if the roll was cancelled, or `false`
+     * @returns The test result, `undefined` if the roll was canceled, or `false`
      *   when no melee strike mode could be resolved.
      */
     async blockTest(
@@ -512,7 +512,7 @@ export class SkillLogic<TData extends SkillData = SkillData> extends SohlItemBas
      * techniques only). A counterstrike requested on a non-melee mode resolves to
      * `false` (see {@link runStrikeModeTest}).
      * @param context - The action context; `scope.strikeModeId` selects the mode.
-     * @returns The test result, `undefined` if the roll was cancelled, or `false`
+     * @returns The test result, `undefined` if the roll was canceled, or `false`
      *   when no melee strike mode could be resolved.
      */
     async counterstrikeTest(
@@ -531,7 +531,7 @@ export class SkillLogic<TData extends SkillData = SkillData> extends SohlItemBas
      * delegate into the combatant.
      *
      * @param context - The action context (speaker, scope) for the test.
-     * @returns The opposed test result, or `null` if cancelled or unavailable.
+     * @returns The opposed test result, or `null` if canceled or unavailable.
      */
     async opposedTestStart(context: SohlActionContext): Promise<OpposedTestResult | null> {
         const tokenLogic = fvttActiveTokenLogicForActor(this.actor);
@@ -861,7 +861,7 @@ export class SkillLogic<TData extends SkillData = SkillData> extends SohlItemBas
         // sum: a great helm subsumes what a cowl does rather than compounding
         // it.
         if (perceptionPenaltyApplies(this.skillBaseAttrs)) {
-            // Structural read: only a Being wears armour, and the logic layer
+            // Structural read: only a Being wears armor, and the logic layer
             // does not narrow the actor type here (cf. `unusableRoles` in
             // MasteryLevelModifier).
             const penalty =

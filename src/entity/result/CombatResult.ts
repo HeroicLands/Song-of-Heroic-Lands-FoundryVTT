@@ -83,7 +83,7 @@ export interface TacticalAdvantages {
  *
  * Per-defense outcome (who lands the blow). The attacker's side of every row is
  * conditional on the attack test having succeeded — a failed attack never
- * lands, however badly the defence blundered:
+ * lands, however badly the defense blundered:
  *
  * | Defense       | Attacker delivers            | Defender delivers           |
  * |---------------|------------------------------|-----------------------------|
@@ -101,7 +101,7 @@ export interface TacticalAdvantages {
  * to help. On **tied successes the blow lands on the blocking limb itself**
  * ({@link limbBlockStrikesLimb}): {@link blockingLimbLocationCode} names the
  * struck location within that limb, the impact carries a flat `LmbBlk` ward
- * delta, and the limb's own armour then applies as normal on top of it. A limb
+ * delta, and the limb's own armor then applies as normal on top of it. A limb
  * is not a weapon, so no limb block ever sets the defender's blocked-weapon damage offer.
  *
  * **Tactical Advantages** (display-only for now): the winner of a `|VS| >= 2`
@@ -308,7 +308,7 @@ export class CombatResult extends OpposedTestResult {
     }
 
     /**
-     * Whether the defence was a **limb block** — a block whose strike mode
+     * Whether the defense was a **limb block** — a block whose strike mode
      * carries the `limbBlock` trait. The trait is what marks the technique, so a
      * creature whose own anatomy gives it an equivalent declares it the same way.
      */
@@ -394,7 +394,7 @@ export class CombatResult extends OpposedTestResult {
      *
      * 1. **The attack test succeeded.** However badly the defender blundered, a
      *    swing that never found its line does not arrive.
-     * 2. **The attack beat the defence** by the margin that defence demands:
+     * 2. **The attack beat the defense** by the margin that defense demands:
      *
      * - **Counterstrike** (defender side is an {@link AttackResult}): the
      *   counterstrike does not out-level it (`margin >= 0`) — a counterstrike
@@ -409,7 +409,7 @@ export class CombatResult extends OpposedTestResult {
      *   level difference alone rather than sent to the tiebreak.
      */
     get attackerLandsBlow(): boolean {
-        // A failed attack never lands, whatever the defence did.
+        // A failed attack never lands, whatever the defense did.
         if (!this.attackResult.isSuccess) return false;
 
         const vs = this.margin;

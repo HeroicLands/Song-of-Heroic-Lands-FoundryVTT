@@ -146,7 +146,7 @@ export class WeaponGearLogic<
      * has only one, otherwise prompted), and the roll runs with `context` so its
      * speaker/title/`skipDialog` propagate.
      * @param context - The action context; `scope.strikeModeId` selects the mode.
-     * @returns The test result, `undefined` if the roll was cancelled, or `false`
+     * @returns The test result, `undefined` if the roll was canceled, or `false`
      *   when no strike mode could be resolved.
      */
     async attackTest(
@@ -160,7 +160,7 @@ export class WeaponGearLogic<
      * requested on a non-melee mode resolves to `false` (see
      * {@link runStrikeModeTest}, via its `selectStrikeModeModifier` mapping).
      * @param context - The action context; `scope.strikeModeId` selects the mode.
-     * @returns The test result, `undefined` if the roll was cancelled, or `false`
+     * @returns The test result, `undefined` if the roll was canceled, or `false`
      *   when no melee strike mode could be resolved.
      */
     async blockTest(
@@ -174,7 +174,7 @@ export class WeaponGearLogic<
      * A counterstrike requested on a non-melee mode resolves to `false` (see
      * {@link runStrikeModeTest}, via its `selectStrikeModeModifier` mapping).
      * @param context - The action context; `scope.strikeModeId` selects the mode.
-     * @returns The test result, `undefined` if the roll was cancelled, or `false`
+     * @returns The test result, `undefined` if the roll was canceled, or `false`
      *   when no melee strike mode could be resolved.
      */
     async counterstrikeTest(

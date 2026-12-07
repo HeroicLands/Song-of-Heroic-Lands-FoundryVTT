@@ -290,7 +290,7 @@ export function buildAssistedCombatTour(): SohlTour {
         description: "SOHL.Tour.AssistedCombat.description",
         display: true,
         canBeResumed: true,
-        // No canStart Being-guard: rather than silently grey out the Start button
+        // No canStart Being-guard: rather than silently gray out the Start button
         // when no Being exists (Foundry shows no reason), the tour is always
         // startable and its first "prepare" step *coaches* the user to a populated
         // Being, gating Next until one is owned. Guiding the prerequisite beats

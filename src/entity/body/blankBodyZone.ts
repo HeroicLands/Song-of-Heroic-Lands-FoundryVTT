@@ -25,7 +25,7 @@ import type { BodyZone } from "@src/entity/body/BodyZone";
  *
  * The default `probWeight` of `0` makes the new zone **unrollable** until the
  * author gives it weight — a blank zone never silently steals zone numbers from
- * its neighbours.
+ * its neighbors.
  *
  * @param name - The display name for the new zone (defaults to `"Body Zone"`).
  * @param shortcode - The zone's shortcode (defaults to blank; assigned by the

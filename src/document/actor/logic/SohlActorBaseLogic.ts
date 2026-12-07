@@ -397,7 +397,7 @@ export class SohlActorBaseLogic<
      *   `situationalModifier` / `successLevelMod` are taken from
      *   `context.scope.source` / `context.scope.target` instead of the dialogs.
      * @returns The re-evaluated contest, or `undefined` when refused (non-GM),
-     *   missing a contest, or cancelled (a dialog dismissed).
+     *   missing a contest, or canceled (a dialog dismissed).
      */
     async opposedResultEdit(
         context: SohlActionContext<{

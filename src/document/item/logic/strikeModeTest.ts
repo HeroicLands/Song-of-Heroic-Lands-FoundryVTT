@@ -161,7 +161,7 @@ export async function resolveStrikeMode(
  * @param testKind - Which test to run: `"attack"`, `"block"`, or `"counterstrike"`.
  * @param context - The action context; its `scope.strikeModeId` selects the mode.
  * @returns The success-test result, `undefined` if the roll dialog was
- *   cancelled, or `false` when no strike mode/modifier could be resolved (e.g.
+ *   canceled, or `false` when no strike mode/modifier could be resolved (e.g.
  *   a defense test requested on a missile mode).
  */
 export async function runStrikeModeTest(

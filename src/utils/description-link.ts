@@ -45,7 +45,7 @@ const BLANK_CONTENT = /(<br\s*\/?>|&nbsp;|&#160;)+/gi;
  * A description counts as a pointer only when a link is **all** it contains.
  * Anything else — a following sentence, a second link, a word of preamble — is
  * prose that happens to include a link, and is left exactly as written. A GM's
- * own words are never discarded in favour of the target; someone who wants the
+ * own words are never discarded in favor of the target; someone who wants the
  * target's text inline embeds it deliberately.
  *
  * Pure and Foundry-free: this decides *whether* a description is a pointer, not

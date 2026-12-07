@@ -883,7 +883,7 @@ export function textToFunction(
     const body = script.trim();
     // For the wrap-in-return heuristic, look at the body with strings and
     // comments removed so that a leading `// comment\nreturn x;` is still
-    // recognised as a statement block.
+    // recognized as a statement block.
     const bodyForCheck = stripStringsAndComments(body).trim();
     const compiled = `"use strict";\n${
         /^(return|{|if|for|while|switch|try)\b/.test(bodyForCheck) ? body : `return (${body});`

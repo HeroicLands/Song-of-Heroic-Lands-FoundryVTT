@@ -510,7 +510,7 @@ export class SohlCombatantLogic<
      * @param context - Action context (supplies the target, scope, and chat
      *   options); `scope.mode` pre-selects the strike mode in the attack dialog
      *   (and is the mode used outright when `skipDialog` is set).
-     * @returns The attack result or `undefined` if cancelled.
+     * @returns The attack result or `undefined` if canceled.
      */
     async startAutomatedAttack(
         context: SohlActionContext<Partial<AutomatedCombat.AttackContextScope>>,
@@ -2250,7 +2250,7 @@ function injuryButton(
         :   {};
     // A location the exchange already settled — the limb a limb block raised —
     // wins over the aim: the handler reads `bodyLocationCode` first, so the blow
-    // lands where the defence put it rather than being drawn again.
+    // lands where the defense put it rather than being drawn again.
     const located = bodyLocationCode ? { bodyLocationCode, locationSource: "defence" } : {};
     return {
         handlerUuid: targetCombatantLogic?.actor?.uuid ?? "",

@@ -21,7 +21,7 @@
  * action rather than wait for one — import an adventure, activate a scene, start
  * and advance a combat, set a target. This is sanctioned precisely because such a
  * tour demonstrates the automation end-to-end down a fixed path; it is never the
- * general tour behaviour.
+ * general tour behavior.
  *
  * These descriptors are **pure data**: they name *what* to do, not *how*. The
  * Foundry-coupled `SohlTour` supplies the executor that turns each descriptor into

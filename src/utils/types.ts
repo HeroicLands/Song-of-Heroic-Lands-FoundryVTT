@@ -90,7 +90,7 @@ export interface DialogSpec {
     callback?: DialogResultCallback;
     /**
      * Invoked after the dialog renders and on every re-render; see
-     * {@link DialogRenderCallback}. Use it to wire dynamic form behaviour, e.g.
+     * {@link DialogRenderCallback}. Use it to wire dynamic form behavior, e.g.
      * recomputing dependent fields when a dropdown value changes.
      */
     render?: DialogRenderCallback;
@@ -98,7 +98,7 @@ export interface DialogSpec {
 
 /**
  * Handler invoked after a dialog's content is rendered — and again on every
- * re-render. Receives the dialog's root element so dynamic behaviour (for
+ * re-render. Receives the dialog's root element so dynamic behavior (for
  * example, updating dependent fields when a dropdown changes) can read and
  * modify the rendered form. This is the one dialog hook that is inherently a
  * DOM hook; everything else stays plain-object.

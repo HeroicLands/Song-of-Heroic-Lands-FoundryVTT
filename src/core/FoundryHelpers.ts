@@ -1016,7 +1016,7 @@ export async function dialog(spec: DialogSpec = {}): Promise<any> {
         modal: spec.modal ?? false,
         rejectClose: spec.rejectClose ?? false,
         // Foundry fires "render" on the initial render and every re-render; hand
-        // the caller the dialog's root element for dynamic form behaviour.
+        // the caller the dialog's root element for dynamic form behavior.
         render: spec.render ? (_event: unknown, dlg: any) => spec.render!(dlg.element) : undefined,
         buttons,
     });
@@ -1396,7 +1396,7 @@ export function fvttRangeToTarget(
         return 0;
     }
 
-    // Theatre of the Mind abstracts tactical distance away entirely. The toggle
+    // Theater of the Mind abstracts tactical distance away entirely. The toggle
     // is a scene flag, read through the scene's logic.
     if ((canvas.scene as unknown as SohlScene | null)?.logic.isTotm) return 0;
 

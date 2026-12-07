@@ -12,7 +12,7 @@
  */
 
 /**
- * **Shield Mod** — the defence a held shield confers on its wielder, as the
+ * **Shield Mod** — the defense a held shield confers on its wielder, as the
  * pure, Foundry-free half of the rule.
  *
  * A shield's `shieldMod` trait is a **wielder-level** bonus, not a property of
@@ -40,7 +40,7 @@
 import type { CombatModifier } from "@src/entity/modifier/CombatModifier";
 import type { StrikeModeBase } from "@src/entity/strikemode/StrikeModeBase";
 
-/** Delta abbreviation identifying a held shield's contribution to a defence. */
+/** Delta abbreviation identifying a held shield's contribution to a defense. */
 export const SHIELD_DEFENSE_ABBREV = "Shld";
 
 /** Localization key naming the held shield's contribution in a breakdown. */
@@ -84,14 +84,14 @@ export function bestShieldMod(modes: readonly StrikeModeBase[]): number {
 }
 
 /**
- * Fold a held shield's Shield Mod into a defence modifier as a **named delta**,
+ * Fold a held shield's Shield Mod into a defense modifier as a **named delta**,
  * so the roll's breakdown says where the bonus came from.
  *
  * Re-applying replaces the existing delta rather than stacking it, so the caller
  * may run in a repeated lifecycle phase; a `value` of `0` removes it, which is
  * what stowing the shield does.
  *
- * @param mod - The attack or defence modifier to adjust, in place.
+ * @param mod - The attack or defense modifier to adjust, in place.
  * @param value - The best held Shield Mod, from {@link bestShieldMod}.
  */
 export function applyShieldDefenseBonus(mod: CombatModifier, value: number): void {

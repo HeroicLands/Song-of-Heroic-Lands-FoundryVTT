@@ -12,7 +12,7 @@
  */
 
 /**
- * Folding a held shield's Shield Mod into its wielder's defences.
+ * Folding a held shield's Shield Mod into its wielder's defenses.
  *
  * The rule itself is Foundry-free and lives in
  * {@link sohl.entity.strikemode.applyShieldDefenseBonus}; this module is the
@@ -50,7 +50,7 @@ interface ShieldBeneficiary {
     actorLogic?: unknown;
     /** This item's persisted data, read for the shortcode that names Dodge or Press. */
     data?: { shortcode?: string };
-    /** A skill's own mastery level, which is what a Dodge defence rolls. */
+    /** A skill's own mastery level, which is what a Dodge defense rolls. */
     masteryLevel?: CombatModifier;
 }
 
@@ -80,11 +80,11 @@ export function heldShieldMod(actorLogic: unknown): number {
 }
 
 /**
- * Fold the wielder's best held Shield Mod into an item's defences.
+ * Fold the wielder's best held Shield Mod into an item's defenses.
  *
  * Applies to every melee strike mode's **Block** — a shield on one arm assists a
  * block made with the sword in the other — and, where the item is the wielder's
- * **Dodge** skill or the **Press** technique, to the roll that defence or
+ * **Dodge** skill or the **Press** technique, to the roll that defense or
  * attack makes.
  *
  * A no-op when the item is unowned or the wielder holds no shield, and safe to
@@ -104,7 +104,7 @@ export function applyHeldShieldDefense(logic: ShieldBeneficiary): void {
 
     const shortcode = logic.data?.shortcode;
     // Dodge is the wielder's own skill and belongs to no weapon, so the bonus
-    // reaches it through the mastery level a dodge defence rolls.
+    // reaches it through the mastery level a dodge defense rolls.
     if (shortcode === SKILL_CODE.DODGE && logic.masteryLevel) {
         applyShieldDefenseBonus(logic.masteryLevel, value);
     }

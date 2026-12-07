@@ -98,7 +98,7 @@ export const GRAB_ONE_HANDED_TRIAL_ABBREV = "OneHnd";
 
 /**
  * Delta abbreviation identifying the off-handed cost on a Grab's Trial. It is
- * labelled and abbreviated as the off-hand reduction on an impact breakdown is,
+ * labeled and abbreviated as the off-hand reduction on an impact breakdown is,
  * being the same circumstance read by a different rule.
  */
 export const GRAB_OFF_HANDED_TRIAL_ABBREV = "OffHnd";

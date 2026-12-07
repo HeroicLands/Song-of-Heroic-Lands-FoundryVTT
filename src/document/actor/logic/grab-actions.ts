@@ -275,7 +275,7 @@ async function createGrabOffer(
 }
 
 /**
- * Choose manoeuvre, participating hands and TA spend, then roll only the initiator.
+ * Choose maneuver, participating hands and TA spend, then roll only the initiator.
  * Persist the committed die before inviting the target, so retries cannot reroll.
  * @param logic - Initiator's owner-controlled Being Logic.
  * @param context - Card lookup keys; other button data is ignored.
@@ -406,7 +406,7 @@ export async function beginGrabTrial(
 }
 
 /**
- * The target confirms and rolls their own d6; ties/losses apply no manoeuvre.
+ * The target confirms and rolls their own d6; ties/losses apply no maneuver.
  * Persist the terminal result before posting so a repeated click cannot reroll.
  * @param logic - Addressed target's owner-controlled Being Logic.
  * @param context - Lookup keys for the canonical participant records.

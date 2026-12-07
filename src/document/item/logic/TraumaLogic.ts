@@ -288,7 +288,7 @@ export class TraumaLogic<TData extends TraumaData = TraumaData> extends SohlItem
      * @param context - The action context; `scope.healingRate` supplies the rate
      *   when present (card path), else the dialog gathers it.
      * @returns The recorded Healing Rate, or `undefined` when none was supplied /
-     *   the dialog was cancelled or left blank.
+     *   the dialog was canceled or left blank.
      */
     async treatInjury(
         context: SohlActionContext,
@@ -383,7 +383,7 @@ export class TraumaLogic<TData extends TraumaData = TraumaData> extends SohlItem
             title: sohl.i18n.localize("SOHL.Trauma.Action.treatmenttest.title"),
             situationalModifier: req?.modifier ?? 0,
         });
-        if (result === undefined) return null; // cancelled
+        if (result === undefined) return null; // canceled
 
         // `false` — the speaker is not owned, so the GM cannot roll: resolve the
         // untreated wound as though the Physician roll were a Critical Failure.
@@ -958,7 +958,7 @@ export class TraumaLogic<TData extends TraumaData = TraumaData> extends SohlItem
      * The graduated-level subtypes (Injury, Infection, Pall, Auralshock,
      * Fatigue, Psychological Condition) return the numeric level as a string.
      * Fear and Morale carry no numeric level — their qualitative state lives in
-     * the `category` field, so they are labelled by {@link categoryLabel}.
+     * the `category` field, so they are labeled by {@link categoryLabel}.
      */
     get levelLabel(): string {
         // `level` is a ValueModifier seeded in initialize(); guard against it

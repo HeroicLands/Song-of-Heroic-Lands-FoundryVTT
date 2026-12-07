@@ -824,7 +824,7 @@ export class AfflictionLogic<
      * intervals — and the next check is **offered**, never auto-armed.
      *
      * @param context - The action context; `skipDialog` accepts the seeded values.
-     * @returns The resulting Level, or `undefined` when the test was cancelled.
+     * @returns The resulting Level, or `undefined` when the test was canceled.
      */
     async healingTest(context: SohlActionContext): Promise<{ level: number } | undefined> {
         if (!this.requireActor()) return undefined;
@@ -927,7 +927,7 @@ export class AfflictionLogic<
      * @param context - The action context; `skipDialog` accepts the reaction
      *   without confirming.
      * @returns The resulting Healing Rate and whether the reaction was applied,
-     *   or `undefined` when the test was cancelled.
+     *   or `undefined` when the test was canceled.
      */
     async courseTest(
         context: SohlActionContext,

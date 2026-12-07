@@ -332,7 +332,7 @@ function registerSystemHooks() {
 
     // Add the branded "Game System" section (emblem, version, and external
     // links — Main Site / Knowledgebase / API Docs / Issues / Discord) to the
-    // Game Settings sidebar tab, modelled on how dnd5e/SWADE present themselves.
+    // Game Settings sidebar tab, modeled on how dnd5e/SWADE present themselves.
     (Hooks as any).on("renderSettings", (_app: any, element: HTMLElement) => {
         void injectSettingsLinks(element, fvttSystemLinks(), (key: string) =>
             game.i18n.localize(key),

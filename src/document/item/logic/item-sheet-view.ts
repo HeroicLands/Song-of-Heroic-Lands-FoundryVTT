@@ -126,7 +126,7 @@ export interface RelationRow {
  * Build the Affiliation sheet's relation rows from the persisted standing table
  * and the affiliations available to name it from.
  *
- * Every recorded key becomes a row: one that matches a candidate is labelled
+ * Every recorded key becomes a row: one that matches a candidate is labeled
  * with that candidate's name; one that does not keeps its shortcode as the label
  * and is flagged `unresolved` (a world or compendium affiliation has no
  * candidates at all, so every row is flagged there). Rows are sorted by label.

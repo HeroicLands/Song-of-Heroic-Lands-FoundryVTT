@@ -331,7 +331,7 @@ export class BodyStructure extends SohlEntity {
      *
      * The nearest ring is the part's own **zone siblings**; when those are
      * exhausted the search widens one zone at a time by index distance (both
-     * directions at once, so a zone's two neighbours rank equally). Only the
+     * directions at once, so a zone's two neighbors rank equally). Only the
      * closest non-empty ring is returned, mirroring the old behavior of
      * drifting exactly one adjacency step.
      *
@@ -454,11 +454,11 @@ export class BodyStructure extends SohlEntity {
      * 3. Otherwise, reduce `spread` by the part's `probWeight`, pick a
      *    random part from the nearest ring of {@link getNeighborParts}, and
      *    repeat from step 2.
-     * 4. If no unvisited neighbour remains, the current part is hit.
+     * 4. If no unvisited neighbor remains, the current part is hit.
      *
      * This models the idea that a more accurate attack is more likely to
      * hit the intended target, while a less accurate one drifts outward
-     * through the zone tree to neighbouring anatomy.
+     * through the zone tree to neighboring anatomy.
      *
      * @param target - Optional aimed-strike parameters; omit for pure weighted
      *   selection.

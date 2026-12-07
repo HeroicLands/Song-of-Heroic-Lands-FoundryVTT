@@ -155,7 +155,7 @@ export class SohlItemBaseLogic<TData extends SohlItemData = SohlItemData> extend
      *   `situationalModifier` / `successLevelMod` / `rollMode` are taken from
      *   `context.scope` instead of the dialog.
      * @returns The re-evaluated result, or `undefined` when refused (non-GM),
-     *   cancelled (dialog dismissed), or unchanged (no-op).
+     *   canceled (dialog dismissed), or unchanged (no-op).
      */
     async resultEdit(
         context: SohlActionContext<{
@@ -265,7 +265,7 @@ export async function buildItemDescCardData(logic: SohlItemBaseLogic): Promise<A
  * the link itself would make a reader click twice for something they have already
  * asked to see, so the target's own text is shown instead. Anything else —
  * including prose that merely opens with a link — is shown exactly as written,
- * because a GM's own words are never discarded in favour of a target's.
+ * because a GM's own words are never discarded in favor of a target's.
  *
  * A pointer whose target will not resolve falls back to the link itself, which
  * then renders as a broken content link: visibly wrong rather than silently

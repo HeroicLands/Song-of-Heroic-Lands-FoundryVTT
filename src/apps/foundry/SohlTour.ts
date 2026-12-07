@@ -1005,9 +1005,9 @@ export class SohlTour extends TourBase {
      *
      * - **No screen dimming.** Foundry's `.tour-fadeout` dims the whole screen
      *   (a `0 0 0 5000px` shadow) except the highlighted hole, which leaves the
-     *   Being sheet, the create dialog, and everything else greyed out. We replace
+     *   Being sheet, the create dialog, and everything else grayed out. We replace
      *   that with a bright ring — a pointer, not a shroud — so nothing is dimmed.
-     * - **Card off dead-centre.** `.tour-center-step` is pinned to screen centre
+     * - **Card off dead-center.** `.tour-center-step` is pinned to screen center
      *   by core, so it sits on top of a centered dialog. We lift it to the top so
      *   a dialog the user must fill is never covered.
      *

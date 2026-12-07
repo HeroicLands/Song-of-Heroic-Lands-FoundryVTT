@@ -264,7 +264,7 @@ export abstract class SohlItemSheetBase extends SohlItemSheetBase_Base {
     /**
      * `data-action="pickDate"`: open the calendar-aware date picker for a
      * worldTime field (see the `datePicker` helper). The dialog returns the
-     * chosen worldTime number, `null` to clear, or `undefined` when cancelled;
+     * chosen worldTime number, `null` to clear, or `undefined` when canceled;
      * only a definite choice is written via `document.update`.
      *
      * @param _event - The triggering pointer event (unused).

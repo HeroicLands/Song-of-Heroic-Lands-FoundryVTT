@@ -217,7 +217,7 @@ function defineBeingDataSchema(): foundry.data.fields.DataSchema {
                             min: 0,
                         }),
                         /**
-                         * Natural armour at this location, per impact aspect.
+                         * Natural armor at this location, per impact aspect.
                          * Unbounded below: a creature small or soft enough to
                          * be *easier* to wound than bare human skin carries a
                          * negative value (a crow's hide is −6 blunt / −8

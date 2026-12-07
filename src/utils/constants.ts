@@ -385,7 +385,7 @@ export type MovementMedium = (typeof MOVEMENT_MEDIUM)[keyof typeof MOVEMENT_MEDI
  *
  *   NONE   — no shaded circle; never produces a Bleeder regardless.
  *   LOW    — white circle; bleeds at G5 only (any aspect).
- *   MEDIUM — grey circle;  bleeds at G4 (E or P) or G5 (any).
+ *   MEDIUM — gray circle;  bleeds at G4 (E or P) or G5 (any).
  *   HIGH   — black circle; bleeds at S3 (E only), G4 (E or P), or G5 (any).
  */
 export const {
@@ -416,7 +416,7 @@ export type BleedingSusceptibility =
  *
  *   NONE   — no triangle; the location is not amputable.
  *   LOW    — white triangle; +20 modifier (least vulnerable).
- *   MEDIUM — grey triangle;  0 modifier.
+ *   MEDIUM — gray triangle;  0 modifier.
  *   HIGH   — black triangle; −20 modifier (most vulnerable).
  *
  * Resolution lives in `AmputationDefaults.ts`.
@@ -940,11 +940,11 @@ export const {
 export type ImpactAspect = (typeof IMPACT_ASPECT)[keyof typeof IMPACT_ASPECT];
 
 export const {
-    /** Map of armour-facing key → value. */
+    /** Map of armor-facing key → value. */
     kind: ARMOR_FACING,
-    /** All armour-facing values, as an array. */
+    /** All armor-facing values, as an array. */
     values: ArmorFacings,
-    /** Type guard for armour-facing values. */
+    /** Type guard for armor-facing values. */
     isValue: isArmorFacing,
     /** Value-keyed label map for `StringField({ choices })`. */
     choices: ArmorFacingChoices,
@@ -955,7 +955,7 @@ export const {
 });
 
 /**
- * Union of all armour-facing values — which side of a covered body location an
+ * Union of all armor-facing values — which side of a covered body location an
  * article actually protects.
  *
  * Nearly every article wraps a location and protects it from any direction
@@ -964,15 +964,15 @@ export const {
  * behind (`BACK`), and a breastplate is the mirror case (`FRONT`).
  *
  * The rules never ask which way a combatant is pointing. They settle one-sided
- * armour by circumstance, and the two cases are not mirrors of each other:
+ * armor by circumstance, and the two cases are not mirrors of each other:
  *
- * - `BACK` — ignore Armour Value against one aware foe, who can simply keep to
+ * - `BACK` — ignore Armor Value against one aware foe, who can simply keep to
  *   your front; against several, it applies 50% of the time (d10 versus TN 5).
- * - `FRONT` — ignore Armour Value when caught unaware from the rear; against
+ * - `FRONT` — ignore Armor Value when caught unaware from the rear; against
  *   several, it applies 70% of the time (d10 versus TN 7).
  *
  * Both need the opponent count, awareness, and a die — not an angle — so this
- * field is what marks which Armour Value is subject to the clause. Deriving the
+ * field is what marks which Armor Value is subject to the clause. Deriving the
  * angle itself from token rotation stays out of scope: the rules abstract it
  * away deliberately.
  */
@@ -995,7 +995,7 @@ export const {
  * Union of all encumbrance-group values — the articles whose encumbrance is
  * charged to a set rather than to each piece.
  *
- * Most armour carries an encumbrance value that applies whenever it is worn.
+ * Most armor carries an encumbrance value that applies whenever it is worn.
  * The small rigid arm pieces do not: a spaulder or a pair of vambraces costs
  * nothing alone, and it is wearing three or more together that costs 5 between
  * them. A threshold on the set cannot be written as a per-article number — a
@@ -1839,7 +1839,7 @@ export const {
     SPIRITACTION: "spiritaction",
     /** A standing power conferred on its bearer by a spirit. */
     SPIRITPOWER: "spiritpower",
-    /** A prescribed ritual act performed to earn the favour of a deity. */
+    /** A prescribed ritual act performed to earn the favor of a deity. */
     RITUALACTION: "ritualaction",
     /** A spoken invocation channelling the power of a deity. */
     DIVINEINCANTATION: "divineincantation",
@@ -2199,8 +2199,8 @@ export const MIN_BODY_SCALE = 0.01;
  *
  * Capping here keeps the top of the range hard but reachable — a scale-3 body
  * has thresholds `[3, 15, 30, 45, 60]`, so a hand weapon still cannot pass its
- * natural armour while a siege engine or a spell that does can wound it
- * properly. Natural armour, not body scale, is what makes a dragon proof
+ * natural armor while a siege engine or a spell that does can wound it
+ * properly. Natural armor, not body scale, is what makes a dragon proof
  * against swords.
  */
 export const MAX_BODY_SCALE = 3;
@@ -2570,7 +2570,7 @@ export function defineType<const T extends Record<string, unknown>>(
     //   - non-string values (numeric enums like fear levels), and
     //   - values that are not label-worthy identifiers, i.e. Active Effect change
     //     paths that contain `.` or `:` (e.g. `"mod:logic.score"`); those enums
-    //     are labelled by key, and a change-path makes a nonsensical i18n key.
+    //     are labeled by key, and a change-path makes a nonsensical i18n key.
     const labelKey = (k: string, v: unknown): string => {
         // An explicit override wins: the member borrows a label that is already
         // owned elsewhere rather than restating it under this prefix.

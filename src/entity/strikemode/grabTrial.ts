@@ -20,7 +20,7 @@ import {
     type StrengthTrialOutcome,
 } from "@src/entity/strikemode/strengthTrial";
 
-/** The manoeuvre the initiating owner chooses before either trial roll. */
+/** The maneuver the initiating owner chooses before either trial roll. */
 export type GrabManoeuvre = "take" | "hold";
 
 /** Human choices bound into an owner-addressed Grab trial request. */
@@ -38,7 +38,7 @@ export interface GrabTrialChoice {
  * Revalidating against live available limbs prevents a stale card from using a
  * hand that was occupied or disabled after the melee exchange.
  * @param mode - The actual initiating strike mode supplying its Impact TA value.
- * @param choice - The owner's manoeuvre, participating limbs and explicit TA spend.
+ * @param choice - The owner's maneuver, participating limbs and explicit TA spend.
  * @param available - Live usable/free limb codes, their off-side subset and earned TA count.
  * @param available.partCodes - Live usable participant limb codes.
  * @param available.offSidePartCodes - Non-primary subset of those limbs.
@@ -60,7 +60,7 @@ export function prepareGrabTrial(
         (mode.traits.hold && choice.manoeuvre !== "hold") ||
         (mode.traits.take && !mode.traits.hold && choice.manoeuvre !== "take")
     )
-        throw new RangeError("This technique does not permit that manoeuvre");
+        throw new RangeError("This technique does not permit that maneuver");
     const parts = choice.partCodes;
     if (
         !Array.isArray(parts) ||
@@ -98,7 +98,7 @@ export interface PendingGrabTrial {
     status: "awaiting-target";
 }
 
-/** Settled trial; only a positive margin permits the chosen manoeuvre. */
+/** Settled trial; only a positive margin permits the chosen maneuver. */
 export interface SettledGrabTrial extends Omit<PendingGrabTrial, "status"> {
     /** Durable terminal state for duplicate-click protection. */
     status: "settled";
@@ -146,7 +146,7 @@ export function answerGrabTrial(
  * Whether a melee mode invokes the Grab trial rather than a wound.
  * Press/Trip share strRoll but have distinct outcomes and are excluded.
  * @param mode - The live mode, possibly absent on a stale exchange.
- * @returns Whether this mode is a Grab or explicitly Take/Hold strength manoeuvre.
+ * @returns Whether this mode is a Grab or explicitly Take/Hold strength maneuver.
  */
 export function isGrabTrialMode(mode: StrikeModeBase | undefined): boolean {
     return (

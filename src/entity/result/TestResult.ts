@@ -120,7 +120,7 @@ export abstract class TestResult extends SohlEntity {
      * apply mishaps.
      *
      * @returns `true` if the result should be displayed (e.g. posted to chat);
-     *   `false` if the test was cancelled or is not allowed to proceed.
+     *   `false` if the test was canceled or is not allowed to proceed.
      */
     async evaluate() {
         return true;

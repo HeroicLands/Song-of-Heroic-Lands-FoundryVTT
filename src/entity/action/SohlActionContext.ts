@@ -34,7 +34,7 @@ import type { SohlTokenDocumentLogic } from "@src/document/token/logic/SohlToken
  *   to the actor's first active token);
  * - **how to run** — `skipDialog` (bypass the action's configuration dialog)
  *   and `noChat` (suppress the chat-card output);
- * - **action-specific input/output** — `type` and `title` for labelling, plus
+ * - **action-specific input/output** — `type` and `title` for labeling, plus
  *   a generic `scope` bag (`S`) that carries arbitrary per-action data
  *   (selected options, intermediate results) through the call.
  *

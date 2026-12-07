@@ -496,7 +496,7 @@ export interface FixReport {
     fellBack: number;
     /** References left alone because a person changed them; their address was dropped. */
     staleDropped: number;
-    /** Packages skipped because the GM cancelled. */
+    /** Packages skipped because the GM canceled. */
     skipped: string[];
     /** Messages for files that failed. */
     errors: string[];

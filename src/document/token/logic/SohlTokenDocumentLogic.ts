@@ -138,7 +138,7 @@ export class SohlTokenDocumentLogic<TData extends TokenData = TokenData> extends
      *   prior opposed test (revived by the dispatch handler), and (when
      *   `skipDialog`) `scope.responderLogicUuid` selects the responding item logic.
      * @returns The evaluated {@link OpposedTestResult}, `false` if a side
-     *   cancelled, or `null` when it cannot be resumed.
+     *   canceled, or `null` when it cannot be resumed.
      */
     async opposedTestResume(
         context: SohlActionContext,
