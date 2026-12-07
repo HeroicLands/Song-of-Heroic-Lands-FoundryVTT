@@ -364,7 +364,7 @@ export function intrinsicActionIconPairs(source) {
 function collectActionIcons(lang) {
     const rows = [];
     const seen = new Set();
-    for (const file of globSync("src/**/*.ts")) {
+    for (const file of globSync("src/**/*.ts").sort()) {
         for (const { title, icon } of intrinsicActionIconPairs(readFileSync(file, "utf8"))) {
             const name = lang[title] ?? lang[`${title}.title`];
             if (!name) continue;
