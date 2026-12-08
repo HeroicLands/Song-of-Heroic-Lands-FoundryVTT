@@ -958,6 +958,11 @@ That's the entire release. Two notes:
   always goes through the merge-the-PR flow above.
 - A push to `main` with no pending changesets whose version is already tagged does
   nothing — ordinary merges never release.
+- A release stamps its own milestone. To check a stamp or to stamp releases cut
+  earlier, dispatch `.gitea/workflows/release-milestones.yml` with `dry-run`
+  on first and read the summary; the history carries GitHub-era pull request
+  numbers that name unrelated Gitea items, and the script skips any number the
+  forge does not confirm as the merged pull request of that commit.
 
 **At a glance — who does what:**
 

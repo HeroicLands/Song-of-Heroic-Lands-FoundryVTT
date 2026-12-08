@@ -1,0 +1,42 @@
+name: Release milestones
+
+# Manual dry runs and backfills of the release milestones. A release stamps its
+# own milestone automatically from release.yml; this workflow exists to check
+# what a stamp would do and to stamp releases cut before that step existed.
+#
+# Run it with `dry-run` first and read the summary. The squash subjects in this
+# repository's history carry pull request numbers from the GitHub era, such as
+# `(#54)` and `(#219)`, which name unrelated items on Gitea. The stamping script
+# verifies each number against the forge (the item must be merged and its
+# `merge_commit_sha` must be the commit) before it writes anything, so a
+# backfill is safe, and the dry run shows which numbers were skipped.
+
+on:
+    workflow_dispatch:
+        inputs:
+            tag:
+                description: The release tag to stamp; ignored by a backfill
+                type: string
+                default: ""
+            dry-run:
+                description: Report what would be stamped and write nothing
+                type: boolean
+                default: true
+            backfill:
+                description: Stamp every version tag, oldest first
+                type: boolean
+                default: false
+
+permissions:
+    contents: read
+
+jobs:
+    stamp:
+        uses: HeroicLands/.github/.gitea/workflows/stamp-release-milestones.yml@0d732a7d56cd67262c53908be9d19b08d7a092e7 # main
+        with:
+            tag: ${{ inputs.tag }}
+            dry-run: ${{ inputs.dry-run }}
+            backfill: ${{ inputs.backfill }}
+        # Named, never `secrets: inherit`.
+        secrets:
+            RELEASE_BOT_TOKEN: ${{ secrets.RELEASE_BOT_TOKEN }}
