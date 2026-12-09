@@ -27,7 +27,7 @@ Gear items are typically added from compendium packs that define standard equipm
 
 Along with the [[doc-baseitemug|Standard Item Properties]], the following properties also appear in the **Properties** tab for all Gear type items:
 
-- **Quantity:** The quantity of items. Some items should never have more than Quantity 1: things like Armor, Weapons, and Containers are meant to be unique, and if multiple versions of it are available then separate instances of the gear should be on the actor (such as "Dagger 1", "Dagger 2", and "Dagger 3", rather than "Dagger" with Quantity 3). This is not true for things like projectiles (arrows, bolts, etc.), Miscellaneous Gear (such as Pence, etc.), or Concoctions, which may have a quantity specified.
+- **Quantity:** The quantity of items. Some items should never have more than Quantity 1: things like Armor, Weapons, and Containers are meant to be unique, and if multiple versions of it are available then separate instances of the gear should be on the actor (such as "Dagger 1", "Dagger 2", and "Dagger 3", rather than "Dagger" with Quantity 3). This is not true for things like projectiles (arrows, bolts, etc.), Miscellaneous Gear (such as coins, etc.), or Concoctions, which may have a quantity specified.
 - **Weight Base:** The weight of a single instance of the item. The total weight will be calculated as the Weight Base x Quantity.
 - **Value Base:** The value of a single instance of the item. The total value will be calculated as the Value Base x Quantity.
 - **Quality Base:** A rating of the item's workmanship against a standard item of its kind. 0 is standard; a positive number is better made, a negative number worse.
@@ -39,7 +39,7 @@ Along with the [[doc-baseitemug|Standard Item Properties]], the following proper
 Gear also stores condition and crafting information supplied by content packages:
 
 - **Durability Value:** The current durability. A blank value represents full durability; zero is an explicit value.
-- **Craft Cost:** The crafting expense in pence. A blank value means the cost is unknown; zero is a known cost.
+- **Craft Cost:** The crafting expense in the setting's unit. A blank value means the cost is unknown; zero is a known cost.
 - **Craft Time:** The crafting time in hours. A blank value means the time is unknown; zero is a known time.
 - **Craft Skill Code:** The shortcode of the skill that produces the item; an empty value means no producer is specified.
 - **Craft Secondary Skill Codes:** The ordered shortcodes of any secondary skills used to produce the item.
@@ -72,7 +72,7 @@ Destroyed containers display a warning while retaining their contents and capaci
 
 # Crafting Data
 
-Gear can store a crafting cost in pence and a crafting time in hours, including
+Gear can store a crafting cost in the setting's unit and a crafting time in hours, including
 fractional amounts. An unknown or unauthored value is `null`; an explicit `0`
 means the cost or time is known to be zero. Producer and secondary skills are
 stored separately from those expenses, with secondary skills kept in order.

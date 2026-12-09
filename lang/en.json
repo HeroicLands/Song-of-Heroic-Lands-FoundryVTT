@@ -977,7 +977,7 @@
     "SOHL.Gear.FIELDS.quantity.label": "Quantity",
     "SOHL.Gear.FIELDS.sharedWithCohortIds.hint": "Cohorts this item is shared with; it stays on this character and appears on each cohort's Shared Gear tab",
     "SOHL.Gear.FIELDS.sharedWithCohortIds.label": "Shared With",
-    "SOHL.Gear.FIELDS.valueBase.hint": "Base monetary value in silver pennies",
+    "SOHL.Gear.FIELDS.valueBase.hint": "Base monetary value in the setting's unit",
     "SOHL.Gear.FIELDS.valueBase.label": "Value",
     "SOHL.Gear.FIELDS.visibleToCohort.hint": "Whether this item is visible to cohort members",
     "SOHL.Gear.FIELDS.visibleToCohort.label": "Visible to Cohort",

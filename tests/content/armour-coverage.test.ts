@@ -280,7 +280,7 @@ describe("armour coverage", () => {
      * the material's base rate — would make price a checksum for coverage, and
      * that is the wrong thing to freeze. **Price is authorial** — an initial value may
      * be derived that way, but the final figure is a design decision, and it
-     * has to be free to be set arbitrarily, including rounding to whole pence
+     * has to be free to be set arbitrarily, including rounding to whole units
      * or to a shop-friendly band.
      *
      * **Weight is the honest checksum**, because it follows from how much

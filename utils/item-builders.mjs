@@ -111,7 +111,18 @@ const combatManeuversField = Object.freeze({
 
 const skillFields = Object.freeze([...stockBuilders.skill.fields, combatManeuversField]);
 
-// Describe condition without replacing the stock compiler used for expense derivation.
+// Describe condition and the price fields without replacing the stock compiler
+// used for expense derivation. The craftCost and valueBase descriptions state
+// the setting's unit where the stock wording names a coin; a stock description
+// that already matches makes its override redundant.
+const gearDescriptions = Object.freeze({
+    durabilityBase:
+        "Base maximum durability; zero leaves condition untracked. A null current value means full.",
+    craftCost:
+        "Crafting expense in the setting's unit; an authored value takes precedence, otherwise derived from the producer's rates and base value, or null when unknown.",
+    valueBase: "Worth of one, in the setting's unit.",
+});
+
 const gearTypes = [
     "armorgear",
     "containergear",
@@ -125,11 +136,10 @@ const gearBuilders = Object.fromEntries(
     gearTypes.map((type) => {
         const gearFields = Object.freeze(
             stockBuilders[type].fields.map((field) =>
-                field.to === "durabilityBase" ?
+                Object.hasOwn(gearDescriptions, field.to) ?
                     Object.freeze({
                         ...field,
-                        describe:
-                            "Base maximum durability; zero leaves condition untracked. A null current value means full.",
+                        describe: gearDescriptions[field.to],
                     })
                 :   field,
             ),

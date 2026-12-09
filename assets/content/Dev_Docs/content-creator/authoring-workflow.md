@@ -421,7 +421,7 @@ current value leaves the data model's full sentinel in place.
 ## Gear crafting inputs
 
 All six gear types share four persisted crafting fields. Author `craftCost` in
-pence and `craftTime` in hours under `sohl.system`. Both accept fractional,
+the setting's unit and `craftTime` in hours under `sohl.system`. Both accept fractional,
 nonnegative numbers. Omitted values default to `null` (unauthored); explicit `0`
 is a known zero expense or duration and remains distinct from `null`.
 

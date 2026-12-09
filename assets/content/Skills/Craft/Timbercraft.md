@@ -19,7 +19,7 @@ sohl:
 
 Timbercraft is tree lore and the axe work that follows from it: knowing the species, judging a standing tree's health and soundness, planting and managing a wood for yield decades out, and then felling, limbing and bucking what is ready. It is the skill that decides whether a bow stave is worth cutting, and the skill that keeps a wood producing instead of being mined out in a generation.
 
-Mature trees are rated by **volume** of usable lumber (1 vol = 100 cubic feet), trunk **diameter** in feet, **hardness**, and wholesale **value** in pence per volume — retail runs about triple.
+Mature trees are rated by **volume** of usable lumber (1 vol = 100 cubic feet), trunk **diameter** in feet, **hardness**, and wholesale **value** per volume, in the setting's unit — retail runs about triple.
 
 | Hardwood  | Vol | Dia | Har | Value | Softwood  | Vol | Dia | Har | Value |
 | --------- | --- | --- | --- | ----- | --------- | --- | --- | --- | ----- |

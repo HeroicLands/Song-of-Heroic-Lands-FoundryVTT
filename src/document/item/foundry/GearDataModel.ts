@@ -92,7 +92,7 @@ export abstract class GearDataModel<
     durabilityBase!: number;
     /** Current durability; null represents a full pool. */
     durabilityValue!: number | null;
-    /** Crafting expense in pence, or null when unknown. */
+    /** Crafting expense in the setting's unit, or null when unknown. */
     craftCost!: number | null;
     /** Crafting time in hours, or null when unknown. */
     craftTime!: number | null;

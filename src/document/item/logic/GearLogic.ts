@@ -492,7 +492,7 @@ export interface GearData<
     quantity: number;
     /** Base weight of a single unit */
     weightBase: number;
-    /** Base monetary value in silver pennies */
+    /** Base monetary value in the setting's unit */
     valueBase: number;
     /** Whether this item is on the character's person */
     isCarried: boolean;
@@ -502,7 +502,7 @@ export interface GearData<
     durabilityBase: number;
     /** Current condition; null means full, while tracked zero means destroyed. */
     durabilityValue: number | null;
-    /** Crafting expense in pence; null means unauthored, while zero is explicit. */
+    /** Crafting expense in the setting's unit; null means unauthored, while zero is explicit. */
     craftCost: number | null;
     /** Crafting time in hours; null means unauthored, while zero is explicit. */
     craftTime: number | null;

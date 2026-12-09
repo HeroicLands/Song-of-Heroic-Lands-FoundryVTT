@@ -65,11 +65,11 @@ Armor materials and labor are derived from the armor's sale price and body cover
 | Ring                    |                                        1350 | Weaponcraft  |
 | Plate                   |                                        2000 | Weaponcraft  |
 
-| Craft        | Materials share | Pence per ten-hour day |
-| ------------ | --------------: | ---------------------: |
-| Textilecraft |             45% |                      3 |
-| Hideworking  |             40% |                      4 |
-| Weaponcraft  |             15% |                      5 |
+| Craft        | Materials share | Daily rate (per ten-hour day) |
+| ------------ | --------------: | ----------------------------: |
+| Textilecraft |             45% |                             3 |
+| Hideworking  |             40% |                             4 |
+| Weaponcraft  |             15% |                             5 |
 
 Coverage is the sum of the fractions for the locations protected:
 
@@ -91,7 +91,7 @@ Coverage is the sum of the fractions for the locations protected:
 | Foot                                      |                 0.035 |
 | Jaw, each cheek, each ear, mouth, or nose |              0.03 / 7 |
 
-Coverage counts a location protected on only one side as half. Materials are measured to two decimal places in pence and hours to the nearest whole hour; derivation uses unrounded amounts. Display ties round upward. Fast crafting may reduce hours by up to 30%, without reducing materials.
+Coverage counts a location protected on only one side as half. Materials are measured to two decimal places in the setting's unit and hours to the nearest whole hour; derivation uses unrounded amounts. Display ties round upward. Fast crafting may reduce hours by up to 30%, without reducing materials.
 
 ### Worked examples
 
