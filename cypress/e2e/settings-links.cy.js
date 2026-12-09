@@ -97,7 +97,7 @@ describe("settings sidebar — branded Game System section", () => {
             // — so the manifest carries a plain address with no
             // version, no /latest, and nothing composed onto it.
             expect(flags.apiDocsUrl).to.eq("https://www.heroiclands.org/sohl/api/");
-            expect(flags.knowledgeBaseUrl).to.eq("https://www.heroiclands.org/sohl/kb/");
+            expect(flags.knowledgeBaseUrl).to.eq("https://www.heroiclands.org/sohl/");
             s.links.forEach((l) => {
                 expect(l.target).to.eq("_blank");
                 expect(l.rel).to.contain("noopener");

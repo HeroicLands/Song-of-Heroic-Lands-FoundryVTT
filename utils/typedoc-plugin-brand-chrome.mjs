@@ -270,7 +270,7 @@ const HEADER_HTML = `
           <a href="${WWW}/projects/hm3/" class="dropdown-item">HârnMaster 3</a>
           <a href="${WWW}/projects/modules/" class="dropdown-item">Modules</a>
           <a href="https://www.heroiclands.org/sohl/api/" class="dropdown-item">API Documentation</a>
-          <a href="https://www.heroiclands.org/sohl/kb/" class="dropdown-item">KnowledgeBase</a>
+          <a href="https://www.heroiclands.org/sohl/" class="dropdown-item">KnowledgeBase</a>
         </div>
       </div>
       <a href="${WWW}/license/" class="nav-link">License</a>

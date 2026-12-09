@@ -32,7 +32,7 @@ const SYSTEM: SohlSystemInfo = {
     version: "0.7.0",
     links: {
         mainSiteUrl: "https://www.heroiclands.org/",
-        knowledgeBaseUrl: "https://www.heroiclands.org/sohl/kb/",
+        knowledgeBaseUrl: "https://www.heroiclands.org/sohl/",
         apiDocsUrl: "https://www.heroiclands.org/sohl/api/",
         issuesUrl: "https://github.com/HeroicLands/Song-of-Heroic-Lands-FoundryVTT/issues",
         discordInviteUrl: "https://discord.gg/EwMfkNd3az/",

@@ -8,7 +8,7 @@ and type. It is intended for developers **building against or extending** SoHL
 and contributors working on the system itself.
 
 > Looking for **guides** — architecture, how-tos, concepts, contributing? Those
-> live in the **[Knowledgebase](https://www.heroiclands.org/sohl/kb/)**, alongside the
+> live in the **[Knowledgebase](https://www.heroiclands.org/sohl/)**, alongside the
 > player-facing content reference. This site is the generated symbol reference
 > only.
 
