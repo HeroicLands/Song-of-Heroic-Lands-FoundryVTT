@@ -429,7 +429,7 @@ sohl:
 
 # Appearance {#appearance}
 
-Álverrik Tárvallor is a 34-year-old man who stands 6'0" tall and is broad and solidly built. He has an angular face with prominent cheekbones, a prominent forehead, and an angular jaw that leads to a square chin. His large black eyes sit beneath thick brows, lending him an expressive gaze. An aquiline nose and firm lips complete his features. He has olive skin with an olive-toned complexion. His black hair is shorn at the sides with length on top.
+Álverrik Tárvallor is a 30-year-old man who stands 6'0" tall and is broad and solidly built. He has an angular face with prominent cheekbones, a prominent forehead, and an angular jaw that leads to a square chin. His large black eyes sit beneath thick brows, lending him an expressive gaze. An aquiline nose and firm lips complete his features. He has olive skin with an olive-toned complexion. His black hair is shorn at the sides with length on top.
 
 # Dossier {#dossier}
 
