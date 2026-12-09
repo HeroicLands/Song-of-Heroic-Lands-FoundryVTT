@@ -44,6 +44,7 @@ import {
 } from "@src/document/item/logic/fate-host";
 import { perceptionPenaltyApplies } from "@src/document/item/logic/worn-armour-effects";
 import type { MissileStrikeMode } from "@src/entity/strikemode/MissileStrikeMode";
+import type { CombatManeuverData } from "@src/entity/strikemode/combatManeuver";
 import { SuccessTestResult } from "@src/entity/result/SuccessTestResult";
 import {
     offerValueDiamondAllocation,
@@ -1010,4 +1011,9 @@ export interface SkillData<
      * subtype; `null` for all other skills.
      */
     strikeMode?: MeleeStrikeMode.Data | MissileStrikeMode.Data | null;
+    /**
+     * The combat maneuvers this skill teaches, each applying to the strike
+     * modes its weapon categories and aspects match.
+     */
+    combatManeuvers?: CombatManeuverData[];
 }

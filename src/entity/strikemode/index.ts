@@ -15,6 +15,7 @@
 // verifies every sibling module and subfolder here is re-exported.
 
 export * from "./blankStrikeMode";
+export * from "./combatManeuver";
 export * from "./governing";
 export * from "./heft";
 export * from "./impactTacticalAdvantage";

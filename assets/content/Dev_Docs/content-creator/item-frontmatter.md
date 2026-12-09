@@ -371,19 +371,20 @@ The prose here compiles into the item's documentation.
 
 ## skill
 
-| Field                     | Shape                                     | Required | Default    | Description                                                                                                               |
-| ------------------------- | ----------------------------------------- | -------- | ---------- | ------------------------------------------------------------------------------------------------------------------------- |
-| `craft`                   | a map with optional daily expense figures | no       | _metadata_ | Craft skill metadata: `craft.expense` holds `valuePerDay`, `costPerDay` and `hoursPerDay` for gear expenses.              |
-| `subType`                 | string                                    | **yes**  | —          | Which family of skill it is.                                                                                              |
-| `skillBaseFormula`        | as authored                               | no       | `""`       | Expression deriving the skill's base from the actor's attributes, e.g. `sb(attr.str, attr.agl)`.                          |
-| `masteryLevelBase`        | number or unset                           | no       | `null`     | Opened mastery level. Unset means _not yet opened_ — an embedded copy opens on its actor at Skill Base × `initSkillMult`. |
-| `improveFlag`             | boolean                                   | no       | `false`    | Whether it is flagged for improvement.                                                                                    |
-| `combatCategory`          | as authored                               | no       | `none`     | Which combat role the skill fills, if any.                                                                                |
-| `parentSkillCode`         | as authored                               | no       | `""`       | Shortcode of the skill this one specialises, for a specialisation.                                                        |
-| `adoptParentMasteryLevel` | boolean                                   | no       | `false`    | Whether a specialization uses its parent's mastery level.                                                                 |
-| `initSkillMult`           | number                                    | no       | `0`        | Multiplier applied to Skill Base when the skill opens on an actor.                                                        |
-| `impairedByRoles`         | as authored                               | no       | `[]`       | Body-part roles whose impairment penalises tests against this skill.                                                      |
-| `strikeMode`              | `{type: "melee" \| "missile", …}`         | **yes**  | —          | The strike mode the combat technique trains. Required for combat techniques only.                                         |
+| Field                     | Shape                                                    | Required | Default    | Description                                                                                                               |
+| ------------------------- | -------------------------------------------------------- | -------- | ---------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `craft`                   | a map with optional daily expense figures                | no       | _metadata_ | Craft skill metadata: `craft.expense` holds `valuePerDay`, `costPerDay` and `hoursPerDay` for gear expenses.              |
+| `subType`                 | string                                                   | **yes**  | —          | Which family of skill it is.                                                                                              |
+| `skillBaseFormula`        | as authored                                              | no       | `""`       | Expression deriving the skill's base from the actor's attributes, e.g. `sb(attr.str, attr.agl)`.                          |
+| `masteryLevelBase`        | number or unset                                          | no       | `null`     | Opened mastery level. Unset means _not yet opened_ — an embedded copy opens on its actor at Skill Base × `initSkillMult`. |
+| `improveFlag`             | boolean                                                  | no       | `false`    | Whether it is flagged for improvement.                                                                                    |
+| `combatCategory`          | as authored                                              | no       | `none`     | Which combat role the skill fills, if any.                                                                                |
+| `parentSkillCode`         | as authored                                              | no       | `""`       | Shortcode of the skill this one specialises, for a specialisation.                                                        |
+| `adoptParentMasteryLevel` | boolean                                                  | no       | `false`    | Whether a specialization uses its parent's mastery level.                                                                 |
+| `initSkillMult`           | number                                                   | no       | `0`        | Multiplier applied to Skill Base when the skill opens on an actor.                                                        |
+| `impairedByRoles`         | as authored                                              | no       | `[]`       | Body-part roles whose impairment penalises tests against this skill.                                                      |
+| `strikeMode`              | `{type: "melee" \| "missile", …}`                        | **yes**  | —          | The strike mode the combat technique trains. Required for combat techniques only.                                         |
+| `combatManeuvers`         | list of combat maneuvers, each with a unique `shortcode` | no       | `[]`       | The combat maneuvers the skill teaches: ways of using a strike mode whose weapon category and impact aspect they match.   |
 
 **`craft` is not read from the note's top level.** Craft rates belong to the SoHL block of a craft skill.
 

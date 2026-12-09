@@ -100,6 +100,21 @@ Editing the strike mode opens a small configuration window. Its **Type** (Melee 
 
 A **missile** technique has no Defense section: you cannot block or counterstrike with a thrown quill.
 
+# Combat Maneuvers {#combat-maneuvers}
+
+A skill can teach **Combat Maneuvers**: particular ways of using a strike mode that a martial art or a specialized training holds, such as a sweep made with a trip, or a guard made with a limb block that blocks better but cannot attack. A maneuver has no meaning without a strike mode, and it is not an item of its own. Any skill may teach maneuvers, whatever its **Category**, and most teach none.
+
+Each maneuver records:
+
+- the **weapon categories** and **impact aspects** of the strike modes it applies to, where an empty aspect list applies to every aspect;
+- adjustments to an **attack**, a **block** and a **counterstrike** made with it, any of which it may also refuse;
+- adjustments to the strike mode's **impact** and **spread**;
+- extra **Tactical Advantages** earned on a winning exchange made with it.
+
+Using a maneuver is always your choice, made for each test, and the plain strike mode is always the alternative. SoHL never picks a maneuver for you.
+
+> **Known gap.** A skill's Combat Maneuvers have no control on the Properties tab; a compendium entry sets them, and they cannot be set or changed from the sheet.
+
 # The Skill Actions
 
 | Action                                                   | Shortcode           | Where you meet it                         |

@@ -342,7 +342,7 @@ describe("declared gear crafting projection", () => {
     });
     it("preserves frozen stock arrays and unrelated builder identities", () => {
         for (const [type, builder] of Object.entries(stock)) {
-            if (type !== "affliction" && !gearTypes.includes(type))
+            if (type !== "affliction" && type !== "skill" && !gearTypes.includes(type))
                 expect(ITEM_BUILDERS[type]).toBe(builder);
             if (gearTypes.includes(type)) {
                 expect(Object.isFrozen(builder.fields)).toBe(true);

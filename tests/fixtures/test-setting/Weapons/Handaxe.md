@@ -14,6 +14,7 @@ sohl:
     valueBase: 85
     durabilityBase: 11
     heftBase: 13
+    weaponCategory: axe
     strikeModes:
       - shortcode: cut
         type: melee

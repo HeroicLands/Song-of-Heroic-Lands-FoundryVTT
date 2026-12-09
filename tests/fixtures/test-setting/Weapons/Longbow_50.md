@@ -14,6 +14,7 @@ sohl:
     valueBase: 40
     durabilityBase: 10
     heftBase: 12
+    weaponCategory: bow
     strikeModes:
       - shortcode: crush
         type: melee

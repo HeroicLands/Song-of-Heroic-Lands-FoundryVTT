@@ -14,6 +14,7 @@ sohl:
     valueBase: 25
     durabilityBase: 11
     heftBase: 7
+    weaponCategory: knife
     strikeModes:
       - shortcode: impale
         type: melee

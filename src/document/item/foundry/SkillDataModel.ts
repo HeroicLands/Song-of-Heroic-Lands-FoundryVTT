@@ -29,6 +29,11 @@ import { SohlItemDataModel } from "./SohlItemDataModel";
 import { SafeExpressionField } from "@src/core/foundry/SafeExpressionField";
 import { MeleeStrikeMode } from "@src/entity/strikemode/MeleeStrikeMode";
 import { MissileStrikeMode } from "@src/entity/strikemode/MissileStrikeMode";
+import {
+    combatManeuverSchemaFields,
+    hasDistinctManeuverShortcodes,
+    type CombatManeuverData,
+} from "@src/entity/strikemode/combatManeuver";
 const { ArrayField, NumberField, StringField, BooleanField, SchemaField, TypedSchemaField } =
     foundry.data.fields;
 
@@ -115,6 +120,16 @@ function defineSkillSchema(): foundry.data.fields.DataSchema {
             },
             { nullable: true, initial: null },
         ),
+        /**
+         * The combat maneuvers this skill teaches: ways of using a matching
+         * strike mode, each carrying a shortcode no other maneuver of the skill
+         * carries. Any skill subtype may teach them.
+         */
+        combatManeuvers: new ArrayField(new SchemaField(combatManeuverSchemaFields()), {
+            initial: [],
+            validate: (value: unknown) =>
+                hasDistinctManeuverShortcodes(value as CombatManeuverData[]),
+        }),
     };
 }
 
@@ -146,6 +161,7 @@ export class SkillDataModel<
     initSkillMult!: number;
     impairedByRoles!: string[];
     strikeMode!: MeleeStrikeMode.Data | MissileStrikeMode.Data | null;
+    combatManeuvers!: CombatManeuverData[];
 
     /**
      * Returns the Skill data schema.

@@ -14,6 +14,7 @@ sohl:
     valueBase: 12
     durabilityBase: 9
     heftBase: 11
+    weaponCategory: club
     strikeModes:
       - shortcode: crush
         type: melee

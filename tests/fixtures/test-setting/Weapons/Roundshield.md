@@ -14,6 +14,7 @@ sohl:
     valueBase: 50
     durabilityBase: 10
     heftBase: 10
+    weaponCategory: shield
     strikeModes:
       - shortcode: bash
         type: melee

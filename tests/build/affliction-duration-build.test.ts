@@ -101,6 +101,7 @@ describe("Affliction authored duration build validation", () => {
         for (const [type, row] of Object.entries(stockBuilders)) {
             if (
                 type !== "affliction" &&
+                type !== "skill" &&
                 ![
                     "armorgear",
                     "containergear",

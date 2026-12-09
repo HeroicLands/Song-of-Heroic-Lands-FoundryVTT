@@ -414,6 +414,15 @@ trample). The field is nullable and initially `null`, meaning the mode states
 none; {@link sohl.entity.strikemode.StrikeModeBase.weaponCategory} carries it as
 `undefined` in that case.
 
+Weapon gear states its own family in `weaponCategory`, from the same closed set,
+nullable and initially `null`. A note authors it at `sohl.system.weaponCategory`:
+
+```yaml
+sohl:
+  system:
+    weaponCategory: sword
+```
+
 `impactBase.aspect` is nullable too. A mode that does no damage, such as Grab or
 Hold, states `null`, and
 {@link sohl.entity.strikemode.StrikeModeBase.aspect} is then `undefined`. The
@@ -430,6 +439,75 @@ it derives the authored trait names from the content and the ones `src/`
 dereferences, and fails a trait that has neither a reader nor an entry in its
 `AWAITING_A_RULE` ratchet. A trait leaves that ratchet when its rule lands, and
 one that gains a reader while still listed fails too, so the set can only shrink.
+
+### Combat maneuvers {#combat-maneuvers}
+
+A **combat maneuver** is a way of using a strike mode that a skill teaches: the
+martial art or specialized training that holds it. It has no meaning on its own
+and is not an item. A skill lists its maneuvers in `combatManeuvers`, an array
+whose element schema is
+{@link sohl.entity.strikemode.combatManeuverSchemaFields} and whose persisted
+shape is {@link sohl.entity.strikemode.CombatManeuverData}. Any skill subtype may
+carry the list, and it is empty by default.
+
+A maneuver applies to a strike mode when **both** of these hold:
+
+- its `weaponCategory` list contains the strike mode's weapon category;
+- its `aspects` list contains the strike mode's impact aspect, with `null`
+  standing for a mode that does no damage, or `aspects` is empty, which matches
+  every aspect.
+
+Using a maneuver is the player's choice for each test, and the plain strike mode
+is always the alternative. Nothing selects a maneuver for the player.
+
+| Key                     | Shape                                            | Default | Meaning                                                                              |
+| ----------------------- | ------------------------------------------------ | ------- | ------------------------------------------------------------------------------------ |
+| `shortcode`             | shortcode, unique among the skill's maneuvers    | —       | Identifies the maneuver. Required.                                                   |
+| `name`                  | non-blank text                                   | —       | Display name. Required.                                                              |
+| `weaponCategory`        | non-empty list of weapon categories              | —       | The categories of the strike modes it applies to. Required.                          |
+| `aspects`               | list of impact aspects or `null`                 | `[]`    | The aspects of the strike modes it applies to; empty is every aspect.                |
+| `traits`                | map                                              | `{}`    | Rules no number expresses, each read by code.                                        |
+| `addlTAs`               | `impact`, `action`, `setup`, `precision`: counts | all `0` | Extra Tactical Advantages earned on any winning exchange made with the maneuver.     |
+| `impact.modifier`       | whole number                                     | `0`     | Adjustment to the strike mode's impact.                                              |
+| `spread.modifier`       | number                                           | `0`     | Adjustment to the strike mode's spread; negative is tighter placement.               |
+| `attack`                | `disabled`, `modifier`, `successLevelMod`        | off, 0  | Adjustments to an attack made with it; `disabled` refuses the attack.                |
+| `defense.block`         | `disabled`, `modifier`, `successLevelMod`        | off, 0  | Adjustments to a block made with it.                                                 |
+| `defense.counterstrike` | `disabled`, `modifier`, `successLevelMod`        | off, 0  | Adjustments to a counterstrike made with it. A missile strike mode takes no defense. |
+
+A note authors the list under `sohl.system.combatManeuvers`. An unarmed art
+teaching a sweep, which applies to a trip and does no damage, and a guard that
+applies to a limb block and blocks better but cannot attack:
+
+```yaml
+sohl:
+  system:
+    combatManeuvers:
+      - shortcode: sweep
+        name: Sweep
+        weaponCategory: [trip]
+        aspects: [null]
+      - shortcode: deflection
+        name: Deflection
+        weaponCategory: [limbblock]
+        aspects: [null]
+        attack: { disabled: true }
+        defense:
+          block: { modifier: 10 }
+```
+
+The content build refuses a block that departs from this shape, with a finding
+at the authored line: a list that is not a list of maps, a missing required key,
+an empty or unknown weapon category, an unknown aspect, a value of the wrong
+kind, a repeated shortcode, or any key the shape does not declare, at every depth
+but `traits`. The check is `combatManeuverFindings` in
+`src/entity/strikemode/combat-maneuver-shape.mjs`, which `utils/item-builders.mjs`
+attaches to the skill's `combatManeuvers` field.
+`tests/domain/strikemode/combatManeuver.test.ts` holds that module's shape and
+closed lists equal to the runtime schema and to
+{@link sohl.utils.WEAPON_CATEGORY} and {@link sohl.utils.IMPACT_ASPECT}. At
+runtime the schema refuses an unknown category or aspect, a malformed shortcode
+and a repeated one. A maneuver's `traits` fall under the same
+`authored-traits-are-read` guard as a strike mode's.
 
 ### Injury resolution {#injury-resolution}
 

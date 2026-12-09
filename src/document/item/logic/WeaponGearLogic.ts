@@ -23,6 +23,7 @@ import {
     SOHL_CONTEXT_MENU_SORT_GROUP,
     STATUS_EFFECT,
     STRIKE_MODE_TYPE,
+    type WeaponCategory,
 } from "@src/utils/constants";
 import { getActorBody } from "@src/document/actor/logic/BodyLogic";
 import {
@@ -337,6 +338,11 @@ export interface WeaponGearData<
     encumbranceBase: number;
     /** Heft of the weapon */
     heftBase: number;
+    /**
+     * The weapon's family, from {@link sohl.utils.WEAPON_CATEGORY}; `null` when
+     * the weapon states none. A strike mode of the weapon may state its own.
+     */
+    weaponCategory?: WeaponCategory | null;
     /** Persisted strike modes, each carrying its own unique `shortcode`. */
     strikeModes: StrikeModeBase.Data[];
 }

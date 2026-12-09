@@ -108,6 +108,8 @@ describe("gear authoring fields", () => {
             system: Record<string, unknown>;
         };
         expect(explicit.system).toMatchObject({ craftCost: 12, craftTime: 240 });
+        // The weapon's category passes through from the system block unchanged.
+        expect(explicit.system.weaponCategory).toBe("sword");
         const derived = structuredClone(fm);
         delete derived.sohl.system.craftCost;
         delete derived.sohl.system.craftTime;
@@ -141,6 +143,6 @@ describe("gear authoring fields", () => {
         expect(first).not.toBe(second);
         expect(fm.sohl.system.craftSecondarySkillCodes).toEqual(["mnrl", "wpnc"]);
         expect(ITEM_BUILDERS.affliction).not.toBe(stock.affliction);
-        expect(builders.skill).toBe(shared.skill);
+        expect(builders.trauma).toBe(shared.trauma);
     });
 });

@@ -30,6 +30,8 @@ Along with the [[doc-gearug|Standard Gear Properties]] (Quantity, Weight, Value,
 - **Encumbrance:** If specified, this overrides the encumbrance based on weight while the weapon is carried — a weapon that is more awkward than its raw weight suggests.
 - **Heft:** How unwieldy the weapon is in the hand. It is shown as the **HFT** column on the Combat tab's melee ledger.
 
+> **Known gap.** A weapon also carries a **Weapon Category**: its family, such as _Sword_, _Axe_, _Bow_ or _Shield_, from the same list a strike mode's **Weapon Category** uses. It has no control on the Properties tab; a compendium entry sets it, and it cannot be set or changed from the sheet.
+
 The weapon's strike modes are not on this tab; they have their own, described next.
 
 # The Strike Modes Tab {#the-strike-modes-tab}

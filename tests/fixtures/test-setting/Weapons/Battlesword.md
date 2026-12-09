@@ -14,6 +14,7 @@ sohl:
     valueBase: 240
     durabilityBase: 13
     heftBase: 18
+    weaponCategory: sword
     strikeModes:
       - shortcode: cut
         type: melee

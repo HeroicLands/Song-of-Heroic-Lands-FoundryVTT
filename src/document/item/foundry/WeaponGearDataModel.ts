@@ -16,12 +16,17 @@ import { GearDataModel } from "@src/document/item/foundry/GearDataModel";
 import { WeaponGearLogic, WeaponGearData } from "@src/document/item/logic/WeaponGearLogic";
 import { MeleeStrikeMode } from "@src/entity/strikemode/MeleeStrikeMode";
 import { MissileStrikeMode } from "@src/entity/strikemode/MissileStrikeMode";
-import { ITEM_KIND, STRIKE_MODE_TYPE } from "@src/utils/constants";
-const { NumberField, ArrayField, TypedSchemaField, SchemaField } = foundry.data.fields;
+import {
+    ITEM_KIND,
+    STRIKE_MODE_TYPE,
+    WeaponCategoryChoices,
+    type WeaponCategory,
+} from "@src/utils/constants";
+const { NumberField, ArrayField, TypedSchemaField, SchemaField, StringField } = foundry.data.fields;
 
 /**
  * Builds the Foundry data schema for weapon gear, extending the gear schema
- * with weapon-specific fields (encumbrance and strike modes).
+ * with weapon-specific fields (encumbrance, weapon category and strike modes).
  * @returns The weapon gear data schema.
  */
 function defineWeaponGearSchema(): foundry.data.fields.DataSchema {
@@ -29,13 +34,20 @@ function defineWeaponGearSchema(): foundry.data.fields.DataSchema {
         ...GearDataModel.defineSchema(),
         encumbranceBase: new NumberField({ initial: 0, min: 0 }),
         heftBase: new NumberField({ initial: 0, min: 0 }),
+        // The weapon's family from the closed weapon-category set; `null` when
+        // the weapon states none. A strike mode of the weapon may state its own.
+        weaponCategory: new StringField({
+            nullable: true,
+            blank: false,
+            choices: WeaponCategoryChoices,
+            initial: null,
+        }),
         // An array of strike modes, each a discriminated melee/missile schema
         // (the same schemas the combat-technique skill uses) carrying its own
         // `shortcode` (unique among the weapon's modes). Typing the element
         // means every strike mode's sub-fields — including `defense.block` /
         // `defense.counterstrike` — are validated and default to complete
-        // values, so partial strike-mode data can no longer be stored (the root
-        // cause).
+        // values, so every stored strike mode is complete.
         strikeModes: new ArrayField(
             new TypedSchemaField({
                 [STRIKE_MODE_TYPE.MELEE]: new SchemaField(MeleeStrikeMode.schemaFields()),
@@ -62,6 +74,7 @@ export class WeaponGearDataModel<
     static override readonly kind = ITEM_KIND.WEAPONGEAR;
     encumbranceBase!: number;
     heftBase!: number;
+    weaponCategory!: WeaponCategory | null;
     strikeModes!: StrikeModeBase.Data[];
 
     /** Alias for the persisted strikeModes array (Data interface name). */
