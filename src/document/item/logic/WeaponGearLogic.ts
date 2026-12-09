@@ -36,7 +36,10 @@ import type { ValueModifier } from "@src/entity/modifier/ValueModifier";
 import { StrikeModeBase } from "@src/entity/strikemode/StrikeModeBase";
 import { MeleeStrikeMode } from "@src/entity/strikemode/MeleeStrikeMode";
 import { applyProneMeleePenalty } from "@src/entity/strikemode/prone";
-import { applyGoverningMasteryLevel } from "@src/entity/strikemode/governing";
+import {
+    applyGoverningMasteryLevel,
+    isDisabledByGoverning,
+} from "@src/entity/strikemode/governing";
 import { resolveAssocSkill } from "@src/document/item/logic/resolveAssocSkill";
 import type { MissileStrikeMode } from "@src/entity/strikemode/MissileStrikeMode";
 import type { CombatResult } from "@src/entity/result/CombatResult";
@@ -317,8 +320,16 @@ export class WeaponGearLogic<
                 sm instanceof MeleeStrikeMode ?
                     [sm.attack, sm.defense.block, sm.defense.counterstrike]
                 :   [sm.attack];
+            // A destroyed weapon records its own reason over a disabled
+            // governing skill's, so a test moved to another skill (a combat
+            // maneuver's) still finds the weapon unusable.
+            const governing = resolveAssocSkill(this.actorLogic, sm.assocSkillCode)?.masteryLevel;
             for (const modifier of modifiers) {
-                if (this.isDestroyed && !modifier.disabled) {
+                if (
+                    this.isDestroyed &&
+                    (!modifier.disabled ||
+                        (governing && isDisabledByGoverning(modifier, governing)))
+                ) {
                     modifier.setDisabled("SOHL.WeaponGear.destroyed");
                 } else if (
                     !this.isDestroyed &&

@@ -34,7 +34,7 @@ import type { OpposedTestResult } from "@src/entity/result/OpposedTestResult";
 // reaches the registry by import, not the runtime global (see header note).
 import "@src/entity/result/SuccessTestResult";
 import "@src/entity/result/OpposedTestResult";
-import { FilePath, toFilePath } from "@src/utils/helpers";
+import { FilePath, escapeHTML, toFilePath } from "@src/utils/helpers";
 import { speakerRollModeOptions, TestType, VALUE_DELTA_INFO } from "@src/utils/constants";
 import { SohlActionContext } from "@src/entity/action/SohlActionContext";
 import { SohlEntity } from "../SohlEntity";
@@ -202,7 +202,11 @@ function getStandardSuccessDescriptionTable(
  * - **minTarget / maxTarget** — clamp the effective mastery level to a
  *   valid range. `constrainedEffective` returns the clamped value.
  * - **successLevelMod** — flat offset to the success level after the
- *   roll (e.g., fate bonuses).
+ *   roll (e.g., fate bonuses). The test dialogs show and set it.
+ * - **successLevelAdjustments** — labeled offsets to the success level
+ *   that a rule adds, such as a combat maneuver's. Each keeps its own name in
+ *   the breakdown, and the test dialogs leave them alone, so a player who
+ *   rewrites `successLevelMod` does not rewrite them.
  * - **critFailureDigits / critSuccessDigits** — last-digit lists that
  *   trigger critical results (e.g., `[0, 5]` means rolls ending in 0
  *   or 5 are critical).
@@ -238,6 +242,11 @@ export class MasteryLevelModifier extends ValueModifier {
     maxTarget: number;
     /** Flat offset applied to the success level after the roll (e.g. a fate bonus). */
     successLevelMod: number;
+    /**
+     * Labeled offsets to the success level that a rule adds, applied with
+     * {@link successLevelMod}. The test dialogs never set them.
+     */
+    successLevelAdjustments: MasteryLevelModifier.SuccessLevelAdjustment[];
     /** Roll last-digits that make a failure critical (e.g. `[0]`). */
     critFailureDigits: number[];
     /** Roll last-digits that make a success critical (e.g. `[5]`). */
@@ -298,6 +307,11 @@ export class MasteryLevelModifier extends ValueModifier {
         this.minTarget = data.minTarget ?? Number.MIN_SAFE_INTEGER;
         this.maxTarget = data.maxTarget ?? Number.MAX_SAFE_INTEGER;
         this.successLevelMod = data.successLevelMod ?? 0;
+        this.successLevelAdjustments = (data.successLevelAdjustments ?? []).map((a) => ({
+            name: String(a.name),
+            abbrev: String(a.abbrev),
+            value: Number(a.value) || 0,
+        }));
         // The canonical HârnMaster success test crits on any roll ending in a
         // multiple of 5, so both lists default to [0, 5]; a test that wants no
         // criticals passes an explicit [] (which `??` preserves).
@@ -339,6 +353,7 @@ export class MasteryLevelModifier extends ValueModifier {
             minTarget: this.minTarget,
             maxTarget: this.maxTarget,
             successLevelMod: this.successLevelMod,
+            successLevelAdjustments: this.successLevelAdjustments.map((a) => ({ ...a })),
             critFailureDigits: [...this.critFailureDigits],
             critSuccessDigits: [...this.critSuccessDigits],
             testDescTable: serializeLimitedDescriptionTable(this.testDescTable),
@@ -346,6 +361,57 @@ export class MasteryLevelModifier extends ValueModifier {
             type: this.type,
             title: this.title,
         };
+    }
+
+    /**
+     * The whole offset applied to the success level after the roll: the
+     * dialog-set {@link successLevelMod} plus every labeled
+     * {@link successLevelAdjustments | adjustment}.
+     */
+    get totalSuccessLevelMod(): number {
+        return this.successLevelAdjustments.reduce(
+            (sum, adjustment) => sum + adjustment.value,
+            this.successLevelMod,
+        );
+    }
+
+    /**
+     * Add a labeled success-level adjustment, replacing one with the same
+     * abbrev. A zero value removes the adjustment with that abbrev.
+     *
+     * @param name - The label shown in the breakdown, such as a maneuver's name.
+     * @param abbrev - The adjustment's abbreviation, unique on this modifier.
+     * @param value - The success levels to add; negative lowers the level.
+     * @returns `this`, for chaining.
+     */
+    addSuccessLevelAdjustment(name: string, abbrev: string, value: number): this {
+        this.successLevelAdjustments = this.successLevelAdjustments.filter(
+            (a) => a.abbrev !== abbrev,
+        );
+        if (value) this.successLevelAdjustments.push({ name, abbrev, value });
+        return this;
+    }
+
+    /**
+     * The delta breakdown of {@link ValueModifier.chatHtml}, followed by one row
+     * per labeled success-level adjustment, each named as a success-level
+     * adjustment so it reads apart from the mastery-level deltas.
+     */
+    override get chatHtml(): string {
+        const html = super.chatHtml;
+        if (this.disabled || !this.successLevelAdjustments.length) return html;
+        const rows = this.successLevelAdjustments
+            .map(
+                (a) => `<div class="flexrow">
+            <span class="adj-name">${escapeHTML(
+                sohl.i18n.format("SOHL.MasteryLevelModifier.successLevelAdjustment", {
+                    name: a.name,
+                }),
+            )}</span>
+            <span class="adj-value">${a.value > 0 ? "+" : ""}${a.value}</span></div>`,
+            )
+            .join("");
+        return `${html}<div class="adjustment adjustment--success-level">${rows}</div>`;
     }
 
     /**
@@ -811,6 +877,8 @@ export namespace MasteryLevelModifier {
         maxTarget: number;
         /** Flat success-level offset applied after the roll. */
         successLevelMod: number;
+        /** Labeled success-level offsets that a rule adds. */
+        successLevelAdjustments: SuccessLevelAdjustment[];
         /** Roll last-digits that make a failure critical. */
         critFailureDigits: number[];
         /** Roll last-digits that make a success critical. */
@@ -826,6 +894,16 @@ export namespace MasteryLevelModifier {
     }
 
     export interface Options extends ValueModifier.Options {}
+
+    /** A labeled offset to the success level, shown on its own in the breakdown. */
+    export interface SuccessLevelAdjustment {
+        /** The label shown in the breakdown, such as a combat maneuver's name. */
+        name: string;
+        /** The adjustment's abbreviation, unique on its modifier. */
+        abbrev: string;
+        /** The success levels added; negative lowers the level. */
+        value: number;
+    }
 }
 
 registerKind(MasteryLevelModifier.Kind, MasteryLevelModifier);

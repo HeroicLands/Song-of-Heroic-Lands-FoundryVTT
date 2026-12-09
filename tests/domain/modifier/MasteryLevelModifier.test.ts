@@ -5,6 +5,7 @@ import {
 import { SohlActionContext } from "@src/entity/action/SohlActionContext";
 import { SohlSpeaker } from "@src/core/logic/SohlSpeaker";
 import { SuccessTestResult } from "@src/entity/result/SuccessTestResult";
+import { SimpleRoll } from "@src/entity/roll/SimpleRoll";
 import { SkillLogic } from "@src/document/item/logic/SkillLogic";
 import { describe, it, expect, vi, afterEach, beforeEach, type MockInstance } from "vitest";
 import { defaultToJSON, defaultFromJSON } from "@src/utils/helpers";
@@ -51,6 +52,85 @@ describe("MasteryLevelModifier", () => {
             expect(revived.critSuccessDigits).toEqual([5]);
             expect(revived.type).toBe("skill-test");
             expect(revived.title).toBe("Test");
+        });
+    });
+
+    describe("labeled success-level adjustments", () => {
+        it("adds to the dialog-set offset in the total and replaces by abbrev", () => {
+            const ml = new MasteryLevelModifier(parent).setBase(50);
+            ml.successLevelMod = -1;
+            ml.addSuccessLevelAdjustment("Precision Strike", "TchSL", 1);
+            ml.addSuccessLevelAdjustment("Heron Counterstrike", "TchSL", 2);
+            expect(ml.successLevelAdjustments).toEqual([
+                { name: "Heron Counterstrike", abbrev: "TchSL", value: 2 },
+            ]);
+            expect(ml.totalSuccessLevelMod).toBe(1);
+            ml.addSuccessLevelAdjustment("Heron Counterstrike", "TchSL", 0);
+            expect(ml.successLevelAdjustments).toEqual([]);
+            expect(ml.totalSuccessLevelMod).toBe(-1);
+        });
+
+        it("survives serialization and cloning", () => {
+            const ml = new MasteryLevelModifier(parent).setBase(50);
+            ml.addSuccessLevelAdjustment("Precision Strike", "TchSL", 1);
+            const revived = defaultFromJSON(JSON.parse(JSON.stringify(defaultToJSON(ml))), {
+                parent,
+            }) as MasteryLevelModifier;
+            expect(revived.successLevelAdjustments).toEqual([
+                { name: "Precision Strike", abbrev: "TchSL", value: 1 },
+            ]);
+            const copy = ml.clone({}, { parent });
+            expect(copy.successLevelAdjustments).toEqual(ml.successLevelAdjustments);
+            copy.addSuccessLevelAdjustment("Other", "Oth", 1);
+            expect(ml.successLevelAdjustments).toHaveLength(1);
+        });
+
+        it("shows each adjustment as its own labeled row in the breakdown", () => {
+            const ml = new MasteryLevelModifier(parent).setBase(50);
+            ml.add("Attack Modifier", "AtkMod", 5);
+            expect(ml.chatHtml).not.toContain("adjustment--success-level");
+            ml.addSuccessLevelAdjustment("Precision Strike", "TchSL", 1);
+            const html = ml.chatHtml;
+            expect(html).toContain("adjustment--success-level");
+            expect(html).toContain("SOHL.MasteryLevelModifier.successLevelAdjustment");
+            expect(html).toContain("+1");
+        });
+
+        it("is applied to the success level of a test", async () => {
+            const speaker = { isOwner: true, name: "GM", toJSON: () => ({ name: "GM" }) } as any;
+            const owner = {
+                id: "itm-aldric",
+                name: "Aldric",
+                label: "Aldric",
+                uuid: "Item.aldric",
+                actor: { uuid: "Actor.aldric" },
+                data: { kind: "skill" },
+                item: { logic: { availableFate: [] } },
+                [BRAND.SohlLogic]: true,
+            } as any;
+            const test = (adjustment: number) => {
+                const ml = new MasteryLevelModifier(
+                    { baseValue: 55, critSuccessDigits: [5], critFailureDigits: [5] } as any,
+                    { parent: owner },
+                );
+                ml.addSuccessLevelAdjustment("Precision Strike", "TchSL", adjustment);
+                const roll = new SimpleRoll(
+                    { numDice: 1, dieFaces: 100, modifier: 0, rolls: [31] } as any,
+                    { parent: owner },
+                );
+                return new SuccessTestResult(
+                    { masteryLevelModifier: ml, roll, title: "Aldric Test" } as any,
+                    { parent: owner, chatSpeaker: speaker },
+                );
+            };
+            const plain = test(0);
+            const raised = test(1);
+            await plain.evaluate();
+            await raised.evaluate();
+            // A roll of 31 against 55 is a Marginal Success; the adjustment
+            // raises it one level.
+            expect(plain.rawSuccessLevel).toBe(1);
+            expect(raised.rawSuccessLevel).toBe(2);
         });
     });
 

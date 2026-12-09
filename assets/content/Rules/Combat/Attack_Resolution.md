@@ -81,7 +81,11 @@ A decisive exchange leaves the winner better placed, and that is measured in **T
 
 > **A combatant who wins an exchange by two or more Victory Stars earns one Tactical Advantage fewer than the stars they won by.**
 
-So a two-star victory earns one TA, a three-star victory two, and so on, to whichever side won — attacker or defender. An exchange won by a single star earns none.
+So a two-star victory earns one TA, a three-star victory two, and so on, to whichever side won — attacker or defender. An exchange won by a single star earns none by its margin.
+
+> **A winner who made the test with a combat maneuver also earns the maneuver's extra Tactical Advantages, on any win.**
+
+A maneuver's extra advantages are earned however narrow the win, a single-star win included, and they add to whatever the margin earned. They are of the four kinds below and are spent as any other advantage of their kind is. See [[doc-skillug#combat-maneuvers|Combat Maneuvers]] for what a maneuver is and how one is chosen.
 
 Tactical Advantages come in four kinds, and a rule that grants or spends them says which:
 
@@ -93,6 +97,10 @@ Tactical Advantages come in four kinds, and a rule that grants or spends them sa
 | **Setup**     | The position the exchange leaves both combatants in   |
 
 An **Impact** advantage is worth a fixed amount of impact apiece, set by what is striking — see [[doc-strkmds#the-impact-tactical-advantage-value|the Impact Tactical Advantage value]].
+
+An **Action** advantage is one additional Action for the winner. The GM resolves it at the table.
+
+A **Precision** advantage tightens where a blow lands, with any weapon or unarmed attack, melee or missile. The GM resolves it at the table.
 
 The attacks that call for a [[doc-unrmdcmb#the-strength-trial|Strength Trial]] are the clearest consumers: each takes a bonus to the Trial per **Impact** Tactical Advantage the winner earned, so a fighter who is comprehensively winning the exchange presses, trips or grabs almost at will.
 

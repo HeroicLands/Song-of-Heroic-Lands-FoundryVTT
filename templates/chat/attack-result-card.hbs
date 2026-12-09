@@ -66,6 +66,14 @@ SPDX-License-Identifier: GPL-3.0-or-later
         <span class="center"
             >{{#if defense}}{{defense}}{{else}}&#8212;{{/if}}</span
         >
+        {{#if (or attackManeuver defendManeuver)}}
+        <span class="center"
+            >{{#if attackManeuver}}{{localize "SOHL.Chat.Attack.maneuver" name=attackManeuver}}{{else}}&#8212;{{/if}}</span
+        >
+        <span class="center"
+            >{{#if defendManeuver}}{{localize "SOHL.Chat.Attack.maneuver" name=defendManeuver}}{{else}}&#8212;{{/if}}</span
+        >
+        {{/if}}
         <span class="center">{{localize "SOHL.Chat.Attack.effAML" value=effAML}}</span>
         <span class="center"
             >{{#if effDML}}{{localize "SOHL.Chat.Attack.effDML" value=effDML}}{{else}}&#8212;{{/if}}</span
@@ -119,6 +127,20 @@ SPDX-License-Identifier: GPL-3.0-or-later
     <div class="card-content center">
         <span class="label">{{localize "SOHL.Chat.Attack.defenderTAs"}}</span>
         <span class="value">{{numDefTA}}</span>
+    </div>
+    {{/if}} {{#if atkManeuverTAs.rows.length}}
+    <div class="card-content center">
+        <span class="label">{{atkManeuverTAs.label}}</span>
+        <span class="value"
+            >{{#each atkManeuverTAs.rows}}{{this.label}} {{this.value}}{{#unless @last}}, {{/unless}}{{/each}}</span
+        >
+    </div>
+    {{/if}} {{#if defManeuverTAs.rows.length}}
+    <div class="card-content center">
+        <span class="label">{{defManeuverTAs.label}}</span>
+        <span class="value"
+            >{{#each defManeuverTAs.rows}}{{this.label}} {{this.value}}{{#unless @last}}, {{/unless}}{{/each}}</span
+        >
     </div>
     {{/if}} {{#if impactTAValue includeZero=true}}
     <div class="card-content center">

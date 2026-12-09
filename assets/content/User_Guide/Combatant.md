@@ -27,7 +27,7 @@ There is nothing else to configure — no allegiance matrix, no degrees of frien
 
 **What that gives you.** Knowing the sides is what lets the system answer questions about a fight rather than just record dice: who is standing with this character, and — the one that matters in play — **who is currently threatening them**. A combatant threatens another when it is an enemy who is still in the fight (not defeated, not unconscious, stunned, restrained, paralyzed, or frozen), is not hidden, and is close enough to reach them with a melee weapon. That is the foundation the engagement rules — being outnumbered, being pinned in melee — are built on.
 
-> :icon flask: **Being built.** The system computes the sides, the ally list, and the threat list correctly today, and the group name is shown on the tracker. But no rule _consumes_ that yet: nothing is currently modified by being outnumbered or engaged. Groups still matter for keeping a fight legible — and for macros and modules, which can query all of it now.
+> :icon flask: **Being built.** The system computes the sides, the ally list, and the threat list, and the tracker shows the group name. No rule _consumes_ them: being outnumbered or engaged modifies nothing. Groups keep a fight legible, and macros and modules can query all of it.
 
 **Where the group comes from.** A combatant joins a group automatically when it enters the encounter, taking the name from its character's **Default Combat Group** (on the Combat tab of the character sheet, GM-only); when that is blank it joins **Opponents**. Matching is case-insensitive, so _bandits_ and _Bandits_ are one group, and a group is created the first time someone needs it. To change it afterwards — a mid-fight betrayal, or just cleaning up after a messy setup — use [[#move-to-group|Move to Group…]].
 
@@ -70,7 +70,7 @@ Two things are deliberately _not_ in this menu:
 
 **How to use it.** Target the opponent's token, then right-click **your** combatant's row in the tracker and choose **Automated Combat**.
 
-**What it asks for.** It opens the automated-combat **attack dialog** (Strike Mode, Aim, and an additional modifier). Those fields, and every card the exchange posts, are described in one place — see [[doc-cmbtbscsug|the Automated Combat section of Combat Basics]].
+**What it asks for.** It opens the automated-combat **attack dialog** (Strike Mode, a Combat Maneuver list when a maneuver can be used with the selected mode, Aim, and an additional modifier). No maneuver is chosen unless you pick one; see [[doc-skillug#choosing-a-maneuver|Choosing a maneuver]]. Those fields, and every card the exchange posts, are described in one place — see [[doc-cmbtbscsug|the Automated Combat section of Combat Basics]].
 
 **What happens.** Once you confirm the dialog, the system:
 
@@ -131,7 +131,7 @@ The cards themselves — what the attack card shows, and how to read the result 
 | **Invoked by** | The **Block** button on the attacker's attack card — **not** in the Actions context menu                                                                        |
 | **API**        | [`SohlCombatantLogic.automatedBlockResume`](https://www.heroiclands.org/sohl/api/classes/sohl.document.combatant.logic.SohlCombatantLogic#automatedblockresume) |
 
-Parry the blow with a weapon, shield, or unarmed technique. You are asked which strike mode to block with — the dialog offers every block-capable melee strike mode you have, pre-selecting the one you blocked with last in this fight, or otherwise your best chance — plus an additional modifier for the circumstances. Your block is then rolled against the attack, the result card posts to chat, and the mode you chose becomes your default block for the rest of the fight. If you have nothing that can block, the action says so and stops.
+Parry the blow with a weapon, shield, or unarmed technique. You are asked which strike mode to block with — the dialog offers every block-capable melee strike mode you have, pre-selecting the one you blocked with last in this fight, or otherwise your best chance — a **Combat Maneuver** list when a maneuver can be used to block with the selected mode, opening on **No maneuver**, and an additional modifier for the circumstances. Your block is then rolled against the attack, the result card posts to chat, and the mode you chose becomes your default block for the rest of the fight. If you have nothing that can block, the action says so and stops.
 
 ## Dodge
 
@@ -155,7 +155,7 @@ Get out of the way. Dodging is not tied to a weapon, so there is nothing to choo
 | **Invoked by** | The **Counterstrike** button on the attacker's attack card — **not** in the Actions context menu                                                                                |
 | **API**        | [`SohlCombatantLogic.automatedCounterstrikeResume`](https://www.heroiclands.org/sohl/api/classes/sohl.document.combatant.logic.SohlCombatantLogic#automatedcounterstrikeresume) |
 
-Defend by striking back at the attacker in the same instant — both blows can land, so this is the aggressive answer and the risky one. It is a melee response: you are asked to aim and to add any situational modifier, exactly as an attacker is, and only melee strike modes that can counterstrike and that reach the attacker are offered. Because both sides may connect, the exchange posts **two** result cards — one for the original attack, one for your counterstrike — each with its own injury button if that blow landed. This is the one automated action that runs outside its combatant's own turn.
+Defend by striking back at the attacker in the same instant — both blows can land, so this is the aggressive answer and the risky one. It is a melee response: you are asked for a strike mode, a combat maneuver if one can be used to counterstrike with it, an aim and any situational modifier, exactly as an attacker is, and only melee strike modes that can counterstrike and that reach the attacker are offered. Because both sides may connect, the exchange posts **two** result cards — one for the original attack, one for your counterstrike — each with its own injury button if that blow landed. This is the one automated action that runs outside its combatant's own turn.
 
 ## Ignore
 

@@ -120,6 +120,23 @@ function readOffer(target: SohlActor, id: string): StrengthTrialOffer | undefine
 }
 
 /**
+ * The Impact Tactical Advantages a side earned in an exchange: the margin's,
+ * plus the Impact advantages of its combat maneuver. A side that did not win
+ * earns none.
+ * @param result - The resolved exchange.
+ * @param side - The side spending them.
+ * @returns How many Impact Tactical Advantages the side may spend.
+ */
+export function impactTacticalAdvantages(
+    result: CombatResult,
+    side: "attacker" | "defender",
+): number {
+    const ta = result.tacticalAdvantages;
+    if (ta.side !== side) return 0;
+    return ta.count + (ta.maneuver?.impact ?? 0);
+}
+
+/**
  * Offer a Strength Trial after a successful Grab or Hold attack or winning counterstrike.
  * The affected owner creates the canonical offer; a winning counterstriker can
  * record an activation on their own actor and invite the affected owner first.
@@ -168,10 +185,7 @@ export async function offerStrengthTrial(
         targetUserId,
         mode: mode.pointerData,
         targetPartCode: struckPart.shortcode,
-        availableTA:
-            result.tacticalAdvantages.side === (counterstrike ? "defender" : "attacker") ?
-                result.tacticalAdvantages.count
-            :   0,
+        availableTA: impactTacticalAdvantages(result, counterstrike ? "defender" : "attacker"),
     };
     if (!authorized(target, targetUserId)) {
         if (!authorized(initiator, activation.initiatorUserId)) return;

@@ -51,6 +51,8 @@ Open the character sheet and go to the **Combat** tab. Each weapon (and combat t
 
 Click a value to roll it; the result posts to chat with the applicable modifiers shown. (Shift-click to skip the roll dialog and use the defaults.) A value that does not apply to a strike mode — a mode that cannot block, for instance — is not shown as clickable.
 
+> **Known gap.** These rolls offer no [[doc-skillug#combat-maneuvers|combat maneuver]]: each is made with the plain strike mode. The automated-combat dialogs are where a maneuver is chosen.
+
 > **Dodge** is rolled from the **Dodge skill** (a normal skill test), not from a weapon's Combat-tab row — dodging is not tied to a particular weapon.
 
 > :icon compass: **Guided tour.** For a hands-on walkthrough of everything above — arming a character, the two-handed/bow arm rule, rolling ATK/BLK/CX, and turning a hit into an injury — run the **SoHL: Assisted Combat** tour from **Settings > Tour Management**. It is single-actor and needs no token, scene, or encounter, and it makes clear that the system rolls but leaves the win/loss ruling to you and the rulebook.
@@ -88,7 +90,7 @@ If you don't have (or don't want) a full encounter set up, use **Assisted Combat
 
 1. **Set up the encounter.** Place tokens for the combatants and add them to the combat tracker (see [[doc-scnsetuptokug|Scene Setup]]).
 2. **On the attacker's turn, target the opponent** (target their token), then **right-click the attacker's row in the combat tracker** and choose **Automated Combat**.
-3. **Answer the attack dialog** — pick the strike mode, set the aim and any situational modifier; defaults are pre-filled.
+3. **Answer the attack dialog** — pick the strike mode, a combat maneuver if you want one, the aim and any situational modifier; defaults are pre-filled, and no maneuver is chosen unless you pick one.
 4. **The defender responds** using the buttons that appear on their client, choosing one of the defenses below.
 5. **Read the results in chat.** Impact, hit location, armor, and injury are handled for you; the injury lands on the target sheet.
 
@@ -96,9 +98,10 @@ Every automated action lives on the **combatant** — the tracker row, not the c
 
 ## The attack dialog
 
-Starting an automated attack opens a small dialog with three fields:
+Starting an automated attack opens a small dialog with these fields:
 
 - **Strike Mode** — how you are attacking: one entry per strike mode that can actually reach the target, drawn from the weapons you have readied and the combat techniques you know (melee modes whose reach covers the distance, missile modes within their base range). It is pre-selected for you — the mode this combatant last attacked with in this fight if it is still available (or the weapon whose own action started the attack), otherwise the one with the best chance to hit — so you can usually just press OK. The damage aspect follows from the mode you pick; it is not chosen separately.
+- **Combat Maneuver** — shown only when one of your character's skills teaches a maneuver that can be used with the selected strike mode. It opens on **No maneuver**, and the attack is made with the plain strike mode unless you pick a maneuver; the list follows the strike mode as you change it. See [[doc-skillug#choosing-a-maneuver|Choosing a maneuver]].
 - **Aim** — the body part you are striking at, listed from the defender's own body. What you pick matters when the blow lands: an aimed strike hits that part when your accuracy is good enough, and otherwise drifts outward to a neighbor (see [[#hit-location-aimed-vs-unaimed-strikes|Hit location: aimed vs. unaimed strikes]]).
 - **Additional Modifier** — a whole-number bonus or penalty for the circumstances (cover, footing, a called shot's difficulty, a house rule). Leave it at `0` when nothing applies; type a negative number for a penalty.
 
@@ -119,9 +122,10 @@ Below the card body sit the **defense buttons** — Dodge, Counterstrike, Block,
 Pressing a defense resolves the exchange and posts a result card:
 
 - **Adjustment tables** — every modifier that went into the attacker's roll, and the defender's too when they contested (Block or Dodge).
-- **Attack / Defend columns** — the weapon and defense used, each side's effective mastery level (Eff. AML and Eff. DML), the roll, and the success level, colored by success or failure.
+- **Attack / Defend columns** — the weapon and defense used, the combat maneuver each side chose (shown only when a side chose one), each side's effective mastery level (Eff. AML and Eff. DML), the roll, and the success level, colored by success or failure.
 - **Victory Stars** — the victory margin as stars, filled when the attacker took the exchange and hollow when the defender did; "None" on a tie.
 - **The outcome** — "_attacker_ strikes!" or "Attack misses.", plus any Tactical Advantages earned, whether a weapon broke, and whether either side must make a **Fumble** or **Stumble** test.
+- **Extra Tactical Advantages** — when the winner chose a combat maneuver that earns extra Tactical Advantages, a line of its own names the maneuver and lists them by kind (Impact, Action, Setup, Precision), apart from the ones the margin earned. A maneuver earns them on any win, a one-star win included.
 - **Attack Impact** — the impact (damage) formula, when a blow connected.
 - **Calculate _name_ Injury** — a button for each side that landed a blow. It opens the injury resolution for that character; an aimed blow carries its hit location through, an unaimed one asks where it landed.
 
@@ -131,8 +135,8 @@ A **counterstrike** posts **two** of these cards — one for the original attack
 
 When attacked in Automated Combat, the defender chooses one. These four are offered **only as buttons on the attack card**, on the defending player's screen — they are not in the combatant's Actions context menu, because a defense only makes sense as the answer to a particular attack. Each is filtered to what that character can actually do (no Dodge skill, no Dodge button), and an incapacitated defender is limited to Ignore.
 
-- **Block** — parry with a weapon or shield. On a win (or tie), the attack is stopped. Blocking asks which strike mode to parry with, pre-selecting the one you blocked with last in this fight (otherwise your best chance), plus an **Additional Modifier** field for the circumstances.
-- **Counterstrike** — defend _and_ strike back at once. Both blows may land: you can stop the attack and hit the attacker on the same exchange, at the risk of taking the hit if you lose. It asks for an aim and a modifier just like an attack, offering only melee strike modes that can counterstrike and that reach the attacker.
+- **Block** — parry with a weapon or shield. On a win (or tie), the attack is stopped. Blocking asks which strike mode to parry with, pre-selecting the one you blocked with last in this fight (otherwise your best chance), a **Combat Maneuver** list for the selected mode when a maneuver can be used to block with it (opening on **No maneuver**), and an **Additional Modifier** field for the circumstances.
+- **Counterstrike** — defend _and_ strike back at once. Both blows may land: you can stop the attack and hit the attacker on the same exchange, at the risk of taking the hit if you lose. It asks for the same fields as an attack — strike mode, combat maneuver, aim and modifier — offering only melee strike modes that can counterstrike and that reach the attacker, and only maneuvers that can be used to counterstrike.
 - **Dodge** — get out of the way (a Dodge-skill roll). Avoids the blow when you clearly beat the attack. Nothing is asked; the roll is made when you press the button.
 - **Ignore** — take no defensive action; the attack simply resolves against you. An incapacitated defender is limited to Ignore.
 
@@ -142,7 +146,7 @@ See [[doc-cmbtntug|Combatant]] for the full entry on each of these responses.
 
 Nothing requires you to stay in one mode. A common pattern:
 
-> You start in **Automated Combat**. The attacker attacks, the defender chooses a **counterstrike**, and wins — earning a **Tactical Advantage**. The automated workflow doesn't yet fold Tactical Advantages into its calculations, so at that point you switch to **Assisted Combat** to make the extra strike the advantage grants, then continue in Assisted Combat to finish out the original exchange.
+> You start in **Automated Combat**. The attacker attacks, the defender chooses a **counterstrike**, and wins — earning a **Tactical Advantage**. The automated workflow applies an **Impact** advantage for you, through **Spend Impact TAs** or the Strength Trial of a Grab or Hold, but it does not resolve an **Action**, **Setup** or **Precision** advantage. To take the extra strike an Action advantage grants, you switch to **Assisted Combat** and roll it, then continue in Assisted Combat to finish out the original exchange.
 
 Because both modes share the same rules and rolls, moving between them mid-fight is seamless: Automated Combat for the common case, Assisted Combat whenever a special rule, a house rule, or an unusual circumstance falls outside the workflow.
 
@@ -152,7 +156,7 @@ Under the hood, both modes resolve an exchange the same way:
 
 - Each roll is a **d100 roll-under** against the effective mastery level, producing a **success level** (how far above or below the mark) and possibly a **critical** success or failure.
 - An attack and its defense form an **opposed test**: the outcome is decided by the **victory score** — the difference between the attacker's and the defender's success levels. The less-bad of two failures can still "win" the exchange.
-- A decisive exchange (a victory score of 2 or more either way) awards **Tactical Advantages** to the winner, which can be spent on follow-up actions.
+- A decisive exchange (a victory score of 2 or more either way) awards **Tactical Advantages** to the winner, which can be spent on follow-up actions. A winner who chose a combat maneuver that earns extra Tactical Advantages earns those on any win, a one-star win included.
 - "Landing a blow" means the blow **connected** — it may still be fully absorbed by armor when impact is resolved, so a connected hit does not automatically mean damage.
 
 # Hit location: aimed vs. unaimed strikes {#hit-location-aimed-vs-unaimed-strikes}
@@ -242,13 +246,14 @@ removes it. Deleting the trauma restores the combat modifiers.
 
 On a landed damage result, the attacking player may select **Spend Impact TAs**
 and enter how many advantages to use. The count starts at **0**; canceling or
-leaving the original result alone spends none. Include any additional advantages
-the referee awarded. The system applies the mode’s per-advantage value and posts
-an adjusted impact card without rerolling the damage dice. The recorded dice
-and damage aspect remain those of the original attack, even if the mode is
-edited later. Choose **Calculate
-Injury** on that adjusted card to use the new total; the target’s player still
-controls injury creation.
+leaving the original result alone spends none. The count available includes
+the extra Impact advantages of the winner's combat maneuver. Include any
+additional advantages the referee awarded. The system applies the mode’s
+per-advantage value and posts an adjusted impact card without rerolling the
+damage dice. The recorded dice and damage aspect remain those of the original
+attack, even if the mode is edited later. Choose **Calculate Injury** on that
+adjusted card to use the new total; the target’s player still controls injury
+creation.
 
 Changing the chosen count replaces the previous bonus instead of adding it
 again. An authored Impact TA value of **0** means zero bonus, while a mode with

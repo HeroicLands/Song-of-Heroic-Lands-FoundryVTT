@@ -20,6 +20,10 @@ import { ATTACK_MISHAP, TEST_TYPE, VALUE_DELTA_INFO } from "@src/utils/constants
 import { SuccessTestResult } from "@src/entity/result/SuccessTestResult";
 import type { ImpactModifier } from "@src/entity/modifier/ImpactModifier";
 import { fvttLogicFromUuidSync } from "@src/core/FoundryHelpers";
+import {
+    copyChosenCombatManeuver,
+    type ChosenCombatManeuver,
+} from "@src/entity/strikemode/combatManeuverOffer";
 
 /**
  * The attacker's side of a combat exchange — a {@link SuccessTestResult} with
@@ -70,6 +74,13 @@ export class AttackResult extends SuccessTestResult {
     label: string;
 
     /**
+     * The combat maneuver the player chose for this attack or counterstrike;
+     * `undefined` for the plain strike mode. The exchange reads it for the
+     * maneuver's extra Tactical Advantages.
+     */
+    combatManeuver: ChosenCombatManeuver | undefined;
+
+    /**
      * The body part shortcode this attack aims at (empty when unaimed).
      * Read-through to {@link impact} — the single source of truth.
      */
@@ -112,6 +123,8 @@ export class AttackResult extends SuccessTestResult {
         this._modePointer = data.mode;
         this.mode = StrikeModeBase.fromPointerData(data.mode);
         this.label = data.label ?? "Attack";
+        this.combatManeuver =
+            data.combatManeuver ? copyChosenCombatManeuver(data.combatManeuver) : undefined;
         const combatant = fvttLogicFromUuidSync<SohlCombatantLogic>(data.combatantUuid);
         if (!combatant) {
             throw new Error(
@@ -157,6 +170,8 @@ export class AttackResult extends SuccessTestResult {
             mode: this._modePointer,
             impact: this.impact.toJSON(),
             label: this.label,
+            combatManeuver:
+                this.combatManeuver ? copyChosenCombatManeuver(this.combatManeuver) : undefined,
         };
     }
 
@@ -277,6 +292,8 @@ export namespace AttackResult {
         label: string;
         /** The player-entered situational modifier from the attack dialog. */
         situationalModifier: number;
+        /** The combat maneuver the player chose, if any. */
+        combatManeuver?: ChosenCombatManeuver;
     }
 
     /** Options for an {@link AttackResult}; see {@link SuccessTestResult.Options}. */

@@ -120,9 +120,17 @@ For an attack, a block or a counterstrike, every maneuver your character's skill
 
 Using a maneuver is always your choice, made for each test, and the plain strike mode is always the alternative. SoHL never picks a maneuver for you. A test made with a maneuver is rolled against the skill that teaches the maneuver, in place of the skill the strike mode uses on its own, and the strike mode's own attack, block or counterstrike modifier still applies. A test made with a maneuver shows its adjustments in the roll's breakdown under the maneuver's name, beside the strike mode's own: the attack, block or counterstrike adjustment, and for an attack or a counterstrike the impact adjustment.
 
+## Choosing a maneuver {#choosing-a-maneuver}
+
+The attack, counterstrike and block dialogs of automated combat offer the maneuvers. When the strike mode you select has at least one maneuver that can be used with it, the dialog shows a **Combat Maneuver** list under the strike mode. It always opens on **No maneuver**; each other entry names a maneuver and the skill that teaches it, such as _Heron Counterstrike (Path of Breath)_. Pick one to make this test with it, or leave **No maneuver** to make the test with the plain strike mode. A strike mode with nothing to offer shows no list. When you change the strike mode, the list changes with it, and only the list of the mode you finally select counts. A test made without its dialog is made with the plain strike mode.
+
+A maneuver's success-level adjustment is shown in the roll's breakdown as a row of its own, such as _Precision Strike (success level)_. It is kept apart from the success-level adjustment you can enter or edit on a test, so changing yours leaves the maneuver's in place.
+
+When you win an exchange with a maneuver that earns extra **Tactical Advantages**, the result card names the maneuver and lists the extra advantages on a line of their own, under the ones the margin earned. They are earned on any win, a one-star win that earns none by itself included. Extra **Impact** advantages join the margin's in the **Spend Impact TAs** offer, and in the Impact advantages a winning Grab or Hold may spend on its **Strength Trial**. A Press or Trip makes its Strength Trial at the table, where they count as any other Impact advantage earned in the exchange. Extra **Action**, **Setup** and **Precision** advantages are listed for the GM to resolve at the table: an Action advantage is one additional Action.
+
 > **Known gap.** A skill's Combat Maneuvers have no control on the Properties tab; a compendium entry sets them, and they cannot be set or changed from the sheet.
 
-> **Known gap.** No attack, block or counterstrike dialog lists the maneuvers you can use, so every test is made with the plain strike mode.
+> **Known gap.** The **Atk**, **Blk** and **CX** rolls on the character sheet's Combat tab offer no Combat Maneuver: they are made with the plain strike mode. Only the automated-combat dialogs offer maneuvers.
 
 # The Skill Actions
 

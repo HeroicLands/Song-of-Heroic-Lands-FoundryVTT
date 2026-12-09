@@ -35,7 +35,9 @@ import type { MasteryLevelModifier } from "@src/entity/modifier/MasteryLevelModi
 /**
  * Fold a governing mastery level into one combat modifier: the modifier adopts
  * the governing base, every labeled governing delta is replayed onto it, and a
- * disabled governing mastery level disables it.
+ * disabled governing mastery level disables it. A modifier already disabled
+ * keeps its own reason, so the reason the strike mode itself cannot be used
+ * is never replaced by the governing skill's.
  *
  * @param mod - The combat modifier to drive.
  * @param governing - The governing skill's mastery-level modifier.
@@ -45,7 +47,31 @@ export function applyGoverningToModifier(
     governing: MasteryLevelModifier,
 ): void {
     mod.addVM(governing, { includeBase: true });
-    if (governing.disabled) mod.disabled = governing.disabled;
+    if (governing.disabled && !mod.disabled) mod.disabled = governing.disabled;
+}
+
+/**
+ * Whether a combat modifier is disabled only because the mastery level that
+ * governs it is. The fold in {@link applyGoverningToModifier} copies the
+ * governing reason key and names no Active Effect, so a modifier carrying that
+ * key with no effect name was disabled by the fold. A modifier an Active Effect
+ * disabled names its effect, and a strike mode's own reasons (a destroyed
+ * weapon, an unusable limb) use keys of their own, so neither reads as the
+ * governing skill's.
+ *
+ * @param mod - The combat modifier.
+ * @param governing - The mastery level that governs it.
+ * @returns `true` when the governing mastery level is the only reason recorded.
+ */
+export function isDisabledByGoverning(
+    mod: MasteryLevelModifier,
+    governing: MasteryLevelModifier,
+): boolean {
+    return (
+        !!governing.disabled &&
+        mod.disabledReason === governing.disabledReason &&
+        !mod.disabledByEffect
+    );
 }
 
 /**
@@ -73,11 +99,13 @@ export function applyGoverningMasteryLevel(
 /**
  * Move a copy of a strike mode's combat modifier from the mastery level that
  * governs the mode to another one, such as the skill that teaches a combat
- * maneuver. The deltas `from` contributed are removed, `from`'s disabled
- * reason is cleared, and `to` is then folded in by
- * {@link applyGoverningToModifier}. Every other delta stays: the mode's own
- * `AtkMod`, `BlkMod` or `CtrMod` and any situational delta keep their place
- * beside the new derivation.
+ * maneuver. The deltas `from` contributed are removed, a disabled state that
+ * `from` alone caused is lifted ({@link isDisabledByGoverning}), and `to` is
+ * then folded in by {@link applyGoverningToModifier}. Every other delta stays:
+ * the mode's own `AtkMod`, `BlkMod` or `CtrMod` and any situational delta keep
+ * their place beside the new derivation, and a reason the mode itself cannot
+ * be used, such as a destroyed weapon or an Active Effect on the mode, keeps
+ * the copy disabled.
  *
  * A delta counts as `from`'s when its name, abbrev, operator and value all
  * match one of `from`'s deltas. Call it on a test's own copy, never on a live
@@ -105,7 +133,7 @@ export function rebaseGoverningMasteryLevel(
                 mod.delete(delta.abbrev);
             }
         }
-        if (from.disabled && mod.disabled === from.disabled) mod.disabled = false;
+        if (isDisabledByGoverning(mod, from)) mod.disabled = false;
     }
     applyGoverningToModifier(mod, to);
 }

@@ -18,6 +18,7 @@ import { MissileStrikeMode } from "@src/entity/strikemode/MissileStrikeMode";
 import { MasteryLevelModifier } from "@src/entity/modifier/MasteryLevelModifier";
 import { ImpactModifier } from "@src/entity/modifier/ImpactModifier";
 import type { CombatManeuverData } from "@src/entity/strikemode/combatManeuver";
+import { applyGoverningToModifier, isDisabledByGoverning } from "@src/entity/strikemode/governing";
 import {
     COMBAT_MANEUVER_DELTA,
     applyCombatManeuver,
@@ -356,8 +357,23 @@ describe("applyCombatManeuver", () => {
         expect(t.masteryLevel.get("TchAtk")).toMatchObject({ name: "Precision Strike" });
         expect(t.masteryLevel.get("TchAtk")?.numValue).toBe(10);
         expect(t.masteryLevel.effective).toBe(60);
-        expect(t.masteryLevel.successLevelMod).toBe(1);
+        expect(t.masteryLevel.successLevelAdjustments).toEqual([
+            { name: "Precision Strike", abbrev: COMBAT_MANEUVER_DELTA.successLevel, value: 1 },
+        ]);
+        expect(t.masteryLevel.totalSuccessLevelMod).toBe(1);
         expect(t.impact.get("TchImp")?.numValue).toBe(2);
+    });
+
+    it("keeps the success-level adjustment apart from the dialog-set one", () => {
+        const t = testModifiers();
+        t.masteryLevel.successLevelMod = 2;
+        const m = maneuver({ name: "Precision Strike", attack: adjust });
+        applyCombatManeuver(t, { maneuver: m, testKind: "attack" });
+        expect(t.masteryLevel.successLevelMod).toBe(2);
+        expect(t.masteryLevel.totalSuccessLevelMod).toBe(3);
+        // A player who rewrites the dialog's number leaves the maneuver's share alone.
+        t.masteryLevel.successLevelMod = 0;
+        expect(t.masteryLevel.totalSuccessLevelMod).toBe(1);
     });
 
     it("adds the block modifier as TchBlk and leaves the impact alone", () => {
@@ -366,7 +382,8 @@ describe("applyCombatManeuver", () => {
         applyCombatManeuver(t, { maneuver: m, testKind: "block" });
         expect(t.masteryLevel.get("TchBlk")?.numValue).toBe(10);
         expect(t.masteryLevel.has("TchAtk")).toBe(false);
-        expect(t.masteryLevel.successLevelMod).toBe(1);
+        expect(t.masteryLevel.totalSuccessLevelMod).toBe(1);
+        expect(t.masteryLevel.successLevelMod).toBe(0);
         expect(t.impact.has("TchImp")).toBe(false);
     });
 
@@ -379,7 +396,7 @@ describe("applyCombatManeuver", () => {
         applyCombatManeuver(t, { maneuver: m, testKind: "counterstrike" });
         expect(t.masteryLevel.get("TchCtr")?.numValue).toBe(-5);
         expect(t.masteryLevel.effective).toBe(45);
-        expect(t.masteryLevel.successLevelMod).toBe(0);
+        expect(t.masteryLevel.successLevelAdjustments).toEqual([]);
         expect(t.impact.get("TchImp")?.numValue).toBe(1);
     });
 
@@ -397,7 +414,7 @@ describe("applyCombatManeuver", () => {
         applyCombatManeuver(t, { maneuver: maneuver(), testKind: "attack" });
         expect(t.masteryLevel.deltas).toHaveLength(0);
         expect(t.impact.has("TchImp")).toBe(false);
-        expect(t.masteryLevel.successLevelMod).toBe(0);
+        expect(t.masteryLevel.successLevelAdjustments).toEqual([]);
     });
 
     it("disables a test the maneuver refuses, keeping an existing reason", () => {
@@ -481,6 +498,62 @@ describe("testWithCombatManeuver", () => {
         u.masteryLevel.disabled = "SOHL.StrikeMode.NoAttack";
         testWithCombatManeuver(u, { chosen, teaching, governing });
         expect(u.masteryLevel.disabled).toBe("SOHL.StrikeMode.NoAttack");
+    });
+
+    describe("a strike mode disabled for its own reason", () => {
+        const EFFECT_REASON = "SOHL.ValueModifier.disabledByEffect";
+        const chosen = {
+            maneuver: maneuver(),
+            testKind: "attack" as const,
+            skillCode: "pathofbreath",
+        };
+
+        /** A governing skill an Active Effect disabled, and an enabled teaching skill. */
+        function levels() {
+            const governing = new MasteryLevelModifier(PARENT).setBase(50);
+            governing.setDisabledByEffect(EFFECT_REASON, "Cursed Arm");
+            const teaching = new MasteryLevelModifier(PARENT).setBase(70);
+            return { governing, teaching };
+        }
+
+        it("lifts the governing skill's effect reason that the fold copied", () => {
+            const { governing, teaching } = levels();
+            const t = { masteryLevel: new MasteryLevelModifier(PARENT) };
+            applyGoverningToModifier(t.masteryLevel, governing);
+            expect(isDisabledByGoverning(t.masteryLevel, governing)).toBe(true);
+            testWithCombatManeuver(t, { chosen, teaching, governing });
+            expect(t.masteryLevel.disabled).toBe("");
+        });
+
+        it("stays disabled when an effect on the mode writes the governing skill's reason after the fold", () => {
+            const { governing, teaching } = levels();
+            const t = { masteryLevel: new MasteryLevelModifier(PARENT) };
+            applyGoverningToModifier(t.masteryLevel, governing);
+            t.masteryLevel.setDisabledByEffect(EFFECT_REASON, "Rusted Blade");
+            expect(isDisabledByGoverning(t.masteryLevel, governing)).toBe(false);
+            testWithCombatManeuver(t, { chosen, teaching, governing });
+            expect(t.masteryLevel.disabled).toBe(EFFECT_REASON);
+            expect(t.masteryLevel.disabledByEffect).toBe("Rusted Blade");
+        });
+
+        it("stays disabled when an effect on the mode came before the fold", () => {
+            const { governing, teaching } = levels();
+            const t = { masteryLevel: new MasteryLevelModifier(PARENT) };
+            t.masteryLevel.setDisabledByEffect(EFFECT_REASON, "Rusted Blade");
+            applyGoverningToModifier(t.masteryLevel, governing);
+            expect(t.masteryLevel.disabledByEffect).toBe("Rusted Blade");
+            testWithCombatManeuver(t, { chosen, teaching, governing });
+            expect(t.masteryLevel.disabled).toBe(EFFECT_REASON);
+        });
+
+        it("stays disabled for a destroyed weapon whose governing skill is disabled", () => {
+            const { governing, teaching } = levels();
+            const t = { masteryLevel: new MasteryLevelModifier(PARENT) };
+            applyGoverningToModifier(t.masteryLevel, governing);
+            t.masteryLevel.setDisabled("SOHL.WeaponGear.destroyed");
+            testWithCombatManeuver(t, { chosen, teaching, governing });
+            expect(t.masteryLevel.disabled).toBe("SOHL.WeaponGear.destroyed");
+        });
     });
 });
 

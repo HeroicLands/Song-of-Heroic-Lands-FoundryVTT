@@ -24,6 +24,11 @@ import { weightedRandom } from "@src/entity/body/weighted-random";
 import type { BodyPart } from "@src/entity/body/BodyPart";
 import { TEST_TYPE } from "@src/utils/constants";
 import { registerKind } from "@src/utils/kindRegistry";
+import {
+    combatManeuverTacticalAdvantages,
+    type ChosenCombatManeuver,
+    type CombatManeuverTacticalAdvantages,
+} from "@src/entity/strikemode/combatManeuverOffer";
 
 /**
  * Points of impact a limb block takes off a blow that lands on the blocking
@@ -35,12 +40,27 @@ const LIMB_BLOCK_WARD = 2;
 /** Which combatant a derived result (Tactical Advantages, blocked-weapon damage) falls to. */
 export type CombatSide = "attacker" | "defender" | "none";
 
+/**
+ * The extra Tactical Advantages a combat maneuver earned the winner of an
+ * exchange, by what they are spent on, with the maneuver's name.
+ */
+export interface ManeuverTacticalAdvantages extends CombatManeuverTacticalAdvantages {
+    /** Name of the maneuver the winner chose. */
+    name: string;
+}
+
 /** Tactical Advantages awarded by an exchange, and to whom. */
 export interface TacticalAdvantages {
     /** Which combatant the Tactical Advantages are awarded to. */
     side: CombatSide;
-    /** How many Tactical Advantages were earned (`|VS| − 1` for the winner). */
+    /** How many Tactical Advantages the margin earned (`|VS| − 1` for the winner). */
     count: number;
+    /**
+     * The extra Tactical Advantages the winner's combat maneuver earned, on any
+     * win, a one-star win included; absent when the winner chose no maneuver or
+     * its maneuver earns none.
+     */
+    maneuver?: ManeuverTacticalAdvantages;
 }
 
 /**
@@ -104,9 +124,11 @@ export interface TacticalAdvantages {
  * delta, and the limb's own armor then applies as normal on top of it. A limb
  * is not a weapon, so no limb block ever sets the defender's blocked-weapon damage offer.
  *
- * **Tactical Advantages** (display-only for now): the winner of a `|VS| >= 2`
- * exchange earns `|VS| − 1` TAs (attacker on `VS >= 2`, defender on
- * `VS <= -2`).
+ * **Tactical Advantages**: the winner of a `|VS| >= 2` exchange earns
+ * `|VS| − 1` TAs (attacker on `VS >= 2`, defender on `VS <= -2`). A winner
+ * whose test was made with a combat maneuver also earns the maneuver's extra
+ * Tactical Advantages on any win, a one-star win included
+ * ({@link tallyTacticalAdvantages}).
  *
  * ## Specialized resolution methods
  *
@@ -118,7 +140,7 @@ export interface TacticalAdvantages {
 export class CombatResult extends OpposedTestResult {
     /** Victory score: `attacker.normSuccessLevel − defender.normSuccessLevel`. */
     margin: number;
-    /** Tactical Advantages awarded by the exchange (display-only). */
+    /** Tactical Advantages awarded by the exchange. */
     tacticalAdvantages: TacticalAdvantages;
     /** Side whose blocking weapon may receive the opposing impact. */
     weaponDamageSide: CombatSide;
@@ -249,7 +271,11 @@ export class CombatResult extends OpposedTestResult {
         this.blockedImpact = undefined;
         this.blockingLimbLocationCode = "";
         this.margin = this.attackResult.normSuccessLevel - this.defendResult.normSuccessLevel;
-        this.tacticalAdvantages = CombatResult.tacticalAdvantagesFor(this.margin);
+        this.tacticalAdvantages = CombatResult.tallyTacticalAdvantages(
+            this.margin,
+            this.attackResult.combatManeuver,
+            (this.defendResult as { combatManeuver?: ChosenCombatManeuver }).combatManeuver,
+        );
 
         // A successful tied weapon block wards the blow but offers its observed
         // impact to the blocking item's owner. It is distinct from a landed hit.
@@ -382,6 +408,39 @@ export class CombatResult extends OpposedTestResult {
         if (vs >= 2) return { side: "attacker", count: vs - 1 };
         if (vs <= -2) return { side: "defender", count: -(vs + 1) };
         return { side: "none", count: 0 };
+    }
+
+    /**
+     * The Tactical Advantages of an exchange: those the margin earns
+     * ({@link tacticalAdvantagesFor}), and the extra ones of the winner's combat
+     * maneuver, earned on any win. The attacker wins on a positive margin and
+     * the defender on a negative one; a tie has no winner. A one-star win that
+     * earns no Tactical Advantages by itself still earns the maneuver's, so the
+     * side is the winner's whenever the maneuver earns any.
+     *
+     * @param margin - The victory score.
+     * @param attackerManeuver - The maneuver the attacker chose, if any.
+     * @param defenderManeuver - The maneuver the defender chose for a block or a
+     *   counterstrike, if any.
+     * @returns The Tactical Advantages owed, attributed to the winning side.
+     */
+    static tallyTacticalAdvantages(
+        margin: number,
+        attackerManeuver?: ChosenCombatManeuver,
+        defenderManeuver?: ChosenCombatManeuver,
+    ): TacticalAdvantages {
+        const base = CombatResult.tacticalAdvantagesFor(margin);
+        if (!margin) return base;
+        const side: CombatSide = margin > 0 ? "attacker" : "defender";
+        const chosen = side === "attacker" ? attackerManeuver : defenderManeuver;
+        if (!chosen) return base;
+        const extra = combatManeuverTacticalAdvantages(chosen.maneuver, true);
+        if (!Object.values(extra).some((n) => n > 0)) return base;
+        return {
+            side,
+            count: base.count,
+            maneuver: { name: chosen.maneuver.name, ...extra },
+        };
     }
 
     /**

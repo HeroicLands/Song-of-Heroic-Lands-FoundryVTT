@@ -20,6 +20,10 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
     `modeChoices` is keyed by the mode's index in the caller's mode list, and
     `defaultModeIdx` is that index for the pre-selected mode.
+
+    `maneuverSelects` holds one Combat Maneuver select per mode offered any
+    maneuver. Each opens on "no maneuver", and only the selected mode's select
+    is shown; the dialog's render hook keeps it so as the mode changes.
 --}}
 <form>
     <div class="form-group">
@@ -28,6 +32,20 @@ SPDX-License-Identifier: GPL-3.0-or-later
             {{selectOptions modeChoices selected=defaultModeIdx}}
         </select>
     </div>
+
+    {{#each maneuverSelects}}
+    <div
+        class="form-group"
+        data-maneuver-mode="{{this.modeKey}}"
+        {{#if this.hidden}}hidden{{/if}}
+    >
+        <label>{{localize "SOHL.Dialog.CombatManeuver.label"}}</label>
+        <select name="{{this.name}}">
+            <option value="" selected>{{localize "SOHL.Dialog.CombatManeuver.none"}}</option>
+            {{selectOptions this.choices}}
+        </select>
+    </div>
+    {{/each}}
 
     <div class="form-group">
         <label>{{localize "SOHL.Dialog.Attack.aim"}}</label>

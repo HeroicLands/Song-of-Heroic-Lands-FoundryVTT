@@ -29,6 +29,7 @@ vi.mock("@src/entity/strikemode/StrikeModeBase", () => ({
 import {
     offerStrengthTrial,
     activateStrengthTrial,
+    impactTacticalAdvantages,
 } from "@src/document/actor/logic/strength-trial-actions";
 
 function participant(id: string, owner: boolean) {
@@ -155,5 +156,47 @@ describe("Strength Trial offer exchange routing", () => {
         await activateStrengthTrial(target.actor.logic, { scope: button.scope } as any);
         expect(target.actor.setFlag).toHaveBeenCalledTimes(1);
         expect(port.card.mock.calls.at(-1)![1].buttons[0].handlerUuid).toBe(source.actor.uuid);
+    });
+});
+
+describe("Impact Tactical Advantages a Strength Trial may spend", () => {
+    const maneuver = { name: "Charissa Sweep", impact: 2, action: 1, setup: 0, precision: 0 };
+
+    it("adds the winner's maneuver Impact advantages to the margin's, and nothing else", () => {
+        const result: any = { tacticalAdvantages: { side: "attacker", count: 1, maneuver } };
+        expect(impactTacticalAdvantages(result, "attacker")).toBe(3);
+        expect(impactTacticalAdvantages(result, "defender")).toBe(0);
+    });
+
+    it("counts the maneuver's Impact advantages on a one-star win", () => {
+        const result: any = { tacticalAdvantages: { side: "defender", count: 0, maneuver } };
+        expect(impactTacticalAdvantages(result, "defender")).toBe(2);
+    });
+
+    it("offers the maneuver's Impact advantages with the Trial", async () => {
+        const source = participant("source", false),
+            target = participant("target", true);
+        const mode: any = {
+            isMelee: true,
+            shortcode: "grab",
+            traits: { strRoll: true, take: true },
+            pointerData: {},
+        };
+        await offerStrengthTrial(
+            {
+                attackerLandsBlow: true,
+                attackResult: {
+                    token: { actor: source.actor },
+                    mode,
+                    aimBodyPartCode: "arm",
+                    speaker: { userId: "source-owner" },
+                    spread: 4,
+                },
+                defendResult: { token: { actor: target.actor } },
+                tacticalAdvantages: { side: "attacker", count: 1, maneuver },
+            } as any,
+            {} as any,
+        );
+        expect([...target.records.values()][0].availableTA).toBe(3);
     });
 });

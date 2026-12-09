@@ -176,6 +176,82 @@ describe("attack-result-card renders the supplied variables", () => {
     });
 });
 
+describe("the attack-result card with a combat maneuver", () => {
+    const TEMPO = {
+        testKind: "attack",
+        skillCode: "pathofbreath",
+        maneuver: { name: "Tempo Form" },
+    };
+
+    /** An exchange the attacker won with Tempo Form, its success level raised by one. */
+    function withManeuver(): any {
+        const cr = combatResult({
+            margin: 1,
+            tacticalAdvantages: {
+                side: "attacker",
+                count: 0,
+                maneuver: { name: "Tempo Form", impact: 1, action: 1, setup: 0, precision: 0 },
+            },
+        });
+        cr.attackResult.combatManeuver = TEMPO;
+        cr.attackResult.masteryLevelModifier.successLevelAdjustments = [
+            { name: "Tempo Form", abbrev: "TchSL", value: 1 },
+        ];
+        return cr;
+    }
+
+    it("labels the maneuver's success-level adjustment apart from the mastery-level deltas", () => {
+        const { atkCardData } = buildCombatCardData(withManeuver());
+        expect(atkCardData.attackMods).toEqual([
+            { name: "Situational", value: 2 },
+            { name: "SOHL.MasteryLevelModifier.successLevelAdjustment", value: 1 },
+        ]);
+        expect(atkCardData.defendMods).toEqual([{ name: "Off-hand", value: -5 }]);
+    });
+
+    it("names the maneuver each side chose", () => {
+        const { atkCardData } = buildCombatCardData(withManeuver());
+        expect(atkCardData.attackManeuver).toBe("Tempo Form");
+        expect(atkCardData.defendManeuver).toBe("");
+    });
+
+    it("lists the extra Tactical Advantages for the side that earned them", () => {
+        const { atkCardData } = buildCombatCardData(withManeuver());
+        expect(atkCardData.numAtkTA).toBe(0);
+        expect(atkCardData.atkManeuverTAs).toEqual({
+            label: "SOHL.Chat.Attack.attackerManeuverTAs",
+            rows: [
+                { label: "SOHL.AttackResult.TacticalAdvantage.impact", value: 1 },
+                { label: "SOHL.AttackResult.TacticalAdvantage.action", value: 1 },
+            ],
+        });
+        expect(atkCardData.defManeuverTAs).toEqual({ label: "", rows: [] });
+    });
+
+    it("renders the maneuver, the labeled adjustment and the extra advantages", () => {
+        const { atkCardData } = buildCombatCardData(withManeuver());
+        const html = renderTemplateReal(CARD, {
+            ...atkCardData,
+            hasAttackInjury: false,
+            hasDefendInjury: false,
+        });
+        expect(html).toContain("Maneuver: Tempo Form");
+        expect(html).toContain("SOHL.AttackResult.TacticalAdvantage.action 1");
+        expect(html).toMatch(/successLevelAdjustment<\/span>[\s\S]*?\+1</);
+    });
+
+    it("shows no maneuver row or extra advantages for a plain exchange", () => {
+        const { atkCardData } = buildCombatCardData(combatResult());
+        const html = renderTemplateReal(CARD, {
+            ...atkCardData,
+            hasAttackInjury: false,
+            hasDefendInjury: false,
+        });
+        expect(html).not.toContain("Maneuver:");
+        expect(html).not.toContain("extra TAs");
+    });
+});
+
 afterEach(() => vi.restoreAllMocks());
 describe("result-card item-directed damage acceptance", () => {
     it.each([false, true])(

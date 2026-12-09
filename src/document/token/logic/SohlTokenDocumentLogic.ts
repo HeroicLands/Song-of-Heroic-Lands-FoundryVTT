@@ -170,8 +170,8 @@ export class SohlTokenDocumentLogic<TData extends TokenData = TokenData> extends
             };
         } else {
             dlgResult = await showDefenseDialog(
-                `${this.actorName} — Respond to Opposed Test`,
-                "Respond with:",
+                sohl.i18n.format("SOHL.Dialog.OpposedResponse.title", { name: this.actorName }),
+                sohl.i18n.localize("SOHL.Dialog.OpposedResponse.selectLabel"),
                 choices,
                 "0",
             );

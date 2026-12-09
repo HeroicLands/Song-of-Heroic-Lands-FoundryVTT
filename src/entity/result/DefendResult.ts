@@ -18,6 +18,10 @@ import { SohlCombatantLogic } from "@src/document/combatant/logic/SohlCombatantL
 import { StrikeModeBase } from "../strikemode/StrikeModeBase";
 import { MeleeStrikeMode } from "../strikemode/MeleeStrikeMode";
 import { fvttLogicFromUuidSync } from "@src/core/FoundryHelpers";
+import {
+    copyChosenCombatManeuver,
+    type ChosenCombatManeuver,
+} from "@src/entity/strikemode/combatManeuverOffer";
 import { registerKind } from "@src/utils/kindRegistry";
 
 /**
@@ -56,6 +60,12 @@ export class DefendResult extends SuccessTestResult {
     mode?: MeleeStrikeMode;
     /** The combatant logic for the defender. */
     combatant: SohlCombatantLogic;
+    /**
+     * The combat maneuver the player chose for this block; `undefined` for the
+     * plain strike mode and for every other defense. The exchange reads it for
+     * the maneuver's extra Tactical Advantages.
+     */
+    combatManeuver: ChosenCombatManeuver | undefined;
 
     /**
      * Build a defense result, folding any player-entered situational modifier
@@ -80,6 +90,8 @@ export class DefendResult extends SuccessTestResult {
         }
 
         this.label = data.label ?? "Defense";
+        this.combatManeuver =
+            data.combatManeuver ? copyChosenCombatManeuver(data.combatManeuver) : undefined;
         this.mode =
             data.mode ? (MeleeStrikeMode.fromPointerData(data.mode) as MeleeStrikeMode) : undefined;
         const combatant = fvttLogicFromUuidSync<SohlCombatantLogic>(data.combatantUuid);
@@ -112,6 +124,8 @@ export class DefendResult extends SuccessTestResult {
             combatantUuid: this.combatant.uuid,
             mode: this.mode?.pointerData,
             label: this.label,
+            combatManeuver:
+                this.combatManeuver ? copyChosenCombatManeuver(this.combatManeuver) : undefined,
         };
     }
 
@@ -164,6 +178,8 @@ export namespace DefendResult {
         label: string;
         /** The player-entered situational modifier from the defense dialog. */
         situationalModifier: number;
+        /** The combat maneuver the player chose for a block, if any. */
+        combatManeuver?: ChosenCombatManeuver;
     }
 
     export interface Options extends SuccessTestResult.Options {}

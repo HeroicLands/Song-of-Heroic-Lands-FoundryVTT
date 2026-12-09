@@ -559,12 +559,24 @@ two parts:
 
 1. {@link sohl.entity.strikemode.rebaseGoverningMasteryLevel} moves the copy
    from `governing` to `teaching`. It removes the deltas the governing mastery
-   level contributed and its disabled reason, then folds the teaching mastery
-   level in through {@link sohl.entity.strikemode.applyGoverningToModifier},
-   the step {@link sohl.entity.strikemode.applyGoverningMasteryLevel} applies
-   to a live mode. The mode's own `AtkMod`, `BlkMod` or `CtrMod` and any
-   situational delta, such as the prone penalty, stay as separate deltas. A
-   disabled teaching skill disables the test.
+   level contributed and lifts a disabled state that the governing skill alone
+   caused, then folds the teaching mastery level in through
+   {@link sohl.entity.strikemode.applyGoverningToModifier}, the step
+   {@link sohl.entity.strikemode.applyGoverningMasteryLevel} applies to a live
+   mode. The mode's own `AtkMod`, `BlkMod` or `CtrMod` and any situational
+   delta, such as the prone penalty, stay as separate deltas. A disabled
+   teaching skill disables the test.
+
+   A reason the strike mode itself cannot be used keeps the test disabled.
+   {@link sohl.entity.strikemode.isDisabledByGoverning} tells the two apart:
+   the governing fold copies the governing reason key and names no Active
+   Effect, and it never replaces a reason the modifier already carries. An
+   Active Effect that disables the mode names its effect, even when its reason
+   key matches the governing skill's, and a destroyed weapon writes
+   `SOHL.WeaponGear.destroyed` over a disabled governing skill's reason. So a
+   maneuver taught by an enabled skill never makes a destroyed weapon, or a
+   mode an effect has disabled, usable.
+
 2. {@link sohl.entity.strikemode.applyCombatManeuver}`(target, chosen)` folds
    the maneuver's adjustments in. Each is a delta of its own beside the strike
    mode's, named for the maneuver, so the breakdown shows both:
@@ -574,22 +586,58 @@ two parts:
 | `attack.modifier`                 | attack                | `TchAtk` delta on the mastery level, beside `AtkMod`           |
 | `defense.block.modifier`          | block                 | `TchBlk` delta on the mastery level, beside `BlkMod`           |
 | `defense.counterstrike.modifier`  | counterstrike         | `TchCtr` delta on the mastery level, beside `CtrMod`           |
-| the test kind's `successLevelMod` | that test             | Added to the mastery level's `successLevelMod`                 |
+| the test kind's `successLevelMod` | that test             | `TchSL` success-level adjustment, labeled with the maneuver    |
 | the test kind's `disabled`        | that test             | Disables the mastery level, keeping a reason already set       |
 | `impact.modifier`                 | attack, counterstrike | `TchImp` delta on the impact                                   |
 | `spread.modifier`                 | attack, counterstrike | Added to the spread, floored at `0`, by `combatManeuverSpread` |
 
-A zero adjustment adds no delta. The success-level adjustment has no label of
-its own: it joins the one `successLevelMod` number that the test dialogs show
-and set, so the breakdown does not name the maneuver beside it.
+A zero adjustment adds no delta. The success-level adjustment is kept apart
+from the `successLevelMod` number that the test dialogs and `editModifiers`
+show and set: it is an entry in the mastery level's `successLevelAdjustments`,
+each a `{ name, abbrev, value }` carried through serialization and cloning. The
+test's success level takes
+{@link sohl.entity.modifier.MasteryLevelModifier.totalSuccessLevelMod}, the
+dialog's number plus every adjustment, so a player who rewrites the dialog's
+number leaves the maneuver's share alone. The breakdown shows each adjustment
+as its own row, named "Precision Strike (success level)": the mastery level's
+`chatHtml` adds the rows after its deltas, and the attack-result card adds them
+to the side's adjustment table.
 
 {@link sohl.document.combatant.logic.buildAttackResult} takes a test as its
-optional `maneuver` input, of kind `"attack"` or `"counterstrike"`, and applies
-it to the result's cloned modifiers and spread. A block result's mastery level
-comes from {@link sohl.document.combatant.logic.buildBlockMasteryLevel}, which
-copies the blocking mode's block modifier and takes an optional `maneuver` of
-kind `"block"` in the same way. Without one, either result is the plain strike
-mode's.
+optional `maneuver` input, of kind `"attack"` or `"counterstrike"`, applies it
+to the result's cloned modifiers and spread, and records the choice on the
+result's `combatManeuver`. A block result's mastery level comes from
+{@link sohl.document.combatant.logic.buildBlockMasteryLevel}, which copies the
+blocking mode's block modifier and takes an optional `maneuver` of kind
+`"block"` in the same way; the block path records the choice on the
+`DefendResult`'s `combatManeuver`. Without one, either result is the plain
+strike mode's. Both results carry the choice through serialization, so the
+defender's client reads the attacker's.
+
+**The player's choice.** The attack, counterstrike and block dialogs offer the
+maneuvers. For each strike mode the dialog lists, the caller asks
+{@link sohl.entity.strikemode.strikeModeOfferedCombatManeuvers} for the test
+kind, and a mode offered at least one maneuver gets a Combat Maneuver select
+({@link sohl.document.combatant.logic.buildCombatManeuverSelects}). Its first
+option is "No maneuver", and it is the selected one: nothing else is ever
+pre-selected, and a mode offered nothing gets no select. Only the selected
+mode's select is shown, and the dialog's render hook
+({@link sohl.document.combatant.logic.wireCombatManeuverSelects}) keeps it so
+as the player changes the mode. On submit
+{@link sohl.document.combatant.logic.readCombatManeuverChoice} reads the
+selected mode's select alone, so a pick left on another mode is never used.
+A skipped dialog (`context.skipDialog`) chooses no maneuver.
+
+The executor then resolves the test with
+{@link sohl.document.combatant.logic.combatManeuverTestFor}`(mode, chosen)`:
+the teaching skill from the choice's `skillCode`, and the governing one as the
+mode's owner resolves it in `finalize` (the mode's `assocSkillCode`, or a
+combat technique's own mastery level). When the teaching skill is not on the
+actor, the executor warns and cancels the test, since the player asked for
+the maneuver.
+
+The block dialog's source is fixed text. The strike-mode and maneuver names,
+and the select labels, reach it as render data, never as template source.
 
 **Extra Tactical Advantages.**
 {@link sohl.entity.strikemode.combatManeuverTacticalAdvantages}`(maneuver, won)`
@@ -598,8 +646,28 @@ Tactical Advantages by itself included, and all `0` otherwise. A Precision count
 is earned whatever the maneuver's categories, melee ones included: Point Strike
 spends one to choose the location within the part struck.
 
-Nothing in automated combat or on a sheet presents the offer to the player, and
-no caller passes a maneuver, so every test is made with the plain strike mode.
+{@link sohl.entity.result.CombatResult.tallyTacticalAdvantages} adds them to
+the exchange's tally when it resolves. The attacker wins on a positive margin
+and the defender on a negative one, and the winner's recorded `combatManeuver`
+supplies the counts. `tacticalAdvantages` keeps `count`, the margin's own
+`|VS| − 1`, and adds `maneuver`: the maneuver's name and its counts by what they
+are spent on. On a one-star win the side is the winner's with a `count` of `0`
+whenever the maneuver earns any. A tie, a loss and a maneuver whose counts are
+all `0` add nothing.
+
+| Spent on  | Where it goes                                                               |
+| --------- | --------------------------------------------------------------------------- |
+| Impact    | Joins the margin's count in the Spend Impact TAs and Strength Trial offers  |
+| Action    | Listed on the card; one additional Action, resolved by the GM at the table  |
+| Setup     | Listed on the card; resolved by the GM at the table                         |
+| Precision | Listed on the card; resolved by the GM at the table, on any weapon category |
+
+The attack-result card names the maneuver each side chose, and lists the extra
+advantages in a line of their own under the side's Tactical Advantages, so the
+margin's count and the maneuver's stay apart. Both offers read the Impact
+advantages a side may spend from
+{@link sohl.document.actor.logic.impactTacticalAdvantages}: the margin's count
+plus the maneuver's Impact count, for the winning side only.
 
 ### Injury resolution {#injury-resolution}
 

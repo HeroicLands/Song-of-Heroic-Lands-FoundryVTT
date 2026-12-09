@@ -16,7 +16,10 @@ import * as Helpers from "@src/core/FoundryHelpers";
 import {
     buildAttackResult,
     buildBlockMasteryLevel,
+    combatManeuverTestFor,
 } from "@src/document/combatant/logic/SohlCombatantLogic";
+import { showAttackDialog } from "@src/document/combatant/logic/combatant-dialogs";
+import { strikeModeOfferedCombatManeuvers } from "@src/entity/strikemode/combatManeuverOffer";
 import { AttackResult } from "@src/entity/result/AttackResult";
 import { DefendResult } from "@src/entity/result/DefendResult";
 import { CombatResult } from "@src/entity/result/CombatResult";
@@ -168,11 +171,15 @@ describe("actual result constructors at automated combat boundaries", () => {
             },
         });
         expect(result.masteryLevelModifier.get("TchAtk")?.numValue).toBe(10);
-        expect(result.masteryLevelModifier.successLevelMod).toBe(1);
+        expect(result.masteryLevelModifier.successLevelMod).toBe(0);
+        expect(result.masteryLevelModifier.successLevelAdjustments).toEqual([
+            { name: "Precision Strike", abbrev: "TchSL", value: 1 },
+        ]);
+        expect(result.combatManeuver?.maneuver.shortcode).toBe("precisionstrike");
         expect(result.impact.get("TchImp")?.numValue).toBe(1);
         expect(result.spread).toBe(1);
         expect(f.mode.attack.has("TchAtk")).toBe(false);
-        expect(f.mode.attack.successLevelMod).toBe(0);
+        expect(f.mode.attack.successLevelAdjustments).toEqual([]);
         expect(f.impact.has("TchImp")).toBe(false);
     });
     it("adds no maneuver delta when no maneuver is chosen", () => {
@@ -346,4 +353,186 @@ describe("actual result constructors at automated combat boundaries", () => {
             });
         },
     );
+
+    describe("a combat maneuver chosen in the dialogs", () => {
+        /**
+         * Give the fixture's actor Melee (50, +5) and Path of Breath (70, +2),
+         * which teaches Precision Strike, and make the fixture's mode a sword
+         * cut governed by Melee.
+         */
+        function withArt(f: ReturnType<typeof fixture>) {
+            const { melee, art } = governedLevels(f.parent, "AtkMod", 5);
+            const skills: Record<string, any> = {
+                melee: { name: "Melee", masteryLevel: melee, data: { shortcode: "melee" } },
+                pathofbreath: {
+                    name: "Path of Breath",
+                    masteryLevel: art,
+                    data: { shortcode: "pathofbreath", combatManeuvers: [PRECISION_STRIKE] },
+                },
+            };
+            vi.spyOn(f.actor.logic, "getItemLogic").mockImplementation(
+                (...args: unknown[]) => skills[String(args[0])],
+            );
+            Object.defineProperty(f.actor.logic, "logicTypes", {
+                configurable: true,
+                value: { skill: Object.values(skills) },
+            });
+            Object.assign(f.mode, {
+                assocSkillCode: "melee",
+                weaponCategory: undefined,
+                aspect: "edged",
+                type: "melee",
+            });
+            Object.defineProperty(f.mode, "parent", {
+                configurable: true,
+                value: { actorLogic: f.actor.logic, weaponCategory: "sword" },
+            });
+            f.mode.attack = new MasteryLevelModifier(f.parent);
+            f.mode.attack.add("Mode Modifier", "AtkMod", 5);
+            applyGoverningToModifier(f.mode.attack, melee);
+            f.mode.defense.block = new MasteryLevelModifier(f.parent);
+            f.mode.defense.block.add("Mode Modifier", "BlkMod", 5);
+            applyGoverningToModifier(f.mode.defense.block, melee);
+            return { melee, art };
+        }
+
+        it("resolves the teaching and governing skills from the actor", () => {
+            const f = fixture("attacker");
+            const { melee, art } = withArt(f);
+            const [offer] = strikeModeOfferedCombatManeuvers(f.mode, "attack");
+            const test = combatManeuverTestFor(f.mode, offer);
+            expect(test?.teaching).toBe(art);
+            expect(test?.governing).toBe(melee);
+            expect(test?.chosen).toEqual({
+                maneuver: PRECISION_STRIKE,
+                testKind: "attack",
+                skillCode: "pathofbreath",
+            });
+            expect(test?.chosen.maneuver).not.toBe(PRECISION_STRIKE);
+        });
+
+        it("takes a combat technique's own mastery level as the governing one", () => {
+            const f = fixture("attacker");
+            const { art } = withArt(f);
+            const own = new MasteryLevelModifier(f.parent).setBase(40);
+            Object.defineProperty(f.mode, "parent", {
+                configurable: true,
+                value: { kind: ITEM_KIND.SKILL, actorLogic: f.actor.logic, masteryLevel: own },
+            });
+            f.mode.assocSkillCode = null;
+            const test = combatManeuverTestFor(f.mode, {
+                maneuver: PRECISION_STRIKE,
+                testKind: "attack",
+                skillCode: "pathofbreath",
+            });
+            expect(test?.teaching).toBe(art);
+            expect(test?.governing).toBe(own);
+        });
+
+        it("resolves nothing when the teaching skill is not on the actor", () => {
+            const f = fixture("attacker");
+            withArt(f);
+            expect(
+                combatManeuverTestFor(f.mode, {
+                    maneuver: PRECISION_STRIKE,
+                    testKind: "attack",
+                    skillCode: "charissa",
+                }),
+            ).toBeUndefined();
+        });
+
+        it("applies the maneuver picked in the attack dialog to the attack result", async () => {
+            const f = fixture("attacker");
+            withArt(f);
+            vi.spyOn(Helpers, "dialog").mockImplementation(async (spec: any) =>
+                spec.callback({ modeIdx: "0", aim: "thorax", "maneuver-0": "0" }, "ok"),
+            );
+            const picked = await showAttackDialog(
+                "Attack",
+                { thorax: "Thorax" },
+                "thorax",
+                [f.mode],
+                0,
+                [strikeModeOfferedCombatManeuvers(f.mode, "attack")],
+            );
+            expect(picked?.maneuver?.maneuver.shortcode).toBe("precisionstrike");
+            const result = buildAttackResult({
+                attackML: f.mode.attack,
+                impact: f.impact,
+                parent: f.parent,
+                mode: f.pointer,
+                testType: TEST_TYPE.AUTOCOMBATMELEE.id,
+                roll: f.roll,
+                maneuver: combatManeuverTestFor(f.mode, {
+                    maneuver: picked!.maneuver!.maneuver,
+                    testKind: "attack",
+                    skillCode: picked!.maneuver!.skillCode,
+                }),
+            });
+            const ml = result.masteryLevelModifier;
+            expect(ml.base).toBe(70);
+            expect(ml.has("MlB")).toBe(false);
+            expect(ml.get("TchAtk")?.numValue).toBe(10);
+            expect(ml.successLevelAdjustments).toEqual([
+                { name: "Precision Strike", abbrev: "TchSL", value: 1 },
+            ]);
+            expect(result.combatManeuver?.skillCode).toBe("pathofbreath");
+            expect(result.toJSON()).toMatchObject({
+                combatManeuver: { skillCode: "pathofbreath", testKind: "attack" },
+            });
+        });
+
+        /** Run a block resume against an attack, answering the dialog with `form`. */
+        async function block(form: Record<string, unknown> | undefined) {
+            const source = fixture("attacker"),
+                target = fixture("defender");
+            Object.defineProperty(target.parent, "tokenLogic", { value: target.token });
+            withArt(target);
+            Object.defineProperty(target.actor.logic, "allLogics", {
+                configurable: true,
+                value: [
+                    {
+                        kind: "weapongear",
+                        strikeModes: [target.mode],
+                        data: { kind: "weapongear" },
+                    },
+                ],
+            });
+            const dlg = vi
+                .spyOn(Helpers, "dialog")
+                .mockImplementation(async (spec: any) => spec.callback(form ?? {}, "ok"));
+            vi.spyOn(CombatResult.prototype, "evaluate").mockResolvedValue(undefined as any);
+            const composite = await target.parent.automatedBlockResume({
+                scope: { attackResult: source.attack() },
+                speaker: target.speaker,
+                token: undefined,
+                skipDialog: form === undefined,
+                noChat: true,
+            } as any);
+            return { composite: composite as unknown as CombatResult, dlg };
+        }
+
+        it("applies the maneuver picked in the block dialog and records it on the result", async () => {
+            const { composite } = await block({ choice: "0", "maneuver-0": "0" });
+            const defend = composite.defendResult as DefendResult;
+            expect(defend.combatManeuver?.maneuver.shortcode).toBe("precisionstrike");
+            expect(defend.masteryLevelModifier.base).toBe(70);
+            expect(defend.masteryLevelModifier.get("TchBlk")?.numValue).toBe(15);
+            expect(defend.masteryLevelModifier.get("BlkMod")?.numValue).toBe(5);
+        });
+
+        it("blocks with the plain strike mode when the player leaves the maneuver at none", async () => {
+            const { composite } = await block({ choice: "0", "maneuver-0": "" });
+            const defend = composite.defendResult as DefendResult;
+            expect(defend.combatManeuver).toBeUndefined();
+            expect(defend.masteryLevelModifier.base).toBe(50);
+            expect(defend.masteryLevelModifier.has("TchBlk")).toBe(false);
+        });
+
+        it("chooses no maneuver when the block dialog is skipped", async () => {
+            const { composite, dlg } = await block(undefined);
+            expect(dlg).not.toHaveBeenCalled();
+            expect((composite.defendResult as DefendResult).combatManeuver).toBeUndefined();
+        });
+    });
 });

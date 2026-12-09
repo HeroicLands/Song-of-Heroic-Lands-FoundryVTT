@@ -40,13 +40,15 @@ export type CombatManeuverStrikeKind = "attack" | "counterstrike";
 /**
  * The delta abbreviations a combat maneuver adds, one per modifier it adjusts.
  * They sit beside the strike mode's own `AtkMod`, `BlkMod` and `CtrMod`, so the
- * breakdown shows both and neither replaces the other.
+ * breakdown shows both and neither replaces the other. `successLevel` is the
+ * abbrev of the maneuver's labeled success-level adjustment.
  */
 export const COMBAT_MANEUVER_DELTA = {
     attack: "TchAtk",
     block: "TchBlk",
     counterstrike: "TchCtr",
     impact: "TchImp",
+    successLevel: "TchSL",
 } as const;
 
 /** The disabled reason a maneuver sets on a test it refuses, per test kind. */
@@ -105,6 +107,24 @@ export interface ChosenCombatManeuver<K extends CombatManeuverTestKind = CombatM
     testKind: K;
     /** Shortcode of the skill that teaches the maneuver; the test is made against it. */
     skillCode: string;
+}
+
+/**
+ * A plain copy of a chosen maneuver, for a test result to carry: the choice
+ * travels with the result to the other client and survives serialization, and
+ * later changes to the teaching skill do not reach it.
+ *
+ * @param chosen - The maneuver the player chose.
+ * @returns A copy holding only the maneuver, the test kind and the skill code.
+ */
+export function copyChosenCombatManeuver<K extends CombatManeuverTestKind>(
+    chosen: ChosenCombatManeuver<K>,
+): ChosenCombatManeuver<K> {
+    return {
+        maneuver: JSON.parse(JSON.stringify(chosen.maneuver)) as CombatManeuverData,
+        testKind: chosen.testKind,
+        skillCode: chosen.skillCode,
+    };
 }
 
 /** A maneuver offered for a test, with the skill that teaches it. */
@@ -317,8 +337,9 @@ export function strikeModeOfferedCombatManeuvers(
  * - its `modifier` for the test kind joins the mastery level as a
  *   {@link COMBAT_MANEUVER_DELTA} delta named for the maneuver (`TchAtk`,
  *   `TchBlk` or `TchCtr`);
- * - its `successLevelMod` for the test kind adds to the mastery level's
- *   success-level adjustment;
+ * - its `successLevelMod` for the test kind joins the mastery level as a
+ *   labeled success-level adjustment named for the maneuver (`TchSL`), apart
+ *   from the `successLevelMod` the test dialogs show and set;
  * - when the maneuver is disabled for the test kind, the mastery level is
  *   disabled with the maneuver's reason, unless it is already disabled;
  * - for an attack or a counterstrike, its `impact.modifier` joins the impact
@@ -345,7 +366,11 @@ export function applyCombatManeuver(
         ml.add(maneuver.name, COMBAT_MANEUVER_DELTA[testKind], data.modifier);
     }
     if (data.successLevelMod) {
-        ml.successLevelMod += data.successLevelMod;
+        ml.addSuccessLevelAdjustment(
+            maneuver.name,
+            COMBAT_MANEUVER_DELTA.successLevel,
+            data.successLevelMod,
+        );
     }
     if (data.disabled && !ml.disabled) {
         ml.disabled = DISABLED_REASON[testKind];

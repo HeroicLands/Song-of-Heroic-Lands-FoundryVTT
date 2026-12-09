@@ -13,7 +13,10 @@
 
 import { spendImpactTAs as chooseImpactTAs, type ImpactTAScope } from "./impact-ta-spend";
 import { offerEnveloped } from "@src/document/actor/logic/envelop-actions";
-import { offerStrengthTrial } from "@src/document/actor/logic/strength-trial-actions";
+import {
+    impactTacticalAdvantages,
+    offerStrengthTrial,
+} from "@src/document/actor/logic/strength-trial-actions";
 import { entity } from "@src/entity/registry";
 import type { MissileStrikeMode } from "@src/entity/strikemode/MissileStrikeMode";
 import type { MeleeStrikeMode } from "@src/entity/strikemode/MeleeStrikeMode";
@@ -47,10 +50,17 @@ import { SohlLogic, SohlLogicData } from "@src/core/logic/SohlLogic";
 import { StrikeModeBase } from "@src/entity/strikemode/StrikeModeBase";
 import {
     combatManeuverSpread,
+    copyChosenCombatManeuver,
+    strikeModeOfferedCombatManeuvers,
     testWithCombatManeuver,
+    type ChosenCombatManeuver,
     type CombatManeuverStrikeKind,
+    type CombatManeuverTacticalAdvantages,
     type CombatManeuverTest,
+    type CombatManeuverTestKind,
+    type OfferedCombatManeuver,
 } from "@src/entity/strikemode/combatManeuverOffer";
+import { resolveAssocSkill } from "@src/document/item/logic/resolveAssocSkill";
 import { SimpleRoll } from "@src/entity/roll/SimpleRoll";
 import {
     ATTACK_MISHAP,
@@ -61,6 +71,7 @@ import {
     MARGINAL_FAILURE,
     MARGINAL_SUCCESS,
     SYMBOL,
+    tacticalAdvantages,
     ACTION_SUBTYPE,
     SKILL_CODE,
     SOHL_ACTION_SCOPE,
@@ -91,6 +102,7 @@ import {
     showAttackDialog,
     showDefenseDialog,
     type AttackDialogResult,
+    type DefenseDialogResult,
 } from "@src/document/combatant/logic/combatant-dialogs";
 
 /**
@@ -594,6 +606,7 @@ export class SohlCombatantLogic<
             this,
             targetCombatant,
             "Attack",
+            "attack",
             (sm: StrikeModeBase) => {
                 return sm.isMissile ?
                         distanceFeet <= ((sm as MissileStrikeMode).baseRange?.effective ?? 0)
@@ -628,6 +641,11 @@ export class SohlCombatantLogic<
             spread = attackSM.spread?.effective ?? 0;
         }
 
+        // The maneuver the player chose in the dialog, if any, tested against
+        // the skill that teaches it.
+        const maneuver = chosenCombatManeuverTest(attackSM, attackDlgResult.maneuver, "attack");
+        if (maneuver === null) return undefined;
+
         // Assemble the attack result
         const attackResult = buildAttackResult({
             mode: attackSM.pointerData,
@@ -640,6 +658,7 @@ export class SohlCombatantLogic<
             aimBodyPartCode: attackDlgResult.aim,
             spread,
             title: attackSM.name,
+            maneuver,
         });
 
         // Add the situational modifier (from the attack dialog) to the
@@ -736,18 +755,27 @@ export class SohlCombatantLogic<
             );
         }
 
-        let defenseDlgResult;
+        // A skipped dialog blocks with the plain strike mode: a maneuver is
+        // only ever the player's choice.
+        let defenseDlgResult: DefenseDialogResult | undefined;
         if (context.skipDialog) {
             defenseDlgResult = {
                 key: String(defaultBlockModeIdx),
                 situationalModifier: 0,
             };
         } else {
+            // The combat maneuvers offered with each blocking mode, for the
+            // player to choose from or pass over.
+            const blockManeuvers: Record<string, OfferedCombatManeuver[]> = {};
+            blockableStrikeModes.forEach((sm: MeleeStrikeMode, i) => {
+                blockManeuvers[String(i)] = strikeModeOfferedCombatManeuvers(sm, "block");
+            });
             defenseDlgResult = await showDefenseDialog(
-                `${this.name} — Select Block`,
-                "Block with:",
+                sohl.i18n.format("SOHL.Dialog.Block.title", { name: this.name }),
+                sohl.i18n.localize("SOHL.Dialog.Block.selectLabel"),
                 blockChoices,
                 String(defaultBlockModeIdx),
+                blockManeuvers,
             );
         }
         if (!defenseDlgResult) {
@@ -757,6 +785,12 @@ export class SohlCombatantLogic<
 
         const blockStrikeMode = blockableStrikeModes[Number(defenseDlgResult.key)];
         if (!blockStrikeMode) return undefined;
+        const blockManeuver = chosenCombatManeuverTest(
+            blockStrikeMode,
+            defenseDlgResult.maneuver,
+            "block",
+        );
+        if (blockManeuver === null) return undefined;
 
         const defendResult = new entity.DefendResult(
             {
@@ -769,7 +803,9 @@ export class SohlCombatantLogic<
                 masteryLevelModifier: buildBlockMasteryLevel({
                     blockML: blockStrikeMode.defense.block,
                     parent: this,
+                    maneuver: blockManeuver,
                 }),
+                combatManeuver: blockManeuver?.chosen,
                 situationalModifier: defenseDlgResult.situationalModifier,
                 tokenUuid: (context.token ?? this.tokenLogic)?.uuid,
             } as any,
@@ -885,6 +921,7 @@ export class SohlCombatantLogic<
             this,
             attackCombatantLogic,
             "Counterstrike",
+            "counterstrike",
             (sm: StrikeModeBase) => {
                 // Only melee strike modes are valid for counterstrike.
                 if (sm.isMelee) {
@@ -911,6 +948,13 @@ export class SohlCombatantLogic<
 
         const spread = meleeSM.spread.effective ?? 0;
 
+        const maneuver = chosenCombatManeuverTest(
+            meleeSM,
+            attackDlgResult.maneuver,
+            "counterstrike",
+        );
+        if (maneuver === null) return undefined;
+
         const counterResult = buildAttackResult({
             mode: meleeSM.pointerData,
             attackML: meleeSM.defense.counterstrike,
@@ -921,6 +965,7 @@ export class SohlCombatantLogic<
             aimBodyPartCode: attackDlgResult.aim,
             spread,
             title: meleeSM.fullLabel,
+            maneuver,
         });
 
         // Add the situational modifier (from the attack dialog) to the
@@ -1497,6 +1542,8 @@ export function collectAttackableStrikeModes(
  * @param attackerLogic - The attacking combatant's logic.
  * @param defenderLogic - The defending combatant's logic (the attack's target).
  * @param form - The form of attack (i.e., "Attack" or "Counterstrike")
+ * @param testKind - The kind of test, which decides the combat maneuvers the
+ *   dialog offers with each strike mode.
  * @param validStrikeMode - A function to determine if a strike mode is valid for the attack.
  * @param strikeModeML - A function to determine the mastery level of a strike mode.
  * @returns The chosen attack dialog result, or `null` if the dialog was dismissed or the attack was canceled.
@@ -1506,6 +1553,7 @@ async function commonAttack(
     attackerLogic: SohlCombatantLogic,
     defenderLogic: SohlCombatantLogic,
     form: string,
+    testKind: CombatManeuverStrikeKind,
     validStrikeMode: (strikeMode: StrikeModeBase) => boolean,
     strikeModeML: (strikeMode: StrikeModeBase) => number,
 ): Promise<AttackDialogResult | undefined> {
@@ -1555,7 +1603,9 @@ async function commonAttack(
 
     let attackDlgResult: AttackDialogResult | null;
     if (context.skipDialog) {
-        // Skip the dialog and use the defaults (or first available) for aim and mode.
+        // Skip the dialog and use the defaults (or first available) for aim and
+        // mode. A skipped dialog chooses no combat maneuver: one is only ever
+        // the player's choice.
         attackDlgResult = {
             aim: String(defaultAim),
             situationalModifier: 0,
@@ -1563,13 +1613,23 @@ async function commonAttack(
         } satisfies AttackDialogResult;
     } else {
         // Show the attack dialog to the user, allowing them to select the
-        // strike mode, the aim, and a situational modifier.
+        // strike mode, the aim, a situational modifier and, for a mode that
+        // offers any, a combat maneuver.
         attackDlgResult = await showAttackDialog(
-            `${attackerLogic.name} vs. ${defenderLogic.name} — ${form}`,
+            sohl.i18n.format("SOHL.Dialog.Attack.title", {
+                attacker: attackerLogic.name,
+                defender: defenderLogic.name,
+                form: sohl.i18n.localize(
+                    testKind === "counterstrike" ?
+                        "SOHL.Dialog.Attack.Form.counterstrike"
+                    :   "SOHL.Dialog.Attack.Form.attack",
+                ),
+            }),
             aimChoices,
             defaultAim,
             availStrikeModes,
             defaultStrikeModeIdx,
+            availStrikeModes.map((sm) => strikeModeOfferedCombatManeuvers(sm, testKind)),
         );
     }
     if (!attackDlgResult) {
@@ -1628,12 +1688,61 @@ export function buildCombatCardData(combatResult: CombatResult): CombatCardData 
     let atkWeapon = atkResult?.mode?.parent;
 
     // The attack-result card's adjustment tables: each side's mastery-level
-    // modifier deltas as `{ name, value }` rows. The card renders the sign itself
-    // (`+` for positive), so the numeric `numValue` is passed through.
+    // modifier deltas as `{ name, value }` rows, then one row per labeled
+    // success-level adjustment (a combat maneuver's), named as a success-level
+    // adjustment so it reads apart from the mastery-level deltas. The card
+    // renders the sign itself (`+` for positive), so the numeric value is
+    // passed through.
     const deltaRows = (
-        mlMod: { deltas?: { name: string; numValue: number }[] } | undefined,
-    ): { name: string; value: number }[] =>
-        (mlMod?.deltas ?? []).map((d) => ({ name: d.name, value: d.numValue }));
+        mlMod:
+            | {
+                  deltas?: { name: string; numValue: number }[];
+                  successLevelAdjustments?: { name: string; value: number }[];
+              }
+            | undefined,
+    ): { name: string; value: number }[] => [
+        ...(mlMod?.deltas ?? []).map((d) => ({ name: d.name, value: d.numValue })),
+        ...(mlMod?.successLevelAdjustments ?? []).map((a) => ({
+            name: sohl.i18n.format("SOHL.MasteryLevelModifier.successLevelAdjustment", {
+                name: a.name,
+            }),
+            value: a.value,
+        })),
+    ];
+
+    // The Tactical Advantages a side may spend on Impact: the margin's, which
+    // may be spent on anything, plus the Impact advantages its maneuver earned.
+    const impactTAsFor = (side: "attacker" | "defender"): number =>
+        impactTacticalAdvantages(combatResult, side);
+
+    // The combat maneuver a side chose, named for the card; blank for the plain
+    // strike mode.
+    const maneuverName = (result: { combatManeuver?: { maneuver: { name: string } } }): string =>
+        result.combatManeuver?.maneuver.name ?? "";
+
+    // The extra Tactical Advantages a side's combat maneuver earned it, as
+    // `{ label, value }` rows by what they are spent on, with a label naming the
+    // maneuver and the side's role on this card (the counterstriker is the
+    // attacker of its own card). Empty for a side that earned none.
+    const maneuverTARows = (
+        side: "attacker" | "defender",
+        role: "attacker" | "defender" = side,
+    ): { label: string; rows: { label: string; value: number }[] } => {
+        const ta = combatResult.tacticalAdvantages;
+        const extra = ta.maneuver;
+        if (ta.side !== side || !extra) return { label: "", rows: [] };
+        const rows = tacticalAdvantages
+            .map((kind) => ({
+                label: sohl.i18n.localize(`SOHL.AttackResult.TacticalAdvantage.${kind}`),
+                value: extra[kind as keyof CombatManeuverTacticalAdvantages],
+            }))
+            .filter((row) => row.value > 0);
+        const key =
+            role === "attacker" ?
+                "SOHL.Chat.Attack.attackerManeuverTAs"
+            :   "SOHL.Chat.Attack.defenderManeuverTAs";
+        return { label: sohl.i18n.format(key, { name: extra.name }), rows };
+    };
 
     // The exchange's margin (the difference in success levels) as one mark per
     // Victory Star: `true` where the star is the attacker's — who initiated the
@@ -1650,7 +1759,7 @@ export function buildCombatCardData(combatResult: CombatResult): CombatCardData 
     // — a dodge is made with the body.
     const earnedImpactTA = (): number | "" => {
         const side = combatResult.tacticalAdvantages.side;
-        if (side === "none" || !combatResult.tacticalAdvantages.count) return "";
+        if (side === "none" || !impactTAsFor(side)) return "";
         const earner =
             side === "attacker" ?
                 combatResult.attackResult
@@ -1670,6 +1779,8 @@ export function buildCombatCardData(combatResult: CombatResult): CombatCardData 
         defendWeapon: defResult?.mode?.parent?.name ?? "",
         attackMods: deltaRows(atkResult.masteryLevelModifier),
         defendMods: defenderContested ? deltaRows(defResult.masteryLevelModifier) : [],
+        attackManeuver: maneuverName(atkResult),
+        defendManeuver: maneuverName(combatResult.defendResult),
         vsStars: victoryStarMarks(combatResult.margin),
         defense: defResult?.label,
         effAML: atkResult.masteryLevelModifier?.constrainedEffective ?? 0,
@@ -1698,6 +1809,8 @@ export function buildCombatCardData(combatResult: CombatResult): CombatCardData 
                 combatResult.tacticalAdvantages.count
             :   0,
         impactTAValue: earnedImpactTA(),
+        atkManeuverTAs: maneuverTARows("attacker"),
+        defManeuverTAs: maneuverTARows("defender"),
         ...weaponDamageCardFields(combatResult, "atk", "attacker"),
         ...weaponDamageCardFields(combatResult, "def", "defender"),
         isAtkFumbleTest: atkResult.mishaps?.has(ATTACK_MISHAP.FUMBLE_TEST) ?? false,
@@ -1754,6 +1867,8 @@ export function buildCombatCardData(combatResult: CombatResult): CombatCardData 
             defendWeapon: "",
             attackMods: deltaRows(atkResult.masteryLevelModifier),
             defendMods: [],
+            attackManeuver: maneuverName(atkResult),
+            defendManeuver: "",
             vsStars: victoryStarMarks(combatResult.margin),
             defense: SYMBOL.EMDASH,
             effAML: atkResult.masteryLevelModifier?.constrainedEffective ?? 0,
@@ -1778,6 +1893,8 @@ export function buildCombatCardData(combatResult: CombatResult): CombatCardData 
                 :   0,
             numDefTA: 0,
             impactTAValue: earnedImpactTA(),
+            atkManeuverTAs: maneuverTARows("defender", "attacker"),
+            defManeuverTAs: { label: "", rows: [] },
             // The counterstriker is this card's attacker, so the exchange's
             // "defender" damage offer is theirs.
             ...weaponDamageCardFields(combatResult, "atk", "defender"),
@@ -1815,13 +1932,11 @@ export function buildCombatCardData(combatResult: CombatResult): CombatCardData 
                 mode: source.mode.pointerData,
                 impactResult: impact,
                 targetTokenUuid: target.uuid,
-                available:
-                    (
-                        combatResult.tacticalAdvantages.side ===
-                        (source === combatResult.attackResult ? "attacker" : "defender")
-                    ) ?
-                        combatResult.tacticalAdvantages.count
-                    :   0,
+                // The margin's Tactical Advantages and the Impact ones the
+                // side's maneuver earned.
+                available: impactTAsFor(
+                    source === combatResult.attackResult ? "attacker" : "defender",
+                ),
                 injuryScope: injury.scopeData,
             },
         };
@@ -1958,8 +2073,9 @@ export interface BuildAttackInput {
  * result is independent of — and serializable without — the live strike mode)
  * and rolls a fresh d100 unless one is supplied. A maneuver in `input` is
  * applied to the clones by {@link sohl.entity.strikemode.testWithCombatManeuver},
- * which tests the strike against the skill that teaches the maneuver; without
- * one the result is the plain strike mode's.
+ * which tests the strike against the skill that teaches the maneuver, and the
+ * result records the choice for the exchange's Tactical Advantage tally;
+ * without one the result is the plain strike mode's.
  *
  * The result is *not* yet evaluated; the caller runs `evaluate()` (on the
  * attacker's client, which owns the speaker) before posting the attack card.
@@ -1994,6 +2110,7 @@ export function buildAttackResult(input: BuildAttackInput): AttackResult {
             tokenUuid: input.tokenLogic?.uuid,
             testType: input.testType,
             title: input.title ?? "",
+            combatManeuver: input.maneuver?.chosen,
         } as Partial<AttackResult.Data>,
         { parent: input.parent, chatSpeaker: input.parent.speaker },
     );
@@ -2027,6 +2144,79 @@ export function buildBlockMasteryLevel(input: BuildBlockMasteryLevelInput): Mast
     const masteryLevel = input.blockML.clone({}, { parent: input.parent });
     if (input.maneuver) testWithCombatManeuver({ masteryLevel }, input.maneuver);
     return masteryLevel;
+}
+
+/** The parts of a live strike mode that {@link combatManeuverTestFor} reads. */
+export interface CombatManeuverTestMode {
+    /** Shortcode of the skill that governs the mode, if it names one. */
+    assocSkillCode: string | null;
+    /**
+     * The mode's parent logic: a weapon, or a combat technique whose own
+     * mastery level governs the mode when `assocSkillCode` names no skill.
+     */
+    parent?: unknown;
+}
+
+/**
+ * The two mastery levels a test made with a chosen maneuver moves between,
+ * resolved from the actor who owns the strike mode:
+ *
+ * - **teaching**: the skill named by the choice's `skillCode`;
+ * - **governing**: the skill the mode's `assocSkillCode` names, else, for a
+ *   combat technique, the technique's own mastery level. A weapon mode whose
+ *   code resolves to no skill has none.
+ *
+ * @param mode - The strike mode the test is made with.
+ * @param chosen - The maneuver the player chose.
+ * @returns The test, or `undefined` when the teaching skill is not on the actor.
+ */
+export function combatManeuverTestFor<K extends CombatManeuverTestKind>(
+    mode: CombatManeuverTestMode,
+    chosen: ChosenCombatManeuver<K>,
+): CombatManeuverTest<K> | undefined {
+    const parent = mode.parent as
+        | { actorLogic?: SohlActorLogic<any> | null; masteryLevel?: MasteryLevelModifier }
+        | undefined;
+    const actorLogic = parent?.actorLogic;
+    const teaching = resolveAssocSkill(actorLogic, chosen.skillCode)?.masteryLevel;
+    if (!teaching) return undefined;
+    const governing =
+        resolveAssocSkill(actorLogic, mode.assocSkillCode)?.masteryLevel ??
+        (isA(parent, ITEM_KIND.SKILL) ? parent?.masteryLevel : undefined);
+    return { chosen: copyChosenCombatManeuver(chosen), teaching, governing };
+}
+
+/**
+ * The test for the maneuver a player chose in a combat dialog, or none for the
+ * plain strike mode. A choice whose teaching skill is not on the actor warns
+ * and cancels the test rather than making it with the plain mode, since the
+ * player asked for the maneuver.
+ *
+ * @param mode - The strike mode the test is made with.
+ * @param offered - The maneuver chosen in the dialog, if any.
+ * @param testKind - The kind of test being made.
+ * @returns The test; `undefined` for the plain strike mode; `null` when the
+ *   test is canceled.
+ */
+function chosenCombatManeuverTest<K extends CombatManeuverTestKind>(
+    mode: CombatManeuverTestMode,
+    offered: OfferedCombatManeuver | undefined,
+    testKind: K,
+): CombatManeuverTest<K> | undefined | null {
+    if (!offered) return undefined;
+    const test = combatManeuverTestFor(mode, {
+        maneuver: offered.maneuver,
+        testKind,
+        skillCode: offered.skillCode,
+    });
+    if (test) return test;
+    sohl.log.uiWarn(
+        sohl.i18n.format("SOHL.CombatManeuver.noTeachingSkill", {
+            maneuver: offered.maneuver.name,
+            skill: offered.skillName,
+        }),
+    );
+    return null;
 }
 
 /**

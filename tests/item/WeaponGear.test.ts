@@ -481,6 +481,38 @@ describe("WeaponGearLogic", () => {
                 expect(sm.attack.effective).toBe(0);
             });
 
+            it("a destroyed weapon records its own reason over a disabled governing skill's", () => {
+                const actor = makeMockActor();
+                const skill = addSkill(actor, "swd", 50);
+                skill.masteryLevel.disabled = "SOHL.MasteryLevel.Impaired";
+                const weapon = makeWeapon(
+                    {
+                        strikeModes: [
+                            meleeModeData({
+                                shortcode: "cut",
+                                assocSkillCode: "swd",
+                                attack: { modifier: 5, spread: 10 },
+                                defense: {
+                                    block: { modifier: 0 },
+                                    counterstrike: { modifier: 0 },
+                                },
+                            }),
+                        ],
+                    },
+                    { actor },
+                );
+                Object.defineProperty(weapon, "isDestroyed", { get: () => true });
+                weapon.initialize();
+                weapon.evaluate();
+                weapon.finalize();
+                const sm = weapon.strikeModes[0] as MeleeStrikeMode;
+                // The reason a combat maneuver's test cannot lift: the weapon
+                // itself is unusable, whichever skill the test is made against.
+                for (const mod of [sm.attack, sm.defense.block, sm.defense.counterstrike]) {
+                    expect(mod.disabled).toBe("SOHL.WeaponGear.destroyed");
+                }
+            });
+
             it("composes the prone penalty with the skill derivation", () => {
                 const actor = makeMockActor();
                 addSkill(actor, "swd", 50);

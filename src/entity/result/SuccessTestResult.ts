@@ -811,8 +811,9 @@ export class SuccessTestResult extends TestResult {
      * defender's client — is resolved untouched. It then sets the success level
      * from the roll, promoting it to a critical when the last digit appears in
      * the modifier's critical-success/-failure digit lists, applies
-     * `successLevelMod`, and — when criticals are disallowed — clamps the level
-     * to marginal failure/success and selects the localized description. The
+     * `successLevelMod` and every labeled success-level adjustment, and — when
+     * criticals are disallowed — clamps the level to marginal failure/success
+     * and selects the localized description. The
      * result text and Value Diamond count are not set here: they derive on read
      * from the description table (see {@link valueDiamonds}).
      *
@@ -868,7 +869,7 @@ export class SuccessTestResult extends TestResult {
             }
         }
 
-        this._successLevel += this.masteryLevelModifier.successLevelMod;
+        this._successLevel += this.masteryLevelModifier.totalSuccessLevelMod;
         if (!this.critAllowed) {
             this._successLevel = Math.min(
                 Math.max(this._successLevel, MARGINAL_FAILURE),

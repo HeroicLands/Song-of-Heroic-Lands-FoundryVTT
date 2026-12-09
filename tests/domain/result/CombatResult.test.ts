@@ -744,3 +744,93 @@ describe("blocked weapon damage offer", () => {
         expect(SimpleRoll.forcedRemaining).toBe(1);
     });
 });
+
+describe("combat maneuver Tactical Advantages", () => {
+    /** A chosen maneuver earning the given extra Tactical Advantages. */
+    function chosen(
+        name: string,
+        addlTAs: Partial<Record<"impact" | "action" | "setup" | "precision", number>>,
+        testKind: "attack" | "block" | "counterstrike" = "attack",
+    ): any {
+        const off = { disabled: false, modifier: 0, successLevelMod: 0 };
+        return {
+            testKind,
+            skillCode: "pathofbreath",
+            maneuver: {
+                shortcode: name.toLowerCase().replace(/\s/g, ""),
+                name,
+                weaponCategory: ["sword"],
+                aspects: [],
+                traits: {},
+                addlTAs: { impact: 0, action: 0, setup: 0, precision: 0, ...addlTAs },
+                impact: { modifier: 0 },
+                spread: { modifier: 0 },
+                attack: off,
+                defense: { block: off, counterstrike: off },
+            },
+        };
+    }
+
+    const HERON = chosen("Heron Counterstrike", { impact: 1 }, "counterstrike");
+    const TEMPO = chosen("Tempo Form", { action: 1 });
+
+    it("adds the winner's extra Tactical Advantages on a one-star win", () => {
+        expect(CombatResult.tallyTacticalAdvantages(1, TEMPO)).toEqual({
+            side: "attacker",
+            count: 0,
+            maneuver: { name: "Tempo Form", impact: 0, action: 1, setup: 0, precision: 0 },
+        });
+    });
+
+    it("adds them beside the margin's own on a wider win", () => {
+        expect(CombatResult.tallyTacticalAdvantages(-3, undefined, HERON)).toEqual({
+            side: "defender",
+            count: 2,
+            maneuver: {
+                name: "Heron Counterstrike",
+                impact: 1,
+                action: 0,
+                setup: 0,
+                precision: 0,
+            },
+        });
+    });
+
+    it("earns nothing on a tie or a loss", () => {
+        expect(CombatResult.tallyTacticalAdvantages(0, TEMPO, HERON)).toEqual({
+            side: "none",
+            count: 0,
+        });
+        expect(CombatResult.tallyTacticalAdvantages(-1, TEMPO)).toEqual({
+            side: "none",
+            count: 0,
+        });
+        expect(CombatResult.tallyTacticalAdvantages(2, undefined, HERON)).toEqual({
+            side: "attacker",
+            count: 1,
+        });
+    });
+
+    it("adds nothing for a maneuver that earns no extra advantages", () => {
+        expect(CombatResult.tallyTacticalAdvantages(2, chosen("Plain", {}))).toEqual({
+            side: "attacker",
+            count: 1,
+        });
+    });
+
+    it("tallies the maneuver each side recorded on its result when the exchange resolves", () => {
+        const atk = makeSide({ level: 1 });
+        const def = makeSide({ level: -1, testType: TEST_TYPE.COUNTERSTRIKE.id, asAttack: true });
+        atk.combatManeuver = TEMPO;
+        def.combatManeuver = HERON;
+        const cr = makeCombat(atk, def);
+        cr.opposedTestEvaluate();
+        expect(cr.margin).toBe(2);
+        expect(cr.tacticalAdvantages).toEqual({
+            side: "attacker",
+            count: 1,
+            maneuver: { name: "Tempo Form", impact: 0, action: 1, setup: 0, precision: 0 },
+        });
+        expect(cr.toJSON().tacticalAdvantages).toEqual(cr.tacticalAdvantages);
+    });
+});
