@@ -16,6 +16,7 @@
 
 export * from "./blankStrikeMode";
 export * from "./combatManeuver";
+export * from "./combatManeuverOffer";
 export * from "./governing";
 export * from "./heft";
 export * from "./impactTacticalAdvantage";

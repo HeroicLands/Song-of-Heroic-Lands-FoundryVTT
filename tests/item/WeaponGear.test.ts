@@ -113,6 +113,20 @@ describe("WeaponGearLogic", () => {
             });
         });
 
+        describe("weaponCategory", () => {
+            it("exposes the stored category", () => {
+                expect(makeWeapon({ weaponCategory: "sword" }).weaponCategory).toBe("sword");
+            });
+
+            it("reads an unknown stored value as no category", () => {
+                expect(makeWeapon({ weaponCategory: "lance" }).weaponCategory).toBeUndefined();
+            });
+
+            it("reads a weapon that states no category as no category", () => {
+                expect(makeWeapon().weaponCategory).toBeUndefined();
+            });
+        });
+
         describe("carried gate", () => {
             const COMBAT_ACTIONS = ["attackTest", "blockTest", "counterstrikeTest"];
 

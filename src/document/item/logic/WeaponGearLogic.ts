@@ -23,6 +23,7 @@ import {
     SOHL_CONTEXT_MENU_SORT_GROUP,
     STATUS_EFFECT,
     STRIKE_MODE_TYPE,
+    isWeaponCategory,
     type WeaponCategory,
 } from "@src/utils/constants";
 import { getActorBody } from "@src/document/actor/logic/BodyLogic";
@@ -63,6 +64,17 @@ export class WeaponGearLogic<
     encumbrance!: ValueModifier;
     /** Weapon heft */
     heft!: ValueModifier;
+
+    /**
+     * The weapon's category, from {@link sohl.utils.WEAPON_CATEGORY}, or
+     * `undefined` when the weapon states none. A strike mode that states no
+     * category of its own belongs to this one when combat maneuvers are
+     * matched to it.
+     */
+    get weaponCategory(): WeaponCategory | undefined {
+        const value = this.data.weaponCategory;
+        return isWeaponCategory(value) ? value : undefined;
+    }
 
     /* --------------------------------------------- */
     /* Strike mode helpers                           */

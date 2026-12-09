@@ -111,9 +111,18 @@ Each maneuver records:
 - adjustments to the strike mode's **impact** and **spread**;
 - extra **Tactical Advantages** earned on a winning exchange made with it.
 
-Using a maneuver is always your choice, made for each test, and the plain strike mode is always the alternative. SoHL never picks a maneuver for you.
+A maneuver can be used with a strike mode when **both** of these hold:
+
+- the strike mode's weapon category is one of the maneuver's. A strike mode that states no category of its own takes its weapon's, and a strike mode with no category at all takes no maneuver;
+- the strike mode's impact aspect is one of the maneuver's, or the maneuver lists no aspects. A strike mode that does no damage, such as a trip or a hold, matches a maneuver that lists the empty aspect (_None_).
+
+For an attack, a block or a counterstrike, every maneuver your character's skills teach that matches the strike mode, and that does not refuse that kind of test, can be used. When two maneuvers match the same strike mode, as a lock and a choke both match a hold, both can be used and you pick one.
+
+Using a maneuver is always your choice, made for each test, and the plain strike mode is always the alternative. SoHL never picks a maneuver for you. A test made with a maneuver is rolled against the skill that teaches the maneuver, in place of the skill the strike mode uses on its own, and the strike mode's own attack, block or counterstrike modifier still applies. A test made with a maneuver shows its adjustments in the roll's breakdown under the maneuver's name, beside the strike mode's own: the attack, block or counterstrike adjustment, and for an attack or a counterstrike the impact adjustment.
 
 > **Known gap.** A skill's Combat Maneuvers have no control on the Properties tab; a compendium entry sets them, and they cannot be set or changed from the sheet.
+
+> **Known gap.** No attack, block or counterstrike dialog lists the maneuvers you can use, so every test is made with the plain strike mode.
 
 # The Skill Actions
 

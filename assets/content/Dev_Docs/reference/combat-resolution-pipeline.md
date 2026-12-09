@@ -423,6 +423,13 @@ sohl:
     weaponCategory: sword
 ```
 
+A strike mode of the weapon that states no category of its own belongs to the
+weapon's: {@link sohl.entity.strikemode.resolveWeaponCategory} takes
+`mode.weaponCategory ?? weapon.weaponCategory`, and
+{@link sohl.document.item.logic.WeaponGearLogic.weaponCategory} exposes the
+weapon's side. A combat technique carries no category beside its strike mode's,
+so its mode states one.
+
 `impactBase.aspect` is nullable too. A mode that does no damage, such as Grab or
 Hold, states `null`, and
 {@link sohl.entity.strikemode.StrikeModeBase.aspect} is then `undefined`. The
@@ -456,6 +463,13 @@ A maneuver applies to a strike mode when **both** of these hold:
 - its `aspects` list contains the strike mode's impact aspect, with `null`
   standing for a mode that does no damage, or `aspects` is empty, which matches
   every aspect.
+
+The strike mode's category is the one {@link sohl.entity.strikemode.resolveWeaponCategory}
+gives, so a weapon's mode that states none matches by the weapon's. An empty
+`weaponCategory` list contains no category and matches no mode; the content
+build refuses one, and the runtime schema's empty default therefore offers
+nothing. A mode with no category at all matches no maneuver. An empty `aspects`
+list matches every mode, one that does no damage included.
 
 Using a maneuver is the player's choice for each test, and the plain strike mode
 is always the alternative. Nothing selects a maneuver for the player.
@@ -508,6 +522,84 @@ closed lists equal to the runtime schema and to
 runtime the schema refuses an unknown category or aspect, a malformed shortcode
 and a repeated one. A maneuver's `traits` fall under the same
 `authored-traits-are-read` guard as a strike mode's.
+
+#### Offering and applying a maneuver {#combat-maneuver-offer}
+
+`src/entity/strikemode/combatManeuverOffer.ts` holds the Foundry-free part of
+using a maneuver in a test. It has two halves, and the player's choice sits
+between them: the first lists what may be chosen, the second applies what was.
+
+**The offer.**
+{@link sohl.entity.strikemode.offeredCombatManeuvers}`(facts, testKind, sources)`
+returns every maneuver the sources teach that matches the strike mode and is not
+`disabled` for the test kind (`"attack"`, `"block"` or `"counterstrike"`), each
+as an {@link sohl.entity.strikemode.OfferedCombatManeuver} carrying the teaching
+skill's shortcode and name, the test kind and the maneuver. The player's choice
+is a {@link sohl.entity.strikemode.ChosenCombatManeuver}: the maneuver, the test
+kind and the teaching skill's shortcode. A missile mode is
+offered nothing for a block or a counterstrike. The list is in skill order, then
+in each skill's list order, and it marks none as a default: two maneuvers that
+match the same mode, as Lock and Choke both match a Hold, are both offered.
+{@link sohl.entity.strikemode.strikeModeOfferedCombatManeuvers}`(mode, testKind)`
+composes it for a live strike mode: the facts come from
+{@link sohl.entity.strikemode.combatManeuverModeFacts}, and the sources from
+{@link sohl.entity.strikemode.combatManeuverSources} over the owning actor's
+skills.
+
+**The application.** A test made with a maneuver is made against the skill that
+teaches it, not the skill that governs the strike mode.
+{@link sohl.entity.strikemode.testWithCombatManeuver}`(target, test)` takes a
+{@link sohl.entity.strikemode.CombatManeuverTest}: the choice, the teaching
+skill's mastery level (`teaching`) and the mastery level that governs the strike
+mode in a plain test (`governing`, absent when none does). The caller resolves
+both from the actor, the first from the choice's `skillCode` and the second as
+the mode's owner does in `finalize`. The step works on the test's own copy of
+the modifiers, never a strike mode's, since the choice holds for one test, in
+two parts:
+
+1. {@link sohl.entity.strikemode.rebaseGoverningMasteryLevel} moves the copy
+   from `governing` to `teaching`. It removes the deltas the governing mastery
+   level contributed and its disabled reason, then folds the teaching mastery
+   level in through {@link sohl.entity.strikemode.applyGoverningToModifier},
+   the step {@link sohl.entity.strikemode.applyGoverningMasteryLevel} applies
+   to a live mode. The mode's own `AtkMod`, `BlkMod` or `CtrMod` and any
+   situational delta, such as the prone penalty, stay as separate deltas. A
+   disabled teaching skill disables the test.
+2. {@link sohl.entity.strikemode.applyCombatManeuver}`(target, chosen)` folds
+   the maneuver's adjustments in. Each is a delta of its own beside the strike
+   mode's, named for the maneuver, so the breakdown shows both:
+
+| Maneuver field                    | Test                  | Effect on the test                                             |
+| --------------------------------- | --------------------- | -------------------------------------------------------------- |
+| `attack.modifier`                 | attack                | `TchAtk` delta on the mastery level, beside `AtkMod`           |
+| `defense.block.modifier`          | block                 | `TchBlk` delta on the mastery level, beside `BlkMod`           |
+| `defense.counterstrike.modifier`  | counterstrike         | `TchCtr` delta on the mastery level, beside `CtrMod`           |
+| the test kind's `successLevelMod` | that test             | Added to the mastery level's `successLevelMod`                 |
+| the test kind's `disabled`        | that test             | Disables the mastery level, keeping a reason already set       |
+| `impact.modifier`                 | attack, counterstrike | `TchImp` delta on the impact                                   |
+| `spread.modifier`                 | attack, counterstrike | Added to the spread, floored at `0`, by `combatManeuverSpread` |
+
+A zero adjustment adds no delta. The success-level adjustment has no label of
+its own: it joins the one `successLevelMod` number that the test dialogs show
+and set, so the breakdown does not name the maneuver beside it.
+
+{@link sohl.document.combatant.logic.buildAttackResult} takes a test as its
+optional `maneuver` input, of kind `"attack"` or `"counterstrike"`, and applies
+it to the result's cloned modifiers and spread. A block result's mastery level
+comes from {@link sohl.document.combatant.logic.buildBlockMasteryLevel}, which
+copies the blocking mode's block modifier and takes an optional `maneuver` of
+kind `"block"` in the same way. Without one, either result is the plain strike
+mode's.
+
+**Extra Tactical Advantages.**
+{@link sohl.entity.strikemode.combatManeuverTacticalAdvantages}`(maneuver, won)`
+gives the maneuver's `addlTAs` counts on any win, a win too narrow to earn
+Tactical Advantages by itself included, and all `0` otherwise. A Precision count
+is earned whatever the maneuver's categories, melee ones included: Point Strike
+spends one to choose the location within the part struck.
+
+Nothing in automated combat or on a sheet presents the offer to the player, and
+no caller passes a maneuver, so every test is made with the plain strike mode.
 
 ### Injury resolution {#injury-resolution}
 

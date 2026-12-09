@@ -13,7 +13,10 @@
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import * as Helpers from "@src/core/FoundryHelpers";
-import { buildAttackResult } from "@src/document/combatant/logic/SohlCombatantLogic";
+import {
+    buildAttackResult,
+    buildBlockMasteryLevel,
+} from "@src/document/combatant/logic/SohlCombatantLogic";
 import { AttackResult } from "@src/entity/result/AttackResult";
 import { DefendResult } from "@src/entity/result/DefendResult";
 import { CombatResult } from "@src/entity/result/CombatResult";
@@ -24,6 +27,8 @@ import { MeleeStrikeMode } from "@src/entity/strikemode/MeleeStrikeMode";
 import { makeCombatantLogic, makeMockActor } from "@tests/mocks/logicHarness";
 import { SohlSpeaker } from "@src/core/logic/SohlSpeaker";
 import { TEST_TYPE, ITEM_KIND } from "@src/utils/constants";
+import { applyGoverningToModifier } from "@src/entity/strikemode/governing";
+import type { CombatManeuverData } from "@src/entity/strikemode/combatManeuver";
 
 const resolved = new Map<string, any>();
 beforeEach(() =>
@@ -66,7 +71,8 @@ function fixture(id: string) {
         { roll: { numDice: 1, dieFaces: 6 }, aspect: "edged" } as any,
         { parent },
     ).setBase(2);
-    const roll = new SimpleRoll({ numDice: 1, dieFaces: 100 }, { parent }).setRolls([25]);
+    const roll = new SimpleRoll({ numDice: 1, dieFaces: 100 }, { parent });
+    roll.setRolls([25]);
     const attack = () =>
         new AttackResult(
             {
@@ -81,6 +87,39 @@ function fixture(id: string) {
             { parent, chatSpeaker: speaker },
         );
     return { actor, parent, token, mode, pointer, impact, roll, speaker, attack };
+}
+
+/** Precision Strike: +10 attack, +1 success level, +1 impact, spread −3, +15 block. */
+const PRECISION_STRIKE: CombatManeuverData = {
+    shortcode: "precisionstrike",
+    name: "Precision Strike",
+    weaponCategory: ["sword"],
+    aspects: ["edged"],
+    traits: {},
+    addlTAs: { impact: 0, action: 0, setup: 0, precision: 0 },
+    impact: { modifier: 1 },
+    spread: { modifier: -3 },
+    attack: { disabled: false, modifier: 10, successLevelMod: 1 },
+    defense: {
+        block: { disabled: false, modifier: 15, successLevelMod: 0 },
+        counterstrike: { disabled: false, modifier: 0, successLevelMod: 0 },
+    },
+};
+
+/**
+ * A strike mode's combat modifier governed as a weapon's is: the mode's own
+ * delta, then Melee's base and delta folded in. Melee is 50 with a +5 delta;
+ * the art that teaches the maneuver is 70 with a +2 delta.
+ */
+function governedLevels(parent: any, abbrev: string, own: number) {
+    const melee = new MasteryLevelModifier(parent).setBase(50);
+    melee.add("Melee Bonus", "MlB", 5);
+    const art = new MasteryLevelModifier(parent).setBase(70);
+    art.add("Art Bonus", "ArtB", 2);
+    const live = new MasteryLevelModifier(parent);
+    live.add("Mode Modifier", abbrev, own);
+    applyGoverningToModifier(live, melee);
+    return { melee, art, live };
 }
 describe("actual result constructors at automated combat boundaries", () => {
     it("builds an actual AttackResult with live mode/combatant/token and the bound speaker", () => {
@@ -108,6 +147,138 @@ describe("actual result constructors at automated combat boundaries", () => {
         });
         expect(result.aimBodyPartCode).toBe("leftarm");
         expect(result.spread).toBe(4);
+    });
+    it("folds a chosen maneuver into the result's clones and leaves the strike mode unchanged", () => {
+        const f = fixture("attacker");
+        const result = buildAttackResult({
+            attackML: f.mode.attack,
+            impact: f.impact,
+            parent: f.parent,
+            mode: f.pointer,
+            testType: TEST_TYPE.AUTOCOMBATMELEE.id,
+            roll: f.roll,
+            spread: 4,
+            maneuver: {
+                chosen: {
+                    testKind: "attack",
+                    skillCode: "pathofbreath",
+                    maneuver: PRECISION_STRIKE,
+                },
+                teaching: new MasteryLevelModifier(f.parent).setBase(50),
+            },
+        });
+        expect(result.masteryLevelModifier.get("TchAtk")?.numValue).toBe(10);
+        expect(result.masteryLevelModifier.successLevelMod).toBe(1);
+        expect(result.impact.get("TchImp")?.numValue).toBe(1);
+        expect(result.spread).toBe(1);
+        expect(f.mode.attack.has("TchAtk")).toBe(false);
+        expect(f.mode.attack.successLevelMod).toBe(0);
+        expect(f.impact.has("TchImp")).toBe(false);
+    });
+    it("adds no maneuver delta when no maneuver is chosen", () => {
+        const f = fixture("attacker");
+        const result = buildAttackResult({
+            attackML: f.mode.attack,
+            impact: f.impact,
+            parent: f.parent,
+            mode: f.pointer,
+            testType: TEST_TYPE.AUTOCOMBATMELEE.id,
+            roll: f.roll,
+            spread: 4,
+        });
+        for (const abbrev of ["TchAtk", "TchBlk", "TchCtr"]) {
+            expect(result.masteryLevelModifier.has(abbrev)).toBe(false);
+        }
+        expect(result.impact.has("TchImp")).toBe(false);
+        expect(result.spread).toBe(4);
+    });
+    it("tests a strike made with a maneuver against the skill that teaches it", () => {
+        const f = fixture("attacker");
+        const { melee, art, live } = governedLevels(f.parent, "AtkMod", 5);
+        const result = buildAttackResult({
+            attackML: live,
+            impact: f.impact,
+            parent: f.parent,
+            mode: f.pointer,
+            testType: TEST_TYPE.AUTOCOMBATMELEE.id,
+            roll: f.roll,
+            maneuver: {
+                chosen: {
+                    testKind: "attack",
+                    skillCode: "pathofbreath",
+                    maneuver: PRECISION_STRIKE,
+                },
+                teaching: art,
+                governing: melee,
+            },
+        });
+        const ml = result.masteryLevelModifier;
+        expect(ml.base).toBe(70);
+        expect(ml.has("MlB")).toBe(false);
+        expect(ml.get("ArtB")?.numValue).toBe(2);
+        expect(ml.get("AtkMod")?.numValue).toBe(5);
+        expect(ml.get("TchAtk")?.numValue).toBe(10);
+        expect(ml.effective).toBe(87);
+        expect(live.base).toBe(50);
+        expect(live.has("MlB")).toBe(true);
+        expect(live.has("ArtB")).toBe(false);
+    });
+    it("disables a strike made with a maneuver whose teaching skill is disabled", () => {
+        const f = fixture("attacker");
+        const { melee, art, live } = governedLevels(f.parent, "AtkMod", 5);
+        art.disabled = true;
+        const result = buildAttackResult({
+            attackML: live,
+            impact: f.impact,
+            parent: f.parent,
+            mode: f.pointer,
+            testType: TEST_TYPE.AUTOCOMBATMELEE.id,
+            roll: f.roll,
+            maneuver: {
+                chosen: {
+                    testKind: "attack",
+                    skillCode: "pathofbreath",
+                    maneuver: PRECISION_STRIKE,
+                },
+                teaching: art,
+                governing: melee,
+            },
+        });
+        expect(result.masteryLevelModifier.disabled).toBe("SOHL.ValueDelta.INFO.Dsbl");
+    });
+    it("copies the block modifier for a plain block and leaves it unchanged", () => {
+        const f = fixture("defender");
+        const { live } = governedLevels(f.parent, "BlkMod", 5);
+        const ml = buildBlockMasteryLevel({ blockML: live, parent: f.parent });
+        expect(ml).not.toBe(live);
+        expect(ml.base).toBe(50);
+        expect(ml.get("MlB")?.numValue).toBe(5);
+        expect(ml.get("BlkMod")?.numValue).toBe(5);
+        expect(ml.has("TchBlk")).toBe(false);
+    });
+    it("tests a block made with a maneuver against the skill that teaches it", () => {
+        const f = fixture("defender");
+        const { melee, art, live } = governedLevels(f.parent, "BlkMod", 5);
+        const ml = buildBlockMasteryLevel({
+            blockML: live,
+            parent: f.parent,
+            maneuver: {
+                chosen: {
+                    testKind: "block",
+                    skillCode: "pathofbreath",
+                    maneuver: PRECISION_STRIKE,
+                },
+                teaching: art,
+                governing: melee,
+            },
+        });
+        expect(ml.base).toBe(70);
+        expect(ml.has("MlB")).toBe(false);
+        expect(ml.get("ArtB")?.numValue).toBe(2);
+        expect(ml.get("BlkMod")?.numValue).toBe(5);
+        expect(ml.get("TchBlk")?.numValue).toBe(15);
+        expect(live.has("TchBlk")).toBe(false);
+        expect(live.base).toBe(50);
     });
     it("resumes a counterstrike from the canonical attacker without a target or speaker token", async () => {
         const source = fixture("attacker"),

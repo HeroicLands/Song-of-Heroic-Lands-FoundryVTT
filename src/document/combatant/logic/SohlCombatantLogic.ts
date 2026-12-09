@@ -45,6 +45,12 @@ import type { CombatResult, CombatSide } from "@src/entity/result/CombatResult";
 import type { DefendResult } from "@src/entity/result/DefendResult";
 import { SohlLogic, SohlLogicData } from "@src/core/logic/SohlLogic";
 import { StrikeModeBase } from "@src/entity/strikemode/StrikeModeBase";
+import {
+    combatManeuverSpread,
+    testWithCombatManeuver,
+    type CombatManeuverStrikeKind,
+    type CombatManeuverTest,
+} from "@src/entity/strikemode/combatManeuverOffer";
 import { SimpleRoll } from "@src/entity/roll/SimpleRoll";
 import {
     ATTACK_MISHAP,
@@ -760,7 +766,10 @@ export class SohlCombatantLogic<
                 // and its `limbBlock` trait is what tells the exchange a limb
                 // was raised rather than a shield.
                 mode: blockStrikeMode.pointerData,
-                masteryLevelModifier: blockStrikeMode.defense.block.clone({}, { parent: this }),
+                masteryLevelModifier: buildBlockMasteryLevel({
+                    blockML: blockStrikeMode.defense.block,
+                    parent: this,
+                }),
                 situationalModifier: defenseDlgResult.situationalModifier,
                 tokenUuid: (context.token ?? this.tokenLogic)?.uuid,
             } as any,
@@ -1933,13 +1942,24 @@ export interface BuildAttackInput {
     title?: string;
     /** Pre-rolled d100 (tests); defaults to a fresh random roll. */
     roll?: SimpleRoll;
+    /**
+     * The combat maneuver the player chose for this attack or counterstrike,
+     * with the mastery levels of its teaching skill and of the skill governing
+     * the strike mode; absent for the plain strike mode. The result's cloned
+     * mastery level is moved to the teaching skill, the maneuver's deltas join
+     * the clones, and its spread adjustment the result's spread.
+     */
+    maneuver?: CombatManeuverTest<CombatManeuverStrikeKind>;
 }
 
 /**
  * Assemble an {@link sohl.entity.result.AttackResult} from a strike mode's resolved attack and
  * impact modifiers. Pure and Foundry-free: it clones the modifiers (so the
  * result is independent of — and serializable without — the live strike mode)
- * and rolls a fresh d100 unless one is supplied.
+ * and rolls a fresh d100 unless one is supplied. A maneuver in `input` is
+ * applied to the clones by {@link sohl.entity.strikemode.testWithCombatManeuver},
+ * which tests the strike against the skill that teaches the maneuver; without
+ * one the result is the plain strike mode's.
  *
  * The result is *not* yet evaluated; the caller runs `evaluate()` (on the
  * attacker's client, which owns the speaker) before posting the attack card.
@@ -1955,10 +1975,15 @@ export function buildAttackResult(input: BuildAttackInput): AttackResult {
     const impact = input.impact.clone(
         {
             aimBodyPartCode: input.aimBodyPartCode ?? "",
-            spread: input.spread ?? 0,
+            spread: combatManeuverSpread(input.spread ?? 0, input.maneuver?.chosen.maneuver),
         },
         { parent: input.parent },
     );
+    // A chosen maneuver adjusts this result's clones only, never the live
+    // strike mode, so the choice holds for this one test.
+    if (input.maneuver) {
+        testWithCombatManeuver({ masteryLevel: masteryLevelModifier, impact }, input.maneuver);
+    }
     return new entity.AttackResult(
         {
             mode: input.mode,
@@ -1972,6 +1997,36 @@ export function buildAttackResult(input: BuildAttackInput): AttackResult {
         } as Partial<AttackResult.Data>,
         { parent: input.parent, chatSpeaker: input.parent.speaker },
     );
+}
+
+/** Inputs for {@link buildBlockMasteryLevel}. */
+export interface BuildBlockMasteryLevelInput {
+    /** The blocking strike mode's block mastery-level modifier. */
+    blockML: MasteryLevelModifier;
+    /** Logic that owns the copy (the defender). */
+    parent: SohlLogic;
+    /**
+     * The combat maneuver the player chose for this block, with the mastery
+     * levels of its teaching skill and of the skill governing the strike mode;
+     * absent for the plain strike mode.
+     */
+    maneuver?: CombatManeuverTest<"block">;
+}
+
+/**
+ * The mastery level a block result is made with: a copy of the blocking strike
+ * mode's block modifier, so the result is independent of the live mode. A
+ * maneuver in `input` is applied to the copy by
+ * {@link sohl.entity.strikemode.testWithCombatManeuver}, which tests the block
+ * against the skill that teaches the maneuver; without one the copy is the
+ * plain strike mode's.
+ * @param input - The block modifier, its owner and the chosen maneuver, if any.
+ * @returns The copied, adjusted block mastery level.
+ */
+export function buildBlockMasteryLevel(input: BuildBlockMasteryLevelInput): MasteryLevelModifier {
+    const masteryLevel = input.blockML.clone({}, { parent: input.parent });
+    if (input.maneuver) testWithCombatManeuver({ masteryLevel }, input.maneuver);
+    return masteryLevel;
 }
 
 /**
