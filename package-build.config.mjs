@@ -151,42 +151,6 @@ const options = {
             help: "A dotted-prefix collision makes foundry.utils.expandObject throw, and Foundry then drops the whole translation file. Make each key a leaf OR a branch, never both. See assets/content/Dev_Docs/reference/localization-keys.md for the placeholder and key-segment rules.",
             keyRoots: ["SOHL", "TYPES", "TYPE"],
             references: "./utils/lang-references.mjs",
-            retained: [
-                {
-                    prefix: "SOHL.Gear.Action.",
-                    reason: "Intrinsic action titles built as `${titlePrefix}.${shortcode}` — the prefix is a parameter, so no scan can resolve it.",
-                },
-                {
-                    prefix: "SOHL.Skill.Action.",
-                    reason: "As above (defineImproveSdrActions is called with the kind's prefix).",
-                },
-                {
-                    prefix: "SOHL.MysticalAbility.Action.",
-                    reason: "As above.",
-                },
-                {
-                    prefix: "SOHL.Affliction.Action.",
-                    reason: "As above.",
-                },
-                {
-                    prefix: "SOHL.Being.StumbleTest.",
-                    reason: "keepControlTable resolves `<prefix>.<SuccessLevel>.label|description` from a success level computed at runtime.",
-                },
-                {
-                    prefix: "SOHL.Being.FumbleTest.",
-                    reason: "As above.",
-                },
-                {
-                    prefix: "SOHL.AttackResult.TacticalAdvantage.action",
-                    reason: "Resolved from the stored tactical-advantage value, not named in source.",
-                },
-            ],
-            allow: [
-                {
-                    literal: "item.system.code === 'pyrn'",
-                    reason: "A SafeExpression example shown as a placeholder — code, not prose.",
-                },
-            ],
         },
         bundle: {
             entry: "sohl.js",
@@ -344,6 +308,43 @@ const options = {
             primaryTokenAttribute: "health",
         },
     },
+    exceptions: [
+        {
+            rule: "coverage.key-unreferenced",
+            address: "SOHL.Gear.Action.*",
+            reason: "Intrinsic action titles built as `${titlePrefix}.${shortcode}` — the prefix is a parameter, so no scan can resolve it.",
+        },
+        {
+            rule: "coverage.key-unreferenced",
+            address: "SOHL.Skill.Action.*",
+            reason: "As above (defineImproveSdrActions is called with the kind's prefix).",
+        },
+        {
+            rule: "coverage.key-unreferenced",
+            address: "SOHL.MysticalAbility.Action.*",
+            reason: "As above.",
+        },
+        {
+            rule: "coverage.key-unreferenced",
+            address: "SOHL.Affliction.Action.*",
+            reason: "As above.",
+        },
+        {
+            rule: "coverage.key-unreferenced",
+            address: "SOHL.Being.StumbleTest.*",
+            reason: "keepControlTable resolves `<prefix>.<SuccessLevel>.label|description` from a success level computed at runtime.",
+        },
+        {
+            rule: "coverage.key-unreferenced",
+            address: "SOHL.Being.FumbleTest.*",
+            reason: "As above.",
+        },
+        {
+            rule: "lang.hardcoded-text",
+            address: "item.system.code === 'pyrn'",
+            reason: "A SafeExpression example shown as a placeholder — code, not prose.",
+        },
+    ],
     publish: {
         address: {
             prefix: "kb/",

@@ -350,19 +350,20 @@ describe("declared gear crafting projection", () => {
                 expect(ITEM_BUILDERS[type].img).toBe(builder.img);
                 expect(ITEM_BUILDERS[type].system).toBe(builder.system);
                 expect(ITEM_BUILDERS[type].fields).toHaveLength(builder.fields.length);
+                const described: Record<string, string> = {
+                    durabilityBase:
+                        "Base maximum durability; zero leaves condition untracked. A null current value means full.",
+                    craftCost:
+                        "Crafting expense in the setting's unit; an authored value takes precedence, otherwise derived from the producer's rates and base value, or null when unknown.",
+                    valueBase: "Worth of one, in the setting's unit.",
+                };
                 for (const [index, field] of builder.fields.entries()) {
                     const local = ITEM_BUILDERS[type].fields[index];
-                    if ("to" in field && field.to === "durabilityBase") {
+                    const to = "to" in field ? String(field.to) : "";
+                    if (Object.hasOwn(described, to)) {
                         expect(local).not.toBe(field);
                         expect(Object.isFrozen(local)).toBe(true);
-                        expect("describe" in field && field.describe).toBe(
-                            "How much punishment the article takes before it fails.",
-                        );
-                        expect(local).toEqual({
-                            ...field,
-                            describe:
-                                "Base maximum durability; zero leaves condition untracked. A null current value means full.",
-                        });
+                        expect(local).toEqual({ ...field, describe: described[to] });
                     } else {
                         expect(local).toBe(field);
                     }
@@ -377,7 +378,13 @@ describe("declared gear crafting projection", () => {
                     expect(stockFields).toHaveLength(1);
                     expect(
                         ITEM_BUILDERS[type].fields.filter((field: any) => field.to === key),
-                    ).toEqual(stockFields);
+                    ).toEqual(
+                        stockFields.map((field: any) =>
+                            Object.hasOwn(described, field.to) ?
+                                { ...field, describe: described[field.to] }
+                            :   field,
+                        ),
+                    );
                 }
             }
         }

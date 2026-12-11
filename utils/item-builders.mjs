@@ -18,7 +18,6 @@ import {
     parseSimpleRollExpression,
     simpleRollExpressionRange,
 } from "../src/entity/roll/parseSimpleRollFormula.mjs";
-import { combatManeuverFindings } from "../src/entity/strikemode/combat-maneuver-shape.mjs";
 
 const durationFields = new Set([
     "onsetDurationFormula",
@@ -74,43 +73,6 @@ const fields = Object.freeze(
     ),
 );
 
-/**
- * The authored YAML path of a field's resolved value, for a located finding:
- * the system-block destination, the in-block key, or the shared top-level key.
- */
-function authoredKeyPath(field, { fm, from, block }) {
-    if (from === "system") return [block, "system", ...field.to.split(".")];
-    if (from === "block") {
-        return [
-            block,
-            ...(Object.hasOwn(fm[block], field.name) ? [field.name] : field.name.split(".")),
-        ];
-    }
-    return field.name.split(".");
-}
-
-/** A skill's combat maneuvers, refused at the first departure from their shape. */
-const combatManeuversField = Object.freeze({
-    name: "combatManeuvers",
-    to: "combatManeuvers",
-    kind: "list",
-    shape: "list of combat maneuvers, each with a unique `shortcode`",
-    default: [],
-    validate: (value, context) => {
-        const [first] = combatManeuverFindings(value);
-        if (!first) return;
-        const error = new Error(`Invalid skill ${first.message}`);
-        error.keyPath = [...authoredKeyPath(context.field, context), ...first.path];
-        throw error;
-    },
-    // A fresh list per note, so no two compiled skills share the default.
-    read: (raw) => (raw == null || raw.length === 0 ? [] : raw),
-    describe:
-        "The combat maneuvers the skill teaches: ways of using a strike mode whose weapon category and impact aspect they match.",
-});
-
-const skillFields = Object.freeze([...stockBuilders.skill.fields, combatManeuversField]);
-
 // Describe condition and the price fields without replacing the stock compiler
 // used for expense derivation. The craftCost and valueBase descriptions state
 // the setting's unit where the stock wording names a coin; a stock description
@@ -156,16 +118,11 @@ const gearBuilders = Object.fromEntries(
 
 /**
  * Keep stock gear compilation and condition descriptions while validating
- * Affliction durations and a skill's combat maneuvers.
+ * Affliction durations.
  */
 export const ITEM_BUILDERS = Object.freeze({
     ...stockBuilders,
     ...gearBuilders,
-    skill: Object.freeze({
-        ...stockBuilders.skill,
-        fields: skillFields,
-        system: buildFromFields(skillFields),
-    }),
     affliction: Object.freeze({
         ...stockBuilders.affliction,
         fields,

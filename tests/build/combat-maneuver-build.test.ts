@@ -40,11 +40,9 @@ const POINT = {
 };
 
 describe("a skill's combat maneuvers in the content build", () => {
-    it("declares the field after every stock skill field, leaving those untouched", () => {
-        const stock = stockBuilders.skill.fields as readonly object[];
-        expect(builders.skill.fields.slice(0, stock.length)).toEqual([...stock]);
+    it("takes the field from the stock skill builder, which declares it last", () => {
+        expect(builders.skill).toBe(stockBuilders.skill);
         expect(builders.skill.fields.at(-1)).toBe(field);
-        expect(builders.skill.img).toBe(stockBuilders.skill.img);
     });
 
     it("emits the authored list from the system block", () => {
