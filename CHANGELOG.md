@@ -1,5 +1,48 @@
 # sohl
 
+## 0.8.10
+
+**Characters and sheets**
+
+- Gear shows signed craftsmanship and current/maximum durability, with full, damaged, destroyed and untracked states.
+- Destroyed containers display warnings while their contents and capacity stay available for table adjudication.
+- The pregenerated characters carry Hold beside Grab.
+
+**Rules and combat**
+
+- The rules, user guide and interface labels use American spelling, including armor, defense, labor, gray, maneuver and theater.
+- The Crafting rules describe armor expense in terms of the armor's sale price.
+- The attack, counterstrike and block dialogs offer the combat maneuvers that match the selected strike mode, opening on "No maneuver"; a test made with one is rolled against the skill that teaches it.
+- A maneuver's success-level adjustment shows as its own labeled row in the roll breakdown, and editing a test's success-level adjustment leaves it in place.
+- Winning an exchange with a maneuver adds its extra Tactical Advantages to the result card, and its extra Impact advantages can be spent on Impact or on the Strength Trial of a winning Grab or Hold.
+- Weapon impact and armor protection reflect craftsmanship and wear; destroyed weapons cannot attack or defend.
+- Gear owners can accept impact damage and restore eligible equipment through field or workshop repair.
+- Successful tied weapon blocks offer impact damage for the blocking item’s owner to accept, replacing the automatic break verdict.
+- Grab now only takes what the struck limb holds, and no longer asks whether to take or hold.
+- A new Hold technique pins the struck limb, renewed by a Strength Trial each round.
+- Resisting a Strength Trial names the Grab or the Hold being attempted, and an attack card for either shows no damage aspect.
+- The strike-mode editor offers a weapon category and lets a harmless mode state no impact aspect.
+- A Trip won by a wide margin leaves the opponent open to an automatic Grab or Hold.
+
+**Website and documentation**
+
+- Item values and crafting costs are described in the setting's own unit of price; the system fixes no coin.
+
+**Content**
+
+- Álverrik Tárvallor's Appearance and Dossier both give his age as 30.
+
+**Items and content**
+
+- A weapon states its weapon category, from the same closed list its strike modes use.
+- A skill lists the combat maneuvers it teaches, each naming the weapon categories and impact aspects of the strike modes it applies to and the adjustments it makes to them.
+- A note whose combat maneuvers are malformed, name an unknown weapon category or aspect, or repeat a shortcode fails the content build at the line that is wrong.
+
+**Settings**
+
+- The Knowledgebase link in the Game System settings opens the knowledgebase at <https://www.heroiclands.org/sohl/> instead of a page that does not exist.
+- The Knowledgebase links on the API reference home page and in its navigation menu open <https://www.heroiclands.org/sohl/> instead of a page that does not exist.
+
 ## 0.8.9
 
 **Characters and sheets**
