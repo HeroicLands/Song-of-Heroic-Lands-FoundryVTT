@@ -5,9 +5,13 @@ type: being
 subType: character
 description: "A human traveling the path."
 tags: []
-data: {icon: person, templatePriority: null, archetypes: [commoner], packFolder: pregens}
+data:
+  icon: person
+  category: npc
+  templatePriority: null
+  archetypes: [commoner]
+  packFolder: pregens
 sohl:
-  kbcat: npc
   items:
     - {model: attribute-str, system: {scoreBase: 10}}
     - {model: attribute-end, system: {scoreBase: 10}}

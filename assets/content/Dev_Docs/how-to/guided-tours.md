@@ -5,8 +5,8 @@ type: doc
 subType: howto
 description: "The `SohlTour` framework: step kinds, value/action gates, sheet navigation, and how to register a tour."
 tags: [dev-how-to]
-data: {pack: none}
-sohl: {kbcat: devdocs}
+data: {pack: none, category: devdocs}
+sohl: {}
 ---
 
 # Writing Guided Tours

@@ -6,6 +6,7 @@ subType: character
 tags: []
 data:
   icon: person
+  category: npc
   templatePriority: null
   archetypes: [skirmisher, woodsman]
   gender: male
@@ -22,7 +23,6 @@ data:
     extra_features: []
   packFolder: pregens
 sohl:
-  kbcat: npc
   items:
     - {model: attribute-str, system: {scoreBase: 10}}
     - {model: attribute-end, system: {scoreBase: 10}}

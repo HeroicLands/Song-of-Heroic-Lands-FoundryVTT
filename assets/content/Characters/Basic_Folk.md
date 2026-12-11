@@ -6,6 +6,7 @@ subType: character
 tags: []
 data:
   icon: person
+  category: archetype
   templatePriority: 1
   archetypes: [commoner]
   gender: male
@@ -22,7 +23,6 @@ data:
     complexion: ["clear"]
   packFolder: archetypes
 sohl:
-  kbcat: archetype
   items:
     - {model: attribute-str, system: {scoreBase: 11}}
     - {model: attribute-end, system: {scoreBase: 11}}

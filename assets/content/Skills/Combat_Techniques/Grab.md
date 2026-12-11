@@ -5,9 +5,8 @@ type: skill
 subType: combattechnique
 description: "Seize a limb and take what it holds — a weapon or anything else."
 tags: []
-data: {icon: grab, templatePriority: 0, packFolder: combat}
+data: {icon: grab, category: unarmed, templatePriority: 0, packFolder: combat}
 sohl:
-  kbcat: unarmed
   strikeMode:
     type: melee
     shortcode: grab

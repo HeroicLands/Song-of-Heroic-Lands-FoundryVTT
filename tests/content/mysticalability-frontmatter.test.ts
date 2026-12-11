@@ -50,10 +50,10 @@ const SCHEMA_FIELDS = [
 
 /**
  * Authoring directives that are consumed by the content build rather than
- * persisted onto the item: the knowledgebase category the note publishes under,
- * and the archetype ordinal used to resolve an actor's embedded items.
+ * persisted onto the item: the archetype ordinal used to resolve an actor's
+ * embedded items.
  */
-const BUILD_DIRECTIVES = ["kbcat", "archetype"] as const;
+const BUILD_DIRECTIVES = ["archetype"] as const;
 
 /**
  * The schema fields are authored under `sohl.system`, at the paths

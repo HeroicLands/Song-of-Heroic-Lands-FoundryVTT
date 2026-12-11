@@ -5,9 +5,8 @@ type: skill
 subType: combat
 description: "Striking distant targets with bows and crossbows; reading windage and elevation."
 tags: []
-data: {icon: pocketbow, templatePriority: 0, packFolder: combat}
+data: {icon: pocketbow, category: combat, templatePriority: 0, packFolder: combat}
 sohl:
-  kbcat: combat
   system:
     skillBaseFormula: sb(attr.per, attr.dex)
     improveFlag: false

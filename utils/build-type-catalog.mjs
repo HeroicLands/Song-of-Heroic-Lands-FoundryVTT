@@ -160,8 +160,7 @@ tags: [dev-docs-content-creator-also-relevant-filed-elsewhere, dev-reference]
 description: Every actor and item type the system compiles, with the summary of its Logic class.
 data:
   pack: none
-sohl:
-  kbcat: devdocs
+  category: devdocs
 ---
 
 # SoHL Type Catalog

@@ -5,9 +5,8 @@ type: skill
 subType: combattechnique
 description: "Seize a limb and hold it fast, renewing the grip each round."
 tags: []
-data: {icon: hold, templatePriority: 0, packFolder: combat}
+data: {icon: hold, category: unarmed, templatePriority: 0, packFolder: combat}
 sohl:
-  kbcat: unarmed
   strikeMode:
     type: melee
     shortcode: hold

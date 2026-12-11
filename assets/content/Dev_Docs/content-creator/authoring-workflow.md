@@ -5,8 +5,8 @@ type: doc
 subType: howto
 description: "Where content lives, the frontmatter every note carries whatever its type, and how a note becomes a compendium document."
 tags: [dev-content-creator, dev-docs-content-creator-start-here]
-data: {pack: none}
-sohl: {kbcat: devdocs}
+data: {pack: none, category: devdocs}
+sohl: {}
 ---
 
 # The Authoring Workflow

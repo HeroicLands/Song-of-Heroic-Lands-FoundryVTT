@@ -5,9 +5,8 @@ type: skill
 subType: combattechnique
 description: "Teeth, at the range where nothing else will reach; small, precise, and it draws blood."
 tags: []
-data: {icon: fangs, templatePriority: 0, packFolder: combat}
+data: {icon: fangs, category: unarmed, templatePriority: 0, packFolder: combat}
 sohl:
-  kbcat: unarmed
   strikeMode:
     type: melee
     shortcode: bite

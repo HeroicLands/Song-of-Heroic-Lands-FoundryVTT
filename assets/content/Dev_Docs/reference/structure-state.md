@@ -5,8 +5,8 @@ type: doc
 subType: reference
 description: "Structural Health, occupants and advisory capacity state."
 tags: [dev-reference]
-data: {pack: none}
-sohl: {kbcat: devdocs}
+data: {pack: none, category: devdocs}
+sohl: {}
 ---
 
 # Structure Health and Capacity

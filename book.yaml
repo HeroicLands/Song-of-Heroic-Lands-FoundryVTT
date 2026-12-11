@@ -195,7 +195,7 @@ contents:
           - sectionName: Bestiary
             contents:
                 - filter: "shortcode = 'bestiary'"
-                - filter: "type = 'being' AND sohl.kbcat = 'animal'"
+                - filter: "type = 'being' AND data.category = 'animal'"
           - sectionName: Sample Characters
             contents:
                 - filter: "type = 'being' AND subType = 'character'"

@@ -42,8 +42,8 @@ const options = {
                 tags: ["dev-content-creator", "dev-docs-content-creator-per-type-references"],
                 description:
                     "The generated per-type field reference for all 13 item types: every `sohl:` field, its shape, requiredness, and default.",
-                sohl: {
-                    kbcat: "devdocs",
+                data: {
+                    category: "devdocs",
                 },
             },
             preamble: [

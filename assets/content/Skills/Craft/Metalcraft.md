@@ -5,9 +5,8 @@ type: skill
 subType: craft
 description: "Smelting, forging, and finishing metal into tools, armor, and components."
 tags: []
-data: {icon: metalbar, templatePriority: 0, packFolder: craft}
+data: {icon: metalbar, category: craft, templatePriority: 0, packFolder: craft}
 sohl:
-  kbcat: craft
   system:
     skillBaseFormula: sb(attr.dex, attr.str)
     improveFlag: false

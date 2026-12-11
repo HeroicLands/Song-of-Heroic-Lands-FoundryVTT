@@ -5,8 +5,8 @@ type: doc
 subType: howto
 description: "Record a change for the changelog and release notes."
 tags: [dev-contributing]
-data: {pack: none}
-sohl: {kbcat: devdocs}
+data: {pack: none, category: devdocs}
+sohl: {}
 ---
 
 # Writing Changesets

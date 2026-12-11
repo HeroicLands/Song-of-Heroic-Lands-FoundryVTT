@@ -4,8 +4,8 @@ name: {full: Testing}
 type: doc
 subType: howto
 tags: [dev-how-to]
-data: {pack: none}
-sohl: {kbcat: devdocs}
+data: {pack: none, category: devdocs}
+sohl: {}
 ---
 
 # Testing

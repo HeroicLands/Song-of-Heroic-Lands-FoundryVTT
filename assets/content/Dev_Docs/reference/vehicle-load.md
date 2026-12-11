@@ -5,8 +5,8 @@ type: doc
 subType: reference
 description: "Informational occupant counts and load totals exposed by Vehicle actors."
 tags: [dev-reference]
-data: {pack: none}
-sohl: {kbcat: devdocs}
+data: {pack: none, category: devdocs}
+sohl: {}
 ---
 
 See also: [[doc-runtimecontracts|Runtime Contracts]], [[doc-vehicleug|Vehicle]]

@@ -5,9 +5,8 @@ type: skill
 subType: social
 description: "Winning trust and favor through warmth, wit, and emotional persuasion."
 tags: []
-data: {icon: charm, templatePriority: 0, packFolder: social}
+data: {icon: charm, category: social, templatePriority: 0, packFolder: social}
 sohl:
-  kbcat: social
   system:
     skillBaseFormula: sb(attr.cml, attr.emp)
     improveFlag: false

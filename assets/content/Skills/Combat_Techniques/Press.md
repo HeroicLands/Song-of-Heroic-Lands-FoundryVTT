@@ -5,9 +5,8 @@ type: skill
 subType: combattechnique
 description: "A shove: putting an opponent where you want them, and sometimes on the ground."
 tags: []
-data: {icon: shieldbash, templatePriority: 0, packFolder: combat}
+data: {icon: shieldbash, category: unarmed, templatePriority: 0, packFolder: combat}
 sohl:
-  kbcat: unarmed
   strikeMode:
     type: melee
     shortcode: press

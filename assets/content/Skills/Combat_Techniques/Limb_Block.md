@@ -5,9 +5,8 @@ type: skill
 subType: combattechnique
 description: "Warding a blow with a limb — desperate bare-armed, deliberate in a mail sleeve."
 tags: []
-data: {icon: armbandage, templatePriority: 0, packFolder: combat}
+data: {icon: armbandage, category: unarmed, templatePriority: 0, packFolder: combat}
 sohl:
-  kbcat: unarmed
   strikeMode:
     type: melee
     shortcode: limbblock

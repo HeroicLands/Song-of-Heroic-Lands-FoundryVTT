@@ -4,8 +4,8 @@ name: {full: "Scene, Token, and Combatant Systems"}
 type: doc
 subType: reference
 tags: [dev-reference]
-data: {pack: none}
-sohl: {kbcat: devdocs}
+data: {pack: none, category: devdocs}
+sohl: {}
 ---
 
 # Scene, Token, and Combatant Systems

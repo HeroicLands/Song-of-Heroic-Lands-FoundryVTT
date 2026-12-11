@@ -5,8 +5,8 @@ type: doc
 subType: concept
 description: "Assisted vs. automated combat, and how the combat flow is wired programmatically (combatants, the exchange workflow, resolution)."
 tags: [dev-concepts]
-data: {pack: none}
-sohl: {kbcat: devdocs}
+data: {pack: none, category: devdocs}
+sohl: {}
 ---
 
 # Combat Model

@@ -29,7 +29,7 @@ SELECT address.slug AS _ref,
        data.archetypes AS "Archetype"
 FROM notes
 WHERE type = 'being'
-  AND sohl.kbcat IN ('archetype', 'npc')
+  AND data.category IN ('archetype', 'npc')
 ORDER BY name.full COLLATE NOCASE
 ```
 

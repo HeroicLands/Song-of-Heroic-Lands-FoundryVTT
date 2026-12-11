@@ -5,8 +5,8 @@ type: doc
 subType: howto
 description: "How issues are typed, prioritized, labeled, and tied to capability milestones."
 tags: [dev-how-to]
-data: {pack: none}
-sohl: {kbcat: devdocs}
+data: {pack: none, category: devdocs}
+sohl: {}
 ---
 
 # Issue Reporting

@@ -5,9 +5,8 @@ type: skill
 subType: lore
 description: "Blending herbs, flowers, and essences into scents and aromatic preparations."
 tags: []
-data: {icon: perfumebottle, templatePriority: 0, packFolder: lore}
+data: {icon: perfumebottle, category: lore, templatePriority: 0, packFolder: lore}
 sohl:
-  kbcat: lore
   system:
     skillBaseFormula: sb(attr.per, attr.rea)
     improveFlag: false

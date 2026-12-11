@@ -5,8 +5,8 @@ type: doc
 subType: reference
 description: "The two-exchange Automated Combat walkthrough and its deterministic fixture contract."
 tags: [dev-reference]
-data: {pack: none}
-sohl: {kbcat: devdocs}
+data: {pack: none, category: devdocs}
+sohl: {}
 ---
 
 # Automated Combat Tour

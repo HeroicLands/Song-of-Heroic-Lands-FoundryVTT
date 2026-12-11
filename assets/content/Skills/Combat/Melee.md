@@ -5,9 +5,8 @@ type: skill
 subType: combat
 description: "Close combat with hand-held weapons; positioning, technique, and tactical awareness."
 tags: []
-data: {icon: crossedswords, templatePriority: 0, packFolder: combat}
+data: {icon: crossedswords, category: combat, templatePriority: 0, packFolder: combat}
 sohl:
-  kbcat: combat
   system:
     skillBaseFormula: sb(attr.dex, attr.agl)
     improveFlag: false

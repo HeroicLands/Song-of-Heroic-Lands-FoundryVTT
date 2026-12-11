@@ -5,8 +5,8 @@ type: doc
 subType: concept
 description: "How art is deployed, how a reference states its address, and how Fix rewrites references to a selected asset pack."
 tags: [dev-concepts]
-data: {pack: none}
-sohl: {kbcat: devdocs}
+data: {pack: none, category: devdocs}
+sohl: {}
 ---
 
 # Asset Packs

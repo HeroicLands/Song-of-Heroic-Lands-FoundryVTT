@@ -5,8 +5,8 @@ type: doc
 subType: howto
 description: "Authoring descriptive crew requirements and GM-adjudicated ammunition recovery."
 tags: [dev-content-creator]
-data: {pack: none}
-sohl: {kbcat: devdocs}
+data: {pack: none, category: devdocs}
+sohl: {}
 ---
 
 ## Weapon crew requirements

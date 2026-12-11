@@ -5,9 +5,8 @@ type: skill
 subType: lore
 description: "Designing and constructing watercraft from materials and structural principles."
 tags: []
-data: {icon: sailboat, templatePriority: 0, packFolder: lore}
+data: {icon: sailboat, category: lore, templatePriority: 0, packFolder: lore}
 sohl:
-  kbcat: lore
   system:
     skillBaseFormula: sb(attr.rea, attr.cre)
     improveFlag: false

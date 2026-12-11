@@ -5,9 +5,8 @@ type: skill
 subType: combattechnique
 description: "A closed fist — the plainest thing a person can do in a fight, and the weakest."
 tags: []
-data: {icon: punchblast, templatePriority: 0, packFolder: combat}
+data: {icon: punchblast, category: unarmed, templatePriority: 0, packFolder: combat}
 sohl:
-  kbcat: unarmed
   strikeMode:
     type: melee
     shortcode: punch

@@ -5,9 +5,8 @@ type: skill
 subType: script
 description: "Reading and writing ancient runic scripts carved into stone and wood."
 tags: []
-data: {icon: scrollunfurled, templatePriority: 0, packFolder: script}
+data: {icon: scrollunfurled, category: script, templatePriority: 0, packFolder: script}
 sohl:
-  kbcat: script
   system:
     skillBaseFormula: sb(attr.rea, attr.per)
     improveFlag: false
