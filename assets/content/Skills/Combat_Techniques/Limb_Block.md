@@ -53,7 +53,6 @@ sohl:
     skillBaseFormula: sb(attr.dex, attr.agl)
     improveFlag: false
     combatCategory: melee
-    parentSkillCode: ""
     initSkillMult: 2
     impairedByRoles: [manipulator]
 ---

@@ -12,7 +12,6 @@ sohl:
     skillBaseFormula: sb(attr.dex, attr.per)
     improveFlag: false
     combatCategory: missile
-    parentSkillCode: ""
     initSkillMult: 2
     impairedByRoles: [core, vital, manipulator]
 ---

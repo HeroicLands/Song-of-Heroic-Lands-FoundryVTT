@@ -12,7 +12,6 @@ sohl:
     skillBaseFormula: sb(attr.cre, attr.elo)
     improveFlag: false
     combatCategory: none
-    parentSkillCode: ""
     initSkillMult: 1
     impairedByRoles: [core, vital]
 ---

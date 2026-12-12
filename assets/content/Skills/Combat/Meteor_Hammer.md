@@ -12,7 +12,6 @@ sohl:
     skillBaseFormula: sb(attr.dex, attr.agl)
     improveFlag: false
     combatCategory: meleemissile
-    parentSkillCode: ""
     initSkillMult: 0
     impairedByRoles: [core, vital, manipulator, locomotor]
 ---
