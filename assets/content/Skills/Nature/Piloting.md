@@ -5,9 +5,8 @@ type: skill
 subType: nature
 description: "Navigating watercraft through coastal waters, harbors, and dangerous passages."
 tags: []
-data: {icon: shipwheel, templatePriority: 0, packFolder: nature}
+data: {icon: shipwheel, category: nature, templatePriority: 0, packFolder: nature}
 sohl:
-  kbcat: nature
   system:
     skillBaseFormula: sb(attr.rea, attr.per)
     improveFlag: false

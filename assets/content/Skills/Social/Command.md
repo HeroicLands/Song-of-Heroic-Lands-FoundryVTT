@@ -5,9 +5,8 @@ type: skill
 subType: social
 description: "Compelling obedience through authority, intimidation, and commanding presence."
 tags: []
-data: {icon: conversation, templatePriority: 0, packFolder: social}
+data: {icon: conversation, category: social, templatePriority: 0, packFolder: social}
 sohl:
-  kbcat: social
   system:
     skillBaseFormula: sb(attr.wil, attr.elo)
     improveFlag: false

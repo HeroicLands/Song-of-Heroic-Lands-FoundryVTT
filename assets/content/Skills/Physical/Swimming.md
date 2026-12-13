@@ -5,9 +5,8 @@ type: skill
 subType: physical
 description: "Moving through water across rivers, during shipwrecks, or beneath surfaces."
 tags: []
-data: {icon: swimfins, templatePriority: 0, packFolder: physical}
+data: {icon: swimfins, category: physical, templatePriority: 0, packFolder: physical}
 sohl:
-  kbcat: physical
   system:
     skillBaseFormula: sb(attr.agl, attr.end)
     improveFlag: false

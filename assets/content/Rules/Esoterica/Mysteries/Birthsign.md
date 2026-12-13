@@ -45,5 +45,5 @@ SELECT address.slug AS _ref,
        description  AS "Influence"
 FROM notes
 WHERE type = 'mystery'
-  AND sohl.kbcat = 'birthsign'
+  AND data.category = 'birthsign'
 ```

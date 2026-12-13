@@ -5,8 +5,8 @@ type: doc
 subType: reference
 description: For SoHL maintainers extending tests, opposed rolls, or combat outcomes.
 tags: [rules, core-system, combat, injury, dev-reference]
-data: {pack: none}
-sohl: {kbcat: devdocs}
+data: {pack: none, category: devdocs}
+sohl: {}
 ---
 
 # Combat Resolution Pipeline

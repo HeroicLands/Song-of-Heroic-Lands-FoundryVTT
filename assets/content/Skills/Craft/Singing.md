@@ -5,9 +5,8 @@ type: skill
 subType: social
 description: "Vocal performance with control of pitch, tone, and emotional expression."
 tags: []
-data: {icon: sing, templatePriority: 0, packFolder: craft}
+data: {icon: sing, category: craft, templatePriority: 0, packFolder: craft}
 sohl:
-  kbcat: craft
   system:
     skillBaseFormula: sb(attr.voi, attr.cre)
     improveFlag: false

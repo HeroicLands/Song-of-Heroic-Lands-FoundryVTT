@@ -5,9 +5,8 @@ type: skill
 subType: lore
 description: "Producing ales, wines, meads from ingredients; managing fermentation and aging."
 tags: []
-data: {icon: barrel, templatePriority: 0, packFolder: lore}
+data: {icon: barrel, category: lore, templatePriority: 0, packFolder: lore}
 sohl:
-  kbcat: lore
   system:
     skillBaseFormula: sb(attr.per, attr.rea)
     improveFlag: false

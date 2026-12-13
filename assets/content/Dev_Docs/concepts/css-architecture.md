@@ -4,8 +4,8 @@ name: {full: CSS Architecture & Styleguide}
 type: doc
 subType: concept
 tags: [dev-concepts]
-data: {pack: none}
-sohl: {kbcat: devdocs}
+data: {pack: none, category: devdocs}
+sohl: {}
 ---
 
 # CSS Architecture & Styleguide

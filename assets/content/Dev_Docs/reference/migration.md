@@ -7,8 +7,8 @@ type: doc
 subType: reference
 description: For developers who change a persisted schema and need old worlds to upgrade seamlessly on load.
 tags: [core-system, data-model, lifecycle, dev-reference]
-data: {pack: none}
-sohl: {kbcat: devdocs}
+data: {pack: none, category: devdocs}
+sohl: {}
 ---
 
 # World Migration Runner

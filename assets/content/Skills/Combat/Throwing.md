@@ -5,9 +5,8 @@ type: skill
 subType: combat
 description: "Hurling daggers, axes, javelins, and projectiles with accuracy and force."
 tags: []
-data: {icon: throwingball, templatePriority: 0, packFolder: combat}
+data: {icon: throwingball, category: combat, templatePriority: 0, packFolder: combat}
 sohl:
-  kbcat: combat
   system:
     skillBaseFormula: sb(attr.dex, attr.per)
     improveFlag: false

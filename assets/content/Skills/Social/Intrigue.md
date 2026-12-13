@@ -5,9 +5,8 @@ type: skill
 subType: social
 description: "Detecting hidden motives, deception; unraveling plots and conspiracies."
 tags: []
-data: {icon: cloakdagger, templatePriority: 0, packFolder: social}
+data: {icon: cloakdagger, category: social, templatePriority: 0, packFolder: social}
 sohl:
-  kbcat: social
   system:
     skillBaseFormula: sb(attr.emp, attr.rea)
     improveFlag: false

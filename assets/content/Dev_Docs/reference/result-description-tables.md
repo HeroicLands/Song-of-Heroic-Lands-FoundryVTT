@@ -4,8 +4,8 @@ name: {full: Result-description tables}
 type: doc
 subType: reference
 tags: [dev-reference]
-data: {pack: none}
-sohl: {kbcat: devdocs}
+data: {pack: none, category: devdocs}
+sohl: {}
 ---
 
 # Result-description tables

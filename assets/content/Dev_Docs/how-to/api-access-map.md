@@ -4,8 +4,8 @@ name: {full: API Access Map (Macros and Modules)}
 type: doc
 subType: howto
 tags: [dev-how-to]
-data: {pack: none}
-sohl: {kbcat: devdocs}
+data: {pack: none, category: devdocs}
+sohl: {}
 ---
 
 # API Access Map (Macros and Modules)

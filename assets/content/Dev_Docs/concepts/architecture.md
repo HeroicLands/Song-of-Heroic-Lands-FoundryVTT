@@ -5,8 +5,8 @@ type: doc
 subType: concept
 description: "The mental model and a map of the `src/` tree."
 tags: [dev-concepts]
-data: {pack: none}
-sohl: {kbcat: devdocs}
+data: {pack: none, category: devdocs}
+sohl: {}
 ---
 
 # SoHL Architecture

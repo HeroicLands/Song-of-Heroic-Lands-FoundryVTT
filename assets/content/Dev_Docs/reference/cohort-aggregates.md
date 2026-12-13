@@ -5,8 +5,8 @@ type: doc
 subType: reference
 description: "Resolved membership and health-band counts exposed by Cohort actors."
 tags: [dev-reference]
-data: {pack: none}
-sohl: {kbcat: devdocs}
+data: {pack: none, category: devdocs}
+sohl: {}
 ---
 
 See also: [[doc-runtimecontracts|Runtime Contracts]]

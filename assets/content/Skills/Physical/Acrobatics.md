@@ -5,9 +5,8 @@ type: skill
 subType: physical
 description: "Vaulting, balance, tumbling; recovers gracefully from perilous falls."
 tags: []
-data: {icon: cartwheel, templatePriority: 0, packFolder: physical}
+data: {icon: cartwheel, category: physical, templatePriority: 0, packFolder: physical}
 sohl:
-  kbcat: physical
   system:
     skillBaseFormula: sb(attr.agl, attr.end)
     improveFlag: false

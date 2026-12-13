@@ -6,6 +6,7 @@ subType: character
 tags: []
 data:
   icon: person
+  category: npc
   templatePriority: null
   archetypes: [warrior]
   gender: male
@@ -22,7 +23,6 @@ data:
     extra_features: ["missing tooth"]
   packFolder: pregens
 sohl:
-  kbcat: npc
   items:
     - {model: attribute-agl, system: {scoreBase: 14}}
     - {model: attribute-aur, system: {scoreBase: 9}}

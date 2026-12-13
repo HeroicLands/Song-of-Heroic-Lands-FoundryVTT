@@ -5,9 +5,8 @@ type: skill
 subType: physical
 description: "Controlling mounted animals through communication and empathic connection."
 tags: []
-data: {icon: cavalry, templatePriority: 0, packFolder: physical}
+data: {icon: cavalry, category: physical, templatePriority: 0, packFolder: physical}
 sohl:
-  kbcat: physical
   system:
     skillBaseFormula: sb(attr.emp, attr.agl)
     improveFlag: false

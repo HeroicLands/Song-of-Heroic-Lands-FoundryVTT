@@ -5,8 +5,8 @@ type: doc
 subType: howto
 description: "How a `type: macro` note compiles into a Foundry Macro plus its documentation, and what the `{#script}` anchor does."
 tags: [dev-content-creator, dev-docs-content-creator-per-type-references]
-data: {pack: none}
-sohl: {kbcat: devdocs}
+data: {pack: none, category: devdocs}
+sohl: {}
 ---
 
 # Authoring a Macro Content Note

@@ -5,9 +5,8 @@ type: skill
 subType: combat
 description: "Battlefield experience and tactical awareness; acting first in combat."
 tags: []
-data: {icon: sprint, templatePriority: 0, packFolder: combat}
+data: {icon: sprint, category: combat, templatePriority: 0, packFolder: combat}
 sohl:
-  kbcat: combat
   system:
     skillBaseFormula: sb(attr.wil, attr.rea)
     improveFlag: false

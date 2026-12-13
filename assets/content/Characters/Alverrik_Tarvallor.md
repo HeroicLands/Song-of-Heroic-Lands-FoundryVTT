@@ -6,6 +6,7 @@ subType: character
 tags: []
 data:
   icon: person
+  category: npc
   templatePriority: null
   archetypes: [warrior]
   gender: male
@@ -22,7 +23,6 @@ data:
     complexion: ["scarred"]
   packFolder: pregens
 sohl:
-  kbcat: npc
   items:
     - {model: attribute-str, system: {scoreBase: 16}}
     - {model: attribute-end, system: {scoreBase: 15}}

@@ -5,8 +5,8 @@ type: doc
 subType: reference
 description: "Editorial tags that place documentation pages in generated landing lists."
 tags: [dev-content-creator, dev-docs-content-creator-conventions]
-data: {pack: none}
-sohl: {kbcat: devdocs}
+data: {pack: none, category: devdocs}
+sohl: {}
 ---
 
 # Documentation Landing Groups

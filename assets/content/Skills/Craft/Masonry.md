@@ -5,9 +5,8 @@ type: skill
 subType: craft
 description: "Quarrying, cutting, and laying stone for walls, buildings, and fortifications."
 tags: []
-data: {icon: brickwall, templatePriority: 0, packFolder: craft}
+data: {icon: brickwall, category: craft, templatePriority: 0, packFolder: craft}
 sohl:
-  kbcat: craft
   system:
     skillBaseFormula: sb(attr.dex, attr.str)
     improveFlag: false

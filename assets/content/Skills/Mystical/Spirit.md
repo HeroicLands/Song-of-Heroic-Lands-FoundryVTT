@@ -5,9 +5,8 @@ type: skill
 subType: mystical
 description: "Innate strength of soul, deepened by discipline; what the spirit world is met with."
 tags: []
-data: {icon: psychicwaves, templatePriority: 0, packFolder: mysticalskills}
+data: {icon: psychicwaves, category: mystical, templatePriority: 0, packFolder: mysticalskills}
 sohl:
-  kbcat: mystical
   system:
     skillBaseFormula: sb(attr.aur, attr.wil)
     improveFlag: false

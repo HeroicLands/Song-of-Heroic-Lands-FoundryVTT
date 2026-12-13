@@ -5,9 +5,8 @@ type: skill
 subType: craft
 description: "Tanning furs and hides into leather goods; producing armor and equipment."
 tags: []
-data: {icon: animalhide, templatePriority: 0, packFolder: craft}
+data: {icon: animalhide, category: craft, templatePriority: 0, packFolder: craft}
 sohl:
-  kbcat: craft
   system:
     skillBaseFormula: sb(attr.dex, attr.per)
     improveFlag: false

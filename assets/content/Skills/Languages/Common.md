@@ -5,9 +5,8 @@ type: skill
 subType: language
 description: "The shared trade tongue that carries a traveler across realms — broad in reach, thin in nuance."
 tags: []
-data: {icon: conversation, templatePriority: 0, packFolder: language}
+data: {icon: conversation, category: languages, templatePriority: 0, packFolder: language}
 sohl:
-  kbcat: languages
   system:
     skillBaseFormula: sb(attr.elo, attr.rea)
     improveFlag: false

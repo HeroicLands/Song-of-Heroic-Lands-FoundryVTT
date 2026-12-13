@@ -5,9 +5,8 @@ type: skill
 subType: craft
 description: "Forging swords, axes, and weapons with superior balance and performance."
 tags: []
-data: {icon: swordsmithing, templatePriority: 0, packFolder: craft}
+data: {icon: swordsmithing, category: craft, templatePriority: 0, packFolder: craft}
 sohl:
-  kbcat: craft
   system:
     skillBaseFormula: sb(attr.dex, attr.str)
     improveFlag: false

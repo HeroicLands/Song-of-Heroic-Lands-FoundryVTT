@@ -3,8 +3,8 @@ shortcode: devdocs
 name: {full: SoHL Developer & API Documentation}
 type: doc
 subType: reference
-data: {pack: none}
-sohl: {kbcat: devdocs}
+data: {pack: none, category: devdocs}
+sohl: {}
 ---
 
 # SoHL Developer & API Documentation
@@ -13,7 +13,7 @@ The entry point for working **on** the Song of Heroic Lands (SoHL) system — fo
 
 This documentation is **developer- and API-facing only**. Player- and GM-facing rules and play guides are not duplicated here — they live on the project site (see [Player & GM rules](#player--gm-rules-external) below).
 
-Every page below carries `sohl.kbcat: devdocs`, and each list is generated from the content index, so a page joins an editorial group by carrying its tag rather than by being added to a hand-maintained list.
+Every page below carries `data.category: devdocs`, and each list is generated from the content index, so a page joins an editorial group by carrying its tag rather than by being added to a hand-maintained list.
 
 ## Start here
 

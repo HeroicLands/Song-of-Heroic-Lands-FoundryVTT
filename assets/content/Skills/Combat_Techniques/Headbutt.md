@@ -5,9 +5,8 @@ type: skill
 subType: combattechnique
 description: "The forehead driven into a face, from too close for anything else to work."
 tags: []
-data: {icon: wreckingball, templatePriority: 0, packFolder: combat}
+data: {icon: wreckingball, category: unarmed, templatePriority: 0, packFolder: combat}
 sohl:
-  kbcat: unarmed
   strikeMode:
     type: melee
     shortcode: headbutt

@@ -5,8 +5,8 @@ type: doc
 subType: reference
 description: "The section landing: what a content note is, and which page answers which question."
 tags: [dev-content-creator]
-data: {pack: none}
-sohl: {kbcat: devdocs}
+data: {pack: none, category: devdocs}
+sohl: {}
 ---
 
 # Content Creator

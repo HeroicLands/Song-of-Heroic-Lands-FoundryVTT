@@ -5,8 +5,8 @@ type: doc
 subType: howto
 description: "Build a Foundry module that extends SoHL without forking."
 tags: [dev-contributing]
-data: {pack: none}
-sohl: {kbcat: devdocs}
+data: {pack: none, category: devdocs}
+sohl: {}
 ---
 
 # Writing Modules for SoHL

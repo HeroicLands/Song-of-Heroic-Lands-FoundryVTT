@@ -5,9 +5,8 @@ type: skill
 subType: language
 description: "Proficiency in some particular tongue — the generic skill used wherever a named-language entry would overspecify."
 tags: []
-data: {icon: conversation, templatePriority: 0, packFolder: language}
+data: {icon: conversation, category: languages, templatePriority: 0, packFolder: language}
 sohl:
-  kbcat: languages
   system:
     skillBaseFormula: sb(attr.elo, attr.rea)
     improveFlag: false

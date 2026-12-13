@@ -5,8 +5,8 @@ type: doc
 subType: howto
 description: "Standards, the rules of development, and how to submit a change."
 tags: [dev-contributing]
-data: {pack: none}
-sohl: {kbcat: devdocs}
+data: {pack: none, category: devdocs}
+sohl: {}
 ---
 
 # System Development

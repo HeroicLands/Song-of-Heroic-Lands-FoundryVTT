@@ -5,9 +5,8 @@ type: skill
 subType: combattechnique
 description: "Taking the legs out from under an opponent, and the fight with them."
 tags: []
-data: {icon: trip, templatePriority: 0, packFolder: combat}
+data: {icon: trip, category: unarmed, templatePriority: 0, packFolder: combat}
 sohl:
-  kbcat: unarmed
   strikeMode:
     type: melee
     shortcode: trip

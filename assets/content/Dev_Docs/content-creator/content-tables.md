@@ -5,8 +5,8 @@ type: doc
 subType: howto
 description: "SQL queries that tabulate content notes from their frontmatter."
 tags: [dev-content-creator, dev-docs-content-creator-conventions]
-data: {pack: none}
-sohl: {kbcat: devdocs}
+data: {pack: none, category: devdocs}
+sohl: {}
 ---
 
 # Generated Content Tables
@@ -27,7 +27,7 @@ SELECT address.slug AS _ref,
        name.full AS "Name",
        sohl.system.skillBaseFormula AS "Skill Base"
 FROM notes
-WHERE type = 'skill' AND sohl.kbcat = 'combat'
+WHERE type = 'skill' AND data.category = 'combat'
 ORDER BY name.full COLLATE NOCASE
 ```
 ````
@@ -100,15 +100,15 @@ resolve renders as plain text rather than shipping a dead link.
 
 ````text
 ```sql
-SELECT address.slug AS _ref, sohl.kbcat AS _section, name.full AS "Name"
+SELECT address.slug AS _ref, data.category AS _section, name.full AS "Name"
 FROM notes WHERE type = 'miscgear'
-ORDER BY sohl.kbcat, name.full COLLATE NOCASE
+ORDER BY data.category, name.full COLLATE NOCASE
 ```
 ````
 
 The authored `ORDER BY` decides the section order too. Use it when the headings _are_
 the grouping value; where a page wants authored headings — `## Knives` over
-`sohl.kbcat = 'knife'` — write a table per heading.
+`data.category = 'knife'` — write a table per heading.
 
 ## Header arguments
 
@@ -117,7 +117,7 @@ language word as **org-babel header arguments**:
 
 ````text
 ```sql {section-level=3 allow-empty=true}
-SELECT name.full AS "Name", sohl.kbcat AS _section FROM notes WHERE type = 'affliction'
+SELECT name.full AS "Name", data.category AS _section FROM notes WHERE type = 'affliction'
 ```
 ````
 

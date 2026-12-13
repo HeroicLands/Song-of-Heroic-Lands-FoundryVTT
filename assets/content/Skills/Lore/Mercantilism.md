@@ -5,9 +5,8 @@ type: skill
 subType: lore
 description: "Trade, commerce, appraisal, negotiation, and understanding market principles."
 tags: []
-data: {icon: coinsbdg, templatePriority: 0, packFolder: lore}
+data: {icon: coinsbdg, category: lore, templatePriority: 0, packFolder: lore}
 sohl:
-  kbcat: lore
   system:
     skillBaseFormula: sb(attr.rea, attr.per)
     improveFlag: false

@@ -5,8 +5,8 @@ type: doc
 subType: reference
 description: "Use an explicitly selected Structure's workshop stars as a qualifier Target Number."
 tags: [dev-reference]
-data: {pack: none}
-sohl: {kbcat: devdocs}
+data: {pack: none, category: devdocs}
+sohl: {}
 ---
 
 # Workshop Qualifiers

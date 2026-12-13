@@ -4,8 +4,8 @@ name: {full: The Ambush on the Path}
 type: doc
 subType: userguide
 tags: [tutorial, guide-combat-basics]
-data: {pack: journals}
-sohl: {kbcat: userguide}
+data: {pack: journals, category: userguide}
+sohl: {}
 ---
 
 # The Ambush on the Path

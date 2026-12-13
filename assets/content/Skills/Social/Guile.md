@@ -5,9 +5,8 @@ type: skill
 subType: social
 description: "Deliberate deception; distorting facts while appearing truthful oneself."
 tags: []
-data: {icon: imp, templatePriority: 0, packFolder: social}
+data: {icon: imp, category: social, templatePriority: 0, packFolder: social}
 sohl:
-  kbcat: social
   system:
     skillBaseFormula: sb(attr.emp, attr.cre)
     improveFlag: false

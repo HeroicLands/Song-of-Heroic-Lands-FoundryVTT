@@ -5,10 +5,9 @@ type: skill
 subType: craft
 description: "Shaping molten glass into bottles, goblets, vials, windows, lenses."
 tags: []
-data: {icon: roundbottomflask, templatePriority: 0, packFolder: craft}
+data: {icon: roundbottomflask, category: craft, templatePriority: 0, packFolder: craft}
 sohl:
   craft: {expense: {valuePerDay: 6, costPerDay: 2.5, hoursPerDay: 10}}
-  kbcat: craft
   system:
     skillBaseFormula: sb(attr.per, attr.dex)
     improveFlag: false

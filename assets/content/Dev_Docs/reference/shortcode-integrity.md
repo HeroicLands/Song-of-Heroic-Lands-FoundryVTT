@@ -4,8 +4,8 @@ name: {full: Shortcode Integrity}
 type: doc
 subType: reference
 tags: [dev-docs-content-creator-also-relevant-filed-elsewhere, dev-reference]
-data: {pack: none}
-sohl: {kbcat: devdocs}
+data: {pack: none, category: devdocs}
+sohl: {}
 ---
 
 # Shortcode Integrity

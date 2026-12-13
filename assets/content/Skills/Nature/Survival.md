@@ -5,9 +5,8 @@ type: skill
 subType: nature
 description: "Enduring wilderness through shelter, water, foraging, and hazard navigation."
 tags: []
-data: {icon: campfire, templatePriority: 0, packFolder: nature}
+data: {icon: campfire, category: nature, templatePriority: 0, packFolder: nature}
 sohl:
-  kbcat: nature
   system:
     skillBaseFormula: sb(attr.wil, attr.rea)
     improveFlag: false
