@@ -4,10 +4,13 @@ name: {full: Dagger}
 type: weapongear
 description: "Short double-edged blade for parry and stab; universal sidearm."
 tags: []
-data: {icon: broaddagger, templatePriority: 0, packFolder: weapons}
-sohl:
+data:
+  icon: broaddagger
+  category: knife
+  templatePriority: 0
+  packFolder: weapons
   craft: {skill: wpnc, secondary: [mtlc, mnrl]}
-  kbcat: knife
+sohl:
   weaponType: Knife
   system:
     weightBase: 1

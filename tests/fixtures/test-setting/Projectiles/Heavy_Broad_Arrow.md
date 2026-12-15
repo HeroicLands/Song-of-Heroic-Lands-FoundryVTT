@@ -5,9 +5,12 @@ type: projectilegear
 subType: arrow
 description: "War-arrow with wide flanged barbs; mortal wounds, hooks bone in skirmish."
 tags: []
-data: {icon: broadheadarrow, templatePriority: 0, packFolder: projectiles}
-sohl:
+data:
+  icon: broadheadarrow
+  templatePriority: 0
+  packFolder: projectiles
   craft: {skill: fltch, secondary: [wood, mtlc]}
+sohl:
   traits: {ARvalue: 4, bleed: true}
   system:
     weightBase: 0.125

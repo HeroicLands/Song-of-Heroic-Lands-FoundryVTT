@@ -4,12 +4,15 @@ name: {full: Plate Spaulders}
 type: armorgear
 description: "Broad steel shoulder-plates; guards vulnerable arm-sockets."
 tags: []
-data: {icon: dorsalscales, templatePriority: 0, packFolder: armorarmor}
-sohl:
+data:
+  icon: dorsalscales
+  category: plate
+  templatePriority: 0
+  packFolder: armorarmor
   craft: {skill: wpnc, secondary: [mtlc, mnrl]}
-  kbcat: plate
   armorType: Spaulders
   detailMaterial: Plate
+sohl:
   system:
     weightBase: 1.1
     valueBase: 60

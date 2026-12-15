@@ -67,7 +67,7 @@ describe("declared gear crafting projection", () => {
         const output = build(
             {
                 subType: type === "projectilegear" ? "arrow" : "potion",
-                sohl: { craft: { skill: "wpnc", secondary: ["mtlc", "mnrl"] } },
+                data: { craft: { skill: "wpnc", secondary: ["mtlc", "mnrl"] } },
             },
             type,
         );
@@ -82,13 +82,11 @@ describe("declared gear crafting projection", () => {
         "isolates secondary arrays for %s inputs across builds and authored data",
         (source) => {
             const fm =
-                source === "block" ? { sohl: { craft: { secondary: ["mtlc", "mnrl"] } } }
+                source === "block" ? { data: { craft: { secondary: ["mtlc", "mnrl"] } } }
                 : source === "override" ?
                     {
-                        sohl: {
-                            craft: { secondary: ["wpnc"] },
-                            system: { craftSecondarySkillCodes: ["mnrl", "mtlc"] },
-                        },
+                        data: { craft: { secondary: ["wpnc"] } },
+                        sohl: { system: { craftSecondarySkillCodes: ["mnrl", "mtlc"] } },
                     }
                 :   {};
             const authored = structuredClone(fm);
@@ -129,8 +127,8 @@ describe("declared gear crafting projection", () => {
     it("lets explicit system values win over even malformed producer inputs", () => {
         expect(
             build({
+                data: { craft: { skill: 5, secondary: false } },
                 sohl: {
-                    craft: { skill: 5, secondary: false },
                     system: {
                         craftSkillCode: "mtlc",
                         craftSecondarySkillCodes: [],
@@ -174,9 +172,9 @@ describe("declared gear crafting projection", () => {
             ["secondary", ["mtlc", 2]],
         ] as const) {
             try {
-                build({ sohl: { craft: { [key]: value } } });
+                build({ data: { craft: { [key]: value } } });
             } catch (error: any) {
-                expect(error.keyPath).toEqual(["sohl", "craft", key]);
+                expect(error.keyPath).toEqual(["data", "craft", key]);
                 continue;
             }
             throw new Error("Expected invalid producer input to fail");
@@ -187,8 +185,8 @@ describe("declared gear crafting projection", () => {
         expect(gear.length).toBeGreaterThan(0);
         for (const { fm, file } of gear) {
             const system = build(fm, fm.type);
-            expect(system.craftSkillCode, file).toBe(fm.sohl.craft?.skill ?? "");
-            expect(system.craftSecondarySkillCodes, file).toEqual(fm.sohl.craft?.secondary ?? []);
+            expect(system.craftSkillCode, file).toBe(fm.data?.craft?.skill ?? "");
+            expect(system.craftSecondarySkillCodes, file).toEqual(fm.data?.craft?.secondary ?? []);
         }
     });
     it.each([

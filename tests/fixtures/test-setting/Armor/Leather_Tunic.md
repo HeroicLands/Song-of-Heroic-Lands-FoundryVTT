@@ -4,12 +4,15 @@ name: {full: Leather Tunic}
 type: armorgear
 description: "Rugged styled leather garment providing minimal protection and style."
 tags: []
-data: {icon: shirt, templatePriority: 0, packFolder: clothing}
-sohl:
+data:
+  icon: shirt
+  category: leather
+  templatePriority: 0
+  packFolder: clothing
   craft: {skill: hide, secondary: []}
-  kbcat: leather
   armorType: Tunic
   detailMaterial: Leather
+sohl:
   system:
     weightBase: 4.5
     valueBase: 360

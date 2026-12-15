@@ -4,11 +4,13 @@ name: {full: Pence}
 type: miscgear
 description: "Alloyed silver coin, everyday currency of trade; worth its face, not its metal."
 tags: [jewelry_cash]
-data: {icon: coinsbdg, templatePriority: 0, packFolder: cash}
-sohl:
+data:
+  icon: coinsbdg
+  category: cash
+  templatePriority: 0
+  packFolder: cash
   craft: {skill: mtlc, secondary: []}
-  kbcat: cash
-  system: {weightBase: 0.0033, valueBase: 1, qualityBase: 0, durabilityBase: 3}
+sohl: {system: {weightBase: 0.0033, valueBase: 1, qualityBase: 0, durabilityBase: 3}}
 ---
 
 A silver coin of everyday trade.

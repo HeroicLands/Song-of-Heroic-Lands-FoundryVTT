@@ -4,12 +4,15 @@ name: {full: Mail Hauberk}
 type: armorgear
 description: "Long metal ring shirt providing substantial protection for mounted and foot soldiers."
 tags: []
-data: {icon: chainmail, templatePriority: 0, packFolder: armorarmor}
-sohl:
+data:
+  icon: chainmail
+  category: mail
+  templatePriority: 0
+  packFolder: armorarmor
   craft: {skill: wpnc, secondary: [mtlc, mnrl]}
-  kbcat: mail
   armorType: Hauberk
   detailMaterial: Mail
+sohl:
   system:
     weightBase: 28.8
     valueBase: 960

@@ -4,9 +4,12 @@ name: {full: Backpack}
 type: containergear
 description: "Canvas or oiled-linen shoulder pack for travelers and soldiers."
 tags: []
-data: {icon: knapsack, templatePriority: 0, packFolder: containers}
-sohl:
+data:
+  icon: knapsack
+  templatePriority: 0
+  packFolder: containers
   craft: {skill: hide, secondary: []}
+sohl:
   system:
     weightBase: 2
     valueBase: 8

@@ -4,12 +4,15 @@ name: {full: Mail Shirt}
 type: armorgear
 description: "Metal ring torso and upper arm protection with excellent defense."
 tags: []
-data: {icon: mailshirt, templatePriority: 0, packFolder: armorarmor}
-sohl:
+data:
+  icon: mailshirt
+  category: mail
+  templatePriority: 0
+  packFolder: armorarmor
   craft: {skill: wpnc, secondary: [mtlc, mnrl]}
-  kbcat: mail
   armorType: Shirt
   detailMaterial: Mail
+sohl:
   system:
     weightBase: 14.9
     valueBase: 495

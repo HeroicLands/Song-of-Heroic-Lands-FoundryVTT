@@ -425,8 +425,8 @@ the setting's unit and `craftTime` in hours under `sohl.system`. Both accept fra
 nonnegative numbers. Omitted values default to `null` (unauthored); explicit `0`
 is a known zero expense or duration and remains distinct from `null`.
 
-The producer remains at `sohl.craft.skill`, and ordered secondary skill codes
-remain at `sohl.craft.secondary`. The local builder projects them to
+The producer skill is authored at `data.craft.skill`, and ordered secondary
+skill codes at `data.craft.secondary`. The local builder projects them to
 `system.craftSkillCode` and `system.craftSecondarySkillCodes`. Each supplied code
 must be a nonblank string. With no producer declaration, the runtime defaults
 are an empty producer string and an empty secondary array. Explicit values at
@@ -436,8 +436,9 @@ the producer declaration without reordering or normalizing its codes.
 For example, a setting may author a weapon with these crafting inputs:
 
 ```yaml
-sohl:
+data:
   craft: { skill: wpnc, secondary: [mtlc, mnrl] }
+sohl:
   system:
     craftCost: 12
     craftTime: 240

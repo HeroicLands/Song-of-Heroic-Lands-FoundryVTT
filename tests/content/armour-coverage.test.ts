@@ -205,8 +205,8 @@ const ARTICLES: Article[] = walk(ARMOR_ROOT)
     .map(({ f, d }) => ({
         file: path.basename(f, ".md"),
         material: d.sohl.system.material,
-        detailMaterial: d.sohl.detailMaterial,
-        armorType: d.sohl.armorType,
+        detailMaterial: d.data.detailMaterial,
+        armorType: d.data.armorType,
         flexible: d.sohl.system.locations?.flexible ?? [],
         rigid: d.sohl.system.locations?.rigid ?? [],
         facing: d.sohl.system.locations?.facing ?? [],

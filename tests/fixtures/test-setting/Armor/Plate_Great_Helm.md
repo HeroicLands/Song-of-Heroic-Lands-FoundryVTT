@@ -4,12 +4,15 @@ name: {full: Plate Great Helm}
 type: armorgear
 description: "Fully enclosed steel helm; maximum head-and-face coverage for warriors."
 tags: []
-data: {icon: visoredhelm, templatePriority: 0, packFolder: armorarmor}
-sohl:
+data:
+  icon: visoredhelm
+  category: plate
+  templatePriority: 0
+  packFolder: armorarmor
   craft: {skill: wpnc, secondary: [mtlc, mnrl]}
-  kbcat: plate
   armorType: Great Helm
   detailMaterial: Plate
+sohl:
   system:
     weightBase: 6.8
     valueBase: 180

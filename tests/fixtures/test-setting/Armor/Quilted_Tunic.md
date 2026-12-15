@@ -4,12 +4,15 @@ name: {full: Quilted Tunic}
 type: armorgear
 description: "Padded tunic; stitched layers offer steady warmth."
 tags: []
-data: {icon: shirt, templatePriority: 0, packFolder: armorarmor}
-sohl:
+data:
+  icon: shirt
+  category: quilted
+  templatePriority: 0
+  packFolder: armorarmor
   craft: {skill: txtl, secondary: []}
-  kbcat: quilted
   armorType: Tunic
   detailMaterial: Quilted
+sohl:
   system:
     weightBase: 8.1
     valueBase: 180

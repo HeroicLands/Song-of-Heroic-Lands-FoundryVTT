@@ -4,12 +4,15 @@ name: {full: Cloth Tunic}
 type: armorgear
 description: "Simple cloth tunic offering comfort and warmth for daily wear."
 tags: []
-data: {icon: shirt, templatePriority: 0, packFolder: armorarmor}
-sohl:
+data:
+  icon: shirt
+  category: cloth
+  templatePriority: 0
+  packFolder: armorarmor
   craft: {skill: txtl, secondary: []}
-  kbcat: cloth
   armorType: Tunic
   detailMaterial: Cloth
+sohl:
   system:
     weightBase: 2.3
     valueBase: 45

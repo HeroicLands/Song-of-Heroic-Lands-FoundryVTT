@@ -4,12 +4,15 @@ name: {full: Gambeson Coat}
 type: armorgear
 description: "Padded coat worn under armor or standalone, offering cushioning protection."
 tags: []
-data: {icon: shirt, templatePriority: 0, packFolder: armorarmor}
-sohl:
+data:
+  icon: shirt
+  category: gambeson
+  templatePriority: 0
+  packFolder: armorarmor
   craft: {skill: txtl, secondary: []}
-  kbcat: gambeson
   armorType: Coat
   detailMaterial: Gambeson
+sohl:
   system:
     weightBase: 18.5
     valueBase: 530

@@ -69,12 +69,12 @@ describe("armour Legendary grade protection and durability", () => {
     it("names only approved grades", () => {
         expect(articles.length).toBeGreaterThan(0);
         for (const { data } of articles) {
-            expect(Object.keys(GRADES)).toContain(data.sohl.detailMaterial);
+            expect(Object.keys(GRADES)).toContain(data.data.detailMaterial);
         }
     });
     for (const { file, data } of articles) {
         it(`${file} uses its grade rather than a uniform default`, () => {
-            const grade = data.sohl.detailMaterial;
+            const grade = data.data.detailMaterial;
             const expected = GRADES[grade];
             expect(expected, `Unknown armour grade ${grade}`).toBeDefined();
             const [blunt, edged, piercing, fire, durability] = expected;

@@ -46,7 +46,7 @@ const NOTES: ArmorNote[] = walk(ARMOR_ROOT)
     .filter((d) => d.type === "armorgear")
     .map((d) => ({
         name: d.name.full,
-        armorType: d.sohl.armorType,
+        armorType: d.data.armorType,
         covered: [
             ...(d.sohl.system.locations?.flexible ?? []),
             ...(d.sohl.system.locations?.rigid ?? []),

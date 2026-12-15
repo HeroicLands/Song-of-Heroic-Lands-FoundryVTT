@@ -4,12 +4,15 @@ name: {full: Leather Vest}
 type: armorgear
 description: "Lightweight styled leather sleeveless garment offering minimal protection and edge."
 tags: []
-data: {icon: leathervest, templatePriority: 0, packFolder: clothing}
-sohl:
+data:
+  icon: leathervest
+  category: leather
+  templatePriority: 0
+  packFolder: clothing
   craft: {skill: hide, secondary: []}
-  kbcat: leather
   armorType: Vest
   detailMaterial: Leather
+sohl:
   system:
     weightBase: 2.2
     valueBase: 195

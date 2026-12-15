@@ -39,10 +39,8 @@ describe("gear authoring fields", () => {
             : {};
         const fm = {
             ...subtype,
-            sohl: {
-                craft: { skill: "wpnc", secondary: ["mtlc", "mnrl"] },
-                system: { durabilityValue: 0, craftCost: 0, craftTime: 0.125 },
-            },
+            data: { craft: { skill: "wpnc", secondary: ["mtlc", "mnrl"] } },
+            sohl: { system: { durabilityValue: 0, craftCost: 0, craftTime: 0.125 } },
         };
         expect(build(fm)).toMatchObject({
             craftCost: 0,
@@ -132,10 +130,8 @@ describe("gear authoring fields", () => {
     });
     it("preserves an explicit system override and distinct secondary arrays", () => {
         const fm = {
-            sohl: {
-                craft: { secondary: ["mtlc"] },
-                system: { craftSecondarySkillCodes: ["mnrl", "wpnc"] },
-            },
+            data: { craft: { secondary: ["mtlc"] } },
+            sohl: { system: { craftSecondarySkillCodes: ["mnrl", "wpnc"] } },
         };
         const first = builders.weapongear.system(fm).craftSecondarySkillCodes;
         const second = builders.weapongear.system(fm).craftSecondarySkillCodes;

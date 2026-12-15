@@ -5,9 +5,12 @@ type: projectilegear
 subType: bolt
 description: "Light quarrel with padded knob; stuns small game; spares fur and feather."
 tags: []
-data: {icon: broadheadarrow, templatePriority: 0, packFolder: projectiles}
-sohl:
+data:
+  icon: broadheadarrow
+  templatePriority: 0
+  packFolder: projectiles
   craft: {skill: fltch, secondary: [wood, mtlc]}
+sohl:
   traits: {ARvalue: 4, bleed: true}
   system:
     weightBase: 0.1
