@@ -149,7 +149,7 @@
         "eslint": "^10.12.0",
         "eslint-config-prettier": "^10.1.1",
         "eslint-plugin-jsdoc": "^65.0.2",
-        "fvtt-types": "github:League-of-Foundry-Developers/foundry-vtt-types#2a035d6b6b34f1897125043fb5b6796c400243b3",
+        "fvtt-types": "github:League-of-Foundry-Developers/foundry-vtt-types#47bfa03c1b3d79d3e155a3c6aac6856a64d2ddcd",
         "glob": "^15.0.0",
         "globals": "^17.13.0",
         "gray-matter": "^4.0.3",
