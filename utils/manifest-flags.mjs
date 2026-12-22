@@ -30,11 +30,8 @@
 import fs from "node:fs";
 import path from "node:path";
 
-import {
-    authoredFrontmatter,
-    indexRecordsFor,
-    isNoteRecord,
-} from "@heroiclands/package-build/engine/content-index";
+import { authoredFrontmatter, isNoteRecord } from "@heroiclands/package-build/engine/content-index";
+import { createContentSession } from "@heroiclands/package-build/engine/content-session";
 import { compendiumUuid } from "@heroiclands/package-build/engine/ids";
 import { noteDocId } from "@heroiclands/package-build/engine/note-ids";
 import { packRouter } from "@heroiclands/package-build/engine/pack-router";
@@ -54,14 +51,19 @@ const CREDITS = { type: "doc", shortcode: "credits" };
  * gives the reader a link that silently opens nothing.
  *
  * @param {object} config - The resolved package-build configuration.
- * @returns {string} The credits journal's compendium UUID.
+ * @returns {Promise<string>} The credits journal's compendium UUID.
  */
-function creditsUuid(config) {
+async function creditsUuid(config) {
     const contentBase = config.paths.content;
-    // The corpus is derived once and handed to the pass that reads it, so no
-    // two passes can disagree about which files the tree holds; `records` and
-    // the resolved `config` are both required rather than re-derived here.
-    const records = indexRecordsFor({ contentBase, config });
+    // A content session derives the records. It acquires the `art.archives`
+    // masters the index needs, which a bare index derivation refuses to do.
+    const session = await createContentSession({ config });
+    let records;
+    try {
+        records = session.records;
+    } finally {
+        await session.dispose();
+    }
     const matches = records.filter(
         (record) =>
             isNoteRecord(record) &&
@@ -115,9 +117,9 @@ function creditsUuid(config) {
  * The `sohl` flag namespace, merged into the generated manifest.
  *
  * @param {object} config - The resolved package-build configuration.
- * @returns {Record<string, object>} Namespaced flags.
+ * @returns {Promise<Record<string, object>>} Namespaced flags.
  */
-export function flags(config) {
+export async function flags(config) {
     const pkg = JSON.parse(fs.readFileSync(path.join(config.rootDir, "package.json"), "utf8"));
 
     return {
@@ -127,7 +129,7 @@ export function flags(config) {
             apiDocsUrl: pkg.heroicLands.apiDocsUrl,
             issuesUrl: `${pkg.repository.url}/issues`,
             discordInviteUrl: pkg.heroicLands.discordInviteUrl,
-            creditsUuid: creditsUuid(config),
+            creditsUuid: await creditsUuid(config),
         },
     };
 }

@@ -48,6 +48,13 @@ const CANNOT_THEME: Record<string, string> = {
     "assets/icons/other/mantle.svg": "strokes are not themed",
 };
 
+/**
+ * Default art that the art release archive under `art.archives` supplies. The
+ * build reads those masters from the archive, not from `assets/icons`, and runs
+ * them through the same fill injection.
+ */
+const ART_ARCHIVE_ICONS = new Set(["armor.svg", "arrow.svg"]);
+
 /** Every `.svg` under `assets/icons`, as repo-relative paths. */
 function bundledIcons(dir: string = ICONS): string[] {
     const out: string[] = [];
@@ -101,11 +108,20 @@ describe("bundled icon dark-mode theming", () => {
     it("themes every default item and actor art", () => {
         // The surface that matters most: a default icon is what an item shows
         // in the compendium and directory before anyone picks another.
-        const art = [...ItemMetadatas, ...ActorMetadatas].map((m) => toRepoPath(m.Image));
+        const art = [...ItemMetadatas, ...ActorMetadatas]
+            .map((m) => m.Image)
+            .filter((image) => !ART_ARCHIVE_ICONS.has(path.basename(image)))
+            .map(toRepoPath);
         expect(art.length).toBeGreaterThan(0);
         for (const rel of art) {
             expect(fs.existsSync(path.join(REPO_ROOT, rel)), `${rel} exists`).toBe(true);
         }
         expect(art.filter(skipped)).toEqual([]);
+    });
+
+    it("keeps the art-archive default list honest", () => {
+        // A local file of the same name is checked by the case above instead.
+        const local = new Set(bundledIcons().map((rel) => path.basename(rel)));
+        expect([...ART_ARCHIVE_ICONS].filter((name) => local.has(name))).toEqual([]);
     });
 });

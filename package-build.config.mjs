@@ -59,6 +59,14 @@ const options = {
     },
     skipDirectories: ["Templates"],
     icons: "assets/icon-registry.yaml",
+    art: {
+        archives: [
+            {
+                url: "https://github.com/HeroicLands/art/releases/download/v0.1.6/artthalorna-originals-0.1.6.zip",
+                sha256: "126d5008cd29eb0e728991f78e30e34dd656027f0545e1ef163684b0807d7cd5",
+            },
+        ],
+    },
     packs: [
         {
             name: "items",

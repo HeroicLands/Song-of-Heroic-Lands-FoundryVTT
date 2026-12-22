@@ -52,7 +52,6 @@ assets/
 │   ├── game-icons/   one subdirectory per Game-Icons.net contributor,
 │   │                 plus a `badges/` set
 │   ├── other/        SoHL-authored and mixed-source
-│   ├── noun/         Noun Project
 │   ├── brand/        the marque, with NOTICE.md
 │   └── game-icons-codepoints.json   the persisted PUA map (see below)
 ├── images/    being portraits, creature art, and page furniture
@@ -71,6 +70,19 @@ assets/
 `assets/icons/` outnumbers every raster file by better than forty to one. Raster
 art is the exception here — portraits, creature art, branding — so an item icon
 is almost certainly an SVG.
+
+**Some icons come from the art release archive.** The `art.archives` entry in
+`package-build.config.mjs` names a release ZIP of the `art` repository. A master
+is an original drawing that the `art` repository keeps. Each SVG master under an
+`icons/` directory in that ZIP is an icon of this package. The
+file name is its shortcode, so `icons/shield.svg` is `sohl-none-icon-shield`. A
+note names it as it names a local icon, `icon: shield`. The master carries its
+own provenance, so it needs no `provenance.yaml`. The package ships it at
+`icons/<name>.svg`, like a local icon.
+
+**A master replaces a local file with the same shortcode.** The build ships the
+master and warns at the local file. The webfont still draws its glyphs from the
+local `game-icons/` files.
 
 **A `provenance.yaml` sits beside the files it covers**, at any level inside an
 asset root, and records who holds the rights, where the file came from, whether a
@@ -159,7 +171,7 @@ pathname with no package prefix belongs to the package being compiled.
 ```markdown
 ![A map of the Vale](images/maps/valeofthorns.webp)
 
-![A shield](sohl/assets/icons/noun/shieldnn.svg)
+![A shield](sohl/assets/icons/shield.svg)
 ```
 
 **A `systems/…` or `modules/…` pathname is refused**, with a finding naming the
@@ -183,7 +195,7 @@ every entry is a bundled SVG written in the ownership form:
 
 | Item type         | Default art                                            |
 | ----------------- | ------------------------------------------------------ |
-| `affiliation`     | `sohl/assets/icons/noun/shieldnn.svg`                  |
+| `affiliation`     | `sohl/assets/icons/shield.svg`                         |
 | `affliction`      | `sohl/assets/icons/other/sick.svg`                     |
 | `armorgear`       | `sohl/assets/icons/game-icons/lorc/breastplate.svg`    |
 | `attribute`       | `sohl/assets/icons/game-icons/lorc/charm.svg`          |
@@ -192,7 +204,7 @@ every entry is a bundled SVG written in the ownership form:
 | `miscgear`        | `sohl/assets/icons/other/questionmark.svg`             |
 | `mystery`         | `sohl/assets/icons/game-icons/delapouite/sparkles.svg` |
 | `mysticalability` | `sohl/assets/icons/other/handsparkles.svg`             |
-| `projectilegear`  | `sohl/assets/icons/noun/arrow.svg`                     |
+| `projectilegear`  | `sohl/assets/icons/arrow.svg`                          |
 | `skill`           | `sohl/assets/icons/other/headgear.svg`                 |
 | `trauma`          | `sohl/assets/icons/other/injury.svg`                   |
 | `weapongear`      | `sohl/assets/icons/other/sword.svg`                    |
@@ -324,8 +336,7 @@ for page chrome and OG images rather than for Foundry.
 
 **viewBox conventions are not uniform, and there is no rule to enforce.**
 `game-icons/` is entirely `0 0 512 512` (its own pipeline hard-codes the
-512-square background rect it strips); `noun/` is mostly `0 0 100 100`; `other/`
-is a grab-bag, with clusters at `0 0 512 512`, `0 0 1080 1080` and
+512-square background rect it strips); `other/` is a grab-bag, with clusters at `0 0 512 512`, `0 0 1080 1080` and
 `0 0 1200 1200` and a long tail. Match the set you are adding to, and keep the
 artwork square unless you have a reason not to: Foundry renders an item icon into
 a square box and will letterbox anything else.
