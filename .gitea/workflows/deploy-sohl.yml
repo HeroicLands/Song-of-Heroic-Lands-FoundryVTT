@@ -138,6 +138,8 @@ jobs:
             # The landing page and the knowledgebase, into build/site/sohl/.
             # `build:kb` fetches the shared header navigation first.
             - name: Build the site
+              env:
+                  PACKAGE_BUILD_GITHUB_API_TOKEN: ${{ secrets.PACKAGE_BUILD_GITHUB_API_TOKEN }}
               run: npm run build:kb
 
             # Mounts the API tree at build/site/sohl/api/ and refuses to
