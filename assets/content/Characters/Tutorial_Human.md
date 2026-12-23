@@ -6,7 +6,7 @@ subType: character
 description: "A human traveling the path."
 tags: []
 data:
-  icon: person
+  icon: delapouiteperson
   category: npc
   templatePriority: null
   archetypes: [commoner]

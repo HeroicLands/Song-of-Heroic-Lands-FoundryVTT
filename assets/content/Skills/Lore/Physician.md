@@ -5,7 +5,7 @@ type: skill
 subType: lore
 description: "Diagnosing illness, treating injuries, performing surgery, and healing wounds."
 tags: []
-data: {icon: caduceus, category: lore, templatePriority: 0, packFolder: lore}
+data: {icon: delapouitecaduceus, category: lore, templatePriority: 0, packFolder: lore}
 sohl:
   system:
     skillBaseFormula: sb(attr.rea, attr.per)

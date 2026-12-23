@@ -5,7 +5,7 @@ type: skill
 subType: craft
 description: "Designing locks; picking or bypassing mechanical locking mechanisms."
 tags: []
-data: {icon: lock, category: craft, templatePriority: 0, packFolder: craft}
+data: {icon: badgeslock, category: craft, templatePriority: 0, packFolder: craft}
 sohl:
   system:
     skillBaseFormula: sb(attr.dex, attr.per)

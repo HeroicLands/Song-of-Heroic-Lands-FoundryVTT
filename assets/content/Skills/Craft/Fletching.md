@@ -5,7 +5,7 @@ type: skill
 subType: craft
 description: "Crafting bows, crossbows, arrows; producing reliable or masterwork projectile weapons."
 tags: []
-data: {icon: broadheadarrow, category: craft, templatePriority: 0, packFolder: craft}
+data: {icon: lorcbroadheadarrow, category: craft, templatePriority: 0, packFolder: craft}
 sohl:
   system:
     skillBaseFormula: sb(attr.dex, attr.per)

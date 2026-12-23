@@ -5,7 +5,7 @@ type: weapongear
 description: "Oak circular shield with iron-domed boss; common soldier's line-wall reliable."
 tags: []
 data:
-  icon: roundshield
+  icon: willdabeastroundshield
   category: shield
   templatePriority: 0
   packFolder: weapons

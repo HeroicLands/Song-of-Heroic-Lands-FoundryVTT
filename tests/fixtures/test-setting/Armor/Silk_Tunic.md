@@ -5,7 +5,7 @@ type: armorgear
 description: "Elegant silk tunic; luxurious, refined garment for formal occasions."
 tags: []
 data:
-  icon: shirt
+  icon: lucasmsshirt
   category: cloth
   templatePriority: 0
   packFolder: clothing

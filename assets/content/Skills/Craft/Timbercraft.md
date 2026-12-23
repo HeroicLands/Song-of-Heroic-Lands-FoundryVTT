@@ -5,7 +5,7 @@ type: skill
 subType: nature
 description: "Forest knowledge for selecting timber and managing woodland for sustainable yield."
 tags: []
-data: {icon: woodpile, category: craft, templatePriority: 0, packFolder: craft}
+data: {icon: delapouitewoodpile, category: craft, templatePriority: 0, packFolder: craft}
 sohl:
   system:
     skillBaseFormula: sb(attr.per, attr.rea)

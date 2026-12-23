@@ -5,7 +5,7 @@ type: skill
 subType: lore
 description: "Numerical calculation, geometry, and reasoning for engineering and commerce."
 tags: []
-data: {icon: abacus, category: lore, templatePriority: 0, packFolder: lore}
+data: {icon: delapouiteabacus, category: lore, templatePriority: 0, packFolder: lore}
 sohl:
   system:
     skillBaseFormula: sb(attr.rea, attr.cre)

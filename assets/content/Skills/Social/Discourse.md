@@ -5,7 +5,7 @@ type: skill
 subType: social
 description: "Convincing through reasoned argument, evidence, and rhetorical skill."
 tags: []
-data: {icon: facetoface, category: social, templatePriority: 0, packFolder: social}
+data: {icon: delapouitefacetoface, category: social, templatePriority: 0, packFolder: social}
 sohl:
   system:
     skillBaseFormula: sb(attr.rea, attr.elo)

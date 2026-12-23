@@ -4,7 +4,7 @@ name: {full: Comeliness}
 type: attribute
 description: "How far a person's physical form pleases the eye."
 tags: []
-data: {icon: charm, templatePriority: 0, packFolder: attributes}
+data: {icon: lorccharm, templatePriority: 0, packFolder: attributes}
 sohl:
   system:
     scoreBase: 0

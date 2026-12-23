@@ -6,7 +6,7 @@ subType: arrow
 description: "War-arrow with wide flanged barbs; mortal wounds, hooks bone in skirmish."
 tags: []
 data:
-  icon: broadheadarrow
+  icon: lorcbroadheadarrow
   templatePriority: 0
   packFolder: projectiles
   craft: {skill: fltch, secondary: [wood, mtlc]}

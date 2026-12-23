@@ -5,7 +5,7 @@ type: armorgear
 description: "Metal ring torso and upper arm protection with excellent defense."
 tags: []
 data:
-  icon: mailshirt
+  icon: lorcmailshirt
   category: mail
   templatePriority: 0
   packFolder: armorarmor

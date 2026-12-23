@@ -4,7 +4,7 @@ name: {full: Eloquence}
 type: attribute
 description: "The power of chosen words to convince, inspire, teach, or deceive."
 tags: []
-data: {icon: megaphone, templatePriority: 0, packFolder: attributes}
+data: {icon: delapouitemegaphone, templatePriority: 0, packFolder: attributes}
 sohl:
   system:
     scoreBase: 0

@@ -5,7 +5,7 @@ type: weapongear
 description: "Short double-edged blade for parry and stab; universal sidearm."
 tags: []
 data:
-  icon: broaddagger
+  icon: lorcbroaddagger
   category: knife
   templatePriority: 0
   packFolder: weapons

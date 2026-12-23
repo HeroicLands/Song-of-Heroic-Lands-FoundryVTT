@@ -5,7 +5,7 @@ type: skill
 subType: nature
 description: "Identifying, gathering, preparing plants for medicinal, culinary, mystical use."
 tags: []
-data: {icon: herbsbundle, category: nature, templatePriority: 0, packFolder: nature}
+data: {icon: delapouiteherbsbundle, category: nature, templatePriority: 0, packFolder: nature}
 sohl:
   system:
     skillBaseFormula: sb(attr.rea, attr.per)

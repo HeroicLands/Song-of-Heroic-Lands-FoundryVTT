@@ -5,7 +5,7 @@ type: skill
 subType: lore
 description: "Interpreting coats of arms, crests, badges; revealing lineage and history."
 tags: []
-data: {icon: shieldbdg, category: lore, templatePriority: 0, packFolder: lore}
+data: {icon: badgesshield, category: lore, templatePriority: 0, packFolder: lore}
 sohl:
   system:
     skillBaseFormula: sb(attr.rea, attr.wil)

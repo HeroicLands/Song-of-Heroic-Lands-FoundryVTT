@@ -5,7 +5,7 @@ type: armorgear
 description: "Broad steel shoulder-plates; guards vulnerable arm-sockets."
 tags: []
 data:
-  icon: dorsalscales
+  icon: lorcdorsalscales
   category: plate
   templatePriority: 0
   packFolder: armorarmor

@@ -5,7 +5,7 @@ type: skill
 subType: physical
 description: "Sleight of hand, purse-cutting, juggling; intricate manual dexterity."
 tags: []
-data: {icon: juggler, category: physical, templatePriority: 0, packFolder: physical}
+data: {icon: lorcjuggler, category: physical, templatePriority: 0, packFolder: physical}
 sohl:
   system:
     skillBaseFormula: sb(attr.dex, attr.per)

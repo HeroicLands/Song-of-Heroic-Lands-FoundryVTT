@@ -49,11 +49,20 @@ const CANNOT_THEME: Record<string, string> = {
 };
 
 /**
- * Default art that the art release archive under `art.archives` supplies. The
- * build reads those masters from the archive, not from `assets/icons`, and runs
- * them through the same fill injection.
+ * Default art that the art release archive under `art.archives` supplies: two
+ * art masters and five vendored Game-Icons. The build reads them from the
+ * archive, not from `assets/icons`, redraws each Game-Icons icon black on a
+ * transparent ground, and runs all of them through the same fill injection.
  */
-const ART_ARCHIVE_ICONS = new Set(["armor.svg", "arrow.svg"]);
+const ART_ARCHIVE_ICONS = new Set([
+    "armor.svg",
+    "arrow.svg",
+    "delapouitehouse.svg",
+    "delapouiteoldwagon.svg",
+    "delapouiteperson.svg",
+    "delapouitesparkles.svg",
+    "lorcoppression.svg",
+]);
 
 /** Every `.svg` under `assets/icons`, as repo-relative paths. */
 function bundledIcons(dir: string = ICONS): string[] {
@@ -86,7 +95,7 @@ function toRepoPath(image: string): string {
 describe("bundled icon dark-mode theming", () => {
     it("finds the bundled icon set", () => {
         // Guards the walk itself — an empty list would pass every case below.
-        expect(bundledIcons().length).toBeGreaterThan(4000);
+        expect(bundledIcons().length).toBeGreaterThan(150);
     });
 
     it("themes every bundled icon", () => {

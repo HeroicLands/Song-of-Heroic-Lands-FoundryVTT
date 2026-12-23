@@ -5,7 +5,7 @@ type: weapongear
 description: "Wide flat double-edged blade excels at choppy cuts; footman's reliable steel."
 tags: []
 data:
-  icon: broadsword
+  icon: lorcbroadsword
   category: sword
   templatePriority: 0
   packFolder: weapons

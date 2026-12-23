@@ -5,7 +5,7 @@ type: skill
 subType: nature
 description: "Operating sailing vessels on open water through sails, weather, and crew management."
 tags: []
-data: {icon: anchor, category: nature, templatePriority: 0, packFolder: nature}
+data: {icon: lorcanchor, category: nature, templatePriority: 0, packFolder: nature}
 sohl:
   system:
     skillBaseFormula: sb(attr.wil, attr.per)

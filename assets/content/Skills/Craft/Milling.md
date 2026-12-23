@@ -5,7 +5,7 @@ type: skill
 subType: craft
 description: "Processing grain into flour and meal using mill mechanics and stone-dressing."
 tags: []
-data: {icon: watermill, category: craft, templatePriority: 0, packFolder: craft}
+data: {icon: caroasercionwatermill, category: craft, templatePriority: 0, packFolder: craft}
 sohl:
   system:
     skillBaseFormula: sb(attr.per, attr.str)

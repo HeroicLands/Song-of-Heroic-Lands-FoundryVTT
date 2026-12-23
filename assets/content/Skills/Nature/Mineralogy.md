@@ -5,7 +5,7 @@ type: skill
 subType: nature
 description: "Identifying minerals, ores, and deposits for mining and building projects."
 tags: []
-data: {icon: miner, category: nature, templatePriority: 0, packFolder: nature}
+data: {icon: delapouiteminer, category: nature, templatePriority: 0, packFolder: nature}
 sohl:
   system:
     skillBaseFormula: sb(attr.rea, attr.per)

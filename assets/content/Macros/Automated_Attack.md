@@ -4,7 +4,7 @@ name: {full: Automated Attack}
 type: macro
 description: "Runs the combat attack workflow for the combatant whose turn it is."
 tags: []
-data: {icon: crossedswords}
+data: {icon: lorccrossedswords}
 ---
 
 Runs the combat attack workflow for the combatant whose turn it is, so a GM can

@@ -5,7 +5,7 @@ type: skill
 subType: mystical
 description: "Conducting ceremonies, rites, and worship services for one's faith."
 tags: []
-data: {icon: circle, category: mystical, templatePriority: 0, packFolder: mysticalskills}
+data: {icon: delapouitecircle, category: mystical, templatePriority: 0, packFolder: mysticalskills}
 sohl:
   system:
     skillBaseFormula: sb(attr.wil, attr.rea)

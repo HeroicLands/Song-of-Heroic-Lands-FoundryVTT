@@ -5,7 +5,7 @@ type: skill
 subType: lore
 description: "Knowledge of homeland culture, history, traditions, myth and social customs."
 tags: []
-data: {icon: unicorn, category: lore, templatePriority: 0, packFolder: lore}
+data: {icon: delapouiteunicorn, category: lore, templatePriority: 0, packFolder: lore}
 sohl:
   system:
     skillBaseFormula: sb(attr.rea, attr.wil)

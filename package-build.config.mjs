@@ -62,10 +62,12 @@ const options = {
     art: {
         archives: [
             {
-                url: "https://github.com/HeroicLands/art/releases/download/v0.1.6/artthalorna-originals-0.1.6.zip",
-                sha256: "126d5008cd29eb0e728991f78e30e34dd656027f0545e1ef163684b0807d7cd5",
+                url: "https://github.com/HeroicLands/art/releases/download/v0.1.7/artthalorna-originals-0.1.7.zip",
+                sha256: "d4b74ed20bbd1fa44b489001105282ab19602eeb396359804284e3394fe940c1",
             },
         ],
+        // Players create their own items, so every Game-Icons icon ships, named or not.
+        gameIcons: { ship: "all" },
     },
     packs: [
         {

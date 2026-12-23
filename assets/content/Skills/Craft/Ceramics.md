@@ -5,7 +5,7 @@ type: skill
 subType: craft
 description: "Shaping clay into durable pots, bowls, tiles, bricks, and sculpture."
 tags: []
-data: {icon: amphora, category: craft, templatePriority: 0, packFolder: craft}
+data: {icon: delapouiteamphora, category: craft, templatePriority: 0, packFolder: craft}
 sohl:
   craft: {expense: {valuePerDay: 6, costPerDay: 3, hoursPerDay: 10}}
   system:

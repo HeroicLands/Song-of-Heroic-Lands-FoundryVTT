@@ -4,7 +4,7 @@ name: {full: Scent}
 type: attribute
 description: "Smell alone: detecting, distinguishing, and following a trail on the air."
 tags: []
-data: {icon: snout, templatePriority: 0, packFolder: attributes}
+data: {icon: lorcsnout, templatePriority: 0, packFolder: attributes}
 sohl:
   system:
     scoreBase: 0

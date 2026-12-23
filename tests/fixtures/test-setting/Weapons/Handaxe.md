@@ -5,7 +5,7 @@ type: weapongear
 description: "Light ash-haft axe; foot-soldier's main arm or cavalry sidearm."
 tags: []
 data:
-  icon: battleaxe
+  icon: lorcbattleaxe
   category: axe
   templatePriority: 0
   packFolder: weapons

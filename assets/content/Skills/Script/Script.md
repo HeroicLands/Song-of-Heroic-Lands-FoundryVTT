@@ -5,7 +5,7 @@ type: skill
 subType: script
 description: "Reading, writing, and interpreting text in specific writing systems."
 tags: []
-data: {icon: scrollunfurled, category: script, templatePriority: 0, packFolder: script}
+data: {icon: lorcscrollunfurled, category: script, templatePriority: 0, packFolder: script}
 sohl:
   system:
     skillBaseFormula: sb(attr.rea, attr.per)

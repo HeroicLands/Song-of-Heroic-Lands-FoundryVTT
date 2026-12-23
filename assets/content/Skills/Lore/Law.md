@@ -5,7 +5,7 @@ type: skill
 subType: lore
 description: "Knowledge of legal codes, customs, judicial procedures, guild regulations."
 tags: []
-data: {icon: scales, category: lore, templatePriority: 0, packFolder: lore}
+data: {icon: lorcscales, category: lore, templatePriority: 0, packFolder: lore}
 sohl:
   system:
     skillBaseFormula: sb(attr.rea, attr.wil)

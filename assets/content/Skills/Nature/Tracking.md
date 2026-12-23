@@ -5,7 +5,7 @@ type: skill
 subType: nature
 description: "Reading footprints, vegetation, and signs of passage through environments."
 tags: []
-data: {icon: footprint, category: nature, templatePriority: 0, packFolder: nature}
+data: {icon: lorcfootprint, category: nature, templatePriority: 0, packFolder: nature}
 sohl:
   system:
     skillBaseFormula: sb(attr.rea, attr.per)

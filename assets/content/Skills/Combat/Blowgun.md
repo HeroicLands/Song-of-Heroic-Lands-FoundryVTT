@@ -5,7 +5,7 @@ type: skill
 subType: combat
 description: "Breath-driven darts from a hollow tube; silent range work for hunters and stealthy strikes."
 tags: []
-data: {icon: straightpipe, category: combat, templatePriority: 0, packFolder: combat}
+data: {icon: delapouitestraightpipe, category: combat, templatePriority: 0, packFolder: combat}
 sohl:
   system:
     skillBaseFormula: sb(attr.per, attr.dex)

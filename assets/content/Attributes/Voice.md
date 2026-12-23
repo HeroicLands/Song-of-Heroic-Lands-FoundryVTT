@@ -4,7 +4,7 @@ name: {full: Voice}
 type: attribute
 description: "The musical quality of speech: timbre, pitch, and natural resonance."
 tags: []
-data: {icon: sing, templatePriority: 0, packFolder: attributes}
+data: {icon: lorcsing, templatePriority: 0, packFolder: attributes}
 sohl:
   system:
     scoreBase: 0

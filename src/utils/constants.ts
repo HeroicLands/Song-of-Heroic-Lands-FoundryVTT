@@ -236,7 +236,7 @@ export const {
     },
     affliction: {
         IconCssClass: "fa-solid fa-disease",
-        Image: "systems/sohl/icons/oppression.svg",
+        Image: "systems/sohl/icons/lorcoppression.svg",
         KeyChoices: [] as StrictObject<string>[],
     },
     armorgear: {
@@ -271,7 +271,7 @@ export const {
     },
     mystery: {
         IconCssClass: "ginf-sparkles",
-        Image: "systems/sohl/icons/sparkles.svg",
+        Image: "systems/sohl/icons/delapouitesparkles.svg",
         KeyChoices: [] as StrictObject<string>[],
     },
     mysticalability: {
@@ -314,7 +314,7 @@ export const {
 } = defineType("SOHL.Actor.METADATA", {
     being: {
         IconCssClass: "fa-solid fa-user",
-        Image: "systems/sohl/icons/person.svg",
+        Image: "systems/sohl/icons/delapouiteperson.svg",
         KeyChoices: [] as StrictObject<string>[],
     },
     cohort: {
@@ -324,12 +324,12 @@ export const {
     },
     structure: {
         IconCssClass: "fa-solid fa-building-columns",
-        Image: "systems/sohl/icons/house.svg",
+        Image: "systems/sohl/icons/delapouitehouse.svg",
         KeyChoices: [] as StrictObject<string>[],
     },
     vehicle: {
         IconCssClass: "ginf-old-wagon",
-        Image: "systems/sohl/icons/oldwagon.svg",
+        Image: "systems/sohl/icons/delapouiteoldwagon.svg",
         KeyChoices: [] as StrictObject<string>[],
     },
 });

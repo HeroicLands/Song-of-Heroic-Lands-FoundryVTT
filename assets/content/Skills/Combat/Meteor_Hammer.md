@@ -5,7 +5,7 @@ type: skill
 subType: combat
 description: "Whirling a rope-slung weight through melee and thrown strikes alike; entangling reach for the disciplined."
 tags: []
-data: {icon: bolas, category: combat, templatePriority: 0, packFolder: combat}
+data: {icon: lorcbolas, category: combat, templatePriority: 0, packFolder: combat}
 sohl:
   system:
     skillBaseFormula: sb(attr.dex, attr.agl)

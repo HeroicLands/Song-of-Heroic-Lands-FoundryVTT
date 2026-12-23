@@ -4,7 +4,7 @@ name: {full: Agility}
 type: attribute
 description: "Quickness, balance, and fluidity of whole-body movement."
 tags: []
-data: {icon: cartwheel, templatePriority: 0, packFolder: attributes}
+data: {icon: lorccartwheel, templatePriority: 0, packFolder: attributes}
 sohl:
   system:
     scoreBase: 0

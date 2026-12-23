@@ -4,7 +4,7 @@ name: {full: Empathy}
 type: attribute
 description: "Sensing and understanding the feelings and motives of others."
 tags: []
-data: {icon: heartplus, templatePriority: 0, packFolder: attributes}
+data: {icon: zeromancerheartplus, templatePriority: 0, packFolder: attributes}
 sohl:
   system:
     scoreBase: 0

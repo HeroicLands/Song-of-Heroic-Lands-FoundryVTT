@@ -5,7 +5,7 @@ type: armorgear
 description: "Lightweight styled leather sleeveless garment offering minimal protection and edge."
 tags: []
 data:
-  icon: leathervest
+  icon: lorcleathervest
   category: leather
   templatePriority: 0
   packFolder: clothing

@@ -4,7 +4,7 @@ name: {full: Endurance}
 type: attribute
 description: "Stamina and constitutional health: hardship borne without collapse."
 tags: []
-data: {icon: mountainclimbing, templatePriority: 0, packFolder: attributes}
+data: {icon: caroasercionmountainclimbing, templatePriority: 0, packFolder: attributes}
 sohl:
   system:
     scoreBase: 0

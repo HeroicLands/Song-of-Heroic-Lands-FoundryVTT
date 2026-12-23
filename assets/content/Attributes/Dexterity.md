@@ -4,7 +4,7 @@ name: {full: Dexterity}
 type: attribute
 description: "Hand-and-eye coordination, steadiness of grip, and precision of touch."
 tags: []
-data: {icon: juggler, templatePriority: 0, packFolder: attributes}
+data: {icon: lorcjuggler, templatePriority: 0, packFolder: attributes}
 sohl:
   system:
     scoreBase: 0

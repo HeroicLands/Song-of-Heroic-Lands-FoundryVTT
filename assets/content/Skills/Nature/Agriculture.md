@@ -5,7 +5,7 @@ type: skill
 subType: nature
 description: "Cultivating crops, tending orchards, assessing land and harvest value."
 tags: []
-data: {icon: wheat, category: nature, templatePriority: 0, packFolder: nature}
+data: {icon: lorcwheat, category: nature, templatePriority: 0, packFolder: nature}
 sohl:
   system:
     skillBaseFormula: sb(attr.per, attr.wil)

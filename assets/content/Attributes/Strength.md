@@ -4,7 +4,7 @@ name: {full: Strength}
 type: attribute
 description: "The power of muscle and bone brought to bear by physical exertion."
 tags: []
-data: {icon: biceps, templatePriority: 0, packFolder: attributes}
+data: {icon: delapouitebiceps, templatePriority: 0, packFolder: attributes}
 sohl:
   system:
     scoreBase: 0

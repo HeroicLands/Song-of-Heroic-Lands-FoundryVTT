@@ -36,13 +36,11 @@
 
 import { Buffer } from "buffer";
 import { readFileSync, writeFileSync, mkdirSync } from "fs";
-import { basename } from "path";
 import { globSync } from "glob";
 import svg2ttf from "svg2ttf";
 import ttf2woff2 from "ttf2woff2";
-import { buildSvgFont } from "./build-icon-font.mjs";
+import { buildSvgFont, openVendoredIcons } from "./build-icon-font.mjs";
 
-const ICONS_DIR = "assets/icons/game-icons";
 const CODEPOINTS_PATH = "assets/icons/game-icons-codepoints.json";
 const OUT_DIR = "build/kb-icons";
 const WOFF2_NAME = "game-icons-kb.woff2";
@@ -65,13 +63,12 @@ function usedIconNames() {
     return [...names].sort();
 }
 
-/** Resolve icon names to `{ name, path }`, failing loudly on a missing glyph. */
-function resolveIcons(names) {
-    const byName = new Map();
-    for (const p of globSync(`${ICONS_DIR}/**/*.svg`).sort()) {
-        const n = basename(p, ".svg");
-        if (!byName.has(n)) byName.set(n, { name: n, path: p });
-    }
+/**
+ * Resolve icon names to `{ name, path }` among the vendored icons, failing
+ * loudly on a missing glyph.
+ */
+function resolveIcons(names, vendored) {
+    const byName = new Map(vendored.map((icon) => [icon.name, icon]));
     const missing = names.filter((n) => !byName.has(n));
     if (missing.length)
         throw new Error(
@@ -98,9 +95,8 @@ function renderCss(icons, codepoints) {
  * Contains only the ${icons.length} game-icons glyph(s) the published docs use.
  * Font Awesome is loaded separately (its free set, from a CDN).
  *
- * Game-Icons.net artwork is CC BY 3.0 (CC0 for Viscious Speed and Zeromancer);
- * per-author credit lives in the SoHL repo at
- * assets/icons/game-icons/ATTRIBUTION.md.
+ * Game-Icons.net artwork is CC BY 3.0 (CC0 for the contributors its license.txt
+ * marks CC0); the SoHL credits page credits each contributor.
  */
 @font-face {
     font-display: block;
@@ -146,10 +142,16 @@ async function main() {
             "build-kb-icon-assets: no ginf- classes found in the documentation — " +
                 "nothing to subset (has the legend been generated?).",
         );
-    const icons = resolveIcons(names);
     const codepoints = JSON.parse(readFileSync(CODEPOINTS_PATH, "utf8"));
-
-    const svgFont = await buildSvgFont(icons, codepoints);
+    const vendored = await openVendoredIcons();
+    let icons;
+    let svgFont;
+    try {
+        icons = resolveIcons(names, vendored.icons);
+        svgFont = await buildSvgFont(icons, codepoints);
+    } finally {
+        await vendored.dispose();
+    }
     const ttf = svg2ttf(svgFont, { description: FONT_NAME, ts: 0 });
     const woff2 = ttf2woff2(Buffer.from(ttf.buffer));
 

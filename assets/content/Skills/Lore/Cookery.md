@@ -5,7 +5,7 @@ type: skill
 subType: lore
 description: "Preparing food; transforming ingredients into nourishing, delightful meals."
 tags: []
-data: {icon: cookingpot, category: lore, templatePriority: 0, packFolder: lore}
+data: {icon: delapouitecookingpot, category: lore, templatePriority: 0, packFolder: lore}
 sohl:
   system:
     skillBaseFormula: sb(attr.per, attr.rea)

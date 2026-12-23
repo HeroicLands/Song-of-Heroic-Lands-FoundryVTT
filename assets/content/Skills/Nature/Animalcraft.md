@@ -5,7 +5,7 @@ type: skill
 subType: nature
 description: "Domesticating, breeding, caring for animals; training and veterinary expertise."
 tags: []
-data: {icon: pawbdg, category: nature, templatePriority: 0, packFolder: nature}
+data: {icon: badgespaw, category: nature, templatePriority: 0, packFolder: nature}
 sohl:
   system:
     skillBaseFormula: sb(attr.emp, attr.wil)

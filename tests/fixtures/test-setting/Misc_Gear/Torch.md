@@ -5,7 +5,7 @@ type: miscgear
 description: "Pitch-wrapped oakwood torch; bright, hot flame; common guard light, expendable."
 tags: [lighting]
 data:
-  icon: swapbag
+  icon: lorcswapbag
   category: lighting
   templatePriority: 0
   packFolder: lighting

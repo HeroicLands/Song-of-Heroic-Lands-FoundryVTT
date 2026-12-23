@@ -5,7 +5,7 @@ type: skill
 subType: craft
 description: "Gem-cutting, goldsmithing, creating fine ornamental metalwork and jewelry."
 tags: []
-data: {icon: gems, category: craft, templatePriority: 0, packFolder: craft}
+data: {icon: lorcgems, category: craft, templatePriority: 0, packFolder: craft}
 sohl:
   system:
     skillBaseFormula: sb(attr.per, attr.dex)

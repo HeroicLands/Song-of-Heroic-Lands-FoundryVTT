@@ -5,7 +5,7 @@ type: miscgear
 description: "Iron box with charred linen, steel striker, flint; kindles fire anywhere."
 tags: [lighting]
 data:
-  icon: swapbag
+  icon: lorcswapbag
   category: lighting
   templatePriority: 0
   packFolder: lighting

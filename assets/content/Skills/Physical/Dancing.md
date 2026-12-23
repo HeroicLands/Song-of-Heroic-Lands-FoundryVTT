@@ -5,7 +5,11 @@ type: skill
 subType: physical
 description: "Performing formal and folk dances; elevating social gatherings with grace."
 tags: []
-data: {icon: ballerinashoes, category: physical, templatePriority: 0, packFolder: physical}
+data:
+  icon: delapouiteballerinashoes
+  category: physical
+  templatePriority: 0
+  packFolder: physical
 sohl:
   system:
     skillBaseFormula: sb(attr.agl, attr.cre)

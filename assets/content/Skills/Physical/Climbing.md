@@ -5,7 +5,11 @@ type: skill
 subType: physical
 description: "Scaling cliffs, walls, trees using handholds, ropes, body technique."
 tags: []
-data: {icon: mountainclimbing, category: physical, templatePriority: 0, packFolder: physical}
+data:
+  icon: caroasercionmountainclimbing
+  category: physical
+  templatePriority: 0
+  packFolder: physical
 sohl:
   system:
     skillBaseFormula: sb(attr.agl, attr.dex)

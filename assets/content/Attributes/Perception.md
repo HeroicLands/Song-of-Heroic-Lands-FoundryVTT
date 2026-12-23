@@ -4,7 +4,7 @@ name: {full: Perception}
 type: attribute
 description: "Acuity of the senses taken together: eye, ear, and nose."
 tags: []
-data: {icon: awareness, templatePriority: 0, packFolder: attributes}
+data: {icon: lorcawareness, templatePriority: 0, packFolder: attributes}
 sohl:
   system:
     scoreBase: 0

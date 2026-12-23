@@ -5,7 +5,7 @@ type: armorgear
 description: "Shaped steel plates protecting torso and ribs."
 tags: []
 data:
-  icon: breastplate
+  icon: lorcbreastplate
   category: plate
   templatePriority: 0
   packFolder: armorarmor

@@ -5,7 +5,7 @@ type: weapongear
 description: "Iron-bound wooden bludgeon; garrison guard and desperate levy weapon."
 tags: []
 data:
-  icon: club
+  icon: badgesclub
   category: club
   templatePriority: 0
   packFolder: weapons

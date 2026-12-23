@@ -5,7 +5,7 @@ type: miscgear
 description: "Colored glass beads with swirls; prized for beadwork and fine clothing ornament."
 tags: [expedition]
 data:
-  icon: swapbag
+  icon: lorcswapbag
   category: expedition
   templatePriority: 0
   packFolder: expedition

@@ -5,7 +5,7 @@ type: armorgear
 description: "Simple cloth tunic offering comfort and warmth for daily wear."
 tags: []
 data:
-  icon: shirt
+  icon: lucasmsshirt
   category: cloth
   templatePriority: 0
   packFolder: armorarmor

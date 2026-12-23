@@ -5,7 +5,7 @@ type: skill
 subType: combat
 description: "Evading attacks by shifting body; instinctive defense in combat."
 tags: []
-data: {icon: dodge, category: combat, templatePriority: 0, packFolder: combat}
+data: {icon: felbriggdodge, category: combat, templatePriority: 0, packFolder: combat}
 sohl:
   system:
     skillBaseFormula: sb(attr.agl, attr.per)

@@ -4,7 +4,7 @@ name: {full: Creativity}
 type: attribute
 description: "Imagination: seeing new connections and forging original solutions."
 tags: []
-data: {icon: lightbulb, templatePriority: 0, packFolder: attributes}
+data: {icon: lorclightbulb, templatePriority: 0, packFolder: attributes}
 sohl:
   system:
     scoreBase: 0

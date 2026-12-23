@@ -5,7 +5,7 @@ type: skill
 subType: craft
 description: "Spinning, weaving, dyeing, and sewing fabrics into finished textile goods."
 tags: []
-data: {icon: sewingneedle, category: craft, templatePriority: 0, packFolder: craft}
+data: {icon: lorcsewingneedle, category: craft, templatePriority: 0, packFolder: craft}
 sohl:
   system:
     skillBaseFormula: sb(attr.dex, attr.per)

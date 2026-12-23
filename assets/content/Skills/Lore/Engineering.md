@@ -5,7 +5,7 @@ type: skill
 subType: lore
 description: "Designing bridges, mills, siegeworks; managing stress, leverage, materials."
 tags: []
-data: {icon: gears, category: lore, templatePriority: 0, packFolder: lore}
+data: {icon: lorcgears, category: lore, templatePriority: 0, packFolder: lore}
 sohl:
   system:
     skillBaseFormula: sb(attr.rea, attr.cre)

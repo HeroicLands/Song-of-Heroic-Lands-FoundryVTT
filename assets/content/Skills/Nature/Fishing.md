@@ -5,7 +5,7 @@ type: skill
 subType: nature
 description: "Catching fish using hooks, nets, spears; adapting to local conditions."
 tags: []
-data: {icon: fishing, category: nature, templatePriority: 0, packFolder: nature}
+data: {icon: delapouitefishing, category: nature, templatePriority: 0, packFolder: nature}
 sohl:
   system:
     skillBaseFormula: sb(attr.per, attr.wil)

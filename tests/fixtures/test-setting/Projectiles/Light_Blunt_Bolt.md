@@ -6,7 +6,7 @@ subType: bolt
 description: "Light quarrel with padded knob; stuns small game; spares fur and feather."
 tags: []
 data:
-  icon: broadheadarrow
+  icon: lorcbroadheadarrow
   templatePriority: 0
   packFolder: projectiles
   craft: {skill: fltch, secondary: [wood, mtlc]}

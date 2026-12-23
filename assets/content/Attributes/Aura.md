@@ -4,7 +4,7 @@ name: {full: Aura}
 type: attribute
 description: "Depth of the soul, and the presence every mystical connexion rests on."
 tags: []
-data: {icon: aura, templatePriority: 0, packFolder: attributes}
+data: {icon: lorcaura, templatePriority: 0, packFolder: attributes}
 sohl:
   system:
     scoreBase: 0

@@ -123,7 +123,7 @@ const GLYPH_DISPLAY_SIZE = "2x";
  *
  * Both are ours to promise: Font Awesome because Foundry serves it to a sheet
  * and this repository's own knowledgebase theme links it, and the Game-Icons
- * webfont because `utils/build-icon-font.mjs` builds it here from the SVGs.
+ * webfont because `utils/build-icon-font.mjs` builds it here from the art archive.
  * The toolchain ships neither, which is why it asks.
  *
  * `styles` are the weights a font carries. Game-Icons has none, so an entry

@@ -69,49 +69,22 @@ permission, contact <toasty@heroiclands.org>.
 
 ## Game-Icons.net
 
-_Song of Heroic Lands_ bundles the complete
-[Game-Icons.net](https://game-icons.net) collection — **4,239 icons** by 37
-contributors — under
-[**CC BY 3.0**](https://creativecommons.org/licenses/by/3.0/), except those by
-_Viscious Speed_ and _Zeromancer_, which are released as **CC0** and require no
+_Song of Heroic Lands_ ships the complete
+[Game-Icons.net](https://game-icons.net) collection of 4,239 icons by 37
+contributors. The icons are licensed under
+[**CC BY 3.0**](https://creativecommons.org/licenses/by/3.0/). The icons by
+_Viscious Speed_ and _Zeromancer_ are released as **CC0** and need no
 attribution.
 
-With thanks to every contributor, and particularly to the most prolific of them:
+The build credits each icon to its contributor. It reads the contributor from
+the icon's folder and from the collection's
+[license file](https://github.com/game-icons/icons/blob/82d948812bfe3f269ef8f731dcdb07b08160edc4/license.txt),
+which names every contributor and their license.
 
-| Author                                                 | Icons | License   |
-| ------------------------------------------------------ | ----: | --------- |
-| [Delapouite](http://delapouite.com)                    | 2,022 | CC BY 3.0 |
-| [Lorc](http://lorcblog.blogspot.com)                   | 1,429 | CC BY 3.0 |
-| Skoll                                                  |   172 | CC BY 3.0 |
-| Caro Asercion                                          |   127 | CC BY 3.0 |
-| [Viscious Speed](http://viscious-speed.deviantart.com) |   121 | CC0       |
-| [Sbed](http://opengameart.org/content/95-game-icons)   |    95 | CC BY 3.0 |
-| Aussiesim                                              |    52 | CC BY 3.0 |
-| [DarkZaitzev](http://darkzaitzev.deviantart.com)       |    32 | CC BY 3.0 |
-| Cathelineau                                            |    29 | CC BY 3.0 |
-
-and to Quoting, [Faithtoken](http://fungustoken.deviantart.com),
-[Lord Berandas](http://berandas.deviantart.com),
-[Willdabeast](http://wjbstories.blogspot.com), PriorBlue,
-[Carl Olsen](https://twitter.com/unstoppableCarl),
-[Felbrigg](http://blackdogofdoom.blogspot.co.uk), SeregaCthtuf, Lucas,
-[Guard13007](https://guard13007.com), Rihlsul,
-[John Redman](http://www.uniquedicetowers.com), Pierre Leducq, Kier Heyl,
-GeneralAce135, Zeromancer,
-[HeavenlyDog](http://www.gnomosygoblins.blogspot.com),
-[Andy Meneely](http://www.se.rit.edu/~andy/), Zajkonur, Pepijn Poolman,
-Starseeker, Catsu, [Irongamer](http://ecesisllc.wix.com/home),
-[Sparker](http://citizenparker.com), [John Colburn](http://ninmunanmu.com),
-SpencerDub, Various Artists, and the badge contributors.
-
-The [complete per-author table](https://github.com/HeroicLands/Song-of-Heroic-Lands-FoundryVTT/blob/main/assets/icons/game-icons/ATTRIBUTION.md),
-with folder names and exact counts, also ships with the system at
-`assets/icons/game-icons/ATTRIBUTION.md`, alongside the
-[upstream notice](https://github.com/HeroicLands/Song-of-Heroic-Lands-FoundryVTT/blob/main/assets/icons/game-icons/license.txt).
-
-**Modifications.** CC BY 3.0 §4(a) asks that changes be indicated. SoHL injects a
-theme-aware dark-mode fill rule into each SVG at build time so the solid-black
-artwork adapts to light and dark interfaces. The artwork is otherwise unchanged.
+**Modifications.** CC BY 3.0 §4(a) asks that changes be indicated. A Game-Icons
+file draws a white icon on a black square. The build removes the black square
+and draws the icon in black. It then adds a dark-mode fill rule, so the icon
+adapts to light and dark interfaces. The artwork is otherwise unchanged.
 
 ## The Noun Project
 

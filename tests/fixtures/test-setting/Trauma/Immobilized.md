@@ -5,7 +5,11 @@ type: trauma
 subType: physcond
 description: "A limb pinned, bound, or paralyzed — it cannot be moved, but it keeps its grip."
 tags: []
-data: {icon: handcuffed, category: physdisability, templatePriority: 0, packFolder: traumaphysical}
+data:
+  icon: delapouitehandcuffed
+  category: physdisability
+  templatePriority: 0
+  packFolder: traumaphysical
 sohl: {system: {category: impediment}}
 ---
 

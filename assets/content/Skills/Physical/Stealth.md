@@ -5,7 +5,7 @@ type: skill
 subType: physical
 description: "Moving unseen through shadows, cover, and ambient noise for avoidance."
 tags: []
-data: {icon: hidden, category: physical, templatePriority: 0, packFolder: physical}
+data: {icon: lorchidden, category: physical, templatePriority: 0, packFolder: physical}
 sohl:
   system:
     skillBaseFormula: sb(attr.agl, attr.wil)

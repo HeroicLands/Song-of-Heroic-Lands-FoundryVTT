@@ -5,7 +5,7 @@ type: skill
 subType: craft
 description: "Playing various instruments with technical facility and musical interpretation."
 tags: []
-data: {icon: harp, category: craft, templatePriority: 0, packFolder: craft}
+data: {icon: delapouiteharp, category: craft, templatePriority: 0, packFolder: craft}
 sohl:
   system:
     skillBaseFormula: sb(attr.per, attr.cre)

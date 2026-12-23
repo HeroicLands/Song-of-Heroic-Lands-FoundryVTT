@@ -4,7 +4,7 @@ name: {full: Reasoning}
 type: attribute
 description: "Logic, memory, and deduction; the foundation of learning and craft."
 tags: []
-data: {icon: brain, templatePriority: 0, packFolder: attributes}
+data: {icon: lorcbrain, templatePriority: 0, packFolder: attributes}
 sohl:
   system:
     scoreBase: 0

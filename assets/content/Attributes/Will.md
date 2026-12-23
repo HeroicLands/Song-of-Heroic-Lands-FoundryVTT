@@ -4,7 +4,7 @@ name: {full: Will}
 type: attribute
 description: "Determination and self-mastery; holding a course despite hardship or fear."
 tags: []
-data: {icon: meditation, templatePriority: 0, packFolder: attributes}
+data: {icon: lorcmeditation, templatePriority: 0, packFolder: attributes}
 sohl:
   system:
     scoreBase: 0

@@ -5,7 +5,7 @@ type: armorgear
 description: "Heavy hemp-weave cloak shedding wind and wear on the road."
 tags: []
 data:
-  icon: cloak
+  icon: lucasmscloak
   category: cloth
   templatePriority: 0
   packFolder: armorarmor

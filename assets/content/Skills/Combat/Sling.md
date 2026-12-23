@@ -5,7 +5,7 @@ type: skill
 subType: combat
 description: "Hurling stones and lead bullets from a sling with accuracy and force."
 tags: []
-data: {icon: sling, category: combat, templatePriority: 0, packFolder: combat}
+data: {icon: delapouitesling, category: combat, templatePriority: 0, packFolder: combat}
 sohl:
   system:
     skillBaseFormula: sb(attr.dex, attr.per)

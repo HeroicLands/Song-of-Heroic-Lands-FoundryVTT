@@ -5,7 +5,7 @@ type: armorgear
 description: "Fully enclosed steel helm; maximum head-and-face coverage for warriors."
 tags: []
 data:
-  icon: visoredhelm
+  icon: lorcvisoredhelm
   category: plate
   templatePriority: 0
   packFolder: armorarmor

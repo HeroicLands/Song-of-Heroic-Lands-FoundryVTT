@@ -5,7 +5,7 @@ type: skill
 subType: craft
 description: "Painting, sketching, fresco work; creating artistic and technical designs."
 tags: []
-data: {icon: pencilbdg, category: craft, templatePriority: 0, packFolder: craft}
+data: {icon: badgespencil, category: craft, templatePriority: 0, packFolder: craft}
 sohl:
   system:
     skillBaseFormula: sb(attr.dex, attr.cre)

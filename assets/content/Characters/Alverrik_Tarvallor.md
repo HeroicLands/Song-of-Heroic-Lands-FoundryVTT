@@ -5,7 +5,7 @@ type: being
 subType: character
 tags: []
 data:
-  icon: person
+  icon: delapouiteperson
   category: npc
   templatePriority: null
   archetypes: [warrior]

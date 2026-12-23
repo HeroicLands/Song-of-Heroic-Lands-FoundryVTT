@@ -5,7 +5,7 @@ type: armorgear
 description: "Steel plate protecting torso; cornerstone of knightly armor."
 tags: []
 data:
-  icon: breastplate
+  icon: lorcbreastplate
   category: plate
   templatePriority: 0
   packFolder: armorarmor

@@ -66,12 +66,9 @@ actually read them:
 In Foundry, the same page is the **Credits** link in the Game Settings sidebar,
 or the **View Credits** button on the system's settings tab.
 
-It names the Game-Icons.net contributors, the Noun Project creators icon by icon,
+It credits the Game-Icons.net collection, the Noun Project creators icon by icon,
 every bundled typeface and the notice its license requires, the dual-license
-terms, and the reserved marks. Two files ship alongside the artwork they
-describe, and remain authoritative for it:
-
-- [`assets/icons/game-icons/ATTRIBUTION.md`](./assets/icons/game-icons/ATTRIBUTION.md)
-  — the per-author Game-Icons table and the CC BY 3.0 modification disclosure.
-- [`assets/icons/brand/NOTICE.md`](./assets/icons/brand/NOTICE.md) — the brand
-  marks, which are excepted from the content license.
+terms, and the reserved marks.
+[`assets/icons/brand/NOTICE.md`](./assets/icons/brand/NOTICE.md) ships beside
+the brand marks and remains authoritative for them. The brand marks are
+excepted from the content license.

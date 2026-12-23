@@ -524,7 +524,7 @@ export const SOHLCONFIG: SohlConfig = {
         {
             id: STATUS_EFFECT.INCAPACITATED,
             name: "Incapacitated",
-            img: "systems/sohl/icons/knockout.svg",
+            img: "systems/sohl/icons/skollknockout.svg",
         },
         {
             id: STATUS_EFFECT.VANQUISHED,

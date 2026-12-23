@@ -5,7 +5,7 @@ type: skill
 subType: physical
 description: "Leaping horizontally and vertically; reaching above normal reach."
 tags: []
-data: {icon: jumpacross, category: physical, templatePriority: 0, packFolder: physical}
+data: {icon: delapouitejumpacross, category: physical, templatePriority: 0, packFolder: physical}
 sohl:
   system:
     skillBaseFormula: sb(attr.agl, attr.str)

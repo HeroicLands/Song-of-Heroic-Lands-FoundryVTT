@@ -5,7 +5,7 @@ type: armorgear
 description: "Padded tunic; stitched layers offer steady warmth."
 tags: []
 data:
-  icon: shirt
+  icon: lucasmsshirt
   category: quilted
   templatePriority: 0
   packFolder: armorarmor

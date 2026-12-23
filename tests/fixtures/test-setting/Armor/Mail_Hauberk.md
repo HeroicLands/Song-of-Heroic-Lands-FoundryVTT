@@ -5,7 +5,7 @@ type: armorgear
 description: "Long metal ring shirt providing substantial protection for mounted and foot soldiers."
 tags: []
 data:
-  icon: chainmail
+  icon: willdabeastchainmail
   category: mail
   templatePriority: 0
   packFolder: armorarmor

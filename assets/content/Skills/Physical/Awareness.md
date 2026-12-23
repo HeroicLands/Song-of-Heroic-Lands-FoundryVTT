@@ -5,7 +5,7 @@ type: skill
 subType: physical
 description: "Detecting movement, glint of metal, scents; opposing Stealth in vigilance."
 tags: []
-data: {icon: awareness, category: physical, templatePriority: 0, packFolder: physical}
+data: {icon: lorcawareness, category: physical, templatePriority: 0, packFolder: physical}
 sohl:
   system:
     skillBaseFormula: sb(attr.per, attr.wil)

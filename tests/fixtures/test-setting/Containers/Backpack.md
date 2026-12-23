@@ -5,7 +5,7 @@ type: containergear
 description: "Canvas or oiled-linen shoulder pack for travelers and soldiers."
 tags: []
 data:
-  icon: knapsack
+  icon: lorcknapsack
   templatePriority: 0
   packFolder: containers
   craft: {skill: hide, secondary: []}

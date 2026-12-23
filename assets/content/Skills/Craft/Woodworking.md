@@ -5,7 +5,7 @@ type: skill
 subType: craft
 description: "Shaping timber into furniture, tools, carts, and decorative carvings."
 tags: []
-data: {icon: handsaw, category: craft, templatePriority: 0, packFolder: craft}
+data: {icon: delapouitehandsaw, category: craft, templatePriority: 0, packFolder: craft}
 sohl:
   system:
     skillBaseFormula: sb(attr.dex, attr.str)

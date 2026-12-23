@@ -5,7 +5,7 @@ type: weapongear
 description: "Broad heavy blade for mounted sweeping cuts; pitched-field workhorse."
 tags: []
 data:
-  icon: broadsword
+  icon: lorcbroadsword
   category: sword
   templatePriority: 0
   packFolder: weapons

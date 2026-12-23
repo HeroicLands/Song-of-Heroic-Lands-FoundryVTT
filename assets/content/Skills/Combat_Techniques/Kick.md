@@ -5,7 +5,7 @@ type: skill
 subType: combattechnique
 description: "A boot driven out — the longest reach a person has without a weapon."
 tags: []
-data: {icon: foottrip, category: unarmed, templatePriority: 0, packFolder: combat}
+data: {icon: lorcfoottrip, category: unarmed, templatePriority: 0, packFolder: combat}
 sohl:
   strikeMode:
     type: melee

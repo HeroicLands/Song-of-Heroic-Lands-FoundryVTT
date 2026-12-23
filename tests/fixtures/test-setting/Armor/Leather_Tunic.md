@@ -5,7 +5,7 @@ type: armorgear
 description: "Rugged styled leather garment providing minimal protection and style."
 tags: []
 data:
-  icon: shirt
+  icon: lucasmsshirt
   category: leather
   templatePriority: 0
   packFolder: clothing

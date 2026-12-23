@@ -5,7 +5,7 @@ type: skill
 subType: social
 description: "Performance and disguise through role assumption and identity transformation."
 tags: []
-data: {icon: dramamasks, category: social, templatePriority: 0, packFolder: social}
+data: {icon: lorcdramamasks, category: social, templatePriority: 0, packFolder: social}
 sohl:
   system:
     skillBaseFormula: sb(attr.cre, attr.elo)

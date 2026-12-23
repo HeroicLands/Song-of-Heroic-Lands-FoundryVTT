@@ -49,8 +49,8 @@ Everything shipped lives under `assets/`, one directory per kind:
 assets/
 ├── content/   the notes themselves — NOT art, and NOT shipped
 ├── icons/     every item, actor and token icon
-│   ├── game-icons/   one subdirectory per Game-Icons.net contributor,
-│   │                 plus a `badges/` set
+│   ├── game-icons/   six Game-Icons.net icons that the toolchain's
+│   │                 default art names by path
 │   ├── other/        SoHL-authored and mixed-source
 │   ├── brand/        the marque, with NOTICE.md
 │   └── game-icons-codepoints.json   the persisted PUA map (see below)
@@ -81,8 +81,16 @@ own provenance, so it needs no `provenance.yaml`. The package ships it at
 `icons/<name>.svg`, like a local icon.
 
 **A master replaces a local file with the same shortcode.** The build ships the
-master and warns at the local file. The webfont still draws its glyphs from the
-local `game-icons/` files.
+master and warns at the local file.
+
+**The Game-Icons.net collection comes from the same archive.** The archive holds
+the collection under `assets/vendor/game-icons/`, one directory per contributor.
+An icon's shortcode is its contributor directory followed by its file name, with
+every character that is not a letter or digit removed. So
+`delapouite/heart-beats.svg` is `sohl-none-icon-delapouiteheartbeats`, and a note
+names it `icon: delapouiteheartbeats`. `art.gameIcons` is set to ship all 4,239
+icons, because players choose icons for the items they create. The build credits
+each icon to its contributor, so the icons need no `provenance.yaml`.
 
 **A `provenance.yaml` sits beside the files it covers**, at any level inside an
 asset root, and records who holds the rights, where the file came from, whether a
@@ -117,7 +125,7 @@ either.
 it are not part of the address:
 
 ```text
-assets/icons/game-icons/lorc/anvil.svg      →  sohl-none-icon-anvil
+assets/icons/other/sick.svg                 →  sohl-none-icon-sick
 assets/images/tutorial/tutorialgrukar.svg   →  sohl-none-image-tutorialgrukar
 ```
 
@@ -310,8 +318,16 @@ fill are affected the same way.
 `utils/transparentize-svg.mjs` forces a Game-Icons SVG to black-on-transparent:
 it drops the full-canvas background rect (the lone `d="M0 0h512v512H0z"` path
 Game-Icons ship) and sets `fill="#000"` on every remaining drawable. It runs only
-in the webfont pipeline (`build:icons` / `build:kb-icons`), never in the asset
-copy — but it is why every `game-icons/**` file satisfies condition 4 above.
+in the webfont pipeline (`build:icons` / `build:kb-icons`). The toolchain redraws
+each shipped Game-Icons icon the same way, which is why every one satisfies
+condition 4 above.
+
+The webfont pipeline reads its glyphs from the art archive. It opens each
+archive under `art.archives` through the toolchain, which downloads the archive
+into the shared download cache and verifies its SHA-256. A glyph is named by its
+upstream file name, so `delapouite/heart-beats.svg` is the class
+`ginf-heart-beats`.
+Where two contributors use one file name, the path that sorts first wins.
 
 `build:icons` writes three **committed** artifacts:
 `assets/fonts/game-icons.woff2`, `scss/abstracts/_icons.scss`, and
@@ -335,8 +351,8 @@ The branding set runs 400×100, 400×225, 512×512, 1200×400 and 1920×1080 —
 for page chrome and OG images rather than for Foundry.
 
 **viewBox conventions are not uniform, and there is no rule to enforce.**
-`game-icons/` is entirely `0 0 512 512` (its own pipeline hard-codes the
-512-square background rect it strips); `other/` is a grab-bag, with clusters at `0 0 512 512`, `0 0 1080 1080` and
+The Game-Icons collection is entirely `0 0 512 512` (its own pipeline hard-codes
+the 512-square background rect it strips); `other/` is a grab-bag, with clusters at `0 0 512 512`, `0 0 1080 1080` and
 `0 0 1200 1200` and a long tail. Match the set you are adding to, and keep the
 artwork square unless you have a reason not to: Foundry renders an item icon into
 a square box and will letterbox anything else.

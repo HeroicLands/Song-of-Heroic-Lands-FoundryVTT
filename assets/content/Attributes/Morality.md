@@ -4,7 +4,7 @@ name: {full: Morality}
 type: attribute
 description: "Ethical conscience, and the willingness to act on it under temptation."
 tags: []
-data: {icon: scales, templatePriority: 0, packFolder: attributes}
+data: {icon: lorcscales, templatePriority: 0, packFolder: attributes}
 sohl:
   system:
     scoreBase: 0

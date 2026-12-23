@@ -6,7 +6,7 @@ subType: character
 description: "A grukar-uk waiting beside the path."
 tags: []
 data:
-  icon: person
+  icon: delapouiteperson
   category: npc
   templatePriority: null
   archetypes: [warrior]

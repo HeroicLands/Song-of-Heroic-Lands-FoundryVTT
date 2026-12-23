@@ -5,7 +5,7 @@ type: skill
 subType: lore
 description: "Preparing corpses for burial; delaying decomposition through preservation techniques."
 tags: []
-data: {icon: mummyhead, category: lore, templatePriority: 0, packFolder: lore}
+data: {icon: delapouitemummyhead, category: lore, templatePriority: 0, packFolder: lore}
 sohl:
   system:
     skillBaseFormula: sb(attr.rea, attr.per)

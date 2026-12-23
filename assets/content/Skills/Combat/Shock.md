@@ -5,7 +5,7 @@ type: skill
 subType: combat
 description: "Physiological resilience to absorb violent blows without incapacitation."
 tags: []
-data: {icon: lightningarc, category: combat, templatePriority: 0, packFolder: combat}
+data: {icon: lorclightningarc, category: combat, templatePriority: 0, packFolder: combat}
 sohl:
   system:
     skillBaseFormula: sb(attr.str, attr.end)

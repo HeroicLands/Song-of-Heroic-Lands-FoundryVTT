@@ -5,7 +5,7 @@ type: weapongear
 description: "Fifty-pound short bow for small-game and practice."
 tags: []
 data:
-  icon: pocketbow
+  icon: lorcpocketbow
   category: bow
   templatePriority: 0
   packFolder: weapons

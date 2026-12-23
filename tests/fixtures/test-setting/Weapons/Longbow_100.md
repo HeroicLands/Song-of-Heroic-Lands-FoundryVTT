@@ -5,7 +5,7 @@ type: weapongear
 description: "Hundred-pound yew warbow; footman archer's competent field standard."
 tags: []
 data:
-  icon: pocketbow
+  icon: lorcpocketbow
   category: bow
   templatePriority: 0
   packFolder: weapons

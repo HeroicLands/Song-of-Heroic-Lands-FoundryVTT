@@ -5,7 +5,7 @@ type: armorgear
 description: "Padded coat worn under armor or standalone, offering cushioning protection."
 tags: []
 data:
-  icon: shirt
+  icon: lucasmsshirt
   category: gambeson
   templatePriority: 0
   packFolder: armorarmor

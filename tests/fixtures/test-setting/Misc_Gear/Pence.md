@@ -5,7 +5,7 @@ type: miscgear
 description: "Alloyed silver coin, everyday currency of trade; worth its face, not its metal."
 tags: [jewelry_cash]
 data:
-  icon: coinsbdg
+  icon: badgescoins
   category: cash
   templatePriority: 0
   packFolder: cash
