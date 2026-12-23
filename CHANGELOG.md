@@ -1,5 +1,11 @@
 # sohl
 
+## 0.8.12
+
+**Icons**
+
+- A module author who names a SoHL Game-Icons icon sees it under a contributor-prefixed name, such as `sohl-none-icon-delapouiteheartbeats` for `heartbeats`.
+
 ## 0.8.11
 
 **Icons**
