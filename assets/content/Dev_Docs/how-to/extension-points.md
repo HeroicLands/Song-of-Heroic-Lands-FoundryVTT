@@ -234,6 +234,33 @@ Render-time gating makes the button appear only to the responding actor's owner 
 
 **Working examples already in the tree:** automated-combat defense buttons (resolve on the _defender's_ client) and the `createInjury` / "Calculate Injury" button (the _target_ wounds itself). Model new mechanics — spells, conditions, knockback, afflictions — on these; do not add a code path where the source writes the target's state.
 
+### Rómandon in journal links
+
+Package-build wraps the exact `@UUID[…]{…}` expression in a span with a
+`data-sohl-rmn-link` attribute when it selects part of the label.
+
+```html
+<span data-sohl-rmn-link='{"label":"Road to Khelathu","runs":[{"start":8,"end":16}]}'
+  >@UUID[JournalEntry.abcdefghijklmnop]{Road to Khelathu}</span
+>
+```
+
+The JSON stores the exact `label` and a list of ordered, non-overlapping
+`runs`. Each run gives zero-based offsets into the label in UTF-16 code units.
+`start` includes the first code unit, and `end` is the offset just after the
+last. The example selects `Khelathu`.
+
+On Foundry v14, the system reads the marker in `renderJournalEntryPageSheet`
+for text pages in view mode. It leaves the output as rendered if the marker is
+missing or invalid, the native link or its plain label differs from what the
+marker expects, or the runs cover the whole label. Package-build wraps
+whole-label selections in `rmn` directly.
+
+For a valid mixed label, SoHL wraps the selected text in `rmn` spans. The
+content module's stylesheet supplies the Rómandon face through its `.rmn` rule.
+The native anchor keeps its icon, attributes, and event handlers. Foundry handles
+opening the link and checking permissions.
+
 ## 6) Localization
 
 - `lang/en.json`

@@ -231,6 +231,16 @@ export async function fvttToFoundryRoll(simpleRoll: SimpleRoll): Promise<foundry
 // ---------------------------------------------------------------------------
 
 /**
+ * Run a presentation callback after Foundry renders a text journal page in view mode.
+ * @param decorate - A callback that receives the rendered page element.
+ */
+export function fvttOnJournalPageView(decorate: (element: HTMLElement) => void): void {
+    Hooks.on("renderJournalEntryPageSheet", (app, element) => {
+        if (app.isView && app.page.type === "text") decorate(element);
+    });
+}
+
+/**
  * Call all hooks registered for the given event name.
  * @param name - The hook event name.
  * @param args - Arguments forwarded to each hook handler.

@@ -93,6 +93,8 @@ export async function fvttToFoundryRoll(_simpleRoll: any): Promise<any> {
 // Hooks
 // ---------------------------------------------------------------------------
 
+export function fvttOnJournalPageView(_decorate: (element: HTMLElement) => void): void {}
+
 export function fvttCallHook(_name: string, ..._args: unknown[]): void {}
 
 export function fvttCallHookCancel(_name: string, ..._args: unknown[]): boolean {

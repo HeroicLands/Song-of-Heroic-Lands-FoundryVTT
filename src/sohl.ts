@@ -39,7 +39,8 @@ import { registerAssetPacks } from "@src/apps/foundry/AssetPacksMenu";
 import { registerSystemTours } from "@src/apps/foundry/tours/register-tours";
 import { postWelcomeCard } from "@src/apps/foundry/welcome-card";
 import { injectSettingsLinks } from "@src/apps/foundry/settings-sidebar-links";
-import { fvttSystemLinks } from "@src/core/FoundryHelpers";
+import { styleRomandonJournalLinks } from "@src/apps/foundry/romandon-journal-links";
+import { fvttOnJournalPageView, fvttSystemLinks } from "@src/core/FoundryHelpers";
 import { expressionHelpers } from "@src/entity/expr/ExpressionHelperRegistry";
 import { SohlTokenDocument } from "@src/document/token/foundry/SohlTokenDocument";
 import { SohlRegionTriggerBehavior } from "@src/document/region/foundry/SohlRegionTriggerBehavior";
@@ -278,6 +279,7 @@ function registerSystemHooks() {
     // Outline a draft document's image on its sheet, in the sidebar directory
     // and in the compendium browser.
     registerDraftMarkHooks();
+    fvttOnJournalPageView(styleRomandonJournalLinks);
 
     // Translate Foundry's built-in lifecycle hooks (updateWorldTime,
     // combatStart, combatRound, combatTurn, deleteCombat) into SoHL
