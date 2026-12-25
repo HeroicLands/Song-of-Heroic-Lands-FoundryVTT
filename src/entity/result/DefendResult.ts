@@ -18,6 +18,7 @@ import { SohlCombatantLogic } from "@src/document/combatant/logic/SohlCombatantL
 import { StrikeModeBase } from "../strikemode/StrikeModeBase";
 import { MeleeStrikeMode } from "../strikemode/MeleeStrikeMode";
 import { fvttLogicFromUuidSync } from "@src/core/FoundryHelpers";
+import { MISSING_REFERENCE_KIND, MissingReferenceError } from "@src/utils/missing-reference";
 import {
     copyChosenCombatManeuver,
     type ChosenCombatManeuver,
@@ -77,6 +78,9 @@ export class DefendResult extends SuccessTestResult {
      * @param options - Result options; `options.parent` is required (base
      *   {@link TestResult}).
      * @throws If no `parent` is provided.
+     * @throws `MissingReferenceError` If `data.combatantUuid` does not
+     *   resolve to a combatant. A chat-card click that revives this result
+     *   catches it and skips the action.
      */
     constructor(
         data: Partial<DefendResult.Data> = {},
@@ -96,7 +100,9 @@ export class DefendResult extends SuccessTestResult {
             data.mode ? (MeleeStrikeMode.fromPointerData(data.mode) as MeleeStrikeMode) : undefined;
         const combatant = fvttLogicFromUuidSync<SohlCombatantLogic>(data.combatantUuid);
         if (!combatant) {
-            throw new Error(
+            throw new MissingReferenceError(
+                MISSING_REFERENCE_KIND.COMBATANT,
+                data.combatantUuid,
                 `DefendResult could not find combatant with UUID ${data.combatantUuid}.`,
             );
         }

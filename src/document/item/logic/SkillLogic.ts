@@ -30,6 +30,7 @@ import {
 } from "@src/document/item/logic/techniqueLimb";
 import { applyGoverningMasteryLevel } from "@src/entity/strikemode/governing";
 import { resolveAssocSkill } from "@src/document/item/logic/resolveAssocSkill";
+import { MISSING_REFERENCE_KIND, warnMissingReference } from "@src/utils/missing-reference";
 import { calcMasteryBoost } from "@src/document/item/logic/masteryBoost";
 import { skillAptitudeFor } from "@src/document/item/logic/skill-aptitudes";
 import type { FateOutcome } from "@src/document/item/logic/fate";
@@ -696,6 +697,9 @@ export class SkillLogic<TData extends SkillData = SkillData> extends SohlItemBas
      * - A syntax error, unknown helper, or a result that is not a finite number
      *   yields `{ value: 0, error, expr: null }` — SB stays a safe `0` internally
      *   while the skill is flagged invalid.
+     * - On an actor, a formula that reads an attribute the actor does not have
+     *   yields `{ value: 0, error, expr }` and warns once per missing attribute
+     *   (see `missingSkillBaseAttributes`).
      * - Otherwise the numeric result is clamped to ≥ 0 and returned with the
      *   parsed expression (retained for {@link sohl.entity.expr.SafeExpression.attrRefs}).
      *
@@ -721,6 +725,14 @@ export class SkillLogic<TData extends SkillData = SkillData> extends SohlItemBas
                     error: `Skill Base expression did not return a number (got ${String(raw)})`,
                 };
             }
+            const missing = this.missingSkillBaseAttributes(expr);
+            if (missing.length) {
+                return {
+                    value: 0,
+                    expr,
+                    error: `Skill Base reads attributes this actor does not have: ${missing.join(", ")}`,
+                };
+            }
             return { value: Math.max(0, n), expr };
         } catch (err) {
             if (err instanceof SafeExpressionError) {
@@ -731,11 +743,37 @@ export class SkillLogic<TData extends SkillData = SkillData> extends SohlItemBas
     }
 
     /**
+     * List the attributes the Skill-Base formula reads that the actor does not
+     * have, and warn once for each.
+     *
+     * @remarks
+     * A missing attribute would read as `0` and lower the Skill Base without
+     * any sign. The caller instead marks the Skill Base invalid, so the sheet
+     * shows it as unavailable and the opening mastery level does not derive
+     * from it. Off an actor there is nothing to compare against, so the list
+     * is empty.
+     *
+     * @param expr - The parsed Skill-Base expression.
+     * @returns The missing attribute shortcodes, lowercased, in formula order.
+     */
+    private missingSkillBaseAttributes(expr: SafeExpression): string[] {
+        const attributes = this.actorLogic?.logicTypes?.[ITEM_KIND.ATTRIBUTE];
+        if (!attributes) return [];
+        const present = new Set(attributes.map((a) => a.data.shortcode?.toLowerCase()));
+        const missing = expr.attrRefs().filter((code) => !present.has(code));
+        for (const code of missing) {
+            warnMissingReference(MISSING_REFERENCE_KIND.ATTRIBUTE, code, this);
+        }
+        return missing;
+    }
+
+    /**
      * Build the zero-defaulting `attr` context: a map of the actor's attribute
      * shortcodes (lowercased) to their `.score.effective`, wrapped in a Proxy so
      * that any absent reference resolves to `0` (case-insensitively) instead of
-     * throwing. Off an actor the map is empty, so every `attr.*` is `0` — the
-     * legacy `?? 0` semantics, preserved as an intentional non-error.
+     * throwing. Off an actor the map is empty, so every `attr.*` is `0`, which
+     * is not an error. On an actor, `computeSkillBase` marks a formula
+     * that reads an absent attribute invalid.
      *
      * @returns The `attr` namespace object for expression evaluation.
      */
@@ -833,6 +871,15 @@ export class SkillLogic<TData extends SkillData = SkillData> extends SohlItemBas
                 // contributes 0.
                 if (this.data.adoptParentMasteryLevel) {
                     this.masteryLevel.setBase(parentLogic.data.masteryLevelBase ?? 0);
+                }
+            } else if (this.actorLogic) {
+                // The parent is not on this actor. A skill that takes its
+                // mastery level from the parent has none to show, so it is
+                // marked unavailable rather than left at a base that was never
+                // meant to apply. Any other skill keeps its own base.
+                warnMissingReference(MISSING_REFERENCE_KIND.SKILL, this.data.parentSkillCode, this);
+                if (this.data.adoptParentMasteryLevel) {
+                    this.masteryLevel.disabled = "SOHL.MasteryLevel.ParentSkillMissing";
                 }
             }
         }
@@ -939,8 +986,8 @@ export class SkillLogic<TData extends SkillData = SkillData> extends SohlItemBas
             // named in `assocSkillCode` when present, else by this skill's own
             // mastery level.
             const governing =
-                resolveAssocSkill(this.actorLogic, this.strikeMode.assocSkillCode)?.masteryLevel ??
-                this.masteryLevel;
+                resolveAssocSkill(this.actorLogic, this.strikeMode.assocSkillCode, this)
+                    ?.masteryLevel ?? this.masteryLevel;
 
             applyGoverningMasteryLevel(this.strikeMode, governing);
             // A prone wielder suffers −20 to all melee attacks and defenses

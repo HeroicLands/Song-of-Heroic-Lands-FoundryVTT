@@ -20,6 +20,7 @@ import { ATTACK_MISHAP, TEST_TYPE, VALUE_DELTA_INFO } from "@src/utils/constants
 import { SuccessTestResult } from "@src/entity/result/SuccessTestResult";
 import type { ImpactModifier } from "@src/entity/modifier/ImpactModifier";
 import { fvttLogicFromUuidSync } from "@src/core/FoundryHelpers";
+import { MISSING_REFERENCE_KIND, MissingReferenceError } from "@src/utils/missing-reference";
 import {
     copyChosenCombatManeuver,
     type ChosenCombatManeuver,
@@ -105,6 +106,9 @@ export class AttackResult extends SuccessTestResult {
      * @param options - Result options; `options.parent` is required by the base
      *   {@link TestResult} constructor.
      * @throws If no `parent` is provided.
+     * @throws `MissingReferenceError` If `data.combatantUuid` does not
+     *   resolve to a combatant. A chat-card click that revives this result
+     *   catches it and skips the action.
      */
     constructor(
         data: Partial<AttackResult.Data> = {},
@@ -127,7 +131,9 @@ export class AttackResult extends SuccessTestResult {
             data.combatManeuver ? copyChosenCombatManeuver(data.combatManeuver) : undefined;
         const combatant = fvttLogicFromUuidSync<SohlCombatantLogic>(data.combatantUuid);
         if (!combatant) {
-            throw new Error(
+            throw new MissingReferenceError(
+                MISSING_REFERENCE_KIND.COMBATANT,
+                data.combatantUuid,
                 `AttackResult could not find combatant with UUID ${data.combatantUuid}.`,
             );
         }

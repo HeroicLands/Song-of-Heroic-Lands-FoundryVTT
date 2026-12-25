@@ -18,6 +18,7 @@ import type { SkillLogic } from "@src/document/item/logic/SkillLogic";
 import type { AffiliationLogic } from "@src/document/item/logic/AffiliationLogic";
 import { resolveAssocSkill } from "@src/document/item/logic/resolveAssocSkill";
 import { resolveAssocAffiliation } from "@src/document/item/logic/resolveAssocAffiliation";
+import { MISSING_REFERENCE_KIND, warnMissingReference } from "@src/utils/missing-reference";
 import type { SohlItem } from "@src/document/item/foundry/SohlItem";
 import { SohlItemBaseLogic, type SohlItemData } from "@src/document/item/logic/SohlItemBaseLogic";
 import {
@@ -539,8 +540,15 @@ export class MysticalAbilityLogic<
                 this.data.assocSkillCode ?? "",
                 ITEM_KIND.MYSTICALABILITY,
             ) as MysticalAbilityLogic | undefined;
+            if (!this.assocSpiritPower && this.data.assocSkillCode) {
+                warnMissingReference(
+                    MISSING_REFERENCE_KIND.MYSTICAL_ABILITY,
+                    this.data.assocSkillCode,
+                    this,
+                );
+            }
         } else {
-            this.assocSkill = resolveAssocSkill(actorLogic, this.data.assocSkillCode);
+            this.assocSkill = resolveAssocSkill(actorLogic, this.data.assocSkillCode, this);
         }
 
         // The associated Affiliation is independent of the activating skill /
@@ -548,7 +556,11 @@ export class MysticalAbilityLogic<
         // school, ancestor/totem/spirit) whose standing this ability draws on.
         // Resolved for every subtype that names one; undefined when blank or
         // unmatched.
-        this.affiliation = resolveAssocAffiliation(actorLogic, this.data.assocAffiliationCode);
+        this.affiliation = resolveAssocAffiliation(
+            actorLogic,
+            this.data.assocAffiliationCode,
+            this,
+        );
     }
 
     /** @inheritdoc */

@@ -35,7 +35,7 @@ export function workshopRepairSkills(logic: GearLogic): SkillLogic[] | undefined
     if (!producer) return undefined;
     const skills = [producer];
     for (const code of new Set(logic.data.craftSecondarySkillCodes)) {
-        const secondary = resolveAssocSkill(logic.actorLogic, code);
+        const secondary = resolveAssocSkill(logic.actorLogic, code, logic);
         if (!secondary?.item.isOwner || secondary.masteryLevel.base <= 0) return undefined;
         skills.push(secondary);
     }

@@ -14,6 +14,11 @@
 import { ITEM_KIND } from "@src/utils/constants";
 import type { SohlActorLogic } from "@src/document/actor/logic/SohlActorBaseLogic";
 import type { SkillLogic } from "@src/document/item/logic/SkillLogic";
+import {
+    MISSING_REFERENCE_KIND,
+    warnMissingReference,
+    type MissingReferenceOwner,
+} from "@src/utils/missing-reference";
 
 /**
  * Resolve the skill governing an item or strike mode from its associated-skill
@@ -29,14 +34,24 @@ import type { SkillLogic } from "@src/document/item/logic/SkillLogic";
  * rather than an unchecked `getItemLogic(...) as SkillLogic` keeps callers
  * honest: a blank or unmatched code must not masquerade as a present skill.
  *
+ * When `owner` is given and a non-blank code names no skill on a known actor,
+ * one warning names the code and the owner (see
+ * {@link sohl.utils.warnMissingReference}). A caller that only asks whether
+ * the skill is present omits `owner`.
+ *
  * @param actorLogic - The wielding actor's logic (the lookup scope), or `null`/`undefined`.
  * @param assocSkillCode - The associated skill's shortcode, possibly blank/`undefined`.
+ * @param owner - The item or strike mode holding the code, to name in the warning.
  * @returns The matching {@link SkillLogic}, or `undefined` if none resolves.
  */
 export function resolveAssocSkill(
     actorLogic: SohlActorLogic<any> | null | undefined,
     assocSkillCode: string | null | undefined,
+    owner?: MissingReferenceOwner,
 ): SkillLogic | undefined {
     if (!actorLogic || !assocSkillCode) return undefined;
-    return actorLogic.getItemLogic(assocSkillCode, ITEM_KIND.SKILL) as SkillLogic | undefined;
+    const skill = actorLogic.getItemLogic(assocSkillCode, ITEM_KIND.SKILL) as
+        SkillLogic | undefined;
+    if (!skill && owner) warnMissingReference(MISSING_REFERENCE_KIND.SKILL, assocSkillCode, owner);
+    return skill;
 }

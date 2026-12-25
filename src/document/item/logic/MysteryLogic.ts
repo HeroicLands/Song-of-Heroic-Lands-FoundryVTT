@@ -160,13 +160,17 @@ export class MysteryLogic<
         // fate success-level bump applies to) from its shortcode, when the actor is known.
         const actorLogic = this.actorLogic;
         if (!actorLogic) return;
-        this.assocSkill = resolveAssocSkill(actorLogic, this.data.assocSkillCode);
+        this.assocSkill = resolveAssocSkill(actorLogic, this.data.assocSkillCode, this);
 
         // The associated Affiliation is independent of the associated skill: it
         // records the faction (religion, arcane/alchemical school,
         // ancestor/totem/spirit) whose standing confers this mystery. Undefined
         // when blank or unmatched.
-        this.affiliation = resolveAssocAffiliation(actorLogic, this.data.assocAffiliationCode);
+        this.affiliation = resolveAssocAffiliation(
+            actorLogic,
+            this.data.assocAffiliationCode,
+            this,
+        );
     }
 
     /** @inheritdoc */

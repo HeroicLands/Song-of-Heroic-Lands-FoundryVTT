@@ -24,6 +24,7 @@ import {
     setUuidResolver,
 } from "@src/utils/helpers";
 import type { DialogSpec } from "@src/utils/types";
+import { MISSING_REFERENCE_KIND, warnMissingReference } from "@src/utils/missing-reference";
 import { AFFLICTION_SUBTYPE, ITEM_KIND, toMessageMode } from "@src/utils/constants";
 import type { AfflictionChoice } from "@src/document/actor/logic/affliction-contract";
 import {
@@ -95,11 +96,22 @@ export function fvttMergeObject(
 
 /**
  * Synchronously resolve a document by UUID.
+ *
+ * @remarks
+ * A stored UUID can name something that is not there, or name an embedded
+ * document inside a compendium, which Foundry cannot return synchronously.
+ * Both resolve to `undefined` here instead of throwing, so the caller decides
+ * what to skip and what to warn about.
  * @param uuid - The document UUID to resolve.
- * @returns The resolved document, or `undefined` if not found.
+ * @returns The resolved document, or `undefined` if not found or not
+ *   resolvable synchronously.
  */
 export function fvttResolveUuid(uuid: string): any | undefined {
-    return fromUuidSync(uuid) ?? undefined;
+    try {
+        return fromUuidSync(uuid, { strict: false }) ?? undefined;
+    } catch {
+        return undefined;
+    }
 }
 
 /**
@@ -114,11 +126,19 @@ export function fvttRandomId(length = 16): string {
 
 /**
  * Asynchronously resolve a document by UUID.
+ *
+ * @remarks
+ * A malformed or dangling UUID resolves to `undefined` instead of rejecting,
+ * so the caller decides what to skip and what to warn about.
  * @param uuid - The document UUID to resolve.
  * @returns A promise resolving to the document, or `undefined` if not found.
  */
 export async function fvttResolveUuidAsync(uuid: string): Promise<any | undefined> {
-    return (await fromUuid(uuid)) ?? undefined;
+    try {
+        return (await fromUuid(uuid)) ?? undefined;
+    } catch {
+        return undefined;
+    }
 }
 
 /**
@@ -141,9 +161,9 @@ export async function fvttExecuteMacro(
     uuid: string,
     scope: Record<string, unknown>,
 ): Promise<unknown> {
-    const macro = await fromUuid(uuid);
-    if (!macro || (macro as any).documentName !== "Macro") {
-        sohl.log.warn(`fvttExecuteMacro: no Macro at uuid "${uuid}"`);
+    const macro = await fvttResolveUuidAsync(uuid);
+    if (!macro || macro.documentName !== "Macro") {
+        warnMissingReference(MISSING_REFERENCE_KIND.MACRO, uuid, undefined, { notify: true });
         return undefined;
     }
     return (macro as any).execute(scope);
@@ -163,7 +183,7 @@ export async function fvttExecuteMacro(
 export function fvttLogicFromUuidSync<T extends SohlLogic<any> = SohlLogic<any>>(
     uuid: string,
 ): T | undefined {
-    return (fromUuidSync(uuid) as any)?.logic ?? undefined;
+    return fvttResolveUuid(uuid)?.logic ?? undefined;
 }
 
 /**
@@ -178,7 +198,7 @@ export function fvttLogicFromUuidSync<T extends SohlLogic<any> = SohlLogic<any>>
 export async function fvttLogicFromUuid<T extends SohlLogic<any> = SohlLogic<any>>(
     uuid: string,
 ): Promise<T | undefined> {
-    return ((await fromUuid(uuid)) as any)?.logic ?? undefined;
+    return (await fvttResolveUuidAsync(uuid))?.logic ?? undefined;
 }
 
 // ---------------------------------------------------------------------------

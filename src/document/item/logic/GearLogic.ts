@@ -21,6 +21,7 @@ import { SohlItemBaseLogic, type SohlItemData } from "@src/document/item/logic/S
 import type { SohlActor } from "@src/document/actor/foundry/SohlActor";
 import type { SohlActionContext } from "@src/entity/action/SohlActionContext";
 import { fvttActorByRef } from "@src/core/FoundryHelpers";
+import { MISSING_REFERENCE_KIND, warnMissingReference } from "@src/utils/missing-reference";
 import {
     ACTION_SUBTYPE,
     SOHL_ACTION_SCOPE,
@@ -437,7 +438,11 @@ export abstract class GearLogic<
             this.data.durabilityBase,
         );
         this.sharedWithCohorts = (this.data.sharedWithCohortIds ?? [])
-            .map((ref) => fvttActorByRef(ref) as SohlActor | undefined)
+            .map((ref) => {
+                const cohort = fvttActorByRef(ref) as SohlActor | undefined;
+                if (!cohort) warnMissingReference(MISSING_REFERENCE_KIND.ACTOR, ref, this);
+                return cohort;
+            })
             .filter((a): a is SohlActor => a != null);
     }
 
@@ -448,6 +453,10 @@ export abstract class GearLogic<
             this.containedIn = this.actorLogic?.allLogics.find(
                 (logic) => logic.id === this.data.containerId,
             ) as GearLogic | undefined;
+            // A missing container leaves the item loose on the actor.
+            if (!this.containedIn && this.actorLogic) {
+                warnMissingReference(MISSING_REFERENCE_KIND.ITEM, this.data.containerId, this);
+            }
         }
         // Ground-up carried-weight accumulation: contribute this item's
         // weight × quantity to the owning being while it evaluates, so the

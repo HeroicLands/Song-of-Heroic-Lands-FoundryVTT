@@ -14,6 +14,11 @@
 import { ITEM_KIND } from "@src/utils/constants";
 import type { SohlActorLogic } from "@src/document/actor/logic/SohlActorBaseLogic";
 import type { AffiliationLogic } from "@src/document/item/logic/AffiliationLogic";
+import {
+    MISSING_REFERENCE_KIND,
+    warnMissingReference,
+    type MissingReferenceOwner,
+} from "@src/utils/missing-reference";
 
 /**
  * Resolve the faction/**Affiliation** an item draws its standing from, from its
@@ -31,15 +36,25 @@ import type { AffiliationLogic } from "@src/document/item/logic/AffiliationLogic
  * `undefined` rather than an unchecked cast keeps callers honest: a blank or
  * unmatched code must not masquerade as a present Affiliation.
  *
+ * When `owner` is given and a non-blank code names no Affiliation on a known
+ * actor, one warning names the code and the owner (see
+ * {@link sohl.utils.warnMissingReference}).
+ *
  * @param actorLogic - The owning actor's logic (the lookup scope), or `null`/`undefined`.
  * @param assocAffiliationCode - The associated Affiliation's shortcode, possibly blank/`undefined`.
+ * @param owner - The item holding the code, to name in the warning.
  * @returns The matching {@link AffiliationLogic}, or `undefined` if none resolves.
  */
 export function resolveAssocAffiliation(
     actorLogic: SohlActorLogic<any> | null | undefined,
     assocAffiliationCode: string | null | undefined,
+    owner?: MissingReferenceOwner,
 ): AffiliationLogic | undefined {
     if (!actorLogic || !assocAffiliationCode) return undefined;
-    return actorLogic.getItemLogic(assocAffiliationCode, ITEM_KIND.AFFILIATION) as
+    const affiliation = actorLogic.getItemLogic(assocAffiliationCode, ITEM_KIND.AFFILIATION) as
         AffiliationLogic | undefined;
+    if (!affiliation && owner) {
+        warnMissingReference(MISSING_REFERENCE_KIND.AFFILIATION, assocAffiliationCode, owner);
+    }
+    return affiliation;
 }

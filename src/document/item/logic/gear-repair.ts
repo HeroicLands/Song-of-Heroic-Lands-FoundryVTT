@@ -40,7 +40,7 @@ export function repairSkill(logic: GearLogic): SkillLogic | undefined {
         time < 0
     )
         return undefined;
-    const skill = resolveAssocSkill(logic.actorLogic, logic.data.craftSkillCode);
+    const skill = resolveAssocSkill(logic.actorLogic, logic.data.craftSkillCode, logic);
     return skill?.item.isOwner ? skill : undefined;
 }
 

@@ -10,6 +10,7 @@
 
 import { fvttResolveUuidAsync } from "@src/core/FoundryHelpers";
 import { ITEM_KIND } from "@src/utils/constants";
+import { MISSING_REFERENCE_KIND, warnMissingReference } from "@src/utils/missing-reference";
 
 /** A skill reference shown on an Affiliation sheet. */
 export interface CommonSkillRow {
@@ -38,7 +39,8 @@ export async function resolveCommonSkillReference(uuid: string): Promise<any | u
 
 /**
  * Resolve display names without changing the persisted UUID list. Unavailable
- * references retain their exact UUID so the owner can identify and remove them.
+ * references retain their exact UUID so the owner can identify and remove them,
+ * and each logs one warning naming the UUID.
  * @param uuids - The affiliation's native skill Item UUIDs.
  * @returns Display rows in persisted order.
  */
@@ -46,6 +48,7 @@ export async function commonSkillRows(uuids: readonly string[]): Promise<CommonS
     return Promise.all(
         uuids.map(async (uuid) => {
             const skill = await resolveCommonSkillReference(uuid);
+            if (!skill) warnMissingReference(MISSING_REFERENCE_KIND.SKILL, uuid);
             return { uuid, label: skill?.name ?? uuid, unavailable: !skill };
         }),
     );

@@ -22,6 +22,7 @@ import {
     type VehicleOccupantRole,
 } from "@src/utils/constants";
 import { dialog, fvttActorByRef } from "@src/core/FoundryHelpers";
+import { MISSING_REFERENCE_KIND, warnMissingReference } from "@src/utils/missing-reference";
 import { toHTMLString } from "@src/utils/helpers";
 import type { SohlAction } from "@src/entity/action/SohlAction";
 import {
@@ -53,8 +54,8 @@ export class StructureLogic<
 > extends SohlActorBaseLogic<TData> {
     /**
      * The logic of every occupant whose handle resolves, in stored order.
-     * Entries that no longer resolve are simply absent; a structure with a stale
-     * occupant still lists the rest.
+     * An entry that does not resolve is left out and logs one warning naming
+     * its handle; a structure with a stale occupant still lists the rest.
      *
      * @returns One logic per resolvable occupant.
      */
@@ -62,6 +63,8 @@ export class StructureLogic<
         const logics: SohlActorLogic<any>[] = [];
         for (const occupant of this.data.occupants ?? []) {
             const actor = fvttActorByRef(occupant.actorCodeOrUuid);
+            if (!actor)
+                warnMissingReference(MISSING_REFERENCE_KIND.ACTOR, occupant.actorCodeOrUuid, this);
             const logic = actor?.logic as SohlActorLogic<any> | undefined;
             if (logic) logics.push(logic);
         }
@@ -82,6 +85,7 @@ export class StructureLogic<
         return (this.data.occupants ?? []).map((occupant) => {
             const ref = occupant.actorCodeOrUuid;
             const actor = fvttActorByRef(ref);
+            if (!actor) warnMissingReference(MISSING_REFERENCE_KIND.ACTOR, ref, this);
             const healthPct = healthPercent(actor?.logic?.data?.health);
             const band = healthPct === undefined ? undefined : healthBandFor(healthPct);
             return {

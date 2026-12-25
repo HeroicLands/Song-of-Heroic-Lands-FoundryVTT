@@ -29,6 +29,7 @@ import {
 } from "@src/document/actor/logic/health";
 import type { GearLogic } from "@src/document/item/logic/GearLogic";
 import { dialog, fvttActorByRef } from "@src/core/FoundryHelpers";
+import { MISSING_REFERENCE_KIND, warnMissingReference } from "@src/utils/missing-reference";
 import { toHTMLString } from "@src/utils/helpers";
 import type { SohlAction } from "@src/entity/action/SohlAction";
 import type { SohlActionContext } from "@src/entity/action/SohlActionContext";
@@ -121,9 +122,9 @@ export class CohortLogic<TData extends CohortData = CohortData> extends SohlActo
      * Each {@link CohortData.members} entry names its world actor by
      * `shortcodeOrUuid` — a `system.shortcode` for a world or compendium actor,
      * a UUID for an unlinked Token Actor — resolved through
-     * {@link fvttActorByRef}. Entries that no longer
-     * resolve (the actor was deleted, or this client cannot see it) are simply
-     * absent; a cohort with a stale member still lists the rest.
+     * {@link fvttActorByRef}. An entry that does not resolve (the actor was
+     * deleted, or this client cannot see it) is left out and logs one warning
+     * naming its handle; a cohort with a stale member still lists the rest.
      *
      * @returns One logic per resolvable member, in `members` order.
      */
@@ -131,6 +132,9 @@ export class CohortLogic<TData extends CohortData = CohortData> extends SohlActo
         const logics: SohlActorLogic<any>[] = [];
         for (const member of this.data.members) {
             const actor = fvttActorByRef(member.shortcodeOrUuid);
+            if (!actor) {
+                warnMissingReference(MISSING_REFERENCE_KIND.ACTOR, member.shortcodeOrUuid, this);
+            }
             const logic = actor?.logic as SohlActorLogic<any> | undefined;
             if (logic) logics.push(logic);
         }
@@ -153,6 +157,7 @@ export class CohortLogic<TData extends CohortData = CohortData> extends SohlActo
         return this.data.members.map((member) => {
             const ref = member.shortcodeOrUuid;
             const actor = fvttActorByRef(ref);
+            if (!actor) warnMissingReference(MISSING_REFERENCE_KIND.ACTOR, ref, this);
             const healthPct = healthPercent(actor?.logic?.data?.health);
             const band = healthPct === undefined ? undefined : healthBandFor(healthPct);
             return {
@@ -186,7 +191,9 @@ export class CohortLogic<TData extends CohortData = CohortData> extends SohlActo
     get leaderCode(): string | null {
         const code = this.data.leaderCode;
         if (!code) return null;
-        return this.data.members.some((m) => m.shortcodeOrUuid === code) ? code : null;
+        if (this.data.members.some((m) => m.shortcodeOrUuid === code)) return code;
+        warnMissingReference(MISSING_REFERENCE_KIND.ACTOR, code, this);
+        return null;
     }
 
     /**
@@ -593,7 +600,10 @@ export class CohortLogic<TData extends CohortData = CohortData> extends SohlActo
         let memberCount = 0;
         for (const member of this.data.members) {
             const actor = fvttActorByRef(member.shortcodeOrUuid);
-            if (!actor) continue;
+            if (!actor) {
+                warnMissingReference(MISSING_REFERENCE_KIND.ACTOR, member.shortcodeOrUuid, this);
+                continue;
+            }
             memberCount++;
             const percent = healthPercent(actor.logic?.data?.health);
             if (percent !== undefined && Number.isFinite(percent)) counts[healthBandFor(percent)]++;

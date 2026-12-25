@@ -24,4 +24,5 @@ export * from "./description-link";
 export * from "./handlebars-helpers";
 export * from "./helpers";
 export * from "./kindRegistry";
+export * from "./missing-reference";
 export * from "./types";

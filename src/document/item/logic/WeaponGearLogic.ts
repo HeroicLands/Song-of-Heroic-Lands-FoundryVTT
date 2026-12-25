@@ -300,7 +300,11 @@ export class WeaponGearLogic<
         // the wielder. Skills are finalized in the same phase, so their mastery
         // levels are complete here (the same cross-item read SkillLogic makes).
         for (const sm of this.strikeModes) {
-            const governing = resolveAssocSkill(this.actorLogic, sm.assocSkillCode)?.masteryLevel;
+            const governing = resolveAssocSkill(
+                this.actorLogic,
+                sm.assocSkillCode,
+                this,
+            )?.masteryLevel;
             if (governing) applyGoverningMasteryLevel(sm, governing);
         }
         // Fold the wielder's Strength into each mode's impact. Also a

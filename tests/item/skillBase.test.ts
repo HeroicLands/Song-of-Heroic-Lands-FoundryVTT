@@ -112,9 +112,11 @@ describe("SkillLogic Skill-Base pipeline", () => {
             ).toBe(50);
         });
 
-        it("treats a missing attribute as 0", () => {
-            // str=60, dex absent=0 → (60+0)/2=30, primary>secondary → 30
-            expect(skillFor("sb(attr.str, attr.dex)", { str: 60 }).skillBase).toBe(30);
+        it("marks the Skill Base invalid when the actor lacks an attribute", () => {
+            const logic = skillFor("sb(attr.str, attr.dex)", { str: 60 });
+            expect(logic.skillBase).toBe(0);
+            expect(logic.skillBaseValid).toBe(false);
+            expect(logic.skillBaseError).toContain("dex");
         });
 
         it("supports a single-attribute formula (now valid)", () => {

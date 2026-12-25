@@ -14,6 +14,7 @@
 import { SohlActionContext } from "@src/entity/action/SohlActionContext";
 import type { SohlLogic } from "@src/core/logic/SohlLogic";
 import { buildActionScope } from "@src/utils/helpers";
+import { MissingReferenceError, warnMissingReference } from "@src/utils/missing-reference";
 
 /**
  * Sentinel handler for an **open** action-card button — one addressed to no
@@ -129,11 +130,34 @@ export function resolveAuthorizedChatCardHandler(
  * (no `data-skip-dialog`) gets its dialog instead — the card and the sheet call
  * the *same* self-sufficient action.
  *
+ * A card is a snapshot, so a document it names can be gone by the time someone
+ * clicks it: a combatant removed when its combat ended, for instance. When
+ * rebuilding the card's scope or running the action meets such a reference
+ * ({@link MissingReferenceError}), the click shows one warning naming the
+ * reference and does nothing else.
+ *
  * @param logic - The logic instance that should handle the action.
  * @param btn - The clicked element (button or anchor); `dataset.action` names
  *   the action to dispatch.
  */
 export async function dispatchChatCardAction(logic: SohlLogic, btn: HTMLElement): Promise<void> {
+    try {
+        await runChatCardAction(logic, btn);
+    } catch (err) {
+        if (!(err instanceof MissingReferenceError)) throw err;
+        warnMissingReference(err.kind, err.ref, logic as { uuid?: string; name?: string }, {
+            notify: true,
+        });
+    }
+}
+
+/**
+ * The body of {@link dispatchChatCardAction}, without its missing-reference
+ * boundary.
+ * @param logic - The logic instance that should handle the action.
+ * @param btn - The clicked element.
+ */
+async function runChatCardAction(logic: SohlLogic, btn: HTMLElement): Promise<void> {
     const actionName = btn.dataset.action;
     if (!actionName) return;
 

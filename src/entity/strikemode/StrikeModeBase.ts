@@ -46,6 +46,7 @@ import { SkillLogic } from "@src/document/item/logic/SkillLogic";
 import { AutomatedCombat } from "@src/document/combatant/logic/SohlCombatantLogic";
 import { SohlActionContext } from "../action/SohlActionContext";
 import { SohlEntity } from "../SohlEntity";
+import { MISSING_REFERENCE_KIND, warnMissingReference } from "@src/utils/missing-reference";
 
 /*
  * ── Construction indirection: base class ───────────────────────────────
@@ -225,27 +226,37 @@ export abstract class StrikeModeBase extends SohlEntity {
 
     /**
      * Creates a strike mode instance from pointer data.
+     *
+     * @remarks
+     * A pointer rides on chat cards, so its item or strike mode can be gone
+     * when the card is used. A dangling pointer logs one warning naming the
+     * reference and yields `undefined`.
      * @param data - The pointer data referring to a strike mode.
      * @returns The referred-to strike mode, or `undefined` if the pointer is invalid.
      */
     static fromPointerData(data: StrikeModeBase.PointerData): StrikeModeBase | undefined {
         const itemLogic: SohlLogic | undefined = fvttLogicFromUuidSync(data.itemUuid);
-        if (!itemLogic) return undefined;
+        if (!itemLogic) {
+            warnMissingReference(MISSING_REFERENCE_KIND.DOCUMENT, data.itemUuid);
+            return undefined;
+        }
+        let modes: StrikeModeBase[];
         switch (itemLogic.kind) {
             case ITEM_KIND.WEAPONGEAR:
-                return (itemLogic as WeaponGearLogic).strikeModes.find(
-                    (sm) => sm.shortcode === data.smId,
-                );
+                modes = (itemLogic as WeaponGearLogic).strikeModes;
+                break;
             case ITEM_KIND.SKILL:
-                return (itemLogic as SkillLogic).strikeModes.find(
-                    (sm) => sm.shortcode === data.smId,
-                );
+                modes = (itemLogic as SkillLogic).strikeModes;
+                break;
             default:
                 console.warn(
                     `Expected WeaponGear or combat-technique Skill; instead got kind ${itemLogic.kind} with UUID ${data.itemUuid}.`,
                 );
                 return undefined;
         }
+        const mode = modes.find((sm) => sm.shortcode === data.smId);
+        if (!mode) warnMissingReference(MISSING_REFERENCE_KIND.STRIKE_MODE, data.smId, itemLogic);
+        return mode;
     }
 
     /**

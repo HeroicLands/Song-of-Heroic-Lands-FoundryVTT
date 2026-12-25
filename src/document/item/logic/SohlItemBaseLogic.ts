@@ -22,6 +22,7 @@ import {
 } from "@src/utils/constants";
 import { SohlAction } from "@src/entity/action/SohlAction";
 import { descriptionLinkTarget } from "@src/utils/description-link";
+import { MISSING_REFERENCE_KIND, warnMissingReference } from "@src/utils/missing-reference";
 import { SohlActionContext } from "@src/entity/action/SohlActionContext";
 import type { SuccessTestResult } from "@src/entity/result/SuccessTestResult";
 import {
@@ -267,9 +268,9 @@ export async function buildItemDescCardData(logic: SohlItemBaseLogic): Promise<A
  * including prose that merely opens with a link — is shown exactly as written,
  * because a GM's own words are never discarded in favor of a target's.
  *
- * A pointer whose target will not resolve falls back to the link itself, which
+ * A pointer whose target does not resolve falls back to the link itself, which
  * then renders as a broken content link: visibly wrong rather than silently
- * blank.
+ * blank. It also logs one warning naming the target.
  *
  * Shared by everything that *shows* a description rather than editing it — the
  * description card ({@link buildItemDescCardData}) and the item sheet's
@@ -282,6 +283,7 @@ export async function resolveDescriptionHtml(docHtml: string): Promise<string> {
     const target = descriptionLinkTarget(docHtml);
     if (!target) return fvttEnrichHTML(docHtml);
     const doc = await fvttResolveUuidAsync(target);
+    if (!doc) warnMissingReference(MISSING_REFERENCE_KIND.DOCUMENT, target);
     // A journal page keeps its prose in `text.content`; a SoHL item in
     // `system.docHtml`.
     const text: string | undefined = doc?.text?.content ?? doc?.system?.docHtml;

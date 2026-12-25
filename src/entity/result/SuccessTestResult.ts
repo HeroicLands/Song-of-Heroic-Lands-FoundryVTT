@@ -35,6 +35,7 @@ import { SafeExpression } from "@src/entity/expr/SafeExpression";
 import { expressionScopes } from "@src/entity/expr/ExpressionScopeRegistry";
 import type { SohlLogic } from "@src/core/logic/SohlLogic";
 import { toFilePath, defaultFromJSON, defaultToJSON } from "@src/utils/helpers";
+import { MISSING_REFERENCE_KIND, warnMissingReference } from "@src/utils/missing-reference";
 import {
     dialog,
     fvttMergeObject,
@@ -227,6 +228,11 @@ export class SuccessTestResult extends TestResult {
         this._successLevel = data.successLevel ?? MARGINAL_FAILURE;
         if (data.tokenUuid) {
             this._tokenLogic = fvttLogicFromUuidSync<SohlTokenDocumentLogic>(data.tokenUuid);
+            // A deleted token leaves the result without one; the roll and its
+            // card still work, attributed to the actor alone.
+            if (!this._tokenLogic) {
+                warnMissingReference(MISSING_REFERENCE_KIND.TOKEN, data.tokenUuid);
+            }
         }
         this._masteryLevelModifier =
             data.masteryLevelModifier ??

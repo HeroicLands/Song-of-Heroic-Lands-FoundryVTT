@@ -24,7 +24,8 @@
  * intentionally in the Foundry layer, not the logic layer.
  */
 
-import { fvttRenderSheet } from "@src/core/FoundryHelpers";
+import { fvttRenderSheet, fvttResolveUuidAsync } from "@src/core/FoundryHelpers";
+import { MISSING_REFERENCE_KIND, warnMissingReference } from "@src/utils/missing-reference";
 import {
     ACTION_SUBTYPE,
     ActorKinds,
@@ -215,7 +216,11 @@ export async function editAction(doc: ActionOwner, target: HTMLElement): Promise
     const action = actionFromRow(doc, target);
     const uuid = (action?.data as any)?.executor;
     if (!uuid) return;
-    const macro: any = await fromUuid(uuid);
+    const macro: any = await fvttResolveUuidAsync(uuid);
+    if (!macro) {
+        warnMissingReference(MISSING_REFERENCE_KIND.MACRO, uuid, doc, { notify: true });
+        return;
+    }
     void fvttRenderSheet(macro);
 }
 
