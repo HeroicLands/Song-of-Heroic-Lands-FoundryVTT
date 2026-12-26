@@ -42,7 +42,6 @@ const foundryGlobals = {
     jQuery: "readonly",
     Roll: "readonly",
     Scene: "readonly",
-    SimpleCalendar: "readonly",
     sohl: "readonly",
     Token: "readonly",
     TokenDocument: "readonly",
