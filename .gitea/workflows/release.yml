@@ -37,9 +37,10 @@ permissions:
 
 jobs:
     release:
-        uses: HeroicLands/.github/.gitea/workflows/release-foundry-package.yml@804819c755fbfac6518da4c695bca1a58016cbf8 # main
+        uses: HeroicLands/.github/.gitea/workflows/release-foundry-package.yml@c2d4de80d1b8946bba35dbece1f3fc94c5e59fa6 # main
         with:
             package-kind: system
+            github-release-mode: snapshot
             # The one thing only this repository does, after the Release
             # exists: republish /sohl/ from the new tag. See
             # utils/release-post.mjs — the shared workflow runs the script and
