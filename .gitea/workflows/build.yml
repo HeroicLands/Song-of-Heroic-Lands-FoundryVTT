@@ -30,7 +30,7 @@ jobs:
             # Wants a checkout and nothing else, so it runs before the
             # install and fails in seconds rather than after one.
             - name: Check for forbidden markers
-              uses: HeroicLands/.github/actions/todos@f0b4919bba1abe59bfca280bca1405f5634ee36e # main
+              uses: HeroicLands/.github/actions/todos@c2d4de80d1b8946bba35dbece1f3fc94c5e59fa6 # main
 
             - name: Check local git hooks against the canonical set
               uses: HeroicLands/.github/actions/githooks@028cfaa520b588cae334f046d3530947a499fae3
