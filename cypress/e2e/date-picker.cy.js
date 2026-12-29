@@ -1,8 +1,9 @@
 /*
- * This file is part of the Song of Heroic Lands (SoHL) system for Foundry VTT.
- * Copyright (c) 2024-2026 Tom Rodriguez ("Toasty") — <toasty@heroiclands.org>
+ * This file is part of HeroicLands.
+ * Copyright (c) 2024-2027 Tom Rodriguez ("Toasty") — <toasty@heroiclands.org>
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
+
 /** Native editor proof for the normal suite, independent of optional modules. */
 describe("native item date editor", () => {
     const itemIds = [];

@@ -1,4 +1,9 @@
-/* SPDX-License-Identifier: GPL-3.0-or-later */
+/*
+ * This file is part of HeroicLands.
+ * Copyright (c) 2026-2027 Tom Rodriguez ("Toasty") — <toasty@heroiclands.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 import { dialog, fvttCurrentUser, fvttRandomId, fvttResolveUuid } from "@src/core/FoundryHelpers";
 import type { SohlActor } from "@src/document/actor/foundry/SohlActor";
 import type { BeingLogic } from "@src/document/actor/logic/BeingLogic";

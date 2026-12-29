@@ -1,3 +1,9 @@
+/*
+ * This file is part of HeroicLands.
+ * Copyright (c) 2026-2027 Tom Rodriguez ("Toasty") — <toasty@heroiclands.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 // SoHL context menus (item/effect ⋮ and right-click) are positioned into the
 // sheet frame, which carries `.sohl`. Give the menu its own adaptive surface —
 // background and foreground both from SoHL tokens — so it is self-consistent and

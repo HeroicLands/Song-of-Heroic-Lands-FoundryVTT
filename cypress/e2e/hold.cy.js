@@ -1,4 +1,9 @@
-/* SPDX-License-Identifier: GPL-3.0-or-later */
+/*
+ * This file is part of HeroicLands.
+ * Copyright (c) 2026-2027 Tom Rodriguez ("Toasty") — <toasty@heroiclands.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 /** Canonical won-Hold effect isolation, using real Actor preparation and Trauma. */
 describe("Grab Hold limb condition", () => {
     const actorIds = [];

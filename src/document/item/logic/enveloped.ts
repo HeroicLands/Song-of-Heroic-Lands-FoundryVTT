@@ -1,4 +1,9 @@
-/* SPDX-License-Identifier: GPL-3.0-or-later */
+/*
+ * This file is part of HeroicLands.
+ * Copyright (c) 2026-2027 Tom Rodriguez ("Toasty") — <toasty@heroiclands.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 import type { StrikeModeBase } from "@src/entity/strikemode/StrikeModeBase";
 import type { MeleeStrikeMode } from "@src/entity/strikemode/MeleeStrikeMode";
 import type { ValueModifier } from "@src/entity/modifier/ValueModifier";

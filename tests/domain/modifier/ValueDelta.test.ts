@@ -1,3 +1,7 @@
+// This file is part of HeroicLands.
+// Copyright (c) 2026-2027 Tom Rodriguez ("Toasty") — <toasty@heroiclands.org>
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 import { ValueDelta } from "@src/entity/modifier/ValueDelta";
 import { VALUE_DELTA_OPERATOR } from "@src/utils/constants";
 

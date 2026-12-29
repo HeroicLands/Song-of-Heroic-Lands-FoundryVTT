@@ -1,3 +1,9 @@
+/*
+ * This file is part of HeroicLands.
+ * Copyright (c) 2026-2027 Tom Rodriguez ("Toasty") — <toasty@heroiclands.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 // Window chrome shared by every SoHL surface (sheets and the standalone apps).
 // Loaded under the plain `.sohl` scope. The sheet-frame-only overflow/padding
 // lives in layout/_sheet.scss.

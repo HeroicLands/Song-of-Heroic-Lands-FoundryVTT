@@ -1,3 +1,7 @@
+// This file is part of HeroicLands.
+// Copyright (c) 2026-2027 Tom Rodriguez ("Toasty") — <toasty@heroiclands.org>
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 import { ImpactModifier } from "@src/entity/modifier/ImpactModifier";
 import { SimpleRoll } from "@src/entity/roll/SimpleRoll";
 import { defaultToJSON, defaultFromJSON } from "@src/utils/helpers";

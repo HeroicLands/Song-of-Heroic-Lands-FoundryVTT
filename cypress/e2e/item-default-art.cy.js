@@ -1,3 +1,7 @@
+// This file is part of HeroicLands.
+// Copyright (c) 2026-2027 Tom Rodriguez ("Toasty") — <toasty@heroiclands.org>
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 // Runtime default-artwork: a freshly-created item with no explicit `img` gets
 // its per-type themed default (SohlItem.getDefaultArtwork), not Foundry's white
 // `icons/svg/item-bag.svg`. The shared map holds pathnames, so each assertion

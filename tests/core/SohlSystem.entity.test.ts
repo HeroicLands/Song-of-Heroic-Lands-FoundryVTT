@@ -1,3 +1,7 @@
+// This file is part of HeroicLands.
+// Copyright (c) 2026-2027 Tom Rodriguez ("Toasty") — <toasty@heroiclands.org>
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 import { describe, it, expect, afterEach } from "vitest";
 import { brandLogic } from "@tests/mocks/brandLogic";
 import { entity, type SohlEntityName } from "@src/entity/registry";

@@ -1,3 +1,9 @@
+/*
+ * This file is part of HeroicLands.
+ * Copyright (c) 2026-2027 Tom Rodriguez ("Toasty") — <toasty@heroiclands.org>
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
 // Clearable number input. The `clearableNumberInput` helper wraps a standard
 // number input in `.clearable-number` and, when the field has a value, appends
 // a `.clearable-number__clear` "×" anchor that fires the `clearField` action to

@@ -1,3 +1,7 @@
+// This file is part of HeroicLands.
+// Copyright (c) 2026-2027 Tom Rodriguez ("Toasty") — <toasty@heroiclands.org>
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 import { defineConfig, type UserConfig, type ConfigEnv } from "vite";
 import { fileURLToPath } from "url";
 import path from "path";

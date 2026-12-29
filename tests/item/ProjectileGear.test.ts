@@ -1,3 +1,7 @@
+// This file is part of HeroicLands.
+// Copyright (c) 2026-2027 Tom Rodriguez ("Toasty") — <toasty@heroiclands.org>
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 import { describe, it, expect } from "vitest";
 import { ProjectileGearLogic } from "@src/document/item/logic/ProjectileGearLogic";
 import { IMPACT_ASPECT, ITEM_KIND, PROJECTILEGEAR_SUBTYPE } from "@src/utils/constants";

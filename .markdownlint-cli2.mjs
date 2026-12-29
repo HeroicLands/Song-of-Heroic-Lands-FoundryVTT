@@ -1,3 +1,7 @@
+// This file is part of HeroicLands.
+// Copyright (c) 2026-2027 Tom Rodriguez ("Toasty") — <toasty@heroiclands.org>
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 // markdownlint — the shared rule set, applied by `package-build markdown`.
 //
 // The rules live in `@heroiclands/package-build`, so every content repository

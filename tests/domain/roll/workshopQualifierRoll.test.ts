@@ -1,8 +1,9 @@
 /*
- * This file is part of the Song of Heroic Lands (SoHL) system for Foundry VTT.
- * Copyright (c) 2024-2026 Tom Rodriguez ("Toasty") — <toasty@heroiclands.org>
+ * This file is part of HeroicLands.
+ * Copyright (c) 2024-2027 Tom Rodriguez ("Toasty") — <toasty@heroiclands.org>
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
+
 import { afterEach, describe, expect, it } from "vitest";
 import { workshopQualifierRoll } from "@src/entity/roll/workshopQualifierRoll";
 import { qualifierRoll } from "@src/entity/roll/qualifierRoll";
