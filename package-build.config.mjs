@@ -68,6 +68,7 @@ const options = {
             name: "items",
             label: "Items",
             type: "Item",
+            system: "sohl",
         },
         {
             name: "journals",

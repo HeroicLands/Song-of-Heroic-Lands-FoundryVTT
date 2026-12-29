@@ -290,30 +290,36 @@ describe("declared gear crafting projection", () => {
         };
         expect(compiled.system).toMatchObject({ craftCost: null, craftTime: null });
     });
-    it("rejects an unresolved producer through the registered compiler", () => {
+    it("keeps the producer code and unknown expenses when no skill matches", () => {
         const { fm } = corpus.find(
             ({ fm }) => fm.type === "miscgear" && fm.shortcode === "beadsglass",
         );
-        expect(() => compilerFor([]).buildEntry({ ...fm, id: "geartestfixture01" }, "")).toThrow(
-            /Crafting skill.*glas.*does not resolve/,
-        );
+        const compiled = compilerFor([]).buildEntry({ ...fm, id: "geartestfixture01" }, "");
+        expect(compiled).toMatchObject({
+            system: { craftSkillCode: "glas", craftCost: null, craftTime: null },
+        });
     });
-    it("rejects a producer shortcode shared by two dependency packages", () => {
+    it("keeps expenses unknown when two dependency packages supply the producer", () => {
         const { fm } = corpus.find(
             ({ fm }) => fm.type === "miscgear" && fm.shortcode === "beadsglass",
         );
         const producers = skillRecords.filter((record) => record.shortcode === "glas");
         expect(producers).toHaveLength(1);
+        const producer = structuredClone(producers[0]);
+        producer.sohl.craft = {
+            expense: { valuePerDay: 6, costPerDay: 2.5, hoursPerDay: 10 },
+        };
         const compiler = compilerFor([]);
         compiler.linkIndex = {
             foreign: new Map([
-                ["first-sohl-skill-glas", structuredClone(producers[0])],
-                ["second-sohl-skill-glas", structuredClone(producers[0])],
+                ["first-sohl-skill-glas", producer],
+                ["second-sohl-skill-glas", structuredClone(producer)],
             ]),
         };
-        expect(() => compiler.buildEntry({ ...fm, id: "geartestfixture01" }, "")).toThrow(
-            /Crafting skill.*glas.*is ambiguous/,
-        );
+        const compiled = compiler.buildEntry({ ...fm, id: "geartestfixture01" }, "");
+        expect(compiled).toMatchObject({
+            system: { craftSkillCode: "glas", craftCost: null, craftTime: null },
+        });
     });
     it("refuses a GM-only producer for public output after compiling private output", () => {
         const { fm } = corpus.find(
