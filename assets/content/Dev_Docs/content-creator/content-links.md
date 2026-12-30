@@ -233,7 +233,7 @@ package**. Modules depend on the system; the system depends on nothing, so
 the package graph is a tree rather than a cycle. Every address you write in this
 repository resolves within this repository.
 
-The dependency runs the other way. `sohl-thalorna` and `sohl-kethira-basic` address
+The dependency runs the other way. `sohl-thalorna` and `hl-harn` address
 `sohl`, declaring it in `relationships` with `itemCatalog: true` and filling a local
 cache with `package-build deps fetch`; a compile never touches the network, and one
 whose cache is cold fails saying so. That is the mechanism a _consuming_ repository

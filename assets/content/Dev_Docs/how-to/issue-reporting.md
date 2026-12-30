@@ -93,7 +93,7 @@ If none fits, note the gap in the issue body for a maintainer to decide.
 - `area/system` — the Foundry VTT game system code (TypeScript, data model, sheets, logic).
 - `area/documentation` — developer, API and user documentation, and rules content.
 - `area/content` — non-documentation assets: images, compendium packs, actors, items, journals.
-- `area/site` — heroiclands.org: the site, Cloudflare Pages, CDN. `heroiclands-site` has no tracker of its own and is tracked here.
+- `area/site` — heroiclands.org: the site, Cloudflare Pages, CDN. The `site` repository tracks its own work.
 - `area/devops` — build, tooling, release pipeline, repository configuration.
 - `area/tests` — Vitest, Quench, or Cypress test suites and harness.
 - `flag/breaking-change` — alters a public API, data schema, or save compatibility.
@@ -334,18 +334,16 @@ maintainer decide whether to make it public.
 The project spans several repositories in the `HeroicLands` organization, and **each
 one tracks its own work.** There is no central tracker.
 
-| Repository                        | Tracks                                                                                                | Standard                                                                                                                   |
-| --------------------------------- | ----------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| `Song-of-Heroic-Lands-FoundryVTT` | **This repository** — the system code, the `sohl` package, the system build                           | This document                                                                                                              |
-| `sohl-thalorna`                   | The `thalorna` package — original setting content, and the `/thalorna` site                           | [its `.github/ISSUE_REPORTING.md`](https://github.com/HeroicLands/sohl-thalorna/blob/main/.github/ISSUE_REPORTING.md)      |
-| `sohl-kethira-basic`              | The `kethira` package — unofficial Hârn fan material, Foundry packs only                              | [its `.github/ISSUE_REPORTING.md`](https://github.com/HeroicLands/sohl-kethira-basic/blob/main/.github/ISSUE_REPORTING.md) |
-| `heroiclands-site`                | heroiclands.org — the site, Cloudflare Pages, the CDN                                                 | This document, via the `area/site` label                                                                                   |
-| `package-build`                   | The shared build toolchain and the site theme every site renders through — layouts, partials, styling | [its `.github/ISSUE_REPORTING.md`](https://github.com/HeroicLands/package-build/blob/main/.github/ISSUE_REPORTING.md)      |
+| Repository                        | Tracks                                                                                                | Standard                                                                                                              |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `Song-of-Heroic-Lands-FoundryVTT` | **This repository** — the system code, the `sohl` package, the system build                           | This document                                                                                                         |
+| `thalorna`                        | The `thalorna` package — original setting content, and the `/thalorna` site                           | [its `.github/ISSUE_REPORTING.md`](https://github.com/HeroicLands/thalorna/blob/main/.github/ISSUE_REPORTING.md)      |
+| `hl-harn`                         | The `harn` package — unofficial Hârn fan material: NPCs, adventures and Kethira pieces                | This document                                                                                                         |
+| `site`                            | heroiclands.org — the site, Cloudflare Pages, the CDN                                                 | This document                                                                                                         |
+| `package-build`                   | The shared build toolchain and the site theme every site renders through — layouts, partials, styling | [its `.github/ISSUE_REPORTING.md`](https://github.com/HeroicLands/package-build/blob/main/.github/ISSUE_REPORTING.md) |
 
-Only `heroiclands-site` has no tracker of its own: it is tracked here under the
-`area/site` label, and closed here. That is a choice about where the work is _watched_,
-not a contradiction of the delivery rule below — the rule picks the repository among
-those that keep a backlog.
+Each repository in the table keeps its own backlog, including `site`. Choose the repository that delivers
+the work, as the delivery rule below describes.
 
 **The theme is the easiest one to misfile,** because a theme fault and a consumer
 fault look identical in a browser. If a page renders wrong on more than one site it
@@ -367,15 +365,15 @@ repository, even when the symptom shows up somewhere else. Two cases that look a
 and are not:
 
 - A Thalorna note renders wrong because its own frontmatter is malformed > an issue in
-  `sohl-thalorna`.
+  `thalorna`.
 - A Thalorna note renders wrong because `@heroiclands/package-build` mishandles valid
   frontmatter > an issue **here**, because that is where the package lives.
 
 When the answer is genuinely "both", file in each repository and link them — the
 symptom where it appears, the cause where it lives.
 
-> **Closing keywords do not cross repositories.** A pull request in `sohl-thalorna`
-> or `heroiclands-site` carrying
+> **Closing keywords do not cross repositories.** A pull request in `thalorna`
+> or `site` carrying
 > `Closes HeroicLands/Song-of-Heroic-Lands-FoundryVTT#123` creates a reference but
 > **does not close** the issue — GitHub only auto-closes within the same repository.
 > A cross-repository issue is therefore **closed by hand**, with a comment linking

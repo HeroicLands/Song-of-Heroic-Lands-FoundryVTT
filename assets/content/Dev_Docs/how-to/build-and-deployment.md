@@ -541,7 +541,7 @@ path, a package name, or a pack list of its own; each module reads the resolved
 configuration through `@heroiclands/package-build/engine/pack-config`, which
 locates the config file by walking up from itself — so it lands on the consuming
 repository's root from `node_modules/`. A consuming repository —
-`sohl-thalorna`, `sohl-kethira-basic`, an adventure module — ships the same
+`sohl-thalorna`, `hl-harn`, an adventure module — ships the same
 toolchain with its own copy of that file and nothing else.
 
 **The configuration is data, and it is deliberately not code.** These values

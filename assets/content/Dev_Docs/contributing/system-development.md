@@ -156,12 +156,11 @@ repository](#work-delivered-in-another-repository) below.
 
 The project spans several repositories, and **each one tracks the work it delivers**
 — see [[doc-issuereporting#9-which-repository-does-an-issue-belong-in|Issue Reporting §9]]
-for how to choose. `sohl-thalorna` and `sohl-kethira-basic` carry their own copy of
-the four-axis standard; `heroiclands-site` is still tracked from here, under the
-`site` label.
+for how to choose. `thalorna` carries its own copy of
+the four-axis standard; `hl-harn` and `site` follow the standard in this document and keep their own trackers.
 
 Several gates above simply do not exist outside this repository. A `site` issue is
-delivered in `heroiclands-site`, where there is no `.changeset/`, no `npm run build`,
+delivered in `site`, where there is no `.changeset/`, no `npm run build`,
 no `npm run docs`, and no `npm run format:check`. Do not invent equivalents, and do
 not treat their absence as work left undone.
 
